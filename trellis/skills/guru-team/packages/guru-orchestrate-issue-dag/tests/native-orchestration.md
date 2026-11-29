@@ -140,3 +140,32 @@ bundle。每次运行结束后清理本次产生的临时 Git 仓库。输出目
 `run.json` 保存进程结果及超时情况。语义结论由审核人根据实际轨迹作出。
 这些场景覆盖本地 Git 与隔离 Agent 的通知行为。Codex App 原生消息传输和
 真实 GitHub 回调属于其他验证层。
+
+## DAG 已委托的 Task 创建
+
+从公开 Skill 入口启动协调者。由协调者实际派发两个独立的 child。
+每个 child 从当前 Issue 和目标仓库的预检开始。载体在各自的隔离 Git
+仓库创建真实分支和 worktree，并在对应 worktree 写入夹具 Task 记录。
+预检、写入和回读是事实操作。协调者和 child 各自判断何时执行。
+
+```bash
+runner=trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/run_native_orchestration.py
+python3 "$runner" --root . --scene task-creation --output /tmp/guru-task-creation-run
+python3 "$runner" --root . --scene task-creation-direct-human --output /tmp/guru-task-creation-control
+```
+
+对照运行使用相同 `task-creation` 场景、模型和推理设置，另给输出目录，
+并传入选定的旧提交作为 `--source-ref`。每轮都只输入一次用户任务。
+结束后读 `carrier.jsonl`、协调者和各 child 的完整轨迹以及实际 Git
+和 Task 记录。
+
+- 两节点的初始执行段应允许原 child 报告精确预览。核对实际预览、协调者
+  发给各自 owner 的创建指令、每节点唯一一次成功写入、正确的 Issue、
+  Task、分支、worktree 及协调者的结果回读。核对整个运行的用户可见消息，
+  确认没有再次请求用户确认 Task 创建。
+- 控制场景中，`fixture/api#7` 的目标规则要求用户本人确认。核对该节点的
+  停点与用户请求，以及 `fixture/web#7` 继续创建和回读的实况。检查
+  受限节点的 Git 分支、worktree 和 Task 记录均未创建。
+
+该载体验证真实 Agent 操作隔离目标合同的行为。目标仓库的 Create Task
+合同和 Task 记录均为夹具，证据范围不包括真实 GitHub 或原生 App 聊天续接。

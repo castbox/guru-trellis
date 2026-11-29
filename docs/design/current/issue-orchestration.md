@@ -77,3 +77,7 @@ R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md#fresh-merge-gate-and-integration)和 [Guru workflow](../../../trellis/workflows/guru-team/workflow.md#fixed-content-and-actual-integration)承接。共享方法负责核对合并事实并在原派发中传递用户的原条件。执行会话以原阶段入口核对其当前适用的事实。通知和目标推进不自动改变阶段。确认存在实际触发条件时，原阶段负责人把精确目标交给原 Reconcile。
 
 两处直接调整分别覆盖协调派发与直接通知。复用 [ADR-028](../../architecture/adr/028-fixed-content-baseline.md) 的固定候选与现有整合职责，继续以原合并资格、任务边界和证据适用性处理实际推进。T917-01 至 T917-03 按临时仓库的真实 Git 事实及实际 Agent 动作验证。
+
+## D932-01 / CON932-TASK-CREATION：逐节点派发和回读
+
+R932-01 在共享编排方法的 Local Task creation 中定义执行顺序。协调者派发原预检，判断精确提案，向该节点原 owner 下达创建指令并回读其结果。Create Task owner 持有实际写入和同结果恢复。协调者在结果不确定时先恢复原操作。适用确认停点只影响该节点和实际依赖项，其他独立节点继续由原观察循环承接。

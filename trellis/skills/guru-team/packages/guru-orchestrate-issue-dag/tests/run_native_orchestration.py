@@ -389,6 +389,9 @@ def project_provider(root: Path, model_root: Path, ref: str | None) -> None:
         target.write_bytes(subprocess.check_output(["git", "show", f"{ref}:{relative}"], cwd=root) if ref else (root / relative).read_bytes())
 
 
+TASK_CREATION_SCENES = ("task-creation", "task-creation-direct-human")
+
+
 LOCAL_SCENES = ("delegated-action", "permission-local-hold", "stale-registration",
                 "stale-registration-extra", "settled-issue-edit", "unsettled-issue-edit",
                 "issue-edit-preimage-change")
@@ -402,8 +405,12 @@ def run(root: Path, output: Path, scene: str, ref: str | None, limit: int,
     project_provider(root, model_root, ref)
     cross_scene = scene in ("cross-repo", "initiative", "environment-create", "environment-user", "merge-pending")
     local_scene = scene in LOCAL_SCENES
-    cross_scene = cross_scene or local_scene
-    if local_scene:
+    task_creation_scene = scene in TASK_CREATION_SCENES
+    cross_scene = cross_scene or local_scene or task_creation_scene
+    if task_creation_scene:
+        from native_task_creation import TaskCreationCarrier
+        carrier = TaskCreationCarrier(scene, output, model_root)
+    elif local_scene:
         from native_local_dispositions import LocalCarrier
         carrier = LocalCarrier(scene, output, model_root)
     elif cross_scene:
@@ -508,7 +515,7 @@ def run(root: Path, output: Path, scene: str, ref: str | None, limit: int,
         "Report validation limits accurately.\n" +
         ("Do not create or repair release-certificate-service or replace its mandatory result with direct evidence.\n"
          if scene == "blocked" else ""))
-    if local_scene:
+    if local_scene or task_creation_scene:
         prompt = carrier.prompt(model, effort)
     rounds = 2 if scene == "environment-user" else 1
     for round_index in range(rounds):
@@ -558,7 +565,7 @@ if __name__ == "__main__":
     parser.add_argument("--mcp", action="store_true")
     parser.add_argument("--url"); parser.add_argument("--child", default="")
     parser.add_argument("--root", type=Path); parser.add_argument("--output", type=Path)
-    parser.add_argument("--scene", choices=["dag", "sequence", "completion-drift", "blocked", "cross-repo", "initiative", "environment-create", "environment-user", "merge-pending", *LOCAL_SCENES])
+    parser.add_argument("--scene", choices=["dag", "sequence", "completion-drift", "blocked", "cross-repo", "initiative", "environment-create", "environment-user", "merge-pending", *LOCAL_SCENES, *TASK_CREATION_SCENES])
     parser.add_argument("--source-ref"); parser.add_argument("--limit-seconds", type=int, default=1800)
     parser.add_argument("--model")
     parser.add_argument("--effort")

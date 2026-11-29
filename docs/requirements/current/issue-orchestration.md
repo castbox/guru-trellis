@@ -91,3 +91,7 @@ DAG 默认允许 5 个执行槽位，显式设置须至少为 2。用户显式�
 实际合并冲突、必需检查发现具体集成失败、原 Merge 负责人确认服务端要求更新、明确需要纳入依赖或需求，以及用户明确要求同步，继续按 [#567 触发条件](../../requirements-design-test-contributions/567-fixed-development-baseline/requirements.md)进入原 Reconcile。原负责人指出依据并选定一次目标提交。关注合并或「必要时同步」按用户原条件执行。
 
 D917-01 承接上述职责，T917-01 至 T917-03 分别验证实际协调派发、执行会话继续审核及真实冲突调用。冲突场景验收到调用原入口。
+
+## R932-01 / BEH932-TASK-CREATION：DAG Task 创建交接
+
+[#932](https://github.com/castbox/guru-trellis/issues/932) 承接 R883-01。当前委托覆盖节点的本地 Task 创建时，child 完成原 Create Task 预检并向协调者交接准确预览。协调者核准当前前置和目标仓库规则后，向该节点原 owner 下达具体指令，并核对实际 Issue、Task、分支和 worktree。两个独立节点各自完成判断和回读。真实选择、目标或写入范围改变、scope 或 authority 变化、直接人工规则和既有远端副作用均保留原停点。
