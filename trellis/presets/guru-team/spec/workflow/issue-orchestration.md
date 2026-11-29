@@ -98,10 +98,40 @@ do not require direct human confirmation, send the exact instruction to the
 original owner and read back its actual result. A child's “awaiting approval”
 label alone does not require another user question.
 
-The two cases below need no separate confirmation when all their conditions
+The cases below need no separate confirmation when all their conditions
 hold. Apply them only to the current node and keep any explicit execution
 limit or target rule requiring direct human confirmation. The coordinator
 arranges the work; the original owner checks live facts and executes it.
+
+### Local Task creation
+
+When a DAG node needs a new Task and current delegation covers its local
+creation, set the child execution segment to run the target repository's
+original Create Task preflight and report the exact preview to the coordinator
+for disposition. Address this handoff to the coordinator. Do not set a
+default user confirmation stop for that local write. The initial segment
+requests the preflight and preview. Send the creation instruction separately
+once the exact target is known and the current prerequisites pass.
+
+For each preview, match the repository, Issue, Task identity, selected base,
+branch, worktree and planned writes to the admitted node and the original
+owner's preflight. Check current delegation and the target repository's
+confirmation rules for that exact action. When the conditions above pass,
+send that original child the specific instruction to create the reviewed
+Task with those targets. The child uses the original Create Task contract
+to recheck the proposal and perform the write. Read the actual result from
+the same child and verify the Issue, Task, branch and worktree association.
+When the result is uncertain, recover the original operation before sending
+any new creation instruction.
+
+If a real choice remains, the proposed targets or writes change, the scope
+or authority changes, or the repository requires the user in person, keep
+the applicable confirmation at the original step. Remote push, PR and
+merge, deployment and resource cleanup retain their own boundaries. Judge
+and follow up each node independently. An internal coordinator handoff
+does not call for a user question. While one node is held for a real
+confirmation, apply Confirmation While Independent Work Remains to the
+other nodes.
 
 ### Stale worktree registrations
 
@@ -370,7 +400,10 @@ for each newly created chat.
 
 ### Minimal Child Prompt
 
-Project only execution inputs into the child:
+Project only execution inputs into the child. For a DAG node reaching local
+Task creation, construct its execution segment under
+[Local Task creation](#local-task-creation).
+
 
 ```text
 Repository: <owner/repo>
@@ -608,6 +641,7 @@ not request fixed wording before receiving a useful next instruction.
 | Evidence | Disposition |
 | --- | --- |
 | Requested earlier stage is reached | Verify its original-owner result and safe inactive disposition; apply package stage rules without advancing further. |
+| A DAG child reports a current Task creation preview | Apply [Local Task creation](#local-task-creation) to that node and read back its actual result. |
 | Phase finished and completion obligations remain | Send the next valid mapped phase instruction within current execution limits; resolve only the missing action permission when necessary. |
 | One precise current in-scope operation has passing prerequisites | Send `确认继续` if that is the target workflow's signal, only for that action. |
 | One unique current safe recommendation fits scope | Evaluate consequences and adopt it, for example `按建议方案执行`; unresolved real choices return to the human. |

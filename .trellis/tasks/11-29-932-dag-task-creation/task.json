@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "id": "932-dag-task-creation",
+  "name": "932-dag-task-creation",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 932,
+    "disposition": "exact_source"
+  },
+  "title": "修复 Issue DAG 将已委托的 Task 创建继续回问用户",
+  "description": "落实 #932 的 DAG Task 创建委托交接与隔离验证。",
+  "dev_type": null,
+  "scope": "补齐 Task 创建的派发、精确预检回读与单节点停点，保持 #883 及其他边界。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-11-29",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/11-29-932-dag-task-creation/prd.md",
+    "revision": "sha256:c6073680a4d4d8ac03b4925bbe0c99729724484f85359ea34944fefbe48fb7ae"
+  },
+  "deliveries": [
+    {
+      "id": "d706b4f6-099b-4033-9a21-d197fb3ff647",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/11-29-932-dag-task-creation/prd.md",
+          "revision": "sha256:c6073680a4d4d8ac03b4925bbe0c99729724484f85359ea34944fefbe48fb7ae"
+        },
+        "anchors": [
+          "AC01",
+          "AC02"
+        ]
+      },
+      "planning_root": "deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/11-29-932-dag-task-creation/deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647/design.md",
+        "revision": "sha256:5d34934ba4c519e248d726ad205ee63c9b0b2c16d51fc5ac2b6beed6169fa172"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:b98ae3b7-3f8c-4710-9ba8-aa840190f981",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/11-29-932-dag-task-creation/prd.md",
+              "revision": "sha256:c6073680a4d4d8ac03b4925bbe0c99729724484f85359ea34944fefbe48fb7ae"
+            },
+            "anchors": [
+              "AC01",
+              "AC02"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/11-29-932-dag-task-creation/deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647/design.md",
+            "revision": "sha256:5d34934ba4c519e248d726ad205ee63c9b0b2c16d51fc5ac2b6beed6169fa172"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/11-29-932-dag-task-creation/deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647/prd.md",
+              "revision": "sha256:8adea0a14bf0764be887aae2dbf5e6e2354d50dfb94e988cb4c8f3245cf980b0"
+            },
+            {
+              "locator": ".trellis/tasks/11-29-932-dag-task-creation/deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647/design.md",
+              "revision": "sha256:5d34934ba4c519e248d726ad205ee63c9b0b2c16d51fc5ac2b6beed6169fa172"
+            },
+            {
+              "locator": ".trellis/tasks/11-29-932-dag-task-creation/deliveries/d706b4f6-099b-4033-9a21-d197fb3ff647/implement.md",
+              "revision": "sha256:12bc15feb251f5cd1196532114cc21b8a1e2efa85c911a27685480ff64d733b5"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
