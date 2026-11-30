@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-11-29T05:18:09Z",
+  "installed_at": "2026-11-30T14:22:17Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "0adc41a657d974e9de73fb9945cec82ccc5c26a7",
-    "commit": "0adc41a657d974e9de73fb9945cec82ccc5c26a7",
+    "ref": "920de37b28cc3f386f865e61cf0bfd8a5326ed87",
+    "commit": "920de37b28cc3f386f865e61cf0bfd8a5326ed87",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1515,7 +1515,7 @@
       {
         "id": "guru-review-branch",
         "interface_sha256": "fc6a79384578b527716593552a52a6b6cb0fbf60b8bfcef386298a1aee8f649a",
-        "tree_sha256": "4f552727e9f3a295a6ba81041a630130663e2e0e6262908d99532fc11fbade3b"
+        "tree_sha256": "f6f013affa48c0b9433251cd53a1e0daf7a3350a9f4e614624260afdb1501a58"
       },
       {
         "id": "guru-review-change",
@@ -19349,7 +19349,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/scripts/check-review-gate.sh",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/scripts/check-review-gate.sh",
-        "sha256": "d51af5f803f2bb1dcc6f89a68b8d1e03f898daf30d365d506bb620687f8e7681",
+        "sha256": "ca56e7c9ed2275096533376db2409dcea7daeb53ce9c9f4d7611c9763201b90b",
         "executable": true,
         "action": "installed"
       },
@@ -19377,7 +19377,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/scripts/review-branch.sh",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/scripts/review-branch.sh",
-        "sha256": "6c838b276fb1825399d0e4e57b7299afc330bb4d91f99a9a8a7566b639830448",
+        "sha256": "873f0a3e507f1ca16e5ad9d398752c8d09f9b009e67a1d11e611a1b9456c22df",
         "executable": true,
         "action": "installed"
       },
