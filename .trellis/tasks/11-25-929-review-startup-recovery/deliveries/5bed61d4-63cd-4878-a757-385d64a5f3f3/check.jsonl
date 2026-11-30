@@ -1,0 +1,4 @@
+{"file":".trellis/spec/workflow/clear-technical-writing.md","reason":"适用写作规范"}
+{"file":".trellis/spec/workflow/review-sufficiency.md","reason":"适用审核规范"}
+{"file":"docs/architecture/04-integrations/review-execution.md","reason":"原最小写集和正式结果恢复"}
+{"file":"trellis/skills/guru-team/packages/guru-review-branch/tests/README.md","reason":"原测试与结果复用入口"}

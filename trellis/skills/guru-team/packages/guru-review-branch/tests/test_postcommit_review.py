@@ -59,12 +59,9 @@ class PostcommitReviewTests(unittest.TestCase):
         self.assertEqual(result, self.invoke())
 
     def test_completed_review_recovers_from_cold_readonly_provider(self):
-        self.record()
-        expected = self.invoke()
-        self.assertFalse(self.checkpoint().exists())
-        public_input = self.flow.write("readback.json", self.public)
+        public_input = self.flow.write("review.json", self.public)
+        owner_input = self.flow.write("owner.json", self.authoring)
         task_record = self.repo / self.flow.task_ref / "task.json"
-        before = task_record.read_bytes()
         with tempfile.TemporaryDirectory() as directory:
             provider = Path(directory)
             skills = provider / "trellis/skills/guru-team"
@@ -74,18 +71,38 @@ class PostcommitReviewTests(unittest.TestCase):
                                 ignore=shutil.ignore_patterns("tests", "__pycache__"))
             state = provider / ".trellis/.runtime/guru-team/python"
             state.mkdir(parents=True)
+            scripts = skills / "packages/guru-review-branch/scripts"
+
+            def call(script, *args, code=0):
+                result = subprocess.run(
+                    ["bash", str(scripts / script), "--root", str(self.repo), *args],
+                    text=True, capture_output=True,
+                )
+                self.assertEqual(code, result.returncode, result.stdout + result.stderr)
+                self.assertEqual([], list(state.iterdir()))
+                return json.loads(result.stdout or result.stderr)
+
             try:
                 state.chmod(0o555)
-                result = subprocess.run([
-                    "bash", str(skills / "packages/guru-review-branch/scripts/invoke.sh"),
-                    "--root", str(self.repo), "--input", public_input,
-                ], text=True, capture_output=True)
-                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                self.assertEqual(expected, json.loads(result.stdout))
-                self.assertEqual([], list(state.iterdir()))
+                check_args = ("--task", self.flow.task_ref, "--delivery-key",
+                              json.dumps(self.flow.key), "--expected-exit", "passed")
+                missing = call("check-review-gate.sh", *check_args, code=3)
+                self.assertEqual("stale_identity", missing["code"])
+                self.assertEqual("checkpoint", missing["field_path"])
+                call("review-branch.sh", "--task", self.flow.task_ref,
+                     "--skill-input", public_input, "--semantic-review-file", owner_input,
+                     "--typed-exit", "passed")
+                checked = call("check-review-gate.sh", *check_args)
+                self.assertEqual("owner_checkpoint_validated", checked["result"]["status"])
+                invoke_args = ("--input", public_input)
+                expected = call("invoke.sh", *invoke_args)
+                self.assertEqual("passed", expected["exit_id"])
+                self.assertFalse(self.checkpoint().exists())
+                before_recovery = task_record.read_bytes()
+                self.assertEqual(expected, call("invoke.sh", *invoke_args))
+                self.assertEqual(before_recovery, task_record.read_bytes())
             finally:
                 state.chmod(0o755)
-        self.assertEqual(before, task_record.read_bytes())
         self.assertFalse(self.checkpoint().exists())
 
     def test_missing_full_review_projection_retries_original_semantic_result(self):
