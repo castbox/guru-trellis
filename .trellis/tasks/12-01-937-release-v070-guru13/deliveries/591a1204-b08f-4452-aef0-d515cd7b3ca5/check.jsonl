@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "中文技术写作"}
+{"file": ".trellis/spec/docs/public-docs.md", "reason": "公开说明与版本规则"}
+{"file": ".agents/skills/release-guru-trellis-version/references/contract.md", "reason": "发布与安装验收边界"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "规划承接方式"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "读取交付规划正文"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "读取交付规划正文"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "读取交付规划正文"}
