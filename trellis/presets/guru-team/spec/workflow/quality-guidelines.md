@@ -357,6 +357,40 @@ test against the old implementation, or another bounded check that establishes
 detection of the same defect. State the remaining question; without reach
 basis, do not claim test effectiveness.
 
+### Acceptance evidence for adopted user-visible design
+
+Apply this section only when the current Delivery adopts a design that
+constrains its user-visible result. Use the adopted source and the extent of
+adoption established by current requirements or project rules. A reference
+used only for inspiration does not set acceptance criteria. Use project rules
+for design-specific tolerances, environments and evidence formats.
+
+In the existing plan, identify the adopted source and applicable revision or
+state. For each adopted constraint, state what to observe on the delivery
+candidate and under which conditions to compare it with the source. Choose
+evidence that can show the required result: for example, comparable output
+states for static appearance or an executed interaction that shows the
+required sequence and feedback. Plan only the comparisons needed for the
+adopted constraints.
+
+In the existing Check and Delivery reviews, identify the current candidate
+and inspect its actual output. Require a comparison that a reviewer can check
+against the adopted source under conditions equivalent for the claim, such as
+the same content, visible state and display conditions for a like-for-like
+appearance claim. For required motion or interaction, observe the relevant
+trigger, progression and result in an execution of the candidate. A still
+image or a description of intended behavior does not establish that sequence.
+A passing functional test with mocked dependencies can prove the business
+behavior it observes. It cannot substitute for observing the user-visible
+result that the adopted design constrains.
+
+Report a demonstrated mismatch separately from missing or inconclusive
+evidence. For a mismatch, identify the expected and observed results. For an
+evidence gap, identify the claim that remains unverified and the observation
+needed to judge it. Neither supports passing the affected design criterion.
+Keep independently verified functional results and use the original owner's
+existing results and routes for any correction or evidence work.
+
 ### Project behavior verification and maintenance
 
 Use this method when the accepted work establishes or maintains a repeatable
