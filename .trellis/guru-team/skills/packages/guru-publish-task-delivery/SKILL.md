@@ -73,6 +73,14 @@ Use `delivery_same_plan_resume` with the original reference when available.
 Use `delivery_reprepare_publication` for the same Delivery when a refreshed
 entry is required. Recovering a terminal fact requires only readback.
 
+For an existing PR revision, use `delivery_return_to_draft` before changing the
+reviewed content. Resolve the same Delivery's established Publication or original
+transaction, not the local C4 branch name. Preserve the actual PR remote head
+through Draft, same-plan recovery and successor Publication. If only a shared
+explicit PR/source is available, first recover it through the existing Shared
+Open PR recovery entry. See the contract's Early Draft and Ready revision for
+candidate checks, metadata-only local continuation and gate invalidation.
+
 Historical normal `delivery_review_ready` uses the prior complete provider.
 See MIGRATION-900 for the active cutover and MIGRATION-794 for retired early
 Draft actions. See [the contract](references/contract.md) for the exact current

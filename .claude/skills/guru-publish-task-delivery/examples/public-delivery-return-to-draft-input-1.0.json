@@ -7,5 +7,5 @@
     "lifecycle_generation": 0,
     "delivery_id": "43134b50-2c8b-4d70-b114-218a735a82e2"
   },
-  "revision_reason": "发布未完成最终审核的新修订前退回同一 Draft。"
+  "revision_reason": "修正原已发布 Delivery 前退回同一 PR 的 Draft；本地绑定与该 PR 的远端 head 可以不同。"
 }

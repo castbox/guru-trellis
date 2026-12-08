@@ -421,15 +421,19 @@ def plan_from_input(root: Path, public_input: dict[str, Any], *, prepared_transa
     repo_ref = repository_identity(root)
     branch = task["branch"]
     base = task["base_branch"]
+    from remote_recovery import attributed_pr
+    pr = attributed_pr(root, task, selected, existing) if selected else None
+    if pr is not None:
+        branch = pr["head_branch"]
     remote = remote_head(root, branch)
-    candidates = list_open_prs(root, branch)
+    candidates = list_open_prs(root, branch) if pr is None else []
     same_repo = [normalize_pr(item) for item in candidates if same_repo_pr(item, repo_ref, branch, base)]
     foreign = [item for item in candidates if not same_repo_pr(item, repo_ref, branch, base)]
     if foreign:
         return blocked("foreign_or_mismatched_open_pr", "Close or retarget the fork-owned or mismatched Open PR before publishing this Delivery.")
     if len(same_repo) > 1:
         return blocked("multiple_open_prs", "Reduce the current head branch to one same-repository Open PR.")
-    pr = same_repo[0] if same_repo else None
+    pr = pr or (same_repo[0] if same_repo else None)
     if pr and pr["head_sha"] != reviewed_head and not is_ancestor(root, pr["head_sha"], reviewed_head):
         return blocked("pr_head_not_ancestor", "Re-review or repair the existing PR branch; its head is not the reviewed Delivery lineage.")
     if remote and remote != reviewed_head and not is_ancestor(root, remote, reviewed_head):

@@ -162,6 +162,25 @@ check/full_review/readiness while retaining Planning, identity and history.
 The review route is draft_revision_ready. Its output returns task/key/repo/PR
 to implementation. A new HEAD cannot use old readiness.
 
+Return-to-Draft and subsequent Publication resolve an established PR from the
+same Delivery's public PublicationFact or original transaction before branch
+discovery. Read the exact PR by repository and number, retain its actual remote
+head branch, and check the original target, owner and published lineage. A local
+C4 branch with another name stays unchanged. Conflicting established identities
+stop; they never select a replacement PR. Without an established relationship,
+the existing same-branch discovery remains available. If a replacement checkout
+has only an explicit shared PR/source, first use Shared Open PR recovery below
+to recover that relationship; do not add fields to return-to-Draft's input.
+
+Return-to-Draft binds the selected candidate's published head. A later local
+commit carrying only workflow metadata may retain that candidate when its
+reviewed content is identical; changed implementation content requires the
+original owner's current-candidate recovery. After rework, historical
+Publication identifies the same PR and ancestry, not a current quality pass.
+The successor uses new applicable Check/full Review/readiness and pushes to the
+original PR's remote ref. The original Draft transaction is verified and
+retired through the existing completed-transaction path before that successor.
+
 Current same-plan resume keeps the original supported action/exit and reads actual state after
 lost push/create/edit/Draft/Ready output. It accepts the original preimage or
 completed postimage. No second PR, repeated push or empty commit restores

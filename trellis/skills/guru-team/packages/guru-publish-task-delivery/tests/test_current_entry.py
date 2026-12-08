@@ -292,3 +292,94 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual("ready_for_merge", refreshed["exit_id"])
         self.assertEqual(initial["pr_number"], refreshed["pr_number"])
         self.assertEqual(["push", "create", "ready", "edit"], self.effects)
+
+    def test_shared_pr_return_to_draft_and_successor_publish_keep_remote_ref(self):
+        remote_spec = importlib.util.spec_from_file_location("shared_pr_fixture", PACKAGE / "tests/test_remote_recovery.py")
+        remote_fixture = importlib.util.module_from_spec(remote_spec)
+        remote_spec.loader.exec_module(remote_fixture)
+        self.ready_to_prepare()
+        with self.provider_reads():
+            original = self.execute(self.prepare())
+        published = self.f.projection.resolve(self.f.key)["publication_result"]
+        original_branch = self.pr["headRefName"]
+        remote_fixture.RemoteRecovery.independent_clone(self)
+        if self.f.projection.has_context():
+            self.f.projection.select(self.f.key)
+        self.assertNotEqual(original_branch, self.f.git("branch", "--show-current").strip())
+        shared = {
+            "profile": "delivery_remote_ready_recovery", "mode": self.mode,
+            "task_ref": self.f.task_ref, "delivery_key": self.f.key,
+            "source_commit": self.source_commit,
+            "pr_ref": {"repo_ref": "example/repo", "pr_number": original["pr_number"]},
+            "readiness_result_id": self.f.projection.resolve(self.f.key)["results"]["readiness"]["result_id"],
+            "reviewed_head": self.f.head, "pr_title": self.pr["title"], "pr_body": self.pr["body"],
+            "remaining_work_state": "none",
+        }
+        with self.provider_reads():
+            recovered = self.run_profile(shared, self.release)
+        self.assertEqual(original["pr_number"], recovered["pr_number"])
+        returning = {
+            "profile": "delivery_return_to_draft", "mode": self.mode,
+            "task_ref": self.f.task_ref, "delivery_key": self.f.key,
+            "revision_reason": "Correct the same published Delivery after shared recovery.",
+        }
+        draft_review = {**self.release, "route": {"typed_exit": "draft_revision_ready"}}
+        context = fixture.owner.plan_from_input(self.f.repo, returning)
+        self.assertEqual(original_branch, context["head_branch"])
+        self.drop = "draft"
+        interrupted = self.run_profile(returning, draft_review, context["confirmation_identity"])
+        self.assertEqual("resume_publication", interrupted["exit_id"])
+        revised = self.resume(interrupted)
+        self.assertEqual("draft_revision_ready", revised["exit_id"])
+        self.assertEqual(revised, self.resume(interrupted))
+        selected = self.f.projection.resolve(self.f.key)
+        self.assertEqual("implementing", selected["phase"])
+        self.assertEqual(published, selected["publication_result"])
+        for role in ("check", "full_review", "readiness"):
+            self.assertIsNone(selected["results"][role])
+        self.assertEqual("review_stale", self.prepare()["exit_id"])
+        (self.f.repo / "app.txt").write_text("reviewed successor\n")
+        self.f.git("add", "app.txt")
+        self.f.git("commit", "-qm", "reviewed successor")
+        self.f.head = self.f.git("rev-parse", "HEAD").strip()
+        self.ready_to_prepare()
+        preview = self.prepare()
+        self.assertEqual(original_branch, preview["target"]["head_branch"])
+        self.assertEqual(original["pr_number"], preview["target"]["pr_number"])
+        self.assertNotIn("create_pr", preview["target"]["actions"])
+        writes = []
+        mutate = fixture.owner._run.side_effect
+        def observe(root, argv, **kwargs):
+            if argv[:2] == ["git", "push"]:
+                writes.append(argv[-1])
+            return mutate(root, argv, **kwargs)
+        with patch.object(fixture.owner, "_run", side_effect=observe), self.provider_reads():
+            final = self.execute(preview)
+        self.assertEqual([self.f.head + ":refs/heads/" + original_branch], writes)
+        self.assertEqual(original["pr_number"], final["pr_number"])
+        self.assertFalse(self.pr["isDraft"])
+        self.assertEqual("replacement/local", self.f.git("branch", "--show-current").strip())
+        self.assertEqual(1, self.effects.count("create"))
+        self.assertEqual(1, self.effects.count("draft"))
+
+    def test_return_to_draft_rejects_changed_candidate_and_original_target(self):
+        self.ready_to_prepare()
+        with self.provider_reads():
+            self.execute(self.prepare())
+        returning = {
+            "profile": "delivery_return_to_draft", "mode": self.mode,
+            "task_ref": self.f.task_ref, "delivery_key": self.f.key,
+            "revision_reason": "Correct the original published Delivery.",
+        }
+        before = list(self.effects)
+        self.pr["baseRefName"] = "other-target"
+        with self.assertRaises(fixture.owner.WorkflowError) as changed_target:
+            fixture.owner.plan_from_input(self.f.repo, returning)
+        self.assertEqual("pr_identity_stale", changed_target.exception.code)
+        self.pr["baseRefName"] = "main"
+        (self.f.repo / "app.txt").write_text("unreviewed local change\n")
+        with self.assertRaises(fixture.owner.WorkflowError) as changed_candidate:
+            fixture.owner.plan_from_input(self.f.repo, returning)
+        self.assertEqual("publication_stale", changed_candidate.exception.code)
+        self.assertEqual(before, self.effects)
+        self.assertFalse(self.pr["isDraft"])

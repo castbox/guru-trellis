@@ -8,6 +8,32 @@ from runtime.delivery_projection.adapter import DeliveryProjection
 from runtime.task_lifecycle import LifecycleContractError
 
 
+def attributed_pr(root, task, selected, transaction=None):
+    """Resolve an established Publication relation, independently of C4's branch."""
+    import owner as o
+    publication = selected["publication_result"]
+    bound = transaction and (transaction.get("bound_pr") or transaction.get("candidate_pr"))
+    locator = ({"repo_ref": transaction["repo_ref"], "pr_number": bound["number"]}
+               if bound else publication)
+    if locator is None:
+        return None
+    repo = o.repository_identity(root)
+    if locator["repo_ref"] != repo or publication and (
+            publication["repo_ref"], publication["pr_number"]) != (repo, locator["pr_number"]):
+        raise o.WorkflowError("The original transaction and Publication must name the same repository and PR.",
+                              code="pr_identity_stale")
+    pr = o.read_pr(root, locator["pr_number"])
+    branch = transaction["head_branch"] if bound else pr["head_branch"]
+    raw = {"state": pr["state"], "headRefName": pr["head_branch"], "baseRefName": pr["base_branch"],
+           "url": pr["url"], "headRepositoryOwner": pr["head_owner"]}
+    if not o.same_repo_pr(raw, repo, branch, task["base_branch"]):
+        raise o.WorkflowError("The original PR changed repository, target or remote ref.", code="pr_identity_stale")
+    if publication and (publication["target_ref"] != task["base_branch"]
+                        or not o.is_ancestor(root, publication["reviewed_head"], pr["head_sha"])):
+        raise o.WorkflowError("The original published PR lineage changed.", code="pr_identity_stale")
+    return pr
+
+
 def _snapshot(root, projection, commit, source):
     import owner as o
     try:

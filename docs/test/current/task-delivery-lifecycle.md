@@ -288,3 +288,16 @@ Agent读完整来源及整体/切片要求，由Author写规划，独立Architec
 | T929-06→全部、D929 | source/installed、原tools同步、受影响平台、drift/sidecar/mode及preservation | matching采用并保Task/session/peer，分层报告；无完整多平台Release矩阵或业务现场修复推定 |
 
 实际命令、首次失败、修正及尚未验证项由[#929验证记录](../../requirements-design-test-contributions/929-review-execution/test.md)维护。本单元定义验收；query/sandbox与组件恢复已有实际结果，真实完整独立Review、Agent方法对照和安装采用各自按原记录的观察截止核对，不从组件或知识整合推定通过。
+
+## T942：同 PR 连续路径与诊断
+
+本项由原 RDT owner 在 final_integration 整合并读回，状态为 `integrated_pending_review`。前驱为 Git `400d3d00fe147195aa8b83a798046000d66bf07e` 的本单元；来源、窄增加范围及关系见 [#942 追踪](../../requirements-design-test-contributions/942-pr-rework-identity/traceability.md)。
+
+| 场景 → 要求/设计 | 正常输入与入口 | 必须观察及边界 |
+| --- | --- | --- |
+| T942-01 → R942-01..03、D942-01..03 | 真实公共 Task/Delivery store，经 Shared Ready recovery 建立原 PR 关系；独立 clone 本地 `replacement/local`、原 PR head `feat/flow`；公开返工，再修订并经新 gate 后公开发布 | 同 PR Ready→Draft→修订后 Ready，同 Task/key/本地绑定；push 使用实际远端 ref，无第二 PR。旧 check/full_review/readiness 清除，新候选不用旧 pass。GitHub 端口替身只证明组件链。 |
+| T942-02 → R942-02、D942-02 | 同分支原输入；不同分支 Draft 已成功但响应丢失，由原 same-plan resume 续接 | 原成功域保持；同 PR 读回、补原公共 rework，零重复 Draft/PR create；完成事务核验退役后可准备后继。 |
+| T942-03 → R942-04、D942-01..03 | 实现内容真实前进、目标不符、公开事实与原事务 PR 身份不一致；另以仅 workflow metadata 的后继作合法对照 | 具体候选/关系诊断，依赖动作前停止，不误用其他 PR 或旧 gate；metadata 对照只在内容比较相同且身份仍有效时保候选。 |
+| T942-04 → R942-01..04、D942-01..03 | 受影响 package、公开示例/合同、matching tools 更新及 installed/reapply/drift、sidecar/mode | 原公开输入/出口和 owner 保持，canonical/受管投影一致。source、组件、安装和真实外部效果分开，不扩完整多平台 Release 矩阵。 |
+
+实际工程结果及首次失败由 [#942 验证记录](../../requirements-design-test-contributions/942-pr-rework-identity/test.md#工程观察截止) 定位。本单元定义预期，不以拟写或知识整合替代 committed independent Review。
