@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "当前owner和子Agent实质输出前完整读取"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "读取Test And Validation Value及Validation Scope Ownership，样本触达/批次/真实Agent和证据层级"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "原规划正文责任及来源完整读取"}
+{"file": "docs/requirements/current/behavior-validation-method.md", "reason": "R735/R747/R826既有要求及本项差额"}
+{"file": "docs/design/current/behavior-validation-method.md", "reason": "原方法单一正文及分发职责"}
+{"file": "docs/test/current/behavior-validation-method.md", "reason": "既有真实Agent行为观察和测试边界"}

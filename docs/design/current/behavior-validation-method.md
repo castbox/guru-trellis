@@ -53,3 +53,15 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 承接R826-01/02。唯一生产正文仍为quality-guidelines Test And Validation Value下项目验证与维护、真实Agent对照方法；Author/实施/Review按原职责消费，同源引用不复制标准。项目本地说明服从已有约定，真实执行和维护证明可用。实验host持标准和映射，执行者只读自然任务与对应方法，匿名评价先于揭示映射；工具只运输事实，原owner判断。复用原生入口/采集及受管分发，不新增Skill、runtime、DTO、总控或评分器。规则变化只重验实际受影响范围。关系：R826-01/02，T826-01..04。
 
 本单元的826增量由原RDT owner在本Task实施与真实Sol medium案例验证后完成整合及回读；正式提交后独立Review与Delivery/Completion仍待各原owner，不从本文推定最终通过。
+
+## D945-01 / CON945-SAMPLE-BATCH：原验证方法内承接样本与批次
+
+承接 R945-01/02。唯一规则正文仍由 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md#test-and-validation-value` 的 Project behavior verification and maintenance 拥有。它在既有旅程选择、可用就绪及证据维护职责内补充样本触达检查、局部停止与恢复、有效 Mock 采用、独立工作实际续行和同条件批次。原 Author 的 `references/planning-body.md` 第3节只在既有引用处承接首条旅程的业务样本条件与适用场景批次，不复制第二套正文。原 Phase 2 已读取同一方法，沿现有 Implement 与 Review 职责执行；没有新 Skill、阶段、公共 API、schema 或运行状态。
+
+采用现有方法而不建 registry／审批表，是因为决定需结合实际业务输入、候选与证据层级，由原语义 owner 判断；suite／collector 只执行和采集事实。普通任务的缺失条件仅停止其相关验收，未变化的有效证据继续可用，独立范围实际执行。必要条件差异由项目已有参数和入口表达，不用新增统一批次配置。过滤后核对实际命中，零命中修正选择，保持完整交互与失败范围。
+
+分发沿原 managed-spec、Author package 和 tools-only maintenance，保持 Task/session，使用匹配 provider 及原冲突／sidecar 机制；不手改受管副本。维护成本是单一方法正文、原引用与命中验证，没有第二生命周期或长期账本。实际行为／入口、必要设备条件、业务样本语义或证据边界变化时，原 owner 重判受影响范围，更新必要方法并定向补证。原 Architecture 的 Planning no-impact 结论不证明实施或正式 Review；本项不改变其 authority、owner 或持久化职责，不制造空贡献／ADR。
+
+本定义已由原 RDT owner 完成 final_integration，状态 integrated_pending_review。保留 D735、D747、D826 的全部既有定义与观察；实际观察由本 Task 原 validation 负责，本文不预填通过。对应需求 R945-01/02，测试 T945-01..03。
+
+本单元的 #945 增量由原 RDT owner 在批准规划、实际实现、Agent 观察及定向分发工程验证后，于 main@400d3d00fe147195aa8b83a798046000d66bf07e 的 Task 隔离 checkout 完成 final_integration；来源及替代范围见 [#945 关系](../../requirements-design-test-contributions/945-business-sample-batches/traceability.md)。整合状态为 integrated_pending_review，待 TaskCommit 与独立 committed Review，不产生质量或 Completion 通过。
