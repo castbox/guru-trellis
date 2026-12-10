@@ -1,9 +1,7 @@
-"""No-task breadcrumb delivered by the real platform hooks (#948).
+"""No-task guidance delivered by the real platform hooks (#948).
 
-The hooks read `[workflow-state:no_task]` from `.trellis/workflow.md` at run
-time. These tests run the repository's Claude and Codex hooks in a throwaway
-repository without a Task and observe the injected text. They do not prove
-that a host AI follows the text.
+Claude and Codex deliver the per-turn breadcrumb. Claude and Cursor deliver
+the Phase Index at SessionStart. The assertions observe the injected guidance.
 """
 from __future__ import annotations
 
@@ -23,8 +21,15 @@ HOOKS = {
     "claude": REPO / ".claude/hooks/inject-workflow-state.py",
     "codex": REPO / ".codex/hooks/inject-workflow-state.py",
 }
-SESSION_START = REPO / ".claude/hooks/session-start.py"
-SESSION_ENV = ("CLAUDE_SESSION_ID", "TRELLIS_CONTEXT_ID", "CODEX_THREAD_ID")
+SESSION_START_PLATFORMS = ("claude", "cursor")
+HOST_HOOK_ENV = {
+    "CLAUDE_ENV_FILE",
+    "CLAUDE_SESSION_ID",
+    "CODEX_THREAD_ID",
+    "TRELLIS_CONTEXT_ID",
+    "TRELLIS_DISABLE_HOOKS",
+    "TRELLIS_HOOKS",
+}
 
 
 def no_task_body(additional_context: str) -> str:
@@ -47,41 +52,60 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
             target = self.root / f".{platform}/hooks" / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-        shutil.copy2(SESSION_START, self.root / ".claude/hooks/session-start.py")
-        self.env = {key: value for key, value in os.environ.items() if key not in SESSION_ENV}
+        for platform in SESSION_START_PLATFORMS:
+            relative = Path(f".{platform}/hooks/session-start.py")
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / relative, target)
+        # Run hooks for this fixture even when invoked from a host Agent session.
+        self.env = {
+            key: value
+            for key, value in os.environ.items()
+            if key not in HOST_HOOK_ENV and not key.endswith(("_PROJECT_DIR", "_NON_INTERACTIVE"))
+        }
 
     def run_hook(self, relative: str) -> str:
         payload = json.dumps({"cwd": str(self.root), "session_id": "no-task-fixture", "prompt": "fix the bug"})
         result = subprocess.run([sys.executable, str(self.root / relative)], cwd=self.root, input=payload,
                                 env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(result.stdout.strip(), f"{relative} produced no hook output")
         return result.stdout
 
     def injected_body(self, platform: str) -> str:
         output = json.loads(self.run_hook(f".{platform}/hooks/inject-workflow-state.py"))
         return no_task_body(output["hookSpecificOutput"]["additionalContext"])
 
-    def test_hooks_lead_with_mode_selector_before_any_file_edit(self) -> None:
-        bodies = {platform: self.injected_body(platform) for platform in HOOKS}
-        self.assertEqual(bodies["claude"], bodies["codex"])
-        first_sentence = " ".join(bodies["claude"].split()).split(". ", 1)[0]
-        self.assertIn("`guru-select-workflow-mode`", first_sentence)
-        self.assertIn("before editing any file", first_sentence)
-        self.assertIn("do not edit code directly", first_sentence)
+    def test_hooks_lead_with_conditional_mode_selection(self) -> None:
+        workflow = CANONICAL.read_text(encoding="utf-8")
+        expected = workflow.split("[workflow-state:no_task]\n", 1)[1].split("[/workflow-state:no_task]", 1)[0].strip()
+        for platform in HOOKS:
+            with self.subTest(platform=platform):
+                self.assertEqual(self.injected_body(platform), expected)
+        gate_instruction, selector_instruction, _ = " ".join(expected.split()).split(". ", 2)
+        self.assertEqual(gate_instruction, "Load the Guru Team Gate in `.trellis/workflow.md`")
+        self.assertIn("If the Gate routes a new change to mode selection", selector_instruction)
+        self.assertIn("`guru-select-workflow-mode`", selector_instruction)
+        self.assertIn("before clarifying requirements, planning, or editing files", selector_instruction)
 
     def test_hooks_keep_task_consent_and_existing_routes(self) -> None:
         body = " ".join(self.injected_body("claude").split())
-        self.assertIn("Resume an existing Task or incomplete closeout through the sole continuation", body)
+        self.assertIn("Use the sole continuation to resume an existing Task or recover incomplete closeout", body)
+        self.assertIn("Reuse a still-current task-free selection when resuming work in the same scope", body)
         self.assertIn("No current Task is not task-creation consent", body)
-        self.assertIn("read-only, independent Git/GitHub, Issue-only and task-free requests keep their existing routes",
-                      body)
+        self.assertIn("Follow the existing routes for read-only, independent Git/GitHub, and Issue-only requests", body)
 
-    def test_session_start_phase_index_names_mode_selector(self) -> None:
-        output = json.loads(self.run_hook(".claude/hooks/session-start.py"))["hookSpecificOutput"]["additionalContext"]
-        rows = [line for line in output.splitlines()
-                if line.startswith("| no relevant Task or incomplete closeout |")]
-        self.assertEqual(len(rows), 1, output)
-        self.assertIn("`guru-select-workflow-mode` before editing files", rows[0])
+    def test_session_start_separates_new_changes_from_closeout(self) -> None:
+        for platform in SESSION_START_PLATFORMS:
+            with self.subTest(platform=platform):
+                result = json.loads(self.run_hook(f".{platform}/hooks/session-start.py"))
+                lines = result["hookSpecificOutput"]["additionalContext"].splitlines()
+                no_task_rows = [line for line in lines if line.startswith("| No current Task |")]
+                closeout_rows = [line for line in lines if line.startswith("| ") and "incomplete closeout |" in line]
+                self.assertEqual(len(no_task_rows), 1)
+                self.assertIn("For a new change that needs mode selection", no_task_rows[0])
+                self.assertIn("`guru-select-workflow-mode` before clarifying requirements, planning, or editing files", no_task_rows[0])
+                self.assertEqual(closeout_rows, ["| Existing Task to resume or incomplete closeout | Use the sole continuation. |"])
 
     def test_dogfood_workflow_matches_canonical(self) -> None:
         self.assertEqual(DOGFOOD.read_bytes(), CANONICAL.read_bytes())
