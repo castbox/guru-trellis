@@ -1,0 +1,13 @@
+task_ref: 945-business-sample-batches
+status: integrated_pending_review
+applicable_git_revision: 400d3d00fe147195aa8b83a798046000d66bf07e
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements.md: docs/requirements/current/behavior-validation-method.md
+  design.md: docs/design/current/behavior-validation-method.md
+  test.md: docs/test/current/behavior-validation-method.md
