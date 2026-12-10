@@ -320,7 +320,7 @@ Phase 3: Finish  -> docs reconciliation, commit, full-diff review, Delivery cycl
 
 | State / availability | Route |
 | --- | --- |
-| no relevant Task or incomplete closeout | Invoke current mode selector; preserve task-free and manual requests. |
+| no relevant Task or incomplete closeout | Invoke `guru-select-workflow-mode` before editing files; preserve task-free and manual requests. |
 | current Delivery | Load the sole continuation, resolve public key/phase and applicable evidence. |
 | Task without current Delivery | Scope/first-next slice/Completion/closeout by current authority; no automatic creation. |
 | invalid identity/API/owner | Fail closed at the original owner. |
@@ -332,8 +332,11 @@ startup input. Global stage order, original semantic gates and original
 side-effect boundaries remain mandatory; current phase does not prove pass.
 
 [workflow-state:no_task]
-Load the sole continuation and Guru Team Gate for this request. No current Task
-is not task-creation consent; preserve independent and task-free operations.
+No current Task: invoke `guru-select-workflow-mode` before editing any file; do
+not edit code directly. Resume an existing Task or incomplete closeout through
+the sole continuation instead. No current Task is not task-creation consent:
+read-only, independent Git/GitHub, Issue-only and task-free requests keep their
+existing routes.
 [/workflow-state:no_task]
 
 

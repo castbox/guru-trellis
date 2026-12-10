@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "必读写作规范"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "canonical no_task 块与 Phase Index 修改对象"}
+{"file": ".trellis/spec/workflow/workflow-contract.md", "reason": "breadcrumb 不得复述 step-local 合同（第30-45行）"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 验证方法"}
+{"file": ".claude/hooks/inject-workflow-state.py", "reason": "hook 解析 workflow-state 块的真实入口"}
