@@ -285,8 +285,12 @@ def live_facts(root: Path, package_root: Path, public: dict[str, Any], *, histor
         task.update(branch=pr["head_branch"], base_branch=pr["base_branch"], head_sha=pr["head_sha"])
     if pr["head_sha"] != public["expected_head_sha"] or (pr["state"] != "MERGED" and task["head_sha"] != public["expected_head_sha"]):
         raise CommandError("stale_identity", "github.pr.head", "Rebuild review and publication from the current task HEAD.", 3)
-    if not historical and pr["state"] != "MERGED" and (pr["head_branch"] != task["branch"] or pr["base_branch"] != task["base_branch"]):
-        raise CommandError("stale_identity", "github.pr.branches", "Rebuild publication for the active task's current head and base branches.", 3)
+    if not historical and pr["state"] != "MERGED":
+        # Current Delivery identity comes from its Publication fact below.
+        # Only the legacy handoff needs the local branch name to locate its PR.
+        legacy_head_changed = "delivery_key" not in public and pr["head_branch"] != task["branch"]
+        if legacy_head_changed or pr["base_branch"] != task["base_branch"]:
+            raise CommandError("stale_identity", "github.pr.branches", "Rebuild publication for the active task's current head and base branches.", 3)
     if hashlib.sha256(pr["body"].encode("utf-8")).hexdigest() != public["publication_body_sha256"]:
         raise CommandError("stale_identity", "publication_body_sha256", "Re-enter the current Branch Review and Publication preparation for the current PR body.", 3)
     if CLOSING_KEYWORD.search(pr["body"]):

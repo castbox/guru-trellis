@@ -14,6 +14,11 @@ parameter in a call. The current profiles are `delivery_ready_for_merge`,
 `delivery_merged_recovery`, `delivery_adopt_merged_pr`, `delivery_scope_withdrawal` and
 `delivery_scope_revision`; each retains its own input and review schema.
 
+For a current Delivery, validate the live PR against the same PublicationFact,
+expected HEAD, target and current readiness. The active checkout must retain
+the reviewed commit and target. Its local branch name can differ from the PR
+head branch. The legacy profile retains its local branch name check.
+
 For a new expected-head merge, load the current profile/schema/example through
 the Interface. Author the real Publication/Delivery input and save it to a
 call-local file, such as `.trellis/.runtime/merge-call/input.json`. Then preview:

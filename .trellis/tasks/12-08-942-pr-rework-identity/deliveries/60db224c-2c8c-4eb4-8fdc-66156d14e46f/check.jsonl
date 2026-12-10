@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "实质文本规则"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "规划及来源合同"}
+{"file": "trellis/skills/guru-team/packages/guru-publish-task-delivery/references/contract.md", "reason": "Publication原公共合同与恢复"}
+{"file": "trellis/skills/guru-team/packages/guru-publish-task-delivery/runtime/remote_recovery.py", "reason": "明确PR归属及共享source核对"}

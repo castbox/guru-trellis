@@ -49,7 +49,16 @@ Read the current Delivery integration contract in [references/contract.md](refer
    --review-input ...`. The runtime checks the supplied judgment and current
    facts, records readiness and returns `publication_prepared` with the exact
    actions. Preparation performs no push or PR mutation.
-5. Present the actual repo, base/head, reviewed commit, existing PR or its
+5. If shared Draft recovery returned the existing PR and the Delivery still
+   lacks a PublicationFact or original transaction for it, reuse the new
+   readiness result through `delivery_remote_ready_recovery`. Supply the same
+   PR and shared source. If an ordinary target conflict suppresses
+   `publication_prepared`, read the applicable readiness from the exact current
+   Delivery with `python3 .trellis/scripts/delivery.py current --json`.
+   Use only the readiness recorded for this invocation's candidate and review.
+   Review the original PR's remote ref and pending actions through Ready
+   recovery. Discard any ordinary preview that proposes another PR.
+   Otherwise present the actual repo, base/head, reviewed commit, existing PR or its
    planned creation, remote head, concrete pending actions and the exact
    displayed PR text and disclosures. Obtain dialogue-local confirmation if
    any pending action writes to the remote. Submit the exact prepared object
@@ -72,6 +81,14 @@ the preview for remaining actions using the exact same transaction and PR.
 Use `delivery_same_plan_resume` with the original reference when available.
 Use `delivery_reprepare_publication` for the same Delivery when a refreshed
 entry is required. Recovering a terminal fact requires only readback.
+
+For an existing PR revision, use `delivery_return_to_draft` before changing the
+reviewed content. Resolve the same Delivery's established Publication or original
+transaction, not the local C4 branch name. Preserve the actual PR remote head
+through Draft, same-plan recovery and successor Publication. If only a shared
+explicit PR/source is available, first recover it through the existing Shared
+Open PR recovery entry. See the contract's Early Draft and Ready revision for
+candidate checks, metadata-only local continuation and gate invalidation.
 
 Historical normal `delivery_review_ready` uses the prior complete provider.
 See MIGRATION-900 for the active cutover and MIGRATION-794 for retired early

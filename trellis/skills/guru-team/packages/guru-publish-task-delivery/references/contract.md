@@ -162,6 +162,26 @@ check/full_review/readiness while retaining Planning, identity and history.
 The review route is draft_revision_ready. Its output returns task/key/repo/PR
 to implementation. A new HEAD cannot use old readiness.
 
+Return-to-Draft and subsequent Publication resolve an established PR from the
+same Delivery's public PublicationFact or original transaction before branch
+discovery. Read the exact PR by repository and number, retain its actual remote
+head branch, and check the original target, owner and published lineage. A local
+C4 branch with another name stays unchanged. Conflicting established identities
+stop; they never select a replacement PR. Without an established relationship,
+the existing same-branch discovery remains available. If a replacement checkout
+has only an explicit shared PR/source, first use Shared Open PR recovery below
+to recover that relationship; do not add fields to return-to-Draft's input.
+
+Return-to-Draft binds the selected candidate's published head. A local
+descendant can retain that candidate when its committed tree, index and
+working content match the published reviewed content, excluding the existing
+workflow metadata paths. A different lineage or changed reviewed content
+requires the original owner's current-candidate recovery. After rework, historical
+Publication identifies the same PR and ancestry, not a current quality pass.
+The successor uses new applicable Check/full Review/readiness and pushes to the
+original PR's remote ref. The original Draft transaction is verified and
+retired through the existing completed-transaction path before that successor.
+
 Current same-plan resume keeps the original supported action/exit and reads actual state after
 lost push/create/edit/Draft/Ready output. It accepts the original preimage or
 completed postimage. No second PR, repeated push or empty commit restores
@@ -337,6 +357,20 @@ If an external action remains, return review_stale with the actual pending
 reason and continue through current committed Review/readiness. The complete
 old provider recovers old partial transactions per MIGRATION-794. This path
 never records a final PublicationFact.
+
+Carry the recovered PR reference and original source into the next Publication
+step in the current call context. After current Check and full Review, use
+`delivery_prepare_publication` to record fresh readiness. If the PR still has
+no PublicationFact or original transaction, use that readiness result and the
+same explicit PR/source in `delivery_remote_ready_recovery`. If ordinary
+branch discovery returns a target conflict after recording readiness, it
+does not return a `publication_prepared` payload. Read `delivery.py current --json`
+from the same checkout. Verify the exact Delivery key, candidate HEAD, full
+Review and applicable `ready` result recorded by that preparation. Use
+`delivery.results.readiness.result_id` and the payload from the same reviewed
+readiness input. If the recorded result cannot be established, resolve that
+gap before acting. Present the recovery preview for the actual PR and leave
+any unrelated PR from ordinary branch discovery alone.
 
 Ready recovery requires the actual current public candidate and applicable
 readiness, including its original Check/full Review relationships. The AI
