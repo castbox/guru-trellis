@@ -5,7 +5,9 @@ from contextlib import redirect_stdout
 import io
 import importlib.util
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -48,7 +50,7 @@ class PublicationEntryTests(unittest.TestCase):
         self.semantic["pr_payload"] = {"title": "完成本批交付", "body": "本次验证结果覆盖当前切片。"}
         self.release = json.loads((PACKAGE / "examples/semantic-review.json").read_text())
 
-    def run_profile(self, input_data, review=None, identity=None):
+    def run_profile(self, input_data, review=None, identity=None, *, expected_status=0):
         for module in ("current", "invoke", "readiness"):
             sys.modules.pop(module, None)
         from runtime.command import main
@@ -61,7 +63,7 @@ class PublicationEntryTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as stdout:
             status = main(PACKAGE, args)
         value = json.loads(stdout.getvalue())
-        self.assertEqual(0, status, value)
+        self.assertEqual(expected_status, status, value)
         return value
 
     def prepare(self):
@@ -362,6 +364,27 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual(1, self.effects.count("create"))
         self.assertEqual(1, self.effects.count("draft"))
 
+        merge_package, merge = self.f.load_owner("guru-merge-task-delivery")
+        self.addCleanup(sys.path.remove, str(merge_package / "runtime"))
+        merge_input = {**final, "profile": "delivery_ready_for_merge", "mode": self.mode,
+                       "delivery_key": self.f.key}
+        del merge_input["exit_id"]
+
+        def merge_provider(root, argv, operation):
+            if argv[:2] == ["pr", "view"]:
+                return {**self.pr, "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN"}
+            if argv == ["api", "repos/example/repo"]:
+                return {"full_name": "example/repo", "allow_merge_commit": True}
+            if argv == ["api", "repos/example/repo/git/ref/heads/main"]:
+                return {"object": {"sha": self.base}}
+            self.fail(f"Unexpected Merge provider read: {operation}: {argv}")
+
+        with patch.object(merge, "require_gh"), patch.object(merge, "gh_json", side_effect=merge_provider):
+            facts = merge.live_facts(self.f.repo, merge_package, merge_input)
+        self.assertEqual("replacement/local", facts["task"]["branch"])
+        self.assertEqual(original_branch, facts["pr"]["head_branch"])
+        self.assertEqual([], facts["objective_blockers"])
+
     def test_return_to_draft_rejects_changed_candidate_and_original_target(self):
         self.ready_to_prepare()
         with self.provider_reads():
@@ -383,3 +406,106 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual("publication_stale", changed_candidate.exception.code)
         self.assertEqual(before, self.effects)
         self.assertFalse(self.pr["isDraft"])
+
+    def test_return_to_draft_checks_committed_candidate_even_when_worktree_matches(self):
+        self.ready_to_prepare()
+        with self.provider_reads():
+            self.execute(self.prepare())
+        returning = {
+            "profile": "delivery_return_to_draft", "mode": self.mode,
+            "task_ref": self.f.task_ref, "delivery_key": self.f.key,
+            "revision_reason": "Return the published candidate to Draft.",
+        }
+        # A normal Task bookkeeping commit preserves the published candidate.
+        self.f.git("add", "--", self.f.task_ref)
+        self.f.git("commit", "-qm", "record publication metadata")
+        context = fixture.owner.plan_from_input(self.f.repo, returning)
+        self.assertEqual(self.f.head, context["reviewed_head"])
+
+        app = self.f.repo / "app.txt"
+        published_text = app.read_text()
+        app.write_text("different candidate\n")
+        self.f.git("add", "app.txt")
+        app.write_text(published_text)
+        draft_review = {**self.release, "route": {"typed_exit": "draft_revision_ready"}}
+        staged = self.run_profile(returning, draft_review, context["confirmation_identity"], expected_status=3)
+        self.assertEqual("publication_stale", staged["code"])
+
+        self.f.git("commit", "-qm", "implement another change")
+        app.write_text(published_text)
+        with self.assertRaises(fixture.owner.WorkflowError) as changed:
+            fixture.owner.plan_from_input(self.f.repo, returning)
+        self.assertEqual("publication_stale", changed.exception.code)
+        self.assertEqual(["push", "create", "ready"], self.effects)
+        self.assertEqual("publishing", self.f.projection.resolve(self.f.key)["phase"])
+
+    def test_shared_draft_with_no_publication_fact_uses_explicit_ready_recovery(self):
+        remote_spec = importlib.util.spec_from_file_location("shared_draft_fixture", PACKAGE / "tests/test_remote_recovery.py")
+        remote_fixture = importlib.util.module_from_spec(remote_spec)
+        remote_spec.loader.exec_module(remote_fixture)
+        original = fixture.EarlyDraftPublication.public(self)
+        remote_fixture.RemoteRecovery.existing_pr(self, original)
+        original_branch = self.pr["headRefName"]
+        context = patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "codex_pr946_shared_draft"})
+        context.start()
+        self.addCleanup(context.stop)
+        remote_fixture.RemoteRecovery.independent_clone(self)
+        self.f.projection.select(self.f.key)
+
+        draft = {**original, "profile": "delivery_remote_draft_recovery",
+                 "source_commit": self.source_commit,
+                 "pr_ref": {"repo_ref": "example/repo", "pr_number": self.pr["number"]}}
+        self.mode = "workflow"
+        review = json.loads((PACKAGE / "examples/semantic-review.json").read_text())
+        draft_review = {**review, "route": {"typed_exit": "draft_published"}}
+        recovered = self.run_profile(draft, draft_review)
+        self.assertEqual("draft_published", recovered["exit_id"])
+        self.assertEqual([], self.effects)
+        self.assertIsNone(self.f.projection.resolve(self.f.key)["publication_result"])
+
+        (self.f.repo / "app.txt").write_text("reviewed shared Draft correction\n")
+        self.f.git("add", "app.txt")
+        self.f.git("commit", "-qm", "correct shared Draft")
+        self.f.head = self.f.git("rev-parse", "HEAD").strip()
+        self.ready_to_prepare()
+        # An unrelated same-repository PR uses the local branch for another target.
+        read = fixture.owner.gh_json.side_effect
+        def filtered_read(root, argv):
+            if argv[:2] == ["pr", "list"] and argv[argv.index("--head") + 1] == "replacement/local":
+                return [{**self.pr, "number": 43, "url": "https://github.com/example/repo/pull/43",
+                         "headRefName": "replacement/local", "baseRefName": "maintenance"}]
+            return read(root, argv)
+
+        with patch.object(fixture.owner, "gh_json", side_effect=filtered_read):
+            blocked = self.prepare()
+            self.assertEqual("foreign_or_mismatched_open_pr", blocked["reason_code"])
+            self.assertNotIn("readiness_result_id", blocked)
+            self.assertEqual([], self.effects)
+            delivery_cli = PACKAGE.parents[4] / ".trellis/scripts/delivery.py"
+            current = json.loads(subprocess.check_output(
+                [sys.executable, str(delivery_cli), "current", "--json"], cwd=self.f.repo, text=True))
+            self.assertEqual(self.f.key, current["key"])
+            self.assertEqual("applicable", current["gate_applicability"]["readiness"]["kind"])
+            selected = current["delivery"]
+            self.assertEqual("ready", selected["results"]["readiness"]["outcome"])
+            self.assertEqual(self.f.head, selected["candidate"]["head_ref"])
+            self.assertEqual(self.public["full_review_result_id"], selected["results"]["full_review"]["result_id"])
+            shared = {
+                "profile": "delivery_remote_ready_recovery", "mode": self.mode,
+                "task_ref": self.f.task_ref, "delivery_key": self.f.key,
+                "source_commit": self.source_commit, "pr_ref": draft["pr_ref"],
+                "readiness_result_id": selected["results"]["readiness"]["result_id"],
+                "reviewed_head": self.f.head,
+                "pr_title": self.semantic["pr_payload"]["title"],
+                "pr_body": self.semantic["pr_payload"]["body"],
+                "remaining_work_state": self.semantic["remaining_work_state"],
+            }
+            preview = fixture.owner.plan_from_input(self.f.repo, shared)
+            self.assertEqual(original_branch, preview["head_branch"])
+            self.assertFalse(preview["create_pr_required"])
+            with self.provider_reads():
+                result = self.run_profile(shared, self.release, preview["confirmation_identity"])
+        self.assertEqual("ready_for_merge", result["exit_id"])
+        self.assertEqual(recovered["pr_number"], result["pr_number"])
+        self.assertEqual(["push", "edit", "ready"], self.effects)
+        self.assertEqual("replacement/local", self.f.git("branch", "--show-current").strip())

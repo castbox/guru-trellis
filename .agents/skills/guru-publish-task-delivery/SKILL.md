@@ -49,7 +49,16 @@ Read the current Delivery integration contract in [references/contract.md](refer
    --review-input ...`. The runtime checks the supplied judgment and current
    facts, records readiness and returns `publication_prepared` with the exact
    actions. Preparation performs no push or PR mutation.
-5. Present the actual repo, base/head, reviewed commit, existing PR or its
+5. If shared Draft recovery returned the existing PR and the Delivery still
+   lacks a PublicationFact or original transaction for it, reuse the new
+   readiness result through `delivery_remote_ready_recovery`. Supply the same
+   PR and shared source. If an ordinary target conflict suppresses
+   `publication_prepared`, read the applicable readiness from the exact current
+   Delivery with `python3 .trellis/scripts/delivery.py current --json`.
+   Use only the readiness recorded for this invocation's candidate and review.
+   Review the original PR's remote ref and pending actions through Ready
+   recovery. Discard any ordinary preview that proposes another PR.
+   Otherwise present the actual repo, base/head, reviewed commit, existing PR or its
    planned creation, remote head, concrete pending actions and the exact
    displayed PR text and disclosures. Obtain dialogue-local confirmation if
    any pending action writes to the remote. Submit the exact prepared object

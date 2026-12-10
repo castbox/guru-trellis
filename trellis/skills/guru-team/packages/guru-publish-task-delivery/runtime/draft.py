@@ -23,9 +23,26 @@ def plan(root, source, existing, ref):
     candidate = selected.get("candidate") or {}
     head = existing["reviewed_head"] if existing else candidate.get("head_ref")
     base = candidate.get("base_ref")
-    from runtime.reviewed_content import reviewed_content_identity
-    if not head or reviewed_content_identity(root)["sha256"] != reviewed_content_identity(root, head, False)["sha256"]:
-        raise o.WorkflowError("The selected Draft candidate HEAD changed; recover the old action first.", code="publication_stale")
+    from runtime.reviewed_content import (
+        ReviewedContentError, reviewed_content_identity, reviewed_content_metadata_path,
+    )
+
+    live_head = o.git_text(root, "rev-parse", "HEAD")
+    if not head or not o.is_ancestor(root, head, live_head):
+        raise o.WorkflowError("The local HEAD does not retain the published candidate lineage.", code="publication_stale")
+    try:
+        published_content = reviewed_content_identity(root, head, include_worktree=False)
+        committed_content = (published_content if live_head == head else
+                             reviewed_content_identity(root, live_head, include_worktree=False))
+        working_content = reviewed_content_identity(root)
+    except ReviewedContentError as exc:
+        raise o.WorkflowError(str(exc), code="publication_stale") from exc
+    if committed_content != published_content or working_content != published_content:
+        raise o.WorkflowError("The selected Draft candidate content changed.", code="publication_stale")
+    cached = o._run(root, ["git", "diff", "--cached", "--name-only", "-z",
+                           "--no-renames", "--ignore-submodules=none", live_head, "--"]).stdout
+    if any(not reviewed_content_metadata_path(path) for path in cached.split("\0") if path):
+        raise o.WorkflowError("The index carries changes outside workflow metadata.", code="publication_stale")
     repo = o.repository_identity(root)
     from current import _original_transaction
     from remote_recovery import attributed_pr
