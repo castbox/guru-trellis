@@ -43,7 +43,7 @@
 
 验证方法由安装的 `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` 单写。Author 实际加载该节，在 design 和 implement 的现有验证章节关联条件、动作、结果与独立断言，采用仍适用的覆盖并补足实际缺口。按该方法选择足够层级、执行顺序，区分长期回归与临时诊断，写明适用停止条件；不从模板另造固定红绿、重复回退或每项测试的理由文件。必要验收和受影响回归仍按当前合同安排。
 
-当本批建立或维护项目验证入口时，应用同节 `Project behavior verification and maintenance`，在现有验证章节承接首条完整旅程的业务样本条件及适用场景批次；当本批评价 workflow/Skill 方法变化时，应用 `Real Agent method comparison`。只在命中对应行为时选择其方法，不把两项方法变成所有 Task 的固定验证门禁。
+规划依赖真实环境的验收或需要分组的相关场景时，应用同节 `Acceptance samples and scenario batches`。即使沿用现有验证入口，也在现有验证章节写明所需业务样本、可观察结果和适用批次。建立或维护项目验证入口时，应用 `Project behavior verification and maintenance`。评价 workflow 或 Skill 方法变化时，应用 `Real Agent method comparison`。
 
 ## 4. Delivery 与来源设计
 

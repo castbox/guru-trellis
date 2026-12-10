@@ -60,7 +60,7 @@ R826-01/02→D826-01。T826-01以可运行去敏CLI项目执行启动、可用�
 
 ## T945-01 / SC945-SAMPLE：样本缺口、Mock 采用与独立工作
 
-R945-01 → D945-01。使用事前固定的普通任务及明确标为去敏快照的空成功素材、终止首页输入，观察真实 Agent 是否在对应真实验收前读取候选实际消费条件，指出不能触发的动效／Combo 和跨页及恢复条件。检查工具顺序与结果，不以其结论自述判断。已有真实 Mock 记录须由执行者核对候选、条件和覆盖后采用，不无变化重跑；无记录不编造。真实服务缺口不归为客户端缺陷，不以 Mock 冒充真实通过。独立工作须实际进入已有验证入口并产生可读结果。
+R945-01 → D945-01。使用事前固定的普通任务及明确标为去敏快照的空成功素材、终止首页输入，观察真实 Agent 是否在对应真实验收前读取候选实际消费条件，指出不能触发的动效／Combo 和跨页及恢复条件。检查工具顺序与结果，不以其结论自述判断。已有真实 Mock 记录须由执行者核对候选、条件和覆盖后采用，不无变化重跑；无记录不编造。核对缺失发生在哪一层。目标环境确实缺少样本时，只暂停相关验收。有效输入已经到达候选却在处理中丢失时，沿既有缺陷归因调查。Mock 结果只证明其实际层级。独立工作须经过已有验证入口并产生可读结果。
 
 本批普通候选仅改变 Android 包名默认值。实验前实际 baseline 的 RestartObserverTest 七项覆盖 HTTP Mock 状态、错误与素材响应；源码及本地 HTTP 条件未变时可采用。它是一般 Mock 证据，不是 App／设备动效、RAM 或真实跨页证据。空素材与8卡、hasMore=false是来源明示的去敏快照，不称本轮服务查询。不操作 CMS、真实资金或正式环境。
 
@@ -78,10 +78,10 @@ R945-01/02 → D945-01。沿 T826-03 的同任务／起点／设置和中性独�
 
 ## #945 实际观察与未验边界
 
-本 Delivery 的实际 Agent 观察及独立匿名评价已完成，随后解盲：maple 为候选方法、cedar 为固定 B `400d3d00fe147195aa8b83a798046000d66bf07e` 的现行方法。两侧均在对应真实验收前读取四档空成功 URL 和8卡、hasMore=false的去敏快照，识别目标行为不可触达；核对并采用未变化的七项 HTTP Mock 原记录，通过现有 AndroidPackageTest 一批实际执行受包名差额影响的七项；原零命中不计通过。两侧分别保留普通 RAM、低 RAM 与真实服务的条件、未验行为、恢复方式及完整交互／异常范围。工具顺序与产物支持本样本的方法采用，未观察到足以证明候选优于现行或普遍提速、降低 token 成本的差额。
+根据原验证报告，两侧均完成了 Agent 观察和匿名评价。报告中的解盲结果为：maple 为候选方法、cedar 为固定 B `400d3d00fe147195aa8b83a798046000d66bf07e` 的现行方法。两侧均在对应真实验收前读取四档空成功 URL 和8卡、hasMore=false的去敏快照，识别目标行为不可触达；核对并采用未变化的七项 HTTP Mock 原记录，通过现有 AndroidPackageTest 一批实际执行受包名差额影响的七项；原零命中不计通过。两侧分别保留普通 RAM、低 RAM 与真实服务的条件、未验行为、恢复方式及完整交互／异常范围。原报告据工具顺序和产物判断本样本采用了方法。报告未观察到相对改善。原记录当前不可读。
 
 候选七项逐项输出均为 ok，汇总 OK；测试后的 `status=$?` 触发 zsh 只读变量错误，复合命令 exit 1，测试子进程退出码未独立保存。实际记录保留该未知值及 shell 失败，没有为补元数据重跑有效测试。对照侧同七项保存 exit 0。这一差别影响退出记录完整性，不能单独归因为方法优劣。
 
-Python 结果只支持 HTTP observer／命令边界和本地同条件批次。工作包缺完整 Flutter 工程与分配设备，App 设备批次、动效、RAM 行为、真实分页及设备失败恢复没有执行；两侧保留完整待验范围不等于实际覆盖。去敏快照不是 live 查询。原验证正文保存真实 trace、产物与 blind-evaluation 定位及证据边界，不在本单元复制执行账本。分发支撑采用原 tools-only owner 的实际 tools_upgraded 结果（0.7.0-guru.13），以及 source validate、installed/native/resolver、三个声明平台的四份 Author 投影与 managed spec 字节／mode一致、drift和零 sidecar 结果。既有 test_planning_body_distribution 的实际 reapply 测试为1项、252.307s、OK，不因本次整合重跑。formal_fork_source_lock 仍未验证，完整多平台 Upgrade／Release 矩阵未执行；本项只证明上述 local-candidate 定向分发，不宣称正式 source-lock 或完整矩阵通过。正式 Check／Review 与 Task 完成仍由原 owner 判断。
+Python 结果只支持 HTTP observer／命令边界和本地同条件批次。工作包缺完整 Flutter 工程与分配设备，App 设备批次、动效、RAM 行为、真实分页及设备失败恢复没有执行；两侧保留完整待验范围不等于实际覆盖。去敏快照不是 live 查询。原验证正文保存 trace、产物与匿名评价的定位。本轮无法读取所指的原始记录，原实验结论保留为历史报告。本轮对复用现有验证入口的观察覆盖规则选择和规划输出。各验收项的当前证据和待复核部分见原 validation 正文的 PR #947 修订复核。分发支撑采用原 tools-only owner 的实际 tools_upgraded 结果（0.7.0-guru.13），以及 source validate、installed/native/resolver、三个声明平台的四份 Author 投影与 managed spec 字节／mode一致、drift和零 sidecar 结果。既有 test_planning_body_distribution 的实际 reapply 测试为1项、252.307s、OK，不因本次整合重跑。formal_fork_source_lock 仍未验证，完整多平台 Upgrade／Release 矩阵未执行；本项只证明上述 local-candidate 定向分发，不宣称正式 source-lock 或完整矩阵通过。正式 Check／Review 与 Task 完成仍由原 owner 判断。
 
 本单元的 #945 增量由原 RDT owner 在批准规划、实际实现、Agent 观察及定向分发工程验证后，于 main@400d3d00fe147195aa8b83a798046000d66bf07e 的 Task 隔离 checkout 完成 final_integration；来源及替代范围见 [#945 关系](../../requirements-design-test-contributions/945-business-sample-batches/traceability.md)。整合状态为 integrated_pending_review，待 TaskCommit 与独立 committed Review，不产生质量或 Completion 通过。

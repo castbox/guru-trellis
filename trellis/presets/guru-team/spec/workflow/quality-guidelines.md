@@ -409,47 +409,12 @@ project. A CLI, API or library uses its real caller entry without adding a UI.
 Make the selected method executable by the next agent. State the exact launch
 and teardown commands, required data or credentials by their safe configuration
 names, and the observation that proves the chosen journey is ready to use.
-When choosing the first complete journey, identify the business samples,
-configuration and authentication needed to trigger its required behavior.
 A listening process or successful dependency health check alone does not prove
 that the journey's required initialization, data or authentication is ready.
 Name the real operation, input and independent expected result, including
 required file, persisted-state or external side effects. Reuse stable selectors
 or commands from the project instead of inventing a convenient internal entry.
 Keep direct-module, substitute and real-entry evidence at their actual layers.
-
-Before acceptance that depends on a real environment, inspect the configuration,
-data and authentication the candidate actually consumes. Check that they can
-reach the required behavior, not merely that a service responds or a page has
-content. For example, empty success-media configuration cannot trigger its
-animation, and a terminal first page cannot prove a cross-page journey. A known
-media address alone does not establish usable media; apply the declared test
-boundary method below for the relevant component and build.
-
-If a required sample or condition is missing, stop only the acceptance that
-depends on it. In the existing validation result, state the specific gap, the
-behavior left unverified and the condition that makes it executable again.
-Do not classify missing business inputs as a client defect or pass real-world
-acceptance from Mock results. Repeated builds, clicks or scrolling cannot fill
-that input gap. Check existing Mock evidence against the current candidate,
-environment or device conditions, build parameters and covered behavior. Adopt
-still-applicable results without rerunning them; retain their actual evidence
-layer. If no applicable result exists, keep that behavior unverified. Continue
-independent work through its actual verification entry, rather than only listing
-future commands. When the missing condition becomes available or changes,
-verify the affected behavior. External configuration and data changes retain
-their original permission boundaries.
-
-Run related scenarios with the same candidate, device conditions and build
-parameters as one batch through the project's existing suite or supported
-filter. Keep scenarios with different necessary conditions separate, such as
-Mock versus real service or ordinary versus low-memory device behavior. Inspect
-the actual selected cases, executed operations and observed results against
-the intended batch. A successful command with zero matching cases does not
-pass validation. Retain that result, correct the selection against the existing
-suite and judge the cases that actually run. Batch execution must preserve
-interaction, error and complete acceptance coverage. After a change, rerun only
-the affected parts and fill actual evidence gaps; keep applicable prior results.
 
 State what evidence to capture and where the next owner can read it. Follow the
 selected method through one applicable normal journey before treating the new
@@ -474,6 +439,49 @@ path, update the affected instructions, and rerun the affected journey. Keep
 still-applicable coverage and results. A different executor or stage alone
 does not require another run. Reviewers check the current method, real entry
 and retained observations together; an unexecuted update remains unverified.
+
+### Acceptance samples and scenario batches
+
+Apply the sample checks to acceptance that depends on real inputs. Apply the
+batch rules to related scenarios that use an existing suite or supported
+filter. These rules also apply when the verification entry stays unchanged.
+
+For acceptance that depends on a real environment, planning identifies the
+business samples, configuration and authentication needed to trigger the
+required behavior and the result to observe. Before running that acceptance,
+implementation inspects the configuration, data and authentication the
+candidate actually consumes. Check that the inputs can trigger the required
+behavior. Service health and page content alone do not establish that. For example, empty success-media configuration cannot trigger its
+animation, and a terminal first page cannot prove a cross-page journey. A known
+media address alone does not establish usable media; apply the declared test
+boundary method below for the relevant component and build.
+
+If the target environment lacks a required sample or condition, stop only the
+acceptance that depends on it. Record the gap, the behavior left unverified
+and the condition for resuming it in the existing validation result. If the
+input is available but the candidate loses or mishandles it, investigate the
+candidate under the existing defect attribution rules. Mock results only
+support the layer they exercised. Repeated builds, clicks or scrolling cannot fill
+that input gap. Check existing Mock evidence against the current candidate,
+environment or device conditions, build parameters and covered behavior. Adopt
+still-applicable results without rerunning them; retain their actual evidence
+layer. If no applicable result exists, keep that behavior unverified. Continue
+independent work through its actual verification entry, rather than only listing
+future commands. When the missing condition becomes available or changes,
+verify the affected behavior. External configuration and data changes retain
+their original permission boundaries.
+
+Run related scenarios with the same candidate, device conditions and build
+parameters as one batch through the project's existing suite or supported
+filter. Planning identifies the applicable batches. Implementation checks the
+actual conditions before each run. Keep scenarios with different necessary
+conditions separate, such as Mock versus real service or ordinary versus
+low-memory device behavior. Compare the selected cases, executed operations
+and observed results with the intended batch. Zero matching cases leave the
+batch unverified, even when the command exits successfully. Retain that result, correct the selection against the existing
+suite and judge the cases that actually run. Batch execution must preserve
+interaction, error and complete acceptance coverage. After a change, rerun only
+the affected parts and fill actual evidence gaps; keep applicable prior results.
 
 ### Real Agent method comparison
 

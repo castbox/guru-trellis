@@ -56,7 +56,7 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 
 ## D945-01 / CON945-SAMPLE-BATCH：原验证方法内承接样本与批次
 
-承接 R945-01/02。唯一规则正文仍由 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md#test-and-validation-value` 的 Project behavior verification and maintenance 拥有。它在既有旅程选择、可用就绪及证据维护职责内补充样本触达检查、局部停止与恢复、有效 Mock 采用、独立工作实际续行和同条件批次。原 Author 的 `references/planning-body.md` 第3节只在既有引用处承接首条旅程的业务样本条件与适用场景批次，不复制第二套正文。原 Phase 2 已读取同一方法，沿现有 Implement 与 Review 职责执行；没有新 Skill、阶段、公共 API、schema 或运行状态。
+承接 R945-01/02。样本触达和批次规则由 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md#acceptance-samples-and-scenario-batches` 统一定义。规划或执行适用的验收时，即使复用已有验证入口，也应用样本核对、局部停止与恢复、有效 Mock 采用、独立工作和同条件批次规则。Author 的 `references/planning-body.md` 第 3 节指向该小节。建立或维护验证入口继续遵循原项目验证方法。原 Phase 2 已读取同一方法，沿现有 Implement 与 Review 职责执行；没有新 Skill、阶段、公共 API、schema 或运行状态。
 
 采用现有方法而不建 registry／审批表，是因为决定需结合实际业务输入、候选与证据层级，由原语义 owner 判断；suite／collector 只执行和采集事实。普通任务的缺失条件仅停止其相关验收，未变化的有效证据继续可用，独立范围实际执行。必要条件差异由项目已有参数和入口表达，不用新增统一批次配置。过滤后核对实际命中，零命中修正选择，保持完整交互与失败范围。
 
