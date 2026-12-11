@@ -1348,13 +1348,11 @@ check_result_id. Both public roles `check` and `full_review` belong to
 `guru-review-branch` in the matching complete provider.
 
 The first reviewer is newly opened and did not author or implement the candidate.
-The reviewer freezes fixed B..H. Before Task narratives, it reads the fixed B
-Architecture Baseline, constitution and change contract, then H/full diff and
-necessary unchanged consumers. It then reads selected Delivery plans, root
-accepted scope, source authority, acceptance and contributions. The same
-independent invocation performs the authority-first committed Architecture
-assessment and complete Review. Original document owners integrate/read back
-before commit; pending integration is not reviewed promotion.
+The `guru-review-branch` package's
+`references/contract.md#fixed-baseline-reading-and-review-order` owns the
+reviewer's fixed B..H authority reads and assessment order.
+Original document owners integrate and read back before commit. Pending
+integration is not reviewed promotion.
 
 Semantic authoring contains `candidate_classifications`, `semantic_review`,
 `delivery_review`, `verification_evidence={evidence}`, `adequacy_review`,

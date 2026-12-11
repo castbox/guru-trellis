@@ -1478,13 +1478,11 @@ The first reviewer is newly opened and did not author or implement the candidate
 
 ### Current Delivery Profiles
 
-Before Task narratives, the reviewer reads the fixed B Architecture Baseline,
-constitution and change contract, then H/full diff and affected unchanged
-consumers. It then reads selected Delivery plans, root accepted scope, current
-source authority, acceptance and contributions. The same independent invocation
-performs committed authority-first Architecture assessment and complete Review.
-It judges all nine adequacy dimensions and current evidence; commands and filled
-fields cannot substitute for this semantic judgment.
+The `guru-review-branch` package's
+`references/contract.md#fixed-baseline-reading-and-review-order` owns the
+reviewer's fixed B..H authority reads and assessment order.
+The reviewer judges all nine adequacy dimensions and current evidence.
+Commands and filled fields cannot substitute for this semantic judgment.
 
 After the AI Gate, `review-branch` records only that completed judgment using
 private `delivery-review-gate-2.0`, schema_version 8.0. Semantic authoring includes
