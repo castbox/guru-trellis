@@ -5,14 +5,18 @@ description: Review committed formal task content when invoked by the workflow o
 
 # Guru Review Branch
 
-## Common review sufficiency
+## Provider and first required reads
 
-Before reviewing this owner's object, read `review-sufficiency.md` in full from
-the complete Guru provider that supplies this Skill. Its workflow-spec root is
-`trellis/presets/guru-team/spec/workflow` in source, or `.trellis/spec/workflow`
-after installation. Resolve target-project authority separately; the target
-need not install Trellis to receive review from another provider. Apply the
-common rules within this owner's original scope, order and stage conditions.
+Resolve the complete Guru provider that supplies this Skill. Its workflow-spec
+root is `trellis/presets/guru-team/spec/workflow` in source or
+`.trellis/spec/workflow` after installation. Before required long-body reads,
+read only `companion-scripts.md#reading-required-contracts-in-full` in that root.
+Reuse that section when its complete current text is already available.
+
+Before reviewing this owner's object, read the same provider's
+`review-sufficiency.md` in full. Resolve target-project authority separately.
+The target need not install Trellis to receive review from another provider.
+Apply the common rules within this owner's original scope, order and stage conditions.
 
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
 in full and apply it within this entry's existing scope. Until that read succeeds,
@@ -76,19 +80,14 @@ constructor/begin_check. Freeze the complete fixed B..H Candidate. The first
 reviewer must be newly opened and must not have authored or implemented it.
 Before large reads, apply [Review execution conditions](references/contract.md#review-execution-conditions)
 using the exact fixed object, actual prelude and required minimum metadata scope.
-A capability receipt is not a quality pass. Before Task narratives or
-implementer pass claims, read the fixed B Architecture
-Baseline, constitution and change contract in full. The executing reviewer
-then applies the installed workflow's `Explicit receiving-session continuation`
-for this Task and Delivery. Verify the matching selection and fixed committed
-candidate before the first Architecture, Delivery qualification, or Branch
-Review call that depends on current session state. Original session owners
-perform any necessary binding or selection writes. Preserve the frozen
-candidate during recovery. Read H, the full diff and necessary unchanged
-consumers next, then read exact selected Delivery plans, root accepted scope,
-current source authority, acceptance and contributions.
-Perform the authority-first committed Architecture assessment first, then this
-complete current review, in the same independent invocation. Planning
+A capability receipt is not a quality pass. Follow the contract's
+[fixed baseline reading and review order](references/contract.md#fixed-baseline-reading-and-review-order).
+After the initial authority reads, apply the installed workflow's `Explicit
+receiving-session continuation` for this Task and Delivery. Verify the matching
+selection and fixed committed candidate before the first Architecture, Delivery
+qualification, or Branch Review call that depends on current session state.
+Original session owners perform any necessary binding or selection writes.
+Preserve the frozen candidate during recovery. Planning
 Architecture remains separate. Material later changes refresh affected judgments.
 Original document owners integrate/read back before commit; pending integration
 is not reviewed promotion. Committed review covers actual before/after and all
@@ -276,10 +275,10 @@ qualification; it never enters scope confirmation.
 Before this review can pass, execute or consume this same independent reviewer’s fresh
 `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=branch_review)`
 result. The Architecture owner independently recomputes project checks and
-before/after satisfaction from the complete committed base-to-HEAD diff. This
-Skill then rereads the current Architecture Baseline, design constitution, and
-task-local change contract as part of its own complete-range semantic review.
-Neither owner may reuse the Phase 2 Architecture result as Branch Review proof.
+before/after satisfaction from the complete committed base-to-HEAD diff. Follow the contract's
+[architecture evidence consumption](references/contract.md#ordinary-entry)
+during the complete-range review. Neither owner may reuse the Phase 2
+Architecture result as Branch Review proof.
 For engineering commands, follow the contract's Engineering validation in the
 complete review: determine the current complete check set first, judge accessible
 original facts independently, document execution/adoption and sources, and

@@ -29,3 +29,7 @@ Identity：`RDT-DES-REQUIRED-CONTRACT-READING`；检索别名：`D848`、首读�
 长期分发测试复用 `test_clear_technical_writing.py` 的真实资产安装/reapply fixture，解析实际 native payload 和引用，验证同源短节、顺序、用户内容及再次安装。实际 Agent 行为、当前 checkout 安装和机械分发各自验证；没有因分发通过推断模型行为。
 
 现有 R717/D717 的共同审核 owner/provider 分工保持。Planning 的原独立 Architecture candidate/final 判断为 no impact：本设计不改变 Architecture 决定、公共 I/O、状态、持久化、gate 或恢复边界，因此没有空 Architecture contribution/ADR。实现后的正式 committed before/after 仍由原独立 Review 判断，不由本文预填。
+
+## D953 / 正式审核读法与项目采用
+
+正式 Branch Review 的 SKILL 先加载同 provider 的共享短节。其 [固定基线读取合同](../../../trellis/skills/guru-team/packages/guru-review-branch/references/contract.md#fixed-baseline-reading-and-review-order) 独占读取次序、截断续读与已验证入口的适用规则。项目采用证据来自固定 B 的项目架构依据和原迁移 owner。审核者在不清楚适用关系时扩读，候选 H 的变更不用于证明 B 的现行状态。原架构 owner 先判断实际 before/after，随后同一 reviewer 读 Task 叙事并完成原 Branch Review。

@@ -39,3 +39,7 @@ producer JSON、recorder/checker receipt 和 typed exit 继续在原 owner 内�
 原安装 owner 同步 canonical 和必要 installed/dogfood/声明平台投影，验证引用、reapply、drift、mode、用户内容及 sidecar。实际新 Agent 从直接独立入口采用须另行观察；链接或静态通过不能替代。源码、安装及 Agent 行为各自限定结论层级。
 
 本能力不新增读取器、公共 Skill/I/O/schema/出口或 gate，不改变原生命周期与审核职责。宿主内部显示限制原因、任意容量、业务付费调用、完整多平台升级/Release 矩阵及其它业务安装采用不属于本次完成声明。原共同审核充分性 R717 保持，详见 `docs/requirements/current/review-sufficiency.md`。
+
+## R953 / 正式 Branch Review 的固定基线读取
+
+正式审核者先应用共享长文读法，再读取精确 B 的架构材料。截断时从相同 B 补齐所需正文。确实无法补齐时报告固定提交、路径和缺失范围。项目已验证并采用适用范围的现行架构入口时，审核者完整读取该入口和适用 authority，含必要关系。其它项目继续读完整原入口。两种读法均保留设计宪法、变更合同、完整 B..H 和必要未改消费者。来源为 [#953](https://github.com/castbox/guru-trellis/issues/953)。

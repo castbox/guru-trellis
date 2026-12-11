@@ -78,16 +78,13 @@ complete workflow. Follow MIGRATION-794 before switching an existing installatio
 Enter after TaskCommit pre_review_committed and the original implementation
 constructor/begin_check. Freeze the complete fixed B..H Candidate. The first
 reviewer must be newly opened and must not have authored or implemented it.
-Before Task narratives or implementer pass claims, read the fixed B Architecture
-Baseline, constitution and change contract in full. Read H, the full diff and
-necessary unchanged consumers next; then read exact selected Delivery plans,
-root accepted scope, current source authority, acceptance and contributions.
-Perform the authority-first committed Architecture assessment first, then this
-complete current review, in the same independent invocation. Planning
-Architecture remains separate. Material later changes refresh affected judgments.
-Original document owners integrate/read back before commit; pending integration
-is not reviewed promotion. Committed review covers actual before/after and all
-integration files. Do not modify frozen H while reviewing it.
+Follow [fixed baseline reading and review order](#fixed-baseline-reading-and-review-order)
+for the authority-first assessment and complete review in the same independent
+invocation. Planning Architecture remains separate. Material later changes
+refresh affected judgments. Original document owners integrate and read back
+before commit. Pending integration is not reviewed promotion. Committed review
+covers actual before/after and all integration files. Do not modify frozen H
+while reviewing it.
 
 Committed clean checks honor `preserved_worktree_paths` from
 `.trellis/guru-team/config.yml` (omitted or `[]` means no exemptions).
@@ -235,6 +232,43 @@ Reactivate. The old Publication consumer is available only in a pinned old
 graph; it is not invoked from the current graph. Full review bodies, findings,
 private checkpoint and the PR number remain private.
 
+### Fixed baseline reading and review order
+
+Complete the review execution checks before opening large materials. Before
+Task narratives or implementer pass claims, read the fixed B design
+constitution, change contract and applicable Architecture Baseline in full.
+
+- Use the project's current Architecture entry only when the project authority
+  at B establishes its verified adoption for the scope under review. Read that
+  entry in full. Read the complete applicable authority units and necessary
+  relationships, including domain contracts and ADRs. Apply the shared
+  current-knowledge contract to judge applicability and confirm that still
+  effective historical constraints have current authority.
+- When the verified entry or its applicability is unclear, read the original
+  Architecture Baseline in full. Expand reading of applicable relationships
+  and relevant history whenever the current entry leaves a constraint or its
+  scope unclear. An installed Guru version or a pilot alone cannot establish
+  project adoption.
+
+Apply the same provider's
+`companion-scripts.md#reading-required-contracts-in-full` to each required
+text. If tool output omits required prose, recover it from the same fixed
+commit and path. Use the original complete result when only its display was
+truncated. Otherwise read the missing text through the actual end using
+consecutive ranges as needed. If required text remains unreadable, report B,
+the repository-relative path and the missing range. Pause the judgment that
+depends on it and use the original continuation.
+
+After the initial authority reads, apply the original receiving-session
+continuation. Read H, the complete B..H diff and necessary unchanged
+consumers. Use what they reveal about applicability to finish any necessary
+authority reads from B. Perform the independent committed Architecture
+assessment before reading Task narratives. The Architecture owner retains its
+original allowance for a necessary task-local constraint and its source.
+Then read the selected Delivery plans, root accepted scope, current source
+authority, acceptance and contributions, and complete Branch Review in the
+same independent invocation.
+
 ### Ordinary Entry
 
 Use delivery_branch_review2.0 with the exact committed candidate, fixed base and initial/fresh-final intent. TaskCommit supplies identity; live Git and public Candidate establish content applicability.
@@ -251,11 +285,13 @@ That semantic owner independently judges applicable project Architecture checks
 and recomputes before/after satisfaction from the complete committed
 base-to-HEAD diff. Its current project-check result is mandatory; supporting
 engineering commands follow that owner's execution-fact applicability rules.
-Branch Review consumes only its fresh checked current route,
-then rereads the live Architecture Baseline, design-constitution authority, and
-task-local Architecture change contract. It never opens Architecture private
-state; this consumer does not read Architecture private state and never treats
-the Phase 2 Architecture result as current Branch Review evidence.
+Branch Review consumes only its fresh checked current route. It then rereads
+the applicable live Architecture authority, design constitution and task-local
+Architecture change contract. Apply the same completeness and applicability
+method while retaining B as the baseline for the committed comparison. Branch
+Review uses the public result. Keep Architecture private state with its
+original owner. Phase 2 Architecture results do not establish Branch Review
+evidence.
 
 Apply the Architecture contract's first independent assessment or lawful
 independent continuation entry for this committed candidate. The same compliant

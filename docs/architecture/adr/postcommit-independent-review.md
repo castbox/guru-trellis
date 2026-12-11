@@ -35,3 +35,7 @@
 D1设计V1–V7要求真实公开入口顺序、未审远端阻塞、后继/base覆盖、旧事务恢复、pending/真实review状态区别、实际Agent读取及matching安装采用。确定性测试不证明AI已审，源码/安装不证明外部采用。#794观察截止时只有候选方案，无实现或发布pass；该结论只描述#794当时状态。后续current事实由R900/D900、实际committed Review、Publication和Release原结果承接，本ADR不追写最终pass。
 
 当上游真实结果协议、当前支持的旧事务、职责边界或accepted scope发生实质变化时，由原owner重评必要投影和迁移出口。不能从未来可能变化推导新接口或第二状态机。该accepted/current定义的后续修订仍由原Architecture owner在合法边界执行。
+
+## #953 固定基线读取
+
+正式 Branch Review 使用其 [固定基线读取合同](../../../trellis/skills/guru-team/packages/guru-review-branch/references/contract.md#fixed-baseline-reading-and-review-order)。项目在固定 B 已建立适用且验证过的现行架构入口时，审核者读取该完整入口及必要完整架构依据。项目采用沿 [现行知识发现 ADR](knowledge-navigation-isolation.md) 与原迁移规则。未验证采用时读取固定 B 的原完整架构入口。设计宪法、变更合同、固定范围和必要消费者仍须审核。截断按共享读法在相同固定 Git 对象补齐。正式审核的独立角色与前后版本比较保持决定 1。

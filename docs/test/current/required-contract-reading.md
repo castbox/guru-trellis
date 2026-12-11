@@ -37,3 +37,7 @@ Identity：`RDT-TST-REQUIRED-CONTRACT-READING`；检索别名：`T848`、长文 
 本观察截止于 TaskId `848-required-contract-reading`、generation 0、Delivery `b3838f70-f6bc-490a-8269-4b749bad2639` 的提交前工程验证；详细初失败与观察由该 Delivery 的 `validation/reading.md` 承接，活动/归档位置由原 Task identity 解析。本单元是当前策略和当时观察，不复制后续正式结果账本。
 
 RDT 整合只为 integrated_pending_review；TaskCommit、committed Check/独立完整 Review、readiness、Delivery、whole-Task Completion、Closure/Finish 由原 owners 实际判断。`formal_fork_source_lock`、完整多平台升级/Release、宿主内部限制原因、其它业务安装及所有模型的普遍效果保持未验证。固定历史样本是本能力的定向诊断，不成为其它 Task 的通用测试矩阵。
+
+## T953 / 固定提交只读试点
+
+以 Backend #3337 的 `72294e0e..e21da67bc` 重放。首轮 README 内层与合并外层实际截断。原生审核者补齐三份固定基线正文，继续读完 46 个路径的未过滤 diff。另一审核者从试点现行入口追读适用原规则和必要消费者，发现旧消息补偿会抢先裁决失败并绕过新版 Story 对已保存结果的采纳。样本记录由 Task `953-branch-review-baseline` generation 0 的 D1 `validation/baseline-reading.md` 保留。观察范围为固定只读样本。实际项目采用仍须独立验证。
