@@ -1310,10 +1310,10 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
                     expected_groups.append(label)
         self.assertEqual(group_order, expected_groups)
 
-    def test_default_platforms_install_claude_codex_cursor_and_shared_overlays(self) -> None:
+    def test_default_platforms_install_four_platforms_and_shared_overlays(self) -> None:
         payload = self.install()
 
-        self.assertEqual(payload["platforms"], ["claude", "codex", "cursor"])
+        self.assertEqual(payload["platforms"], ["antigravity", "claude", "codex", "cursor"])
         self.assertIn(Path("scripts/bash/check-task-checkout-boundary.sh"), preset.MANAGED_ASSET_PATHS)
         self.assertNotIn(Path("scripts/bash/start-task.sh"), preset.MANAGED_ASSET_PATHS)
         self.assertIn(Path("scripts/bash/discover-skill-contract.sh"), preset.MANAGED_ASSET_PATHS)
@@ -1417,15 +1417,18 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         assert_thin_guru_finish_entry(self, self.repo / ".cursor/commands/guru-finish-work.md")
         assert_thin_guru_finish_entry(self, self.repo / ".claude/commands/guru/finish-work.md")
 
-    def test_repeated_default_apply_keeps_all_three_default_overlays(self) -> None:
+    def test_repeated_default_apply_keeps_all_four_default_overlays(self) -> None:
         self.install()
         self.assertTrue((self.repo / ".claude/commands/guru/finish-work.md").is_file())
 
         second_payload = self.install()
 
-        self.assertEqual(second_payload["platforms"], ["claude", "codex", "cursor"])
+        self.assertTrue((self.repo / ".agent/skills/guru-create-task/SKILL.md").is_file())
+        self.assertFalse((self.repo / ".opencode").exists())
+        self.assertEqual(second_payload["platforms"], ["antigravity", "claude", "codex", "cursor"])
         self.assertEqual(second_payload["new_copies"], [])
         for relative in (
+            ".agent/workflows/guru-finish-work.md",
             ".claude/commands/guru/finish-work.md",
             ".codex/prompts/guru-finish-work.md",
             ".cursor/commands/guru-finish-work.md",

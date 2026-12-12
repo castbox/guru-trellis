@@ -38,6 +38,12 @@
 /trellis/presets/guru-team/**/*.lock -text
 /trellis/presets/guru-team/source/trellis-source.json -text
 # guru-team-managed-text:start
+/.agent/skills/guru-*/**/*.json text eol=lf
+/.agent/skills/guru-*/**/*.md text eol=lf
+/.agent/skills/guru-*/**/*.py text eol=lf
+/.agent/skills/guru-*/**/*.sh text eol=lf
+/.agent/skills/guru-*/**/*.txt text eol=lf
+/.agent/workflows/guru-finish-work.md text eol=lf
 /.agents/skills/guru-*/**/*.json text eol=lf
 /.agents/skills/guru-*/**/*.md text eol=lf
 /.agents/skills/guru-*/**/*.py text eol=lf

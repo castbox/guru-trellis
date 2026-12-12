@@ -8,7 +8,7 @@ import stat
 from pathlib import Path
 from typing import Any
 
-EXPECTED_DEFAULT_PLATFORMS = ["claude", "codex", "cursor"]
+EXPECTED_DEFAULT_PLATFORMS = ["antigravity", "claude", "codex", "cursor"]
 PROJECTION_DESCRIPTOR_FIELDS = {
     "id", "cli_flag", "template_dir", "config_dir", "skill_root",
     "entry_path", "entry_kind", "actual_load",

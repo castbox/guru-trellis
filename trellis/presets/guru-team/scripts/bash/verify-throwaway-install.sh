@@ -128,7 +128,7 @@ source_python "$PYTHON_ROUTING_HELPER" check-inventory \
 # Every mode runs one exact cell per selected cli_flag. With no explicit
 # selection, verification follows the installer default projection.
 if [[ "${#VERIFY_PLATFORMS[@]}" == 0 ]]; then
-  VERIFY_PLATFORMS=(claude codex cursor)
+  VERIFY_PLATFORMS=(antigravity claude codex cursor)
 fi
 
 if [[ -n "$INSTALLED_MANIFEST" ]]; then

@@ -12,7 +12,7 @@ import verify_dogfood_platform_selection as dogfood
 
 REPO = Path(__file__).resolve().parents[5]
 PACKAGE_IDS = ("guru-check-task", "guru-orchestrate-issue-dag", "guru-orchestrate-issue-sequence")
-ROOTS = (".agents/skills", ".claude/skills", ".cursor/skills")
+ROOTS = (".agent/skills", ".agents/skills", ".claude/skills", ".cursor/skills")
 
 
 class DogfoodPlatformSelectionTests(unittest.TestCase):

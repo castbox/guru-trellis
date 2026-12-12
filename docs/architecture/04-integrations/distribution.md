@@ -119,11 +119,24 @@
   使用同一package bytes；workflow integration保持deferred，#434 activation前不得把任何binding route解释为
   production可达。#443历史证据只绑定其当时声明的平台，OpenCode由当前#452 combined diff独立验证。
 
-- `ARCH-INT-023`：#452 将平台分发收敛为 upstream inventory 与 target-installed selection 两层；installer
-  使用可重复 `--platform`，无参数新安装和 guru-trellis dogfood 使用 Claude/Codex/Cursor，upgrade/reapply
-  从目标 manifest/provenance 保留 exact selection。canonical 22-platform descriptors 不等于 dogfood overlay
-  数量；OpenCode 的 `.opencode` native projection 只在显式选择时安装并由 representative actual-load 验证，
-  package-private `tests/` 不进入任何 public projection。
+- `ARCH-INT-023`：Trellis 维护完整平台清单和原生模板。Guru preset 维护投影描述符和 Guru
+  受管文件。新仓使用 Guru 默认安装说明时，Trellis init 和无平台参数的 preset 安装均选择
+  Antigravity、Claude、Codex、Cursor。guru-trellis dogfood 使用同一集合。新装显式传入可重复的
+  `--platform` 参数时，preset 按指定集合安装。OpenCode 仅通过显式选择安装，其 `.opencode`
+  原生投影由代表性实际加载验证。平台描述符数量与实际安装的平台数量分别核对。
+  各平台公共投影继续排除 package-private `tests/`。
+
+  已有仓的原维护 owner 保留 Trellis 原生清单与 Guru 受管清单的现有选择。当前升级未明确排除
+  Antigravity 时，维护 owner 将其加入目标选择。目标尚未纳管该平台时，先确认实际已装版本和
+  匹配 Fork 的 `init --add-platforms` 能力。若需要升级才能取得该能力，先按原维护入口完成
+  版本或 schema 收敛。使用匹配的 CLI 独立补装并读回原生平台与模板，随后根据当前安装重新
+  预览 Guru 维护计划。已纳管的平台沿现有升级入口刷新。原 owner 先完成或恢复尚未结束的维护事务，
+  再执行补装。每次操作按其执行前的真实安装状态准备，沿原合同处理用户文件、Task、session、
+  受管冲突和恢复。只有核对两层实际投影后，才能报告补装完成。
+
+  #452 建立了两层分发。其当时新装和 dogfood 默认采用 Claude、Codex、Cursor，OpenCode 保持
+  显式选择。本次默认集合与已有仓补装顺序见
+  [ADR-ANTIGRAVITY-DEFAULT-PLATFORM](../adr/antigravity-default-platform.md)。
 
 - `ARCH-INT-024`：#454 shared lifecycle DTO catalog 与 runtime 作为 canonical/installed contract assets
   分发，不新增 Skill、exit 或 production edge。D0 pre-review reconcile 从 fresh selected base 与唯一 merge-base

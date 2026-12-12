@@ -132,7 +132,7 @@ class UpstreamOwnershipTest(unittest.TestCase):
         self.assertEqual(first["descriptor_count"], 22)
         self.assertEqual(first["platform_ids"], list(ownership.PLATFORM_IDS))
         self.assertEqual(first["platform_cli_flags"], list(ownership.PLATFORM_FLAGS))
-        self.assertEqual(first["dogfood_platforms"], ["claude", "codex", "cursor"])
+        self.assertEqual(first["dogfood_platforms"], ["antigravity", "claude", "codex", "cursor"])
         self.assertEqual(first["derived_managed_paths"], ownership.EXPECTED_MANAGED_PATHS)
         self.assertEqual(first["managed_claim_count"], len(ownership.EXPECTED_MANAGED_PATHS))
         self.assertEqual(first["classified_managed_claim_count"], len(ownership.EXPECTED_MANAGED_PATHS))

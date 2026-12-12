@@ -88,6 +88,15 @@ new operation can proceed.
    and require the original preserve/replace judgment before prepare or writes.
    Early upstream-owned overlay claims belong to the Fork
    and cannot be retired by Guru.
+   Apply the [platform selection and enrollment procedure](../../guru-upgrade-tools/references/contract.md#platform-selection-and-enrollment)
+   for the exact target project root. When a matching capable CLI is
+   available, review native enrollment and repeat the migration preview
+   after enrollment. Otherwise complete the original migration with the
+   currently admitted selection. Read the live result, enroll Antigravity
+   with the matching capable CLI and enter a fresh tools upgrade in that
+   project. The migration's own `upgraded` exit covers its reviewed
+   migration plan. Verify both native and Guru projections before reporting
+   the requested default platform upgrade complete.
 2. AI owns every source/field/relationship projection. Preserve legal TaskId,
    initialize missing generation to zero, retire creator/assignee and empty
    subtasks. Supply complete current records to the Fork. Preserve valid
@@ -111,7 +120,8 @@ new operation can proceed.
    Diagnose actual PR, merge and old Finish/Finalizer separately from schema
    conversion. Do not turn old publication evidence into a new pass.
 3. Build the private plan: `core_plan` is the Fork's exact task/file projection;
-   `selected_platforms` is the reviewed installed selection; `guru_decisions`
+   `selected_platforms` uses the fresh reviewed platform observations.
+   `guru_decisions`
    contains explicit replace/preserve decisions for local managed edits;
    `workflow` binds the same source ref, action and old bytes; `controls`
    lists actual Git-private state paths that current owners may change.

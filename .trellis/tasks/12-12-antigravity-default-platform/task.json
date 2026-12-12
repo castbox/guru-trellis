@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "id": "antigravity-default-platform",
+  "name": "antigravity-default-platform",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "no_issue"
+  },
+  "title": "将 Antigravity 加入默认狗粮、安装和升级",
+  "description": "采用已合并的 Trellis #70，并验证常驻狗粮、默认新装和已有仓升级补装。",
+  "dev_type": null,
+  "scope": "Guru Trellis 的来源锁、平台默认选择、常驻狗粮和业务仓升级补装",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-12",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-12-antigravity-default-platform/prd.md",
+    "revision": "sha256:6409b2122f3911ab9ef988637a1e39e5048502ad3a7cb8502a3183932205b317"
+  },
+  "deliveries": [
+    {
+      "id": "9e0af830-2d81-493b-93bf-3fe8fce74de3",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-12-antigravity-default-platform/prd.md",
+          "revision": "sha256:6409b2122f3911ab9ef988637a1e39e5048502ad3a7cb8502a3183932205b317"
+        },
+        "anchors": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "AC1",
+          "AC2",
+          "AC3"
+        ]
+      },
+      "planning_root": "deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-12-antigravity-default-platform/deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3/design.md",
+        "revision": "sha256:82b1e50ac77d630f88b879d8b05715edb1aea10020556cc8fc4e51dbe9d6025a"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:f173f058-1293-475b-ac0c-525f35f12275",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-12-antigravity-default-platform/prd.md",
+              "revision": "sha256:6409b2122f3911ab9ef988637a1e39e5048502ad3a7cb8502a3183932205b317"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "AC1",
+              "AC2",
+              "AC3"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-12-antigravity-default-platform/deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3/design.md",
+            "revision": "sha256:82b1e50ac77d630f88b879d8b05715edb1aea10020556cc8fc4e51dbe9d6025a"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-12-antigravity-default-platform/deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3/prd.md",
+              "revision": "sha256:51fa9e22ed575c1008e03451c7239731548ce279e6f93100a4a8a6441d242e29"
+            },
+            {
+              "locator": ".trellis/tasks/12-12-antigravity-default-platform/deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3/design.md",
+              "revision": "sha256:82b1e50ac77d630f88b879d8b05715edb1aea10020556cc8fc4e51dbe9d6025a"
+            },
+            {
+              "locator": ".trellis/tasks/12-12-antigravity-default-platform/deliveries/9e0af830-2d81-493b-93bf-3fe8fce74de3/implement.md",
+              "revision": "sha256:aff31a39a9c5547ba8c2ced669b617595b4a01e6376deb1015d013f35a86d753"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

@@ -486,7 +486,7 @@ Reactivate contract.
 ## Source-Repository Official Projection Check
 
 This source repository also dogfoods official Trellis scripts and bundled
-Shared/Codex/Claude/Cursor entries. After refreshing those generated assets
+Shared, Antigravity, Codex, Claude, and Cursor entries. After refreshing those generated assets
 from the built, source-locked Fork, verify the actual files separately from
 Guru-managed overlay drift:
 

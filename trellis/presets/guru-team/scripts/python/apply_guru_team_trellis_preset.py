@@ -2879,7 +2879,8 @@ def main() -> int:
         "--platform",
         action="append",
         choices=supported_platforms,
-        help="Platform projection to install. Repeat to select multiple platforms. Defaults to claude + codex + cursor.",
+        help=("Platform projection to install. Repeat to select multiple platforms. "
+              f"Defaults to {' + '.join(default_platforms)}."),
     )
     args = parser.parse_args()
 

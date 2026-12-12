@@ -70,7 +70,7 @@ def derive_platform_inventory(repo_root: Path) -> dict[str, Any]:
         raise MatrixError(f"legacy platform tiers remain in canonical manifest: {legacy}")
     defaults = capabilities.get("default_platforms", capabilities.get("default_dogfood_platforms"))
     if defaults != list(DEFAULT_PLATFORM_FLAGS):
-        raise MatrixError("canonical default platforms must be claude,codex,cursor")
+        raise MatrixError(f"canonical default platforms must be {','.join(DEFAULT_PLATFORM_FLAGS)}")
 
     ownership = _load_json(
         repo_root / "trellis/presets/guru-team/ownership/upstream-ownership.json",
@@ -81,7 +81,7 @@ def derive_platform_inventory(repo_root: Path) -> dict[str, Any]:
     except PlatformContractError as exc:
         raise MatrixError(str(exc)) from exc
     if ownership.get("dogfood_platforms") != list(DOGFOOD_PLATFORM_FLAGS):
-        raise MatrixError("ownership dogfood selection must be claude,codex,cursor")
+        raise MatrixError(f"ownership dogfood selection must be {','.join(DOGFOOD_PLATFORM_FLAGS)}")
 
     managed_paths = public_api.get("managed_paths") if isinstance(public_api, dict) else None
     if managed_paths != list(managed_path_claims()):

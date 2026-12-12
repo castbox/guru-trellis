@@ -907,7 +907,7 @@ class VerifyTrellisUpgradeContractTests(unittest.TestCase):
             )
             (scripts / PLATFORM_SELECTION_HELPER.name).write_text(
                 'import json, sys\n'
-                'if sys.argv[1] == "inventory-lines": print("claude\\ncodex\\ncursor\\nopencode")\n'
+                'if sys.argv[1] == "inventory-lines": print("antigravity\\nclaude\\ncodex\\ncursor\\nopencode")\n'
                 'elif sys.argv[1] == "validate-upgrade": print(json.dumps({"status":"passed"}))\n'
                 'else:\n'
                 '  platforms = [sys.argv[i+1] for i, value in enumerate(sys.argv) if value == "--platform"]\n'
@@ -917,7 +917,7 @@ class VerifyTrellisUpgradeContractTests(unittest.TestCase):
                    "TRELLIS_PREDECESSOR_SOURCE": str(root / "before fork"),
                    "TRELLIS_PREDECESSOR_COMMIT": "a" * 40}
             for options, expected_mode, expected_source, expected_tag, expected_cli, expected_platforms in (
-                ([], "focused", env["TRELLIS_FORK_SOURCE"], "v0.6.5-guru.10", "0.6.5", ["claude", "codex", "cursor"]),
+                ([], "focused", env["TRELLIS_FORK_SOURCE"], "v0.6.5-guru.10", "0.6.5", ["antigravity", "claude", "codex", "cursor"]),
                 (["--mode", "focused", "--fork-source", str(root / "explicit fork"), "--platform", "opencode"], "focused", str(root / "explicit fork"), "v0.6.5-guru.10", "0.6.5", ["opencode"]),
                 (["--mode", "full", "--platform", "codex"], "full", env["TRELLIS_FORK_SOURCE"], "v0.6.5-guru.10", "0.6.5", ["codex"]),
                 (["--mode", "existing", "--before-tag", "v0.6.16-guru.1", "--before-cli", "0.6.16", "--platform", "cursor"], "existing", env["TRELLIS_FORK_SOURCE"], "v0.6.16-guru.1", "0.6.16", ["cursor"]),
@@ -1260,7 +1260,7 @@ class VerifyTrellisUpgradeContractTests(unittest.TestCase):
         self.assertIn('--before-tag "$BEFORE_TAG"', segment)
         self.assertIn('--before-cli "$BEFORE_CLI"', segment)
         self.assertIn('--platform "$platform"', segment)
-        self.assertIn('VERIFY_PLATFORMS=(claude codex cursor)', self.text)
+        self.assertIn('VERIFY_PLATFORMS=(antigravity claude codex cursor)', self.text)
         self.assertIn('validate-upgrade', self.text)
 
     def test_empty_cleanup_preserves_the_primary_verifier_failure(self) -> None:
@@ -1316,7 +1316,7 @@ exit 23
         plan = self.matrix.build_matrix(REPO)
 
         self.assertEqual(len(inventory["platforms"]), 22)
-        self.assertEqual(inventory["dogfood_platforms"], ["claude", "codex", "cursor"])
+        self.assertEqual(inventory["dogfood_platforms"], ["antigravity", "claude", "codex", "cursor"])
         self.assertEqual(plan["cell_count"], 8)
         self.assertEqual(
             [cell["cell_id"] for cell in plan["cells"]],
@@ -2210,7 +2210,7 @@ exit 23
 
         self.assertTrue(comparison["capabilities_preserved"])
         self.assertEqual(len(installed["skill_api"]["interfaces"]), len(self.matrix._active_registry_rows(REPO)))
-        self.assertEqual(installed["distribution"]["platforms"], ["claude", "codex", "cursor"])
+        self.assertEqual(installed["distribution"]["platforms"], ["antigravity", "claude", "codex", "cursor"])
         source = self.matrix.capability_projection(REPO)
         current = self.matrix.compare_capabilities(
             self.matrix.runtime_contract_projection(source),

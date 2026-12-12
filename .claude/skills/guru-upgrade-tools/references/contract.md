@@ -78,7 +78,10 @@ handles the concrete case before an overlapping new operation can proceed.
    `trellis-*` assets under an old overbroad Guru receipt. A physically shared
    whole-.trellis tools alias cannot satisfy a single-checkout install and
    stops before any write. Ordinary dirty business work is allowed.
-4. Author `private-prepare` in memory or an external private temporary file:
+4. Apply the [platform selection and enrollment procedure](#platform-selection-and-enrollment)
+   for the exact checkout. If version convergence must run first, use the
+   currently admitted selection and complete that operation before enrolling.
+5. Author `private-prepare` in memory or an external private temporary file:
    actual `upstream_source`, exact `tools_input` accepted by public
    `prepareToolsInstallation`, selected platforms and per-path Guru decisions.
    For Guru workflow install use exact canonical content, template guru-team,
@@ -103,6 +106,54 @@ handles the concrete case before an overlapping new operation can proceed.
    Core template hashes retain their Core baseline meaning. Preparation creates no target
    checkpoint. Keep this plan for the same invocation; do not prepare another
    operation to recover a partial one.
+
+## Platform selection and enrollment
+
+For a new upgrade operation, read `install.selected_platforms` in the
+existing Guru manifest and run the verified CLI's `trellis platforms --json`
+in the exact project root. Convert each configured native platform's `id`
+to its `cli_flag` using the canonical preset ownership inventory. Take the
+union of both selections and add `antigravity` unless the current upgrade
+request explicitly excludes the addition. Keep existing platform
+installations and selections.
+
+If Antigravity is already configured in the native inventory, refresh it
+through the applicable upgrade plan. If the upgrade needs to enroll it,
+check `trellis init --help` for `--add-platforms`. Verify that the actual
+Fork build includes the template hash preservation fix from
+[Trellis #72](https://github.com/castbox/Trellis/pull/72). The CLI version
+must match the target's installed `.trellis/.version`. Builds with the same
+version can track different paths during enrollment.
+
+- With a verified matching build that supports the command, review the
+  native Antigravity template destinations and the template hash changes for
+  the exact project root. Check overlapping work and the preservation of
+  existing files, workflow, user configuration, Tasks and session pointers.
+  Use the existing confirmation for this target write, then run
+  `trellis init --add-platforms --antigravity -y` with that CLI from that
+  project root. Enrollment keeps the installed version and existing template
+  hashes. It adds hashes only for the templates configured during enrollment.
+  Ordinary `trellis init` can reset
+  platform tracking and create a bootstrap Task in an empty Task directory.
+- If no matching build supports it, complete the applicable version or schema
+  upgrade through its original owner with the currently admitted selection.
+  Read the installed result and verify the matching capable CLI before
+  enrollment. After enrollment prepare a fresh tools upgrade to install the
+  Guru projection. If the matching capability is still unavailable, report
+  the missing prerequisite and the platform addition still pending.
+
+After enrollment, check that the native inventory includes Antigravity and
+its required native templates are present. Check that the existing platforms,
+user files, Tasks and session pointers are preserved. Review any ordinary
+file conflicts through the owner of the affected template. Preview the target
+again and recompute the union for `selected_platforms` before freezing the
+new plan. Verify both native and Guru projections at the installed target
+before reporting the requested default platform upgrade complete.
+
+Complete or recover any previous frozen operation through its original owner
+before enrollment. Each maintenance operation captures its own preimages
+from the actual installation at preparation. Resume and rollback use those
+original preimages.
 
 ## Managed manifest preimage
 
