@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "id": "957-release-v070-guru14",
+  "name": "957-release-v070-guru14",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 957,
+    "disposition": "reference_only"
+  },
+  "title": "准备 Guru Trellis v0.7.0-guru.14 发版",
+  "description": "按 #957 准备 .14。先交付分发源码，再从已合入的干净来源采用受管安装。",
+  "dev_type": null,
+  "scope": "更新 .14 扩展版本和安装说明，更新私有发版 Skill 的四平台检查并同步发现副本。从已交付源码采用和验证狗粮安装，完成 Task 归档。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-12",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-12-957-release-v070-guru14/prd.md",
+    "revision": "sha256:102291bd0a806d230b6786a427b35bb4ee0b8a25ac52895c01389319b17de1a3"
+  },
+  "deliveries": [
+    {
+      "id": "7f8d7cc1-de5f-4273-b58a-6725f79d6b05",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-12-957-release-v070-guru14/prd.md",
+          "revision": "sha256:102291bd0a806d230b6786a427b35bb4ee0b8a25ac52895c01389319b17de1a3"
+        },
+        "anchors": [
+          "R1",
+          "AC-1"
+        ]
+      },
+      "planning_root": "deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-12-957-release-v070-guru14/deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05/design.md",
+        "revision": "sha256:ed56ec0a2b0cafce97ae08ea3eeb8ea2e89f1a5a7084252ad10d67d1c4ef1e40"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:0a45fe79-cf98-4594-8d73-e93938fba4e4",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-12-957-release-v070-guru14/prd.md",
+              "revision": "sha256:102291bd0a806d230b6786a427b35bb4ee0b8a25ac52895c01389319b17de1a3"
+            },
+            "anchors": [
+              "R1",
+              "AC-1"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-12-957-release-v070-guru14/deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05/design.md",
+            "revision": "sha256:ed56ec0a2b0cafce97ae08ea3eeb8ea2e89f1a5a7084252ad10d67d1c4ef1e40"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-12-957-release-v070-guru14/deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05/prd.md",
+              "revision": "sha256:60fa802a15a062ad7ca9c2522a31d59bb6b74be01feccae25c2070d383a5dff9"
+            },
+            {
+              "locator": ".trellis/tasks/12-12-957-release-v070-guru14/deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05/design.md",
+              "revision": "sha256:ed56ec0a2b0cafce97ae08ea3eeb8ea2e89f1a5a7084252ad10d67d1c4ef1e40"
+            },
+            {
+              "locator": ".trellis/tasks/12-12-957-release-v070-guru14/deliveries/7f8d7cc1-de5f-4273-b58a-6725f79d6b05/implement.md",
+              "revision": "sha256:4f2e00342b81e04a273c328cb40b76b6c3f31e687268ff5ada6a40ae2682eee4"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
