@@ -14,7 +14,7 @@
       "const": "upgraded"
     },
     "installed_version": {
-      "const": "0.7.0-guru.13"
+      "const": "0.7.0-guru.14"
     },
     "recovery_ref": {
       "type": "string",
