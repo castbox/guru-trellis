@@ -195,7 +195,7 @@ class SkillContractTest(unittest.TestCase):
             "predecessor-to-candidate full diff",
             "version-axis mapping",
             "source and installed validators",
-            "Shared/Codex/Claude/Cursor parity",
+            "Antigravity/Claude/Codex/Cursor parity",
             "install/update/reapply checks",
             "secret scan",
         ):
@@ -206,10 +206,10 @@ class SkillContractTest(unittest.TestCase):
         self.assertIn('TRELLIS_FORK_SOURCE="${trellis_fork_source}"', contract)
         self.assertIn("verify-throwaway-install.sh --mode focused", contract)
         self.assertIn("invocation-local evidence, not a seventh release input", contract)
-        self.assertIn("one clean Shared plus Codex install", contract)
+        self.assertIn("verify-throwaway-install.sh --mode focused --platform codex", contract)
         self.assertIn('TRELLIS_PREDECESSOR_COMMIT="${predecessor_fork_commit}"', contract)
-        self.assertIn("four-platform source-contract parity remains the separate gate", contract)
-        self.assertNotIn("Shared/Codex/Claude/Cursor install", contract)
+        self.assertIn("for root in .agent/skills .claude/skills .agents/skills .cursor/skills", contract)
+        self.assertIn("verify-throwaway-install.sh --mode existing --platform codex", contract)
         self.assertNotIn("GURU_TEAM_THROWAWAY_SINGLE_REPO_COMPATIBILITY", contract)
         honest_path = (
             "stable_plan -> implementation_and_engineering_checks -> "

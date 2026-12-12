@@ -392,10 +392,10 @@ preset checkout 使用同一 immutable `.9` tag，并读取该 checkout 自身�
 Fork `ca0e8b931d19ccb87802d6866abd2113a6f707c0` / CLI-Core
 `0.7.0-castbox.6`，不包含下述 current-peer 修复。
 
-当前 canonical extension 与 maintenance target 为 `0.7.0-guru.13`。
-仅当 [Releases](https://github.com/castbox/guru-trellis/releases) 存在 `.13` 的非 draft、
-非 prerelease Release 时，才使用 `gh:castbox/guru-trellis/trellis#v0.7.0-guru.13`
-与同一 `.13` tag 的 preset checkout 进行正式安装。否则选择实际已正式发布的 tag。
+当前 canonical extension 与 maintenance target 为 `0.7.0-guru.14`。
+仅当 [Releases](https://github.com/castbox/guru-trellis/releases) 存在 `.14` 的非 draft、
+非 prerelease Release 时，才使用 `gh:castbox/guru-trellis/trellis#v0.7.0-guru.14`
+与同一 `.14` tag 的 preset checkout 进行正式安装。否则选择实际已正式发布的 tag。
 Fork 的 repository、commit、tree、CI identity、CLI version 与 package manager
 统一读取所选 Guru checkout 自身的 [source lock](../../presets/guru-team/source/trellis-source.json)。
 按 preset 的[构建所选 Fork](../../presets/guru-team/README.md#构建所选-fork)核验实际构建；
@@ -411,7 +411,9 @@ Task/Delivery Git 对象读取优化、#50 公开 `GitCandidateContent` 不可�
 `defer/source_task_schema=2.0` 保留合法副本，由原 binding 与 live checkout 选择唯一
 authority。peer 原 bytes/modes 保留，不进入 lifecycle、session、Delivery 或私有转换。
 匹配构建、目标安装和各专项验收须分别核验，source lock 更新不证明这些步骤通过。
-本次 Guru 目标更新保持 CLI/Core `0.7.0-castbox.6` 与原 source lock 不变。
+`.14` 保持 CLI/Core `0.7.0-castbox.6`。其 source lock 对应的 Fork 包含
+[Trellis #72](https://github.com/castbox/Trellis/pull/72) 的平台补装修复。补装 Antigravity 时，
+匹配的 CLI 保留已有模板哈希，只记录本次新增的原生模板。
 这些来源身份不替代实际目标安装、Guru 集成或各专项验收。
 已有 Fork `.4` tarball `castbox-v0.7.0-castbox.4` 属于历史配对来源，
 不证明当前 lock 的匹配构建。使用干净 source workspace 的正常 CLI/Core 依赖布局，
@@ -429,7 +431,7 @@ Guru candidate SHA，再从该 SHA 的 lock 构建。已发布 `.8` tag 不包�
 predecessor 验证，再分别完成新 tag、tag-pinned smoke、Release 和对应 Issue closure。
 历史验收不替代新候选门禁；完整多平台矩阵与真实业务、生产验证保持独立。
 
-本轮 `.13` 发布内容以正式前驱 `v0.7.0-guru.12` 到最终候选的完整 diff 为准。
+本轮 `.14` 发布内容以正式前驱 `v0.7.0-guru.13` 到最终候选的完整 diff 为准。
 准备交付和终态簿记合入后，从届时最新 main 冻结候选；发布前 main 若推进，重新冻结并刷新受影响验证。
 不以其他 Issue 的完成、关闭、合并或归档为前置。以下 `.8` 说明保留其历史截止，不代表本轮验证结果。
 
@@ -472,7 +474,7 @@ For current-source validation, read the selected Guru checkout's own
 [source lock](../../presets/guru-team/source/trellis-source.json) and follow the
 [Fork build recipe](../../presets/guru-team/README.md#构建所选-fork).
 Use that exact build with the same reviewed Guru source. Historical `.8` installation
-uses its original source pair described above. Install `.13` only when its non-draft,
+uses its original source pair described above. Install `.14` only when its non-draft,
 non-prerelease Release exists, using the same immutable tag for workflow and preset.
 For a local installation, compare the canonical `workflow.md` with
 the target `.trellis/workflow.md` and preserve target edits before applying
