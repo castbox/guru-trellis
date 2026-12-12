@@ -153,6 +153,13 @@ for the planned test boundary, fixtures and formal-path conditions. Carry
 remaining evidence and adoption obligations in the existing Policy and Docs
 Plan; a successful producer or public source change does not discharge them.
 
+When findings share a mechanism, revisit the choice behind them before
+patching individual symptoms. Trace the affected reads, writes, direct callers
+and recovery paths together. Revise the candidate as a whole, removing work
+needed only by a discarded choice while preserving every required outcome.
+Reuse applicable evidence and refresh the affected judgments through the
+original revision profile. Do not start implementation during Planning.
+
 Form only the current call-local design_locator, or design_facts with source
 constraint_refs when no substantive design exists. Facts describe mechanisms,
 not PRD narrative, approval or acceptance claims. Do not persist a parallel
