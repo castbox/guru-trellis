@@ -942,6 +942,7 @@ class VerifyTrellisUpgradeContractTests(unittest.TestCase):
         helper = load_platform_selection_helper()
         source = {
             "public_api": {"platform_capabilities": {"upstream_platforms": [
+                {"id": "antigravity", "cli_flag": "antigravity"},
                 {"id": "claude-code", "cli_flag": "claude"},
                 {"id": "codex", "cli_flag": "codex"},
                 {"id": "cursor", "cli_flag": "cursor"},
