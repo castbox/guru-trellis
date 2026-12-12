@@ -157,6 +157,7 @@
         }
       ],
       "default_platforms": [
+        "antigravity",
         "claude",
         "codex",
         "cursor"

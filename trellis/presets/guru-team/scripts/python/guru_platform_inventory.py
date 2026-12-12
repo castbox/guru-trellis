@@ -12,7 +12,7 @@ PINNED_INVENTORY_SOURCE = (
     "castbox/Trellis@43fffc170927c85d9f7fc106cc5a059e80d4530b:"
     "packages/cli/src/types/ai-tools.ts#AI_TOOLS"
 )
-DEFAULT_PLATFORM_FLAGS = ("claude", "codex", "cursor")
+DEFAULT_PLATFORM_FLAGS = ("antigravity", "claude", "codex", "cursor")
 
 
 @dataclass(frozen=True)

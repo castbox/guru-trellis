@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 
-DEFAULT_PLATFORMS = ("claude", "codex", "cursor")
+DEFAULT_PLATFORMS = ("antigravity", "claude", "codex", "cursor")
 
 
 class SelectionError(RuntimeError):

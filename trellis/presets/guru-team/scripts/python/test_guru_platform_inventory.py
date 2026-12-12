@@ -65,13 +65,13 @@ class PlatformInventoryTest(unittest.TestCase):
 
         self.assertEqual(descriptors, inventory.UPSTREAM_PLATFORMS)
         self.assertEqual(supported, inventory.PLATFORM_FLAGS)
-        self.assertEqual(default, ("claude", "codex", "cursor"))
+        self.assertEqual(default, ("antigravity", "claude", "codex", "cursor"))
         capabilities = CANONICAL_MANIFEST["public_api"]["platform_capabilities"]
         self.assertNotIn("guru_supported_platforms", capabilities)
         self.assertNotIn("deferred_platforms", capabilities)
         self.assertEqual(
             capabilities["default_platforms"],
-            ["claude", "codex", "cursor"],
+            ["antigravity", "claude", "codex", "cursor"],
         )
         self.assertNotIn("kilo", default)
 
@@ -87,7 +87,7 @@ class PlatformInventoryTest(unittest.TestCase):
     def test_selection_modes_are_exact_and_have_no_deferred_tier(self) -> None:
         self.assertEqual(
             inventory.select_platforms(None),
-            {"claude", "codex", "cursor"},
+            {"antigravity", "claude", "codex", "cursor"},
         )
         self.assertEqual(
             inventory.select_platforms(["kilo", "opencode", "kilo"]),
@@ -137,7 +137,8 @@ class PlatformInventoryTest(unittest.TestCase):
             preset.GURU_OVERLAY_ENTRY_PATHS[platform]
             for platform in inventory.DEFAULT_PLATFORM_FLAGS
         }
-        self.assertEqual(len(dogfood_entries), 3)
+        self.assertEqual(len(dogfood_entries), 4)
+        self.assertIn(Path(".agent/workflows/guru-finish-work.md"), dogfood_entries)
         self.assertTrue(
             preset.overlay_selected(
                 Path(".kilocode/workflows/guru-finish-work.md"), {"kilo"}
@@ -182,12 +183,12 @@ class InstallerPlatformCliTest(unittest.TestCase):
             exit_code = preset.main()
         return exit_code, json.loads(stdout.getvalue()), install
 
-    def test_no_platform_flags_use_three_platform_default(self) -> None:
+    def test_no_platform_flags_use_four_platform_default(self) -> None:
         exit_code, payload, install = self.invoke()
 
         self.assertEqual(exit_code, 0)
-        self.assertEqual(payload["platforms"], ["claude", "codex", "cursor"])
-        self.assertEqual(install.call_args.args[3], {"claude", "codex", "cursor"})
+        self.assertEqual(payload["platforms"], ["antigravity", "claude", "codex", "cursor"])
+        self.assertEqual(install.call_args.args[3], {"antigravity", "claude", "codex", "cursor"})
 
     def test_repeated_platform_flags_select_exact_deduplicated_subset(self) -> None:
         exit_code, payload, install = self.invoke(

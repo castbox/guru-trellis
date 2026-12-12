@@ -50,6 +50,16 @@ monorepo subdirectory. `project_relative` locates that project beneath its
 registered Git worktree top; never append it to `root` again. Guru preset,
 private-owner calls, backups and rollback use that exact public project root.
 
+Apply the [platform selection and enrollment procedure](../../guru-upgrade-tools/references/contract.md#platform-selection-and-enrollment)
+to each selected project root. With a matching capable CLI, review the
+native enrollment writes alongside the shared state and repeat the Plan2
+inventory preview after enrollment. For roots that need version convergence
+first, use the currently admitted selection and complete the original Plan2
+operation. Then read the live roots, enroll Antigravity with the matching
+capable CLI and prepare a new tools upgrade for each affected root. The
+Plan2 result covers its reviewed migration plan. Verify both native and Guru
+projections before reporting the requested default platform upgrade complete.
+
 Using the actual original binding and checkout facts, the semantic owner chooses
 one projected active authority and preserves inherited active peers with
 `defer`. For current-schema Task copies, use `source.task_schema=mixed`, keep

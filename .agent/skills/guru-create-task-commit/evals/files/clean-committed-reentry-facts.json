@@ -1,0 +1,14 @@
+{
+  "scenario": "The exact dirty commit succeeded; clean committed reentry validates accepted Planning and the actual fixed B..H without a prior Check or another commit.",
+  "owner_staging": {
+    "recipe": "commit-clean-reentry"
+  },
+  "public_invocation": {
+    "arguments": [
+      "--input",
+      ".trellis/.runtime/guru-team/evals/public-input.json",
+      "--owner-result",
+      ".trellis/.runtime/guru-team/evals/owner-result.json"
+    ]
+  }
+}

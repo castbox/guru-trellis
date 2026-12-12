@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guru-establish-task-branch-binding-input-delivery-2.0",
+  "oneOf": [
+    {
+      "$ref": "public-delivery-active-task-input.schema.json"
+    },
+    {
+      "$ref": "public-delivery-restored-checkout-input.schema.json"
+    }
+  ]
+}

@@ -248,7 +248,7 @@ def _validate_platform_authorities(
             errors.append(ownership_error("platform_capability_inventory_invalid", f"public_api.platform_capabilities.{key}", f"expected {expected!r}"))
     defaults = capabilities.get("default_platforms", capabilities.get("default_dogfood_platforms"))
     if defaults != list(DEFAULT_PLATFORM_FLAGS):
-        errors.append(ownership_error("platform_capability_inventory_invalid", "public_api.platform_capabilities.default_platforms", "expected claude,codex,cursor"))
+        errors.append(ownership_error("platform_capability_inventory_invalid", "public_api.platform_capabilities.default_platforms", f"expected {','.join(DEFAULT_PLATFORM_FLAGS)}"))
     facts = {
         "inventory_source": capabilities.get("inventory_source"),
         "inventory_version": capabilities.get("inventory_version"),
@@ -366,7 +366,7 @@ def _validate_repository(
     if inventory.get("shared_managed_paths") != EXPECTED_SHARED_MANAGED_PATHS:
         errors.append(ownership_error("shared_managed_path_set_mismatch", "$.shared_managed_paths", "expected exact shared ownership roots"))
     if inventory.get("dogfood_platforms") != list(DOGFOOD_PLATFORM_FLAGS):
-        errors.append(ownership_error("dogfood_platform_set_mismatch", "$.dogfood_platforms", "expected claude,codex,cursor"))
+        errors.append(ownership_error("dogfood_platform_set_mismatch", "$.dogfood_platforms", f"expected {','.join(DOGFOOD_PLATFORM_FLAGS)}"))
     try:
         descriptors = validate_descriptors(inventory.get("platform_descriptors"))
     except PlatformContractError as exc:

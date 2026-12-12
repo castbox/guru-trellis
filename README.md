@@ -45,21 +45,32 @@ git clone --branch "$GURU_REF" --depth 1 \
 
 已有 Guru checkout 时复用并核验所选 ref。然后按
 [构建所选 Fork](trellis/presets/guru-team/README.md#构建所选-fork)
-读取该 Guru checkout 自身的 lock、取得源码并完成构建。完成后在新业务仓库执行：
+读取该 Guru checkout 自身的 lock、取得源码并完成构建。完成后在新业务仓库用 Bash 执行：
 
 ```bash
 (
   set -e
+  platform_flags=$(python3 - "$GURU_SOURCE/trellis/guru-team-extension.json" <<'PYTHON'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as manifest:
+    platforms = json.load(manifest)["public_api"]["platform_capabilities"]["default_platforms"]
+print(" ".join("--" + platform for platform in platforms))
+PYTHON
+  )
+  read -r -a platform_args <<< "$platform_flags"
   cd "$TARGET_REPO"
   node "$FORK_SOURCE/packages/cli/bin/trellis.js" init -y \
-    --claude --codex --cursor \
+    "${platform_args[@]}" \
     --workflow guru-team --workflow-source "$GURU_WORKFLOW_SOURCE"
   cd "$GURU_SOURCE"
   bash trellis/presets/guru-team/scripts/bash/apply.sh --repo "$TARGET_REPO"
 )
 ```
 
-按实际工具选择 init 的平台 flags；示例选择 Claude、Codex、Cursor。
+该命令从所选 Guru 版本读取默认平台。采用 Antigravity 的版本默认安装 Antigravity、Claude、Codex 和 Cursor。
+如需指定平台，请同时调整 init 的平台参数和 preset 的可重复 `--platform` 参数。
 `-y` 避免交互式 spec 模板选择。marketplace 只安装 `.trellis/workflow.md`，
 完整 preset 才安装 Guru Skills、运行环境和所选平台入口。
 单独复制 Skill 目录不能运行完整扩展。
@@ -122,6 +133,7 @@ AI 从**完整匹配的目标 Guru 来源**加载对应 Skill，先核对实际�
 > 保留 Task/session 和业务定制。先核验同源 Guru/Fork 与实际目标，再展示写入范围。
 > 若存在旧失败事务，先由其原 owner 按原 source pair 和冻结计划合法处置。
 
+采用 Antigravity 的目标版本会在已有仓升级时补装缺失的原生入口和 Guru Skills，并保留已有平台选择。
 升级步骤、冲突、验证和恢复规则由所选 Skill 独占。
 旧失败事务不要求回到原聊天；接续仍须使用原 owner、原 source pair 和原冻结计划。
 需要改用修复来源时，先按原合同处置旧事务，再从新来源重新准备，不能换源直接 resume。
