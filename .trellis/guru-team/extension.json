@@ -13984,7 +13984,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "35c96111d0bbd3316c1154b05458622fc0dd5a17ffc1b3343341a096e7543df4",
+        "sha256": "410a6dd68e46c31d6d4c2577dc485c2a205d20d70b2c857946424fa7f778a232",
         "executable": false,
         "action": "installed"
       },
@@ -13998,14 +13998,14 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/interface.json",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/interface.json",
-        "sha256": "c5fb1985fb2ecd6789f24816e906f6cccded1858ea9120c9a33d1ff1356e14cc",
+        "sha256": "5365eb55258410809fde5e4787d942ef47c7a998729c6c586868d0b56c558da2",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
-        "sha256": "9ed7eb41906f1be46c8f2e1b4a0c24c2dd7e186ed1840ee7c45d76219e2b7fa0",
+        "sha256": "24df8fe1781a3d739026b9df74476aa299a7267045b00e65e988b016160302d5",
         "executable": false,
         "action": "installed"
       },
@@ -59267,7 +59267,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "35c96111d0bbd3316c1154b05458622fc0dd5a17ffc1b3343341a096e7543df4",
+        "sha256": "410a6dd68e46c31d6d4c2577dc485c2a205d20d70b2c857946424fa7f778a232",
         "executable": false,
         "action": "installed"
       },
@@ -59281,14 +59281,14 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/interface.json",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/interface.json",
-        "sha256": "c5fb1985fb2ecd6789f24816e906f6cccded1858ea9120c9a33d1ff1356e14cc",
+        "sha256": "5365eb55258410809fde5e4787d942ef47c7a998729c6c586868d0b56c558da2",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
-        "sha256": "9ed7eb41906f1be46c8f2e1b4a0c24c2dd7e186ed1840ee7c45d76219e2b7fa0",
+        "sha256": "24df8fe1781a3d739026b9df74476aa299a7267045b00e65e988b016160302d5",
         "executable": false,
         "action": "installed"
       },

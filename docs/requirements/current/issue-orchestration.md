@@ -95,3 +95,7 @@ D917-01 承接上述职责，T917-01 至 T917-03 分别验证实际协调派发�
 ## R932-01 / BEH932-TASK-CREATION：DAG Task 创建交接
 
 [#932](https://github.com/castbox/guru-trellis/issues/932) 承接 R883-01。当前委托覆盖节点的本地 Task 创建时，child 完成原 Create Task 预检并向协调者交接准确预览。协调者核准当前前置和目标仓库规则后，向该节点原 owner 下达具体指令，并核对实际 Issue、Task、分支和 worktree。两个独立节点各自完成判断和回读。真实选择、目标或写入范围改变、scope 或 authority 变化、直接人工规则和既有远端副作用均保留原停点。
+
+## R965-01 / BEH965-DUAL-HOST：Codex 与 Antigravity 双宿主 DAG 编排及启动放行
+
+来源：[Issue #965](https://github.com/castbox/guru-trellis/issues/965)。`guru-orchestrate-issue-dag` 与共享编排 SSOT 同时支持 Codex 与 Antigravity 双宿主：Codex 完整保留现有 `target.type=project`、`environment.type=worktree`、`wait_threads` 及结构化 `child_model`/`child_thinking` 合同；Antigravity 通过原生 `ConversationService/CreateConversation` 为每个 Issue 创建侧边栏可见的独立顶层会话并要求子会话在专属 `git worktree` 与独立分支工作，禁止用会话内 `invoke_subagent` 替代独立会话（除非用户显式要求）。Antigravity 通过 `CreateConversation.model` 直传精确模型 ID 或档位别名，对无独立每会话字段的宿主执行模式词（如 `turbo`）不阻塞创建并保留仓库强制人工门禁。默认 `continue_independent` 下，初始未完成外部硬前置仅挂起受影响节点及其下游完成依赖，其余独立就绪节点直接启动；显式 live/auto 编排直接放行本地启动动作，未授权后续远端/外部副作用仅在触及自身动作边界时挂起并并行请求确认。保留 `skill-interface-1.9`、既有 7 个 typed exits 与 `guru-orchestrate-issue-sequence` 兼容性。设计与验证见 D965-01、T965。

@@ -81,3 +81,7 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 ## D932-01 / CON932-TASK-CREATION：逐节点派发和回读
 
 R932-01 在共享编排方法的 Local Task creation 中定义执行顺序。协调者派发原预检，判断精确提案，向该节点原 owner 下达创建指令并回读其结果。Create Task owner 持有实际写入和同结果恢复。协调者在结果不确定时先恢复原操作。适用确认停点只影响该节点和实际依赖项，其他独立节点继续由原观察循环承接。
+
+## D965-01 / CON965-DUAL-HOST：双宿主原生适配器与非阻塞启动设计
+
+R965-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md)与 `guru-orchestrate-issue-dag` 包（`SKILL.md`、`references/dag-contract.md`、`interface.json`）承接。共享方法拆分 `Codex Host Adapter` 与 `Antigravity Host Adapter`：Antigravity 适配器仅依赖已文档化的本地 `ConversationService`（`CreateConversation`、`ListConversations`、`GetConversation`、`UpdateConversation`、`DeleteConversation`）与 transcript 读取（`transcript.jsonl` / `transcript_full.jsonl`）及 `schedule`/`manage_task` 有界单次定时唤醒；若终端沙箱拦截本机 localhost HTTP 调用，仅将该调用移出沙箱重试。本地委托已覆盖时初始 Prompt 直接下发完整本地执行段；若子会话后续需追加指令且不支持跨顶层 `send_message`，不重复建会话或探测未文档化接口，改由 `Confirmation While Independent Work Remains` 输出可点击 `[<title>](conversation://<conversationId>)` 链接与精确指令。收尾核验全部子会话空闲、取消残留定时器并禁止顺带 `DeleteConversation` 或清理工作区。`interface.json` 保持 `schema_version=1.9`、7 个 typed exits 与 `platform_destinations=["codex"]`（通过 `.agents/skills/guru-orchestrate-issue-dag/` 同时服务双宿主发现）。
