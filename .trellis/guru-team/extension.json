@@ -1189,11 +1189,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-12T17:20:54Z",
+  "installed_at": "2026-12-13T02:21:35Z",
   "source": {
     "repo": "git@github.com:castbox/guru-trellis.git",
-    "ref": "59444bb4daa693645a48440fc21747b01cdda397",
-    "commit": "59444bb4daa693645a48440fc21747b01cdda397",
+    "ref": "77566a0827013c2fec7627bd04037b1c05edbeb3",
+    "commit": "77566a0827013c2fec7627bd04037b1c05edbeb3",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
