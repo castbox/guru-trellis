@@ -424,6 +424,14 @@ upstream output returns to its producer, and unknown/multiple/unmapped exits
 stop. Old unnamed planning writers, direct planning Wording→Approval and
 purpose-less task-impact planning 2.0 are retired by MIGRATION-292.
 
+On a Planning return, if revisions leave the decisive question unanswered
+or keep adding complexity, the coordinator rechecks the premise and a simpler
+alternative with the original Author before dispatching more fixes. Two
+returns about the same mechanism can signal this need; never wait for a count
+or use it to pass. Keep the original independent review and
+its applicable coverage. Once the question is settled, follow the declared
+exit without another planning round just to document progress.
+
 The Task root PRD retains the whole accepted scope. Initial public Task creation
 has `accepted_scope=null`: the scope-only Author writes the root PRD and returns
 scope_requirements_ready to original Clarify. Clarify rereads it and the actual

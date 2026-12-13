@@ -173,6 +173,16 @@ These are focused reasoning questions, not a required questionnaire, a new
 approval stage, a global optimization exercise or a performance benchmark for
 every helper. Finally check effects on legitimate normal requests.
 
+Before selecting a Planning candidate, check the assumption most likely to
+change the choice. For example, trace who creates, uses and releases a resource
+and what its direct callers actually share. Two views may need separate scroll
+positions but share a feed. If closing one view would release the other's
+position, retain the necessary isolation. Compare the smallest alternatives
+against that behavior, not the number of objects. Use applicable evidence first;
+resolve a material gap with focused source inspection or a small experiment
+permitted at this stage. Explain the deciding fact in the existing rationale.
+The independent assessment tests that premise before accepting the tradeoff.
+
 At Planning, the author supplies the candidate and simpler alternatives;
 candidate_assessment judges their actual constraints before solution planning,
 and final_plan checks the complete resulting design and consumers. At committed

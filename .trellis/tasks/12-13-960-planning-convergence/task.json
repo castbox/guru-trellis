@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "id": "960-planning-convergence",
+  "name": "960-planning-convergence",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 960,
+    "disposition": "exact_source"
+  },
+  "title": "#960 规划先核实关键假设并按共同机制返修",
+  "description": "验证规划、架构评审与主控纠偏的执行缺口，按相同材料对照真实 Agent 行为。",
+  "dev_type": null,
+  "scope": "规划编写、评审、返修与主控调度及相关分发验证",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-13",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-13-960-planning-convergence/prd.md",
+    "revision": "sha256:e0c7441e4d83230bac62ef6d55cd04d31960999ee86684e57130e4569d6a0050"
+  },
+  "deliveries": [
+    {
+      "id": "2588f9d8-eda5-4d27-b159-b4f1e834df78",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-13-960-planning-convergence/prd.md",
+          "revision": "sha256:e0c7441e4d83230bac62ef6d55cd04d31960999ee86684e57130e4569d6a0050"
+        },
+        "anchors": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4"
+        ]
+      },
+      "planning_root": "deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/design.md",
+        "revision": "sha256:27c6ebd2216a6c6aab04e3fe811a25be38e40cb52b0a0257609769d34b613baf"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:091cb98d-eeb4-404f-9ae9-cd8f0282cb3c",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-13-960-planning-convergence/prd.md",
+              "revision": "sha256:e0c7441e4d83230bac62ef6d55cd04d31960999ee86684e57130e4569d6a0050"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/design.md",
+            "revision": "sha256:27c6ebd2216a6c6aab04e3fe811a25be38e40cb52b0a0257609769d34b613baf"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/prd.md",
+              "revision": "sha256:e3a7dc46311c0b2f6cc9de1e14453559d4f98142a2ed32b0abd51e1ed880b490"
+            },
+            {
+              "locator": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/design.md",
+              "revision": "sha256:27c6ebd2216a6c6aab04e3fe811a25be38e40cb52b0a0257609769d34b613baf"
+            },
+            {
+              "locator": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/implement.md",
+              "revision": "sha256:7950995907caf603d970c6bf90694ff4a502733ab1b9102dd93ef5770ecdd60a"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
