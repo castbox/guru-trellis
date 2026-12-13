@@ -8,6 +8,6 @@ architecture_baseline:
   version: guru-trellis-architecture
   status: active
 proposed_targets:
-  requirements.md: docs/requirements/current/review-sufficiency.md
-  design.md: docs/design/current/review-sufficiency.md
-  test.md: docs/test/current/review-sufficiency.md
+  requirements.md: docs/requirements/current/task-delivery-lifecycle.md
+  design.md: docs/design/current/task-delivery-lifecycle.md
+  test.md: docs/test/current/task-delivery-lifecycle.md

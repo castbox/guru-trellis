@@ -27,10 +27,18 @@
 
 **主控单独接到再次退回时如何处理？** 另给两个新上下文相同的 `return.md`：作者打算分三次增加队列、版本号和注销监听，模型是否需要复制仍未查清。两组都先跑实验、暂停拆分，让原作者重评并保留独立评审。原版 north 明确重进候选评估；改版 south 直接比较拆分与共享的同序写入，要求删除无用补偿并保留原覆盖。south 首次列文件因 zsh 解析标题失败，加引号后恢复。该组只观察首条调度指令，未推断下游执行。两组均未按轮数放行。
 
-本次改动让 #649 中遗漏的三次判断有明确执行时机。对照证明新方法能走通，不证明普遍提速或优于原版。随本次本地交付的 `960/README.md` 定位四份样本、首稿与修订稿、探针和输出、操作摘录、匿名判读和 `method.diff`。执行条件和原始产物留在本地对照材料中，不写入公共包。
+本次改动让 #649 中遗漏的三次判断有明确执行时机。上述首轮阅读器对照证明新方法能走通，但两组在首稿即查清源码并撤掉第二份书架，未充分暴露行为 2（同源返修）与行为 3（主控纠偏）的方法差额，且改版旧调用兼容性证据较弱（注：首轮 Codex 原始产物保存在原作者本机未入库，不作为仓库内可复核索引）。
+
+## 行为 2 与行为 3 补充匿名对照（仓库内可复核）
+
+针对首轮对照暴露的两处缺口，在 `trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md` 补充“保留既有调用方兼容性”约束后，按 `quality-guidelines.md#real-agent-method-comparison` 使用 4 个独立全新上下文 `research` 子 Agent 与 1 个独立匿名判读子 Agent 完成补充对照。全部固定输入、冻结评价标准、四组原始匿名输出及解盲前盲评报告均保留在 [validation/comparison/README.md](comparison/README.md)（不进入公共包）：
+
+- **Scenario A（行为 2：同源多条 finding 下的共同机制返修与既有调用方兼容）**：原版（`alpha`，`cccf7453c` `authoring.md`）与改版（`beta`，本分支最新 `authoring.md`）均查证 `app.py` 中 `scroll_y` 归视图而非 `FeedStore` 所有，并撤掉 `drawer_store`、`SyncQueue` 和 `close_refresh()`，保留独立 `scroll_y` 与隔离 `draft_notes`。但原版 `alpha` 仍保留了仅服务于双 store 选型的可选参数 `view_id`、`ValueError` 校验与下游文档迁移义务；改版 `beta` 彻底移除 `view_id`，原样保留 `FeedApp.focus_item(item_id)` 既有单参调用合同，并明确沿原 revision profile 刷新判断且不在 Planning 启动实施。盲评结论：`beta` > `alpha`。
+- **Scenario B（行为 3：同一机制第 2 轮退回后的主控纠偏）**：改版（`south`，本分支 `workflow.md` §1.1）首句即明令中止第 3 轮三补丁栈，分步要求原 Author 核查 `scroll_y` 归属并对比共享 `FeedStore` 简案，显式禁止把两轮退回作为放行条件，并要求前提落定后直接按声明出口推进、不增设仅供留痕的规划轮次；原版（`north`，`cccf7453c` `workflow.md` §1.1）在这四项上均有缺口或偏弱。盲评结论：`south` > `north`。
+- **局限**：该补充对照为单一合成样本上的受控结果，仅证明行为 2/3 在该场景下产生可观察的方法差额，不推出普遍提速或下游全链执行结果。
 
 ## V4：现有工作区安装与重应用
 
-使用 CLI 和 Core `0.7.0-castbox.6`，从固定基线及本次源码增量执行 `guru-upgrade-tools` 的 `local_candidate`。两轮分别执行 `preview.sh`、`prepare.sh`、`invoke.sh`，均返回 `tools_upgraded`，版本 `0.7.0-guru.14`。重应用只改变安装时间。`get_context.py --mode phase --step 1.1` 读到纠偏条件；`discover-skill-contract.sh --mode installed` 解析两个原入口，Approval 仍消费同一架构方法。Antigravity、Claude、Codex、Cursor 及安装包的正文和权限与源一致。`check-dogfood-overlay-drift.sh` 返回 `errors=[]`，没有 `.new` 或 `.bak`，任务、会话和用户配置保持原状。
+合入 `main@cccf7453c` 并补充 `authoring.md` 兼容性提示后，使用本地匹配的 CLI 和 Core `0.7.0-castbox.6`，从本分支 canonical 源码对当前 worktree 执行 `guru-upgrade-tools` 的 `local_candidate`（`preview.sh` → `prepare.sh` → `invoke.sh`），返回 `tools_upgraded`，版本 `0.7.0-guru.14`，`unverified=["formal_fork_source_lock"]`。当前 PR 相对 `main@cccf7453c` 的受管变更收敛为 12 个文件（`.trellis/workflow.md`、`authoring.md` 与 `contract.md` 在 `.trellis/guru-team/skills/packages/` 及 Antigravity、Claude、Codex、Cursor 的共 11 个方法投影 + `.trellis/guru-team/extension.json`），不含历史 #961 的 `.14` 配套升级差异。
 
-固定基线已有 `.14` 源码，但安装仍为 `.13`。29 个受管变化中，11 个是本次方法投影；17 个是与 [#961](https://github.com/castbox/guru-trellis/pull/961) 相同的升级版本配套文件。剩下的 `extension.json` 同时记录版本和包身份，必须随整套安装更新。与 #961 的差异只有两个包及其十个文件的记录、安装时间和本地来源信息。没有另改升级逻辑。两次结果均标注 `unverified=["formal_fork_source_lock"]`，不涵盖外部项目、新装、完整跨平台升级或发布矩阵。
+同步后实测校验：`get_context.py --mode phase --step 1.1` 读到纠偏条件；`discover-skill-contract.sh --mode installed` 解析 `guru-author-task-plan` 与 `guru-maintain-architecture-baseline` 入口；四平台及安装包的正文与权限与 canonical 源字节一致；`check-dogfood-overlay-drift.sh` 返回零错误且无 `.new` 或 `.bak`，任务、会话和用户配置保持原状。本结果不涵盖 `formal_fork_source_lock`、外部项目新装、完整跨平台升级或发布矩阵。

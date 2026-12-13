@@ -12,3 +12,11 @@
 {"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md", "reason": "原作者修订路由及固定 Delivery 范围。"}
 {"file": ".trellis/workflow.md", "reason": "读取 1.1 主控调度及 2.1 实施约束。"}
 {"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "保留适用覆盖并复核增量与实际影响。"}
+{"file": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md", "reason": "canonical Adopted-mechanism review 选型前关键假设核查规则。"}
+{"file": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md", "reason": "canonical Author 共同机制返修与既有调用方兼容性规则。"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "canonical workflow §1.1 主控再次派工前纠偏规则。"}
+{"file": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/validation/implementation.md", "reason": "V1–V4 实施验证、补充匿名对照与合入后分发校验记录。"}
+{"file": ".trellis/tasks/12-13-960-planning-convergence/deliveries/2588f9d8-eda5-4d27-b159-b4f1e834df78/validation/comparison/README.md", "reason": "行为 2 与行为 3 可复核匿名对照材料索引与盲评结论。"}
+{"file": "docs/requirements/current/task-delivery-lifecycle.md", "reason": "R960-01 需求能力归属单元。"}
+{"file": "docs/design/current/task-delivery-lifecycle.md", "reason": "D960-01 设计能力归属单元。"}
+{"file": "docs/test/current/task-delivery-lifecycle.md", "reason": "T960-01 验证策略能力归属单元。"}
