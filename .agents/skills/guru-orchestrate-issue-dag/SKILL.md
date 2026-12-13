@@ -1,16 +1,21 @@
 ---
 name: guru-orchestrate-issue-dag
-description: Explicitly coordinate a cross-repository GitHub Issue dependency graph across Codex chats and worktrees, with bounded parallel execution, native observation and live endpoint proof. Invoke by name for DAG, fan-out or fan-in orchestration. Discussing this Skill, drawing a graph or requesting a dry-run does not start execution. Single-Issue workflow stages retain their original owners.
+description: Explicitly coordinate a cross-repository GitHub Issue dependency graph across separate Codex or Antigravity conversations and isolated worktrees, with bounded parallel execution, native observation and live endpoint proof. Invoke by name for DAG, fan-out or fan-in orchestration. Discussing this Skill, drawing a graph or requesting a dry-run does not start execution. Single-Issue workflow stages retain their original owners.
 ---
 
 # Guru Issue DAG Orchestrator
 
-`judgment_mode=semantic`. This standalone Codex Skill owns a cross-repository
-Issue DAG. The coordinator and Skill provider may be in other repositories. The coordinator reads live evidence, schedules eligible nodes,
-judges progress and proves full Issue completion. Explicit human stage limits
-only bound the current execution segment. Each Issue has its own child
-chat/worktree and executes the target repository's complete current workflow.
-The coordinator does not implement Issues or enter a single-Issue workflow phase.
+`judgment_mode=semantic`. This standalone Skill (supporting both **Codex**
+and **Antigravity** hosts) owns a cross-repository Issue DAG. The coordinator
+and Skill provider may be in other repositories. The coordinator reads live
+evidence, schedules eligible nodes, judges progress and proves full Issue
+completion. Explicit human stage limits only bound the current execution
+segment. Each Issue runs in its own separate, user-visible conversation and
+dedicated isolated worktree (Codex project worktree chat, or Antigravity
+top-level conversation via `ConversationService/CreateConversation` with an
+Issue-dedicated `git worktree`—not an in-turn `invoke_subagent` subagent) and
+executes the target repository's complete current workflow. The coordinator does
+not implement Issues or enter a single-Issue workflow phase.
 
 ## Load The Same-Provider Contracts
 
@@ -68,11 +73,15 @@ when bindings change and whenever supervision resumes.
    prerequisites, exclusions and any explicit execution-limit compatibility.
    A dry-run returns `dry_run_ready|dry_run_blocked` and stops. Auto/live consume
    ready preflight internally and launch only within current human instructions.
-3. Establish the native-wait loop in this chat under the local `DAG Observation`
-   profile. Before dispatch, verify the independent write boundary under the
-   local contract. Reserve each slot before creating its child.
-   Preserve pending bindings and immediately observe each newly formal child.
-   Fill available slots without creating blocked descendants or duplicate owners.
+3. Establish the host-native observation loop in this conversation under the
+   local `DAG Observation` profile (Codex `wait_threads` cursor waits, or
+   Antigravity `ConversationService/GetConversation` + `transcript.jsonl` reads
+   with bounded `schedule` wakeups). Before dispatch, verify the independent
+   write boundary under the local contract. Reserve each slot before creating
+   its separate child conversation. Preserve pending bindings and immediately
+   observe each newly formal child (snapshot on Codex; `GetConversation` +
+   bounded `schedule` on Antigravity). Fill available slots without creating
+   blocked descendants or duplicate owners.
 4. Apply the shared progress and active-unblocking method to changed results
    and due external checks. Follow owner actions to their actual results.
    Apply the shared `Confirmation While Independent Work Remains` section

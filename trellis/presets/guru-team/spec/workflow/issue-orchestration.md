@@ -25,7 +25,9 @@ Each target business repository may be elsewhere, independently of the
 coordinator and provider. It supplies its own current
 AGENTS.md, workflow, Skills, accepted Issue scope, and live Git/GitHub facts.
 The coordinator does not install or replace its workflow. These Skills are
-Codex-only, explicitly invoked, instruction-only standalone operations. They
+explicitly invoked, instruction-only standalone operations supporting **Codex**
+and **Antigravity** hosts through their respective native child-session and
+observation adapters below. They
 are not mandatory phases of a single-Issue workflow and create no coordinator
 Task, scheduler script, database, status file, checkpoint, or journal.
 
@@ -54,13 +56,24 @@ segment; they never mean the Issue goal is complete. Missing permission for an
 action holds that action and prompts its concrete plan when needed. It does not
 turn the run into PR-only work or remove subsequent completion obligations.
 
-After read-only preflight, show precise prospective effects. If current human
-instructions already cover them, start directly without another launch question.
-If a necessary launch action boundary remains unresolved, ask only the concrete
-missing action choice before child creation. Return `dry_run_blocked`
-until that choice is resolved. Do not ask whether to aim for completion, silently
-select PR readiness, or defer a known missing merge decision until every PR is
-ready. A later action gap holds only dependent work; keep permitted work moving.
+After read-only preflight, show precise prospective effects. When the user
+explicitly invokes the orchestrator for live/auto execution (not dry-run),
+local launch actions—creating isolated child sessions/worktrees and running
+read-only intake, planning, local implementation, local tests, and local
+review—are covered without asking another launch question.
+Only if a necessary **initial launch** action boundary remains unresolved (for
+example, an ambiguous graph/target conflict or an explicit required upfront
+provision), ask the concrete missing choice before child creation and return
+`dry_run_blocked` until resolved. Unresolved **later remote or external
+side-effect boundaries** (such as remote `push`, PR creation, `合并PR`, or
+external platform configuration writes/releases) do not block launching
+permitted local work: launch ready local work immediately, hold only the
+specific un-delegated remote/external action at its boundary, and surface the
+concise confirmation request alongside active supervision under
+[Confirmation While Independent Work Remains](#confirmation-while-independent-work-remains).
+Do not ask whether to aim for completion, silently select PR readiness, or
+defer a known missing merge decision until every PR is ready. A later action
+gap holds only dependent work; keep permitted work moving.
 
 Only this run's actual human instructions establish or change its execution
 limits and delegated scope. Assistant plans or scope statements, child requests,
@@ -106,12 +119,18 @@ arranges the work; the original owner checks live facts and executes it.
 ### Local Task creation
 
 When a DAG node needs a new Task and current delegation covers its local
-creation, set the child execution segment to run the target repository's
-original Create Task preflight and report the exact preview to the coordinator
-for disposition. Address this handoff to the coordinator. Do not set a
-default user confirmation stop for that local write. The initial segment
-requests the preflight and preview. Send the creation instruction separately
-once the exact target is known and the current prerequisites pass.
+creation, set the child execution segment according to the active host:
+on **Codex** (which supports native coordinator-to-child thread messaging),
+run the target repository's original Create Task preflight and report the
+exact preview to the coordinator for disposition; on **Antigravity**
+(top-level conversations created via `ConversationService/CreateConversation`),
+when current delegation already covers local Task creation and local
+implementation/check/review, include the full permitted local segment directly
+in the initial prompt so the child does not stall waiting for a manual
+follow-up merely to create a local Task. Do not set a default user
+confirmation stop for that local write. Where a preview handoff is used,
+send the creation instruction separately once the exact target is known and
+the current prerequisites pass.
 
 For each preview, match the repository, Issue, Task identity, selected base,
 branch, worktree and planned writes to the admitted node and the original
@@ -185,7 +204,14 @@ supports and permits for this action. Include the affected node, the exact
 proposed effect, and an explicit request for confirmation. A progress message
 that reports the hold does not ask for confirmation. In a Codex CLI session
 that permits confirmation questions in assistant commentary, use that
-channel. If the current host forbids questions in commentary, use another
+channel. In an **Antigravity** session where independent top-level child
+conversations are running and supervised via a bounded `schedule` timer, emit
+the concise confirmation request (with clickable
+`[<title>](conversation://<conversationId>)` links when user action in a child
+conversation is needed) in the assistant reply while keeping the scheduled
+observation timer active so independent conversations continue to be
+supervised.
+If the current host forbids questions in commentary, use another
 supported and permitted nonterminal confirmation channel only when one exists.
 
 If no permitted nonterminal confirmation channel is available, report that
@@ -233,19 +259,41 @@ Do not put the endpoint or authorization in a normalized data object; resolve th
 human conversation. Optional completion overrides identify concrete accepted
 extra gates, not new release, deployment, cleanup, or publication permission.
 
-Resolve exact `child_model` and `child_thinking` before live side effects.
-Use the current tool schema and supported model/effort choices; do not copy a
-fixed or outdated model list. Reuse an explicit selection already present in
-this run. If either value remains absent, ask one concise current supported
-model/reasoning choice before launch. Read-only analysis can continue while
-that choice remains pending; do not force it merely to draw or dry-run a graph.
+Resolve child model and reasoning settings according to the active host before
+live side effects:
 
-Pass the selected values as structured native creation parameters. Prompt text,
-parent inheritance and platform defaults do not substitute for the resolved
-selection. Unsupported explicit settings block dependent creation and require
-a human-selected supported replacement, never silent fallback. Once a child
-exists, preserve its settings on ordinary continuation and temporary capacity
-recovery. Model names in examples are illustrative rather than defaults.
+- **Codex host**: Resolve exact `child_model` and `child_thinking` using the
+  current tool schema and supported model/effort choices; do not copy a fixed
+  or outdated model list. Reuse an explicit selection already present in this
+  run. If either value remains absent, ask one concise current supported
+  model/reasoning choice before launch. Read-only analysis can continue while
+  that choice remains pending; do not force it merely to draw or dry-run a
+  graph. Pass the selected values as structured native creation parameters.
+  Prompt text, parent inheritance and platform defaults do not substitute for
+  the resolved selection. Unsupported explicit settings block dependent
+  creation and require a human-selected supported replacement, never silent
+  fallback.
+- **Antigravity host**: Pass the resolved selection through
+  `ConversationService/CreateConversation`'s structured `model` JSON field,
+  which accepts either an exact model ID (for example, `gemini-4-neon-medium`)
+  or a supported tier alias (`flash_lite`, `flash`, `pro`). When the user
+  specifies a model and reasoning level (such as `gemini-4-neon / medium`),
+  resolve and pass the exact model ID in `model`. If the user omits a model
+  preference, pass the coordinator's current active model ID (or omit only if
+  the user explicitly accepts the platform default `"flash"`). Block dependent
+  creation only when the user requires an unsupported model ID that
+  `CreateConversation` rejects.
+- **Host-level execution mode words (e.g. `turbo`)**: If the user specifies a
+  host execution mode such as `turbo` that has no separate per-conversation
+  creation field in `CreateConversation`, do not block conversation creation
+  on a missing field. Honor the host/project's active execution policy and
+  current-dialogue delegation boundaries (including giving each child its full
+  permitted local execution segment without redundant prompts) while preserving
+  all direct-human repository gates and tool/sandbox rules.
+
+Once a child exists on either host, preserve its settings on ordinary
+continuation and temporary capacity recovery. Model names in examples are
+illustrative rather than defaults.
 
 ## Read-Only Preflight And AI Gate
 
@@ -258,8 +306,8 @@ Before a live launch, verify the whole selected run:
 
 | Check | Required proof |
 | --- | --- |
-| Provider/tools | Same-provider package and shared method; current native project, chat, message, wait and live-read capabilities. |
-| Repository/project | For every target `owner/repo`, authenticate access and resolve its current saved local project, actual primary folder and repository remote. A coordinator/provider project or an added secondary folder is not proof of the target primary repository. |
+| Provider/tools | Same-provider package and shared method; current native host capabilities for separate child conversation creation, observation/waiting and live reads (Codex project/chat/`wait_threads` tools, or Antigravity `ConversationService` via `ANTIGRAVITY_LS_ADDRESS`/`ANTIGRAVITY_CSRF_TOKEN`, transcript reads under `ANTIGRAVITY_APP_DATA_DIR/brain/<id>/.system_generated/logs/transcript.jsonl`, and `schedule`/`manage_task` bounded timers). |
+| Repository/project | For every target `owner/repo`, authenticate access and resolve its local repository binding and remote: on Codex, its current saved local project, actual primary folder and repository remote (a coordinator/provider project or an added secondary folder is not proof of the target primary repository); on Antigravity, its verified local repository checkout path, Git remote, and `projectId` (`$ANTIGRAVITY_PROJECT_ID` for the coordinator's active workspace project, or the target project's `projectId` when spanning repositories). |
 | Initial base | Each repository’s selected base is resolved under the rule above; its local branch, tracking ref and live remote OIDs agree. Report those facts without fetching. Unrelated branches add no equality or update requirement. |
 | Initial checkout | Clean and suitable for each target repository's normal intake; no unrelated work is reset or moved. |
 | Issues | Selected identities are accessible and open initially, with sufficient current scope and completion criteria. Explicit resume can adopt completed nodes only after fresh full proof. |
@@ -296,9 +344,12 @@ An intermediate preflight is not a second final exit.
 
 ## Environment Readiness
 
-Inspect the current native tool schemas and supported App UI before declaring
-that a missing environment can or cannot be created. Check the target repository,
-local checkout/remote, saved project and primary folder, permissions, selected
+Inspect the current native tool schemas and active host environment before
+declaring that a missing environment can or cannot be created. On **Antigravity**,
+verify the target repository's local checkout path, Git remote, selected base,
+worktree/workspace isolation capability, and actual execution prerequisites;
+Codex App project registration and Codex App trust UI do not apply. On **Codex**,
+also check the saved project and primary folder, permissions, selected
 base/source, app trust requirements and actual execution prerequisites. Do not
 infer capability from an old tool list or treat a cloud/LaTeX project operation
 or a projectless chat as local repository-project registration.
@@ -365,6 +416,12 @@ availability.
 
 ## Native Children And Async Ownership
 
+Use the active host's native child-session adapter so every Issue runs in its
+own isolated child session and worktree/workspace rather than being implemented
+directly by the coordinator.
+
+### Codex Host Adapter
+
 Use current native Codex tools. Separate user-visible Issue chats are intended
 execution carriers, rather than in-turn implementation subagents. Resolve the
 node’s saved project and primary repository afresh. Create each child with `target.type=project`, its actual
@@ -397,6 +454,69 @@ stops affected dispatch. Immediately observe each newly formal child with
 `wait_threads` and `timeoutMs: 0`, including after pending resolution. Preserve
 its returned cursor for later waits. Emit the app-required created-chat directive
 for each newly created chat.
+
+### Antigravity Host Adapter
+
+Use Antigravity's native local **Conversations API** (`ConversationService`
+over Connect HTTP+JSON at `http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/<Method>`
+with `Connect-Protocol-Version: 1` and `x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN`,
+as documented in the builtin `conversations` skill) to create separate,
+user-visible top-level conversations—matching Codex's separate Issue-chat
+execution model. **Do not substitute in-turn `invoke_subagent` subagents for
+separate Issue conversations** unless the user explicitly asks to run in-session
+subagents instead of separate conversations.
+
+1. **Creation and isolation**: Create each Issue child as a new top-level
+   conversation via `ConversationService/CreateConversation`:
+   - `projectId`: pass `$ANTIGRAVITY_PROJECT_ID` for nodes in the coordinator's
+     active workspace project, or the target repository's `projectId` for
+     cross-repository nodes (omit only if no matching project exists and the
+     child targets a verified local checkout path).
+   - `environmentId`: pass when targeting a specific execution environment
+     within `projectId`; otherwise omit to use the project default.
+   - `title`: clear user-visible sidebar title naming the repository and Issue
+     (for example, `[DAG] owner/repo#42`).
+   - `tags`: include run and node identifiers (for example,
+     `["guru-issue-dag", "owner/repo#N"]`) so `ListConversations` can recover
+     exact bindings.
+   - `model`: pass the resolved exact model ID (for example,
+     `gemini-4-neon-medium`) or supported tier alias (`flash_lite`, `flash`,
+     `pro`).
+   - `prompt`: `[{"text": "<minimal child prompt>"}]`. Because each child runs
+     in a separate top-level conversation, explicitly require the child to
+     create and work inside its own dedicated isolated `git worktree` and
+     branch rooted at the selected base (through the target repository's
+     `guru-ensure-task-checkout` / branch-binding workflow) before making any
+     edits, never mutating the shared primary checkout or unrelated branches.
+   - **Sandbox handling**: If the terminal sandbox blocks the localhost HTTP
+     call to `$ANTIGRAVITY_LS_ADDRESS` (connection refused or HTTP 403 / port
+     not allowed), rerun only that `ConversationService` command outside the
+     sandbox (which may prompt the user for approval).
+2. **Formal identity and recovery**: The returned `conversation.id` is the
+   child's formal identity. Bind one logical creation to repository, current
+   run, Issue and requested settings (plus sequence position when applicable).
+   Inspect `ConversationService/ListConversations` (filtered by `tags` or
+   `projectId`) and actual transcripts before creation to avoid duplicate
+   owners. Never repeat `CreateConversation` while an earlier creation outcome
+   is unresolved.
+3. **Follow-up continuation boundary**: The documented `ConversationService`
+   exposes `CreateConversation`, `ListConversations`, `GetConversation`,
+   `UpdateConversation`, and `DeleteConversation` (no documented HTTP
+   `SendMessage` endpoint). Do not probe undocumented local/host RPC methods.
+   - Project the complete permitted local execution segment into the initial
+     `CreateConversation` prompt so the child advances as far as current
+     delegation allows without unnecessary stops.
+   - If a child conversation later becomes `RUN_STATE_IDLE` and needs a
+     follow-up instruction (such as `合并PR`, `确认继续`, or rework): attempt
+     `send_message(Recipient=<conversationId>, Message=...)` only if the host
+     supports peer delivery to that top-level conversation; if unsupported, do
+     not create a duplicate conversation—instead surface the clickable
+     `[<title>](conversation://<conversationId>)` link and exact instruction to
+     the user under `Confirmation While Independent Work Remains` while
+     continuing to supervise independent conversations.
+4. **Conversation and workspace preservation**: Never call
+   `ConversationService/DeleteConversation` or remove a child's `git worktree`
+   incidentally during supervision or settlement.
 
 ### Minimal Child Prompt
 
@@ -456,21 +576,39 @@ Apply [Quiet Notifications](#quiet-notifications) throughout the run. The
 coordinator stays active in this conversation and uses native child observation
 and event waits to supervise the selected work. Do not create, restart or update
 an automation to track these Issues to a milestone, failure or completion.
-A timer is not a launch prerequisite or proof of supervision. Native project,
-chat, message, wait and live-read capabilities remain required; an unavailable
-required capability retains its concrete preflight or recovery gap.
+A timer is not a launch prerequisite or proof of supervision. Native host
+child-creation, messaging, observation/waiting and live-read capabilities remain
+required; an unavailable required capability retains its concrete preflight or
+recovery gap.
 
-Immediately snapshot each newly formal child with `wait_threads` and
-`timeoutMs: 0`. Before a multi-child disposition, obtain current coverage of
-all admitted unfinished children without blocking one behind another. DAG may
-reuse native batch coverage; Sequence takes a snapshot. Preserve each child's
-formal identity, `hostId` and returned cursor in this conversation. For later
-observation, use a bounded native event wait with the current cursors, at most
-60 seconds per call, within the tool's actual supported limits. When an event
-arrives or the wait times out, apply the observation steps below. DAG applies
-its local `DAG Observation` profile to coverage, result reads and condition
-checks. Sequence performs the complete cycle and rechecks current facts on
-timeout. A timeout does not prove failure or completion.
+- **Codex observation loop**: Immediately snapshot each newly formal child with
+  `wait_threads` and `timeoutMs: 0`. Before a multi-child disposition, obtain
+  current coverage of all admitted unfinished children without blocking one
+  behind another. DAG may reuse native batch coverage; Sequence takes a
+  snapshot. Preserve each child's formal identity, `hostId` and returned cursor
+  in this conversation. For later observation, use a bounded native event wait
+  with the current cursors, at most 60 seconds per call, within the tool's
+  actual supported limits. When an event arrives or the wait times out, apply
+  the observation steps below.
+- **Antigravity conversation observation loop**: After creating child
+  conversations via `ConversationService/CreateConversation`, inspect their
+  live state with `ConversationService/GetConversation` (`state.runState`:
+  `RUN_STATE_RUNNING`, `RUN_STATE_IDLE`, `RUN_STATE_CANCELLING`, plus
+  `state.updateTime`). When a child transitions to `RUN_STATE_IDLE` or its
+  `state.updateTime` advances, read its actual newest assistant output from
+  `$ANTIGRAVITY_APP_DATA_DIR/brain/<conversationId>/.system_generated/logs/transcript.jsonl`
+  (and the specific corresponding line in `transcript_full.jsonl` if
+  `truncated_fields` is present), alongside live Git/GitHub reads. While any
+  admitted child remains `RUN_STATE_RUNNING` or an owned external wait is
+  active, schedule a bounded one-shot wakeup with
+  `schedule(DurationSeconds=<60..120>, TimerCondition="any", Prompt=...)` and
+  end the turn (call no more tools) so the runtime wakes the coordinator at the
+  next check—never use a tight polling loop or shell `sleep`. Cancel any
+  remaining timer via `manage_task` once all children settle.
+
+DAG applies its local `DAG Observation` profile to coverage, result reads and
+condition checks. Sequence performs the complete cycle and rechecks current
+facts on timeout or wakeup. A timeout does not prove failure or completion.
 Do not substitute a two-second polling loop, shell scheduler, watchdog or new
 persistent coordination store.
 
@@ -494,13 +632,19 @@ Every cycle:
    eligible slots. Retain an observation error and retry that same binding;
    never claim healthy supervision for an unobserved child.
 
-Stay in this loop while permitted work or an owned bounded wait remains. Do
-not end the active turn with `auto_started` or `progressing` merely to wait for
-an automation, another child message or a human reminder. Those existing exits
+Stay in this loop while permitted work or an owned bounded wait remains. On
+Codex, do not end the active turn with `auto_started` or `progressing` merely
+to wait for an automation, another child message or a human reminder. On
+Antigravity, ending a turn with no further tool calls after scheduling a
+bounded `schedule` wakeup for running `ConversationService` child conversations
+is the native non-blocking observation mechanism (not a terminal exit);
+only emit a concise status or confirmation message if required by quiet
+notifications, and never emit a false terminal exit while child conversations
+remain active. Those existing `auto_started` and `progressing` exits
 remain concise conversation results for their original next-observation
 consumer when a native interruption or necessary handback ends execution; they
 are not terminal success and do not remove continuation responsibility. Native
-created-chat directives retain their own reporting contract.
+created-chat directives retain their own reporting contract on Codex.
 
 ### Conversation Recovery Inputs
 
@@ -825,6 +969,10 @@ conditions. State unfinished Issue/Task work without inventing a merge blocker.
 A genuine blocked exit requires the terminal-block judgment above. Completed
 exits require full proof.
 Do not archive chats, remove worktrees or perform other incidental cleanup.
+On Antigravity, verify via `ConversationService/GetConversation` that all
+admitted child conversations are `RUN_STATE_IDLE` at safe boundaries, cancel
+any pending `schedule` timer via `manage_task`, and never call
+`ConversationService/DeleteConversation` incidentally.
 
 Resume the same run after its concrete blocker is resolved or the human resumes
 a limited segment. Recover children, the selected base and unfinished completion

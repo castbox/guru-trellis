@@ -105,6 +105,42 @@ class InstructionOnlyPackageTests(unittest.TestCase):
             self.assertEqual(metadata.read_text(), edited)
             self.assertIn(metadata.relative_to(root).as_posix() + ".new", conflicted["sidecars"])
 
+    def test_dag_package_and_shared_spec_define_dual_host_and_startup_unblocking(self) -> None:
+        _, package, interface = self.package("guru-orchestrate-issue-dag")
+        skill_text = (package / "SKILL.md").read_text(encoding="utf-8")
+        dag_contract = (package / "references/dag-contract.md").read_text(encoding="utf-8")
+        shared_spec = (REPO / "trellis/presets/guru-team/spec/workflow/issue-orchestration.md").read_text(encoding="utf-8")
+
+        self.assertEqual(interface["schema_version"], "1.9")
+        self.assertEqual(len(interface["external_exits"]), 7)
+        self.assertIn("Codex or Antigravity", interface["description"])
+        self.assertIn("ConversationService/CreateConversation", skill_text)
+        self.assertIn("ConversationService/GetConversation", skill_text)
+        self.assertNotIn("Codex-only", shared_spec)
+        for required_phrase in (
+            "### Codex Host Adapter",
+            "### Antigravity Host Adapter",
+            "ConversationService/CreateConversation",
+            "ConversationService/GetConversation",
+            "ConversationService/DeleteConversation",
+            "transcript.jsonl",
+            "transcript_full.jsonl",
+            "schedule",
+            "manage_task",
+            "invoke_subagent",
+            "turbo",
+        ):
+            self.assertIn(required_phrase, shared_spec)
+        self.assertNotIn("ai-chat-roleplay-backend", shared_spec)
+        for dag_phrase in (
+            "continue_independent",
+            "independent ready nodes may still launch and proceed",
+            "ConversationService/GetConversation",
+            "turbo",
+            "block launching permitted local work",
+        ):
+            self.assertIn(dag_phrase, dag_contract)
+
 
 if __name__ == "__main__":
     unittest.main()

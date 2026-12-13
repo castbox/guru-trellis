@@ -78,3 +78,7 @@ R917-01 → D917-01 复用[隔离真实 Agent 验证载体](../../../trellis/ski
 ## T932：DAG Task 创建交接
 
 R932-01 → D932-01。通过公开 DAG Skill 启动两个独立节点。使用当前两节点的精确预检与实际写入轨迹，核对每条定向指令、一次创建、Issue 与分支和工作树的绑定以及协调者的回读。运行其中一节点有直接人工规则的控制场景，核实该节点保留未写状态且另一节点继续。两个场景都观察发出初始要求之后没有新的用户回复。源码、受管投影和重新应用由适用的分发检查证明。实际结果以本 Delivery 的证据为准。
+
+## T965：双宿主 DAG 编排与启动放行契约验证
+
+R965-01 → D965-01。通过 `trellis/skills/guru-team/tests/test_instruction_only_packages.py` 验证 `guru-orchestrate-issue-dag` 与 `guru-orchestrate-issue-sequence` 的 Interface 1.9、frontmatter 字节一致、metadata 及双宿主/启动放行关键合同条款；同步 `tests/forward-cases.md`（E3）以匹配本地启动放行边界；通过 `check-dogfood-overlay-drift.sh` 及受影响 preset/platform 单元测试验证 canonical、dogfood 副本与 `.agents/skills/guru-orchestrate-issue-dag/` 零漂移且无回归。跨仓 Antigravity 真实 Live 编排行为由实测基线支撑，本仓确定性校验不替代真实宿主运行，也不执行完整多平台 Throwaway installer 矩阵。

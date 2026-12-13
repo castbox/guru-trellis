@@ -28,11 +28,16 @@ prerequisite. Do not revive superseded references.
 If an included hard full-completion predecessor is missing an edge, show the
 required edge and resolve the graph discrepancy before launch. If a hard
 full-completion prerequisite is outside the selected nodes, verify its
-completion directly and recheck it before the
-dependent node starts. An incomplete external prerequisite blocks that node;
-do not silently add another Issue, remove the prerequisite, or widen the run.
-If it is already incomplete at initial preflight, return `dry_run_blocked`.
-If it becomes unsatisfied after launch, apply the runtime failure policy.
+completion directly and recheck it before the dependent node starts. An
+incomplete external prerequisite blocks that node and its completion
+descendants; do not silently add another Issue, remove the prerequisite, or
+widen the run. Under `continue_independent`, an initially incomplete external
+prerequisite holds only the affected node and its completion descendants while
+independent ready nodes may still launch and proceed; report the hold clearly
+in preflight/startup output. Return `dry_run_blocked` only when no ready or
+actionable node can proceed, under `stop_dispatch`, or when a `dry-run`
+explicitly reports blocking preconditions. If an external prerequisite becomes
+unsatisfied after launch, apply the runtime failure policy.
 
 Conflicting product or architecture authority needs a human decision. A stale
 child summary is a discovery hint, not a change to accepted Issue scope.
@@ -136,19 +141,27 @@ authorization. In a dry-run, report preparation needs without dispatching them.
 
 ## DAG Observation
 
-Use the shared native observation bounds and timer migration. Use compact
-native batches with each child's host and cursor. Make an immediate snapshot
-for a new formal binding. Reuse the current batch's coverage before a disposition;
-snapshot only uncovered targets needed to complete that coverage. Rotate batches
-fairly when the platform limit is smaller than the active set.
+Use the active host's native observation bounds and timer migration from the
+shared method. On **Codex**, use compact native `wait_threads` batches with
+each child's host and cursor, make an immediate snapshot for each new formal
+binding, reuse the current batch's coverage before a disposition (snapshotting
+only uncovered targets), and rotate batches fairly when the platform limit is
+smaller than the active set. On **Antigravity**, inspect each separate child
+conversation via `ConversationService/GetConversation` (`state.runState` and
+`state.updateTime`), read updated/idle outputs from
+`$ANTIGRAVITY_APP_DATA_DIR/brain/<conversationId>/.system_generated/logs/transcript.jsonl`,
+and schedule a bounded one-shot wakeup with `schedule` (never a tight polling
+loop or shell `sleep`) while any child remains `RUN_STATE_RUNNING` or an owned
+external wait is active.
 
 Treat a timeout as no event, not as a changed child or a new dispatch condition.
-On an unchanged batch, continue bounded observation without reopening chat
+On an unchanged batch or wakeup, continue bounded observation without reopening chat
 history, Issue bodies, contracts or resolved dispositions. Check an owned
 external condition when its recheck is due or a relevant change is reported,
 even if child text did not change. Respect the shared direct-confirmation
 profile and its independent-operation readback. A fixed timer, serial short
-polls and repeat snapshots do not supplement a covered native wait.
+polls and repeat snapshots do not supplement a covered native wait or reactive
+wakeup.
 
 Ask each DAG child to report its changed result, evidence locator, affected
 work and next condition with the shared minimal stop report. For a new fact
@@ -187,10 +200,12 @@ completion override before graph validation. Canonical Issue URLs and equivalent
 repository context. Resolve conflicting repository/project/base choices before
 affected admission; never guess from the current checkout or a same-number node.
 
-Resolve each repository’s current saved local project, primary repository,
-remote and selected base through the shared method. Reuse that binding for its
-nodes. Retain per-node formal/pending child, host/cursor, Task/Delivery and PR
-associations in this conversation. All observation, merge and completion proof
+Resolve each repository’s local binding (on Codex, its current saved local
+project and primary repository; on Antigravity, its verified local checkout
+path and `projectId` when applicable), remote and selected base through the shared method. Reuse that binding
+for its nodes. Retain per-node formal/pending child (`threadId`/`hostId`/cursor
+on Codex; `conversation.id` and `projectId`/tags on Antigravity), Task/Delivery
+and PR associations in this conversation. All observation, merge and completion proof
 uses the node’s repository and selected base. There is one global execution slot pool. Each repository has one integration
 owner for its selected base and original merge transaction. An unresolved
 transaction holds another merge in that same repository; it does not serialize
@@ -419,7 +434,11 @@ repository’s base or path to another. Keep this shorthand for existing callers
 removing it requires an explicit breaking change and caller migration.
 
 Both forms accept optional integer `max_parallel` of at least 2 (default 5), `mode`
-(dry-run/auto/live; default auto), supported `child_model`/`child_thinking`,
+(dry-run/auto/live; default auto), host-supported `child_model`/`child_thinking`
+(structured Codex creation parameters, or Antigravity `CreateConversation`
+`model` field accepting exact model IDs or tier aliases), optional host-level execution mode hints such as
+`turbo` (honored within current-dialogue delegation and host policy without
+blocking when no per-conversation field exists),
 `exclusive_groups`, `completion_overrides`, `failure_policy` (default
 continue_independent), and explicit same-run resume selection. Equivalent graph
 notation may be normalized in conversation. Carry each resolved repository/base
@@ -427,7 +446,7 @@ into child creation, PRs and completion proof under the shared method.
 Full Issue completion is the goal. Resolve execution limits and authority only
 from the human conversation under the shared method; they are not public data
 fields or persistent state. A missing action permission does not select an
-earlier-stage goal.
+earlier-stage goal or block launching permitted local work.
 
 Return exactly one primary exit. Outputs stay in the current conversation;
 they are concise action/results for their named consumer, not audit artifacts.
