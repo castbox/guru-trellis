@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-08-945-business-sample-batches",
+  "id": "945-business-sample-batches",
+  "name": "945-business-sample-batches",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 945,
+    "disposition": "exact_source"
+  },
+  "title": "功能验收前核对业务样本并复用同配置场景批次",
+  "description": "按#945补原Author/Implement的样本可验性与同配置suite批量执行方法。",
+  "dev_type": null,
+  "scope": "业务样本验前可触达性、有效Mock证据复用、独立工作续行、同条件批次及真实Agent工具记录验收；不扩展设备预算、平台和Reconcile。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-08",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+    "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+  },
+  "deliveries": [
+    {
+      "id": "b54330aa-e313-4591-b217-b6905132f26a",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+          "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+        },
+        "anchors": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      "planning_root": "deliveries/b54330aa-e313-4591-b217-b6905132f26a",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+        "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+      },
+      "candidate": {
+        "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+        "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+        "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+        "kind": "git",
+        "paths": [
+          ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+          "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+          "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+          "docs/test/current/behavior-validation-method.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:bf3cc5d6-704e-49a7-8c45-8845fa5cde69",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+              "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+            "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/prd.md",
+              "revision": "sha256:e6bd2ea478d77ef2784995b0ef2d1ce3fbcaae54d596ec59aad931e5442e3c34"
+            },
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+              "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+            },
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/implement.md",
+              "revision": "sha256:7a7f226392edb1f086d8560867d2bc31987598ed308ec66409fea41c809d978c"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:a5370542a8dfb787906acc3a011142958324ca122141898ff9b6238aec7b68c1",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+              "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+            "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+          },
+          "candidate": {
+            "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+            "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+            "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+            "kind": "git",
+            "paths": [
+              ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+              "docs/test/current/behavior-validation-method.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:bf3cc5d6-704e-49a7-8c45-8845fa5cde69",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/implement.md",
+              "revision": "sha256:7a7f226392edb1f086d8560867d2bc31987598ed308ec66409fea41c809d978c"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:a5370542a8dfb787906acc3a011142958324ca122141898ff9b6238aec7b68c1",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+              "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+            "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+          },
+          "candidate": {
+            "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+            "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+            "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+            "kind": "git",
+            "paths": [
+              ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+              "docs/test/current/behavior-validation-method.md"
+            ]
+          },
+          "predecessor_result_id": "check:a5370542a8dfb787906acc3a011142958324ca122141898ff9b6238aec7b68c1",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/implement.md",
+              "revision": "sha256:7a7f226392edb1f086d8560867d2bc31987598ed308ec66409fea41c809d978c"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:106e2b29f709fdd101a1d3f03604db04d62057cc72ee81e7b5566d12c40a9a58",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+              "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/design.md",
+            "revision": "sha256:a4ce9145b79e857c64a01c2de6c38e2ad42941bf52f582c24a07b9da004e709d"
+          },
+          "candidate": {
+            "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+            "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+            "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+            "kind": "git",
+            "paths": [
+              ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+              "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+              "docs/test/current/behavior-validation-method.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:a5370542a8dfb787906acc3a011142958324ca122141898ff9b6238aec7b68c1",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/implement.md",
+              "revision": "sha256:7a7f226392edb1f086d8560867d2bc31987598ed308ec66409fea41c809d978c"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:44eefbd77d320a204040fb03a0a229cae269a7ea9f8da265fea2f26c129b15b7",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/973",
+            "revision": "sha256:b85559d0ebca9c42480d9ebabbc987b7118737dc57909c479f9d3e54c2d31745"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+          "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+          "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+          "kind": "git",
+          "paths": [
+            ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+            "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+            "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+            "docs/test/current/behavior-validation-method.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 973,
+        "reviewed_head": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/973",
+          "revision": "sha256:b85559d0ebca9c42480d9ebabbc987b7118737dc57909c479f9d3e54c2d31745"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:113913f3124284880f13abedd405f42e5203ea3a",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/973",
+            "revision": "113913f3124284880f13abedd405f42e5203ea3a"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "3111b6d74b2b98144bf3d06ec8d097a87ac70b27",
+          "content_ref": "sha256:667f63157c9d3c606ac6aa9d950d7d41fc62f1485c933d9d8e5509855a61eece",
+          "head_ref": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+          "kind": "git",
+          "paths": [
+            ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+            "docs/requirements-design-test-contributions/945-business-sample-batches/test.md",
+            "docs/requirements-design-test-contributions/945-business-sample-batches/traceability.md",
+            "docs/test/current/behavior-validation-method.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 973,
+        "reviewed_head": "4d01f0ddaf3a4d34a341560a59efea07090c29a6",
+        "merge_commit": "113913f3124284880f13abedd405f42e5203ea3a",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:945-20261214-complete",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": ".trellis/tasks/12-08-945-business-sample-batches/deliveries/b54330aa-e313-4591-b217-b6905132f26a/validation.md",
+          "revision": "sha256:2701450dede158579714e3ec72379270faf17bb542bb3444d01ce627d11f952a"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/973",
+          "revision": "113913f3124284880f13abedd405f42e5203ea3a"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/951",
+          "revision": "69dc3f9ca6bb226161bcc763fa53781c830545dd"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-08-945-business-sample-batches/prd.md",
+        "revision": "sha256:f245081f56eaab2e411f89abc3cb2e82f2cc3bddab03ec88f28c9abecacaf73f"
+      },
+      "delivery_result_ids": [
+        "delivery:113913f3124284880f13abedd405f42e5203ea3a"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:4a5ca268e0def664f38775f0",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/945",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-08-945-business-sample-batches/closeout/closure/Y2xvc3VyZTo0YTVjYTI2OGUwZGVmNjY0ZjM4Nzc1ZjA.json",
+          "revision": "sha256:5bf4b722f4446c55110600f8245736e8f44fdab72c52aa4612722a378ffb0fa4"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:945-20261214-complete",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/945",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
