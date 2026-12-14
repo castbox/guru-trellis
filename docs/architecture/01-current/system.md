@@ -310,6 +310,8 @@ Architecture 保留 Planning candidate_assessment/final_plan 和实质边界扩�
 
 本单元的 #850 窄替代依据为 [ADR-850-DEFAULT-WORDING-RETIREMENT](../adr/850-default-wording-retirement.md)；本次整合待独立 committed Review，原来源及历史观察截止保持。
 
+本单元的 #964 窄更新由原 Architecture owner 在 `final_integration` 整合并读回（状态 `integrated_pending_review`，待提交后独立 committed Review 判定 `reviewed_promoted`；隔离贡献见 [964-plan-revision-stale-identity.md](../contributions/964-plan-revision-stale-identity.md)，`adr.required=false`）：在 `guru-task-plan-ready-router` 薄路由中，仅当 Author `plan_ready` 来自三种修订 profile（`delivery_approval_revision`、`delivery_content_revision`、`delivery_delivery_plan_revision`），且当前调用上下文真实持有同 `task_ref + delivery_key` 的合法 `final_plan` `baseline_current` 输出（`source_profile=delivery_task_impact_sync`、`stage=planning`、`planning_purpose=final_plan`、`constitution_status=current`、`planning_root` 匹配、`promotion_state` 与 `impact_kind` 一致），且 `freshness_identity`（以及 `impact_kind=architecture_impact` 时的 `contribution_locator`/`contribution_identity`）仍与当前文件字节一致时，直接将该既有输出投影至 `guru-approve-task-plan:delivery_revision_reentry`；初次 `delivery_solution_planning`、`design.md` 或适用 contribution 任何字节变化、或缺少匹配合法 `final_plan` 输出时，仍 fail closed 进入原 Architecture `final_plan`。Author 独占修订语义分流、Approval 重读三份规划与架构基线/宪法/变更合同、不改 `plan_ready` public schema 且不引入逐文件 hash 持久化/缓存/账本的边界均保持。
+
 ## ARCH-CUR-059：已提交候选的正式接续
 
 TaskCommit 保留精确 dirty提交、真实hook、clean同提交重入和原输出恢复。当前 pre-review profiles 不要求先验 Check，通过当前 Planning、真实工程/必要知识整合及精确内容的 semantic gate 后形成待审 H。clean reentry 不stage或重复commit；结果只交implementation固定完整 B/H Candidate/begin_check，再由新独立 Review。提交事实不产生质量 pass。

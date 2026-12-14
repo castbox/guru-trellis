@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Verify changed prose against installed clear technical writing specification"}
+{"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "Apply common review sufficiency rules during check and review"}
+{"file": "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py", "reason": "Verify revision reentry final_plan reuse and exact stale_identity field_path diagnostics"}
+{"file": "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh", "reason": "Verify canonical, dogfood, and platform projections remain drift-free"}
