@@ -698,6 +698,112 @@ class ApproveTaskPlanPackageContractTests(unittest.TestCase):
         self.assertEqual(self.example["schema_version"], "delivery-1.0")
         self.assertEqual(self.example["skill_id"], "guru-approve-task-plan")
 
+    def test_delivery_revision_reentry_reuses_matching_final_plan_and_rejects_design_change(self) -> None:
+        import hashlib
+
+        fixture, key, directory, path = self.planning_fixture()
+        initial_design_sha = "sha256:" + hashlib.sha256((directory / "design.md").read_bytes()).hexdigest()
+
+        initial_recorded = self.record(fixture, key, path)
+        initial_output = self.public_invoke(fixture, key, initial_recorded)
+        self.assertEqual(initial_output["exit_id"], "approved")
+
+        # Revision editing only implement.md keeps design.md unchanged and reuses matching final_plan output.
+        (directory / "implement.md").write_text("# implement.md\nUpdated execution steps only.\n", encoding="utf-8")
+        revised_recorded = self.record(fixture, key, path)
+        self.assertEqual(self.check(fixture, key)["result"]["typed_exit"], "approved")
+
+        reentry_input = self.read("examples/public-delivery-revision-reentry-input-2.0.json")
+        reentry_input.update(task_ref=fixture.task_ref, delivery_key=key)
+        reentry_input["architecture_assessment"]["freshness_identity"] = initial_design_sha
+        reentry_path = fixture.root / "revision-reentry-input.json"
+        reentry_path.write_text(json.dumps(reentry_input), encoding="utf-8")
+
+        reentry_output = self.command(
+            fixture,
+            "invoke.sh",
+            "--input",
+            str(reentry_path),
+            "--owner-result",
+            revised_recorded["artifact_path"],
+        )
+        self.assertEqual(reentry_output["exit_id"], "approved")
+        self.assertEqual(
+            reentry_output["planning_result_id"],
+            "planning:" + revised_recorded["reviewed_content_sha256"],
+        )
+        self.assertNotEqual(reentry_output["planning_result_id"], initial_output["planning_result_id"])
+        self.assertFalse(Path(revised_recorded["artifact_path"]).exists())
+
+        # Any design.md byte change invalidates the reused final_plan output with exact field_path.
+        (directory / "design.md").write_text("# design.md\nEquivalent wording change.\n", encoding="utf-8")
+        design_revised = self.record(fixture, key, path)
+        self.assertEqual(self.check(fixture, key)["result"]["typed_exit"], "approved")
+        stale_design = self.command(
+            fixture,
+            "invoke.sh",
+            "--input",
+            str(reentry_path),
+            "--owner-result",
+            design_revised["artifact_path"],
+            expected=3,
+        )
+        self.assertEqual(stale_design["code"], "stale_identity")
+        self.assertEqual(stale_design["field_path"], "architecture_assessment")
+        self.assertTrue(stale_design["remediation"].strip())
+        self.assertTrue(Path(design_revised["artifact_path"]).exists())
+
+    def test_check_and_invoke_report_exact_stale_identity_field_paths(self) -> None:
+        # 1. check.py: task_ref mismatch
+        fixture, key, directory, path = self.planning_fixture()
+        recorded = self.record(fixture, key, path)
+        checkpoint = Path(recorded["artifact_path"])
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        data["task_ref"] = ".trellis/tasks/01-01-other-task"
+        checkpoint.write_text(json.dumps(data), encoding="utf-8")
+        err = self.check(fixture, key, expected=3)
+        self.assertEqual(err["code"], "stale_identity")
+        self.assertEqual(err["field_path"], "task_ref")
+        self.assertTrue(err["remediation"].strip())
+
+        # 2. check.py: delivery_key mismatch
+        recorded = self.record(fixture, key, path)
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        data["delivery_key"] = {**key, "delivery_id": "22222222-2222-4222-8222-222222222222"}
+        checkpoint.write_text(json.dumps(data), encoding="utf-8")
+        err = self.check(fixture, key, expected=3)
+        self.assertEqual(err["code"], "stale_identity")
+        self.assertEqual(err["field_path"], "delivery_key")
+        self.assertTrue(err["remediation"].strip())
+
+        # 3. check.py & invoke.py: planning_paths mismatch
+        recorded = self.record(fixture, key, path)
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        data["planning_paths"] = list(reversed(data["planning_paths"]))
+        checkpoint.write_text(json.dumps(data), encoding="utf-8")
+        check_paths_err = self.check(fixture, key, expected=3)
+        self.assertEqual(check_paths_err["code"], "stale_identity")
+        self.assertEqual(check_paths_err["field_path"], "planning_paths")
+        self.assertTrue(check_paths_err["remediation"].strip())
+        invoke_paths_err = self.public_invoke(fixture, key, recorded, expected=3)
+        self.assertEqual(invoke_paths_err["code"], "stale_identity")
+        self.assertEqual(invoke_paths_err["field_path"], "planning_paths")
+        self.assertTrue(invoke_paths_err["remediation"].strip())
+        self.assertTrue(checkpoint.exists())
+
+        # 4. check.py & invoke.py: reviewed_content_sha256 mismatch (implement.md changed, design.md unchanged)
+        recorded = self.record(fixture, key, path)
+        (directory / "implement.md").write_text("# implement.md\nChanged after recording.\n", encoding="utf-8")
+        check_sha_err = self.check(fixture, key, expected=3)
+        self.assertEqual(check_sha_err["code"], "stale_identity")
+        self.assertEqual(check_sha_err["field_path"], "reviewed_content_sha256")
+        self.assertTrue(check_sha_err["remediation"].strip())
+        invoke_sha_err = self.public_invoke(fixture, key, recorded, expected=3)
+        self.assertEqual(invoke_sha_err["code"], "stale_identity")
+        self.assertEqual(invoke_sha_err["field_path"], "reviewed_content_sha256")
+        self.assertTrue(invoke_sha_err["remediation"].strip())
+        self.assertTrue(checkpoint.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

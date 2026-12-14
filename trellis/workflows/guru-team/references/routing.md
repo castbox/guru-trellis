@@ -947,7 +947,7 @@ Project actual Author task_ref/requirements_locator into original Clarify task_s
 
 <!-- guru-workflow-target: {"id":"guru-task-plan-ready-router"} -->
 
-Project unchanged task_ref/delivery_key to original Architecture delivery_task_impact_sync with purpose=final_plan. Read the actual current Delivery design and contribution. Only that actual final result enters adjacent Approval; no Wording result is required.
+Keep this router thin and objective-only; never review planning semantics, modify `plan_ready`, reread the Architecture baseline or constitution, or judge compliance. When `plan_ready` comes from a revision profile (`delivery_approval_revision`, `delivery_content_revision`, or `delivery_delivery_plan_revision`) and the current invocation context already holds a valid `final_plan` `baseline_current` output (`source_profile=delivery_task_impact_sync`, `stage=planning`, `planning_purpose=final_plan`, `constitution_status=current`, matching `task_locator`, `delivery_key`, `planning_root`, and `promotion_state` consistent with `impact_kind`) whose `freshness_identity` still equals the current `<planning_root>/design.md` raw bytes SHA-256 and, when `impact_kind=architecture_impact`, whose `contribution_locator` still names a regular file with matching `contribution_identity` bytes SHA-256, project that existing output directly to `guru-approve-task-plan:delivery_revision_reentry`. In every other case—including initial `delivery_solution_planning`, any byte change to `design.md` or an applicable contribution (including equivalent wording), or any missing or mismatched `final_plan` output—project unchanged `task_ref`/`delivery_key` to original Architecture `delivery_task_impact_sync` with `purpose=final_plan`. Only that actual `final_plan` result enters Approval; no Wording result is required.
 
 ### guru-task-plan-approval-revision-router
 
@@ -1056,7 +1056,7 @@ self-authoring, a prior-stage DTO or an overall gate for that invocation.
 | Stage | Required Architecture call | Only current resume target |
 | --- | --- | --- |
 | Planning candidate | `delivery_task_impact_sync(stage=planning, planning_purpose=candidate_assessment)` | `guru-author-task-plan:delivery_solution_planning` |
-| Planning final | `delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)` | Adjacent Delivery `guru-approve-task-plan` |
+| Planning final | `delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)` (reused directly by `guru-task-plan-ready-router` only on revision profiles when its objective identity, `design.md`, and applicable contribution bytes remain unchanged) | Adjacent Delivery `guru-approve-task-plan` |
 | Qualified implementation expansion | `delivery_task_impact_sync(stage=implementation_discovery)` | `guru-phase2-implementation-coordinator` |
 | Precommit integration | Original `delivery_promotion(stage=final_integration)` for necessary complete changes after engineering preparation | Original TaskCommit; integrated_pending_review is not a pass |
 | Committed Review | `delivery_task_impact_sync(stage=branch_review)` over fixed complete B..H under the same new independent reviewer | Original Review completes all Check/full_review duties once |
