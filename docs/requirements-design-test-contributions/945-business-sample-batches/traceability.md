@@ -1,6 +1,6 @@
 # 业务样本与同条件批次候选关系
 
-适用起点为 main@400d3d00fe147195aa8b83a798046000d66bf07e；来源是 [#945 正文与审核评论](https://github.com/castbox/guru-trellis/issues/945)、Task 根 PRD R1–R4 和 D1 完整规划。原 RDT owner 已完成三层 shared-current final_integration；状态 integrated_pending_review；原报告记载了实际 Agent 观察和匿名评价。原始记录当前待复核。已知结果和未验范围见 test.md 的“#945 实际观察与未验边界”。
+适用起点为 main@400d3d00fe147195aa8b83a798046000d66bf07e；来源是 [#945 正文与审核评论](https://github.com/castbox/guru-trellis/issues/945)、Task 根 PRD R1–R4 和 D1 完整规划。原 RDT owner 已完成三层 shared-current final_integration；状态 integrated_pending_review；原报告记载了实际 Agent 观察和匿名评价（2026-12-14 已在 `main@3111b6d74` 隔离 worktree 补齐可复核轨迹与独立盲评）。已知结果和未验范围见 test.md 的“#945 实际观察与未验边界”。
 
 ## 完整拟写与关系
 
@@ -15,6 +15,6 @@
 
 ## 集成依赖
 
-原 promotion owner 在批准规划、完整实现及真实工程结果齐备后，重读实际 current 与本候选，确认三个目标无 intervening changes，将原有完整定义和 #945 增量整合写入，并完整读回三个实际目标。原验证报告记录了两侧对样本提前识别、Mock 采用和本地同条件批次的观察。原轨迹和匿名评价当前不可读，待独立复核。复用现有入口的规划观察见原验证正文。分发支撑采用原 tools_upgraded 及定向 distribution/reapply/drift 结果；formal_fork_source_lock 与完整多平台矩阵保持未验。正式 Check、独立 committed Review 与后续交付保持原职责。
+原 promotion owner 在批准规划、完整实现及真实工程结果齐备后，重读实际 current 与本候选，确认三个目标无 intervening changes，将原有完整定义和 #945 增量整合写入，并完整读回三个实际目标。原验证报告记录了两侧对样本提前识别、Mock 采用和本地同条件批次的观察（该批 `/tmp` 原始记录后续不可读）。2026-12-14 已在 `main@3111b6d74` 隔离 worktree 中补齐可复核双侧 `codex exec --json` 实际执行与独立盲评（双方 C1–C5 均 5/5 通过，留存于 Task gitignored runtime），并复核 `check-dogfood-overlay-drift.sh`、5 处投影一致与 `test_planning_body_distribution.py`（`Ran 1 test in 101.914s`，`OK`）；App 真机行为、`formal_fork_source_lock` 与完整多平台矩阵保持未验。正式 Check、独立 committed Review 与后续交付保持原职责。
 
 体系身份、范围和发现合同未变；不新增全局版本或根/current README 登记。本次三层 shared-current 已加入 #945 定义与实际观察，原有完整条件和历史意义保持；整合不产生独立质量通过。
