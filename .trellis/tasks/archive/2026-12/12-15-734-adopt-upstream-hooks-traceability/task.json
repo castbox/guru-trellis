@@ -1,0 +1,445 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability",
+  "id": "734-adopt-upstream-hooks-traceability",
+  "name": "734-adopt-upstream-hooks-traceability",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 734,
+    "disposition": "exact_source"
+  },
+  "title": "承接上游 castbox/Trellis#75 Hook 能力并完成 #734 追溯收敛",
+  "description": "Adopt merged castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9 into trellis-source.json, sync dogfood and 4 default platform projections via guru-upgrade-tools, and reconcile #734 split acceptance traceability and RDT SSOT without reintroducing retired defensive mechanisms.",
+  "dev_type": null,
+  "scope": "Adopt castbox/Trellis#75 merged hooks into castbox/guru-trellis and reconcile #734 converged acceptance traceability and RDT SSOT.",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-15",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+    "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+  },
+  "deliveries": [
+    {
+      "id": "98c5150f-00d1-45f3-87f5-74ca11a0c229",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+          "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+        },
+        "anchors": [
+          "R734-01",
+          "R734-02",
+          "R734-03",
+          "R734-04"
+        ]
+      },
+      "planning_root": "deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+        "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+      },
+      "candidate": {
+        "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+        "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+        "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+        "kind": "git",
+        "paths": [
+          ".agents/hooks/inject-subagent-context.py",
+          ".claude/hooks/inject-subagent-context.py",
+          ".claude/settings.json",
+          ".codex/hooks.json",
+          ".codex/hooks/inject-subagent-context.py",
+          ".codex/hooks/session-start.py",
+          ".cursor/hooks/inject-subagent-context.py",
+          ".trellis/.template-hashes.json",
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/trellis-source.json",
+          "docs/design/current/native-compatibility.md",
+          "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+          "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+          "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+          "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+          "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+          "docs/requirements/current/native-compatibility.md",
+          "docs/test/current/native-compatibility.md",
+          "trellis/presets/guru-team/source/trellis-source.json"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:4990e8d8-ce89-42fc-a868-1e64a355adda",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+              "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+            },
+            "anchors": [
+              "R734-01",
+              "R734-02",
+              "R734-03",
+              "R734-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+            "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/prd.md",
+              "revision": "sha256:a660503761e99b229bb278be25b7e42146a0f047bfa3f388c83f8894e8450f4c"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+              "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/implement.md",
+              "revision": "sha256:5595f364d0ffd93221fe00834d63899a2cc173d994df36b1c662826cc7688aeb"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:856095561f14f4d0db0da5df2bff2570fd2ffc7ec3e92a94417d20e8c732bfac",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+              "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+            },
+            "anchors": [
+              "R734-01",
+              "R734-02",
+              "R734-03",
+              "R734-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+            "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+          },
+          "candidate": {
+            "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+            "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+            "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+            "kind": "git",
+            "paths": [
+              ".agents/hooks/inject-subagent-context.py",
+              ".claude/hooks/inject-subagent-context.py",
+              ".claude/settings.json",
+              ".codex/hooks.json",
+              ".codex/hooks/inject-subagent-context.py",
+              ".codex/hooks/session-start.py",
+              ".cursor/hooks/inject-subagent-context.py",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/trellis-source.json",
+              "docs/design/current/native-compatibility.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+              "docs/requirements/current/native-compatibility.md",
+              "docs/test/current/native-compatibility.md",
+              "trellis/presets/guru-team/source/trellis-source.json"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:4990e8d8-ce89-42fc-a868-1e64a355adda",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/implement.md",
+              "revision": "sha256:5595f364d0ffd93221fe00834d63899a2cc173d994df36b1c662826cc7688aeb"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:856095561f14f4d0db0da5df2bff2570fd2ffc7ec3e92a94417d20e8c732bfac",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+              "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+            },
+            "anchors": [
+              "R734-01",
+              "R734-02",
+              "R734-03",
+              "R734-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+            "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+          },
+          "candidate": {
+            "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+            "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+            "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+            "kind": "git",
+            "paths": [
+              ".agents/hooks/inject-subagent-context.py",
+              ".claude/hooks/inject-subagent-context.py",
+              ".claude/settings.json",
+              ".codex/hooks.json",
+              ".codex/hooks/inject-subagent-context.py",
+              ".codex/hooks/session-start.py",
+              ".cursor/hooks/inject-subagent-context.py",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/trellis-source.json",
+              "docs/design/current/native-compatibility.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+              "docs/requirements/current/native-compatibility.md",
+              "docs/test/current/native-compatibility.md",
+              "trellis/presets/guru-team/source/trellis-source.json"
+            ]
+          },
+          "predecessor_result_id": "check:856095561f14f4d0db0da5df2bff2570fd2ffc7ec3e92a94417d20e8c732bfac",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/implement.md",
+              "revision": "sha256:5595f364d0ffd93221fe00834d63899a2cc173d994df36b1c662826cc7688aeb"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:a9e0c6ba7ce7de7904ed8d1996f60e31e1a1125132ec2aa839b48a47dd87112f",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+              "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+            },
+            "anchors": [
+              "R734-01",
+              "R734-02",
+              "R734-03",
+              "R734-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/design.md",
+            "revision": "sha256:acc1866e6a844108b3a329a58d13bdc2ed3f7e2f6f59b041b0ff06b95d1cce61"
+          },
+          "candidate": {
+            "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+            "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+            "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+            "kind": "git",
+            "paths": [
+              ".agents/hooks/inject-subagent-context.py",
+              ".claude/hooks/inject-subagent-context.py",
+              ".claude/settings.json",
+              ".codex/hooks.json",
+              ".codex/hooks/inject-subagent-context.py",
+              ".codex/hooks/session-start.py",
+              ".cursor/hooks/inject-subagent-context.py",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/trellis-source.json",
+              "docs/design/current/native-compatibility.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+              "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+              "docs/requirements/current/native-compatibility.md",
+              "docs/test/current/native-compatibility.md",
+              "trellis/presets/guru-team/source/trellis-source.json"
+            ]
+          },
+          "predecessor_result_id": "full-review:856095561f14f4d0db0da5df2bff2570fd2ffc7ec3e92a94417d20e8c732bfac",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/deliveries/98c5150f-00d1-45f3-87f5-74ca11a0c229/implement.md",
+              "revision": "sha256:5595f364d0ffd93221fe00834d63899a2cc173d994df36b1c662826cc7688aeb"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:5f3c20db0b9ac7588f7587852cefaa49bdb982b594dde56f46a56f39af395602",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/983",
+            "revision": "sha256:b6eb2afd6f4a1ee9dbc0e59d1ee3e1535a34bf4a4b42ccc02d0d2c336e018118"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+          "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+          "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+          "kind": "git",
+          "paths": [
+            ".agents/hooks/inject-subagent-context.py",
+            ".claude/hooks/inject-subagent-context.py",
+            ".claude/settings.json",
+            ".codex/hooks.json",
+            ".codex/hooks/inject-subagent-context.py",
+            ".codex/hooks/session-start.py",
+            ".cursor/hooks/inject-subagent-context.py",
+            ".trellis/.template-hashes.json",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/trellis-source.json",
+            "docs/design/current/native-compatibility.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+            "docs/requirements/current/native-compatibility.md",
+            "docs/test/current/native-compatibility.md",
+            "trellis/presets/guru-team/source/trellis-source.json"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 983,
+        "reviewed_head": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/983",
+          "revision": "sha256:b6eb2afd6f4a1ee9dbc0e59d1ee3e1535a34bf4a4b42ccc02d0d2c336e018118"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:32727d38e1345d1e849a1031af7db29539dcb1b1",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/983",
+            "revision": "32727d38e1345d1e849a1031af7db29539dcb1b1"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+          "content_ref": "sha256:c61935b2feff251c7733b219768394852dbbb713a63c62f24f52a18b35f8a2cc",
+          "head_ref": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+          "kind": "git",
+          "paths": [
+            ".agents/hooks/inject-subagent-context.py",
+            ".claude/hooks/inject-subagent-context.py",
+            ".claude/settings.json",
+            ".codex/hooks.json",
+            ".codex/hooks/inject-subagent-context.py",
+            ".codex/hooks/session-start.py",
+            ".cursor/hooks/inject-subagent-context.py",
+            ".trellis/.template-hashes.json",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/trellis-source.json",
+            "docs/design/current/native-compatibility.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/design.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/manifest.yaml",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/requirements.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+            "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+            "docs/requirements/current/native-compatibility.md",
+            "docs/test/current/native-compatibility.md",
+            "trellis/presets/guru-team/source/trellis-source.json"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 983,
+        "reviewed_head": "a5d7825f0839e7e7146c591d21fdb90defeeb80c",
+        "merge_commit": "32727d38e1345d1e849a1031af7db29539dcb1b1",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:734-adopt-upstream-hooks-traceability:32727d38e1345d1e849a1031af7db29539dcb1b1",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/983",
+          "revision": "32727d38e1345d1e849a1031af7db29539dcb1b1"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/49361263432",
+          "revision": "a5d7825f0839e7e7146c591d21fdb90defeeb80c"
+        },
+        {
+          "locator": "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md",
+          "revision": "32727d38e1345d1e849a1031af7db29539dcb1b1"
+        },
+        {
+          "locator": "docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md",
+          "revision": "32727d38e1345d1e849a1031af7db29539dcb1b1"
+        },
+        {
+          "locator": "docs/architecture/README.md",
+          "revision": "no_change:sha256:9cfb929cfd6ff3714b51f39bd55ee65b5d7f05e4d103381e749fbf072730580c"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/prd.md",
+        "revision": "sha256:cdc36561547889b46e5fefc5b541274590009abc38015314a7b702f86db6c8d5"
+      },
+      "delivery_result_ids": [
+        "delivery:32727d38e1345d1e849a1031af7db29539dcb1b1"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:ae1ea5e1acecc5eb548ef7ff",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/734",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-15-734-adopt-upstream-hooks-traceability/closeout/closure/Y2xvc3VyZTphZTFlYTVlMWFjZWNjNWViNTQ4ZWY3ZmY.json",
+          "revision": "sha256:50ed80c2a86841fcc9c46ddedcff03b977279495a903df1953941aebb626b700"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:734-adopt-upstream-hooks-traceability:32727d38e1345d1e849a1031af7db29539dcb1b1",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/734",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
