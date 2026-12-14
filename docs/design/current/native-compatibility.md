@@ -44,3 +44,16 @@
 采用原 defer selector2 的理由是复用已有 preserve、session 和恢复路径，并由公共 schema/executor 承担唯一 group authority。过滤 registered roots、伪装 legacy 或在 Guru 复制 copy 模型都会违反 R752-01/02 的真实输入与职责。该方案的必要维护成本为完整 source pair 同步、原 public parser/group 回归和 Guru consumer/installed 回归；不增加永久状态、锁或兼容双读。若公共 source schema、binding/checkout authority 或 private projected-task 合同改变，原 Author/Architecture 重新评估该机制。
 
 测试策略由[当前 Test](../../test/current/native-compatibility.md) T752-01..05 单写，实际执行由 [#752 Test](../../requirements-design-test-contributions/752-current-task-worktree-copies/test.md) 记录。#630、#687 的历史构建和采用观察保留原义；当前来源、组件通过与真实目标采用互不替代。无公共 Guru DTO、Task schema 或 Delivery API 版本变化；Plan2 wire 的窄 selector 扩展归 Fork。知识晋升仍沿完整 proposed→独立 Architecture/候选 Check→原 final_integration/readback→actual-after 重绑及最终质量链。
+
+## #734 上游 Hook 能力采纳与收敛追溯责任
+
+本节承接[当前 Requirements](../../requirements/current/native-compatibility.md) `R734-01..04`。适用完整前驱为 Git `fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e:docs/design/current/native-compatibility.md`。原 Architecture Baseline（`docs/architecture/README.md`、`guru-trellis-architecture`）经独立 `candidate_assessment` 与 `final_plan` 判定为 `no_architecture_impact`（`no_change`），既有 source/installer/maintenance owners 保持不变。
+
+| Identity | 原 owner、输入→行为→输出及边界 |
+| --- | --- |
+| D734-01 / CON734-SOURCE | canonical source owner 更新 `trellis/presets/guru-team/source/trellis-source.json` 至 `castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9`（parents、tree、CI `49316054576`、`cli_version: 0.7.0-castbox.6`）。隔离临时目录完成 `pnpm install --frozen-lockfile && pnpm build` 并写入 `packages/cli/dist/.guru-source-commit`，由 `validate_fork_source` 核验。因 `ai-tools.ts` 未在 PR `#77` 变更，pinned inventory 元数据保持现状。 |
+| D734-02 / CON734-TOOLS-SYNC | 原 `guru-upgrade-tools`（`install` + `local_candidate`）在隔离任务 worktree 执行 `preview -> prepare -> invoke`，消费隔离构建的精确 `d58304c6` CLI/Core 包与四默认平台列表（`antigravity`、`claude`、`codex`、`cursor`）。上游公有维护 API 写入四平台 Hook 模板与 `.trellis/.template-hashes.json`，Guru preset 同步 `.trellis/guru-team/trellis-source.json` 与 `.trellis/guru-team/extension.json`，`AGENTS.md` 按 `custom` 原文保留，`.trellis/tasks/` 与 session 状态保持不变。本地未提交变更按合同声明 `unverified: ["formal_fork_source_lock"]`。 |
+| D734-03 / CON734-TRACEABILITY | 原 RDT owner 通过隔离贡献 `docs/requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/` 记录 `#734` 原始条款逐项归属映射，并在工程验证后、`TaskCommit` 前整合至 `docs/{requirements,design,test}/current/native-compatibility.md` 并完整回读；不修改共享 README 导航或 `docs/architecture/`。 |
+| D734-04 / CON734-BOUNDARY | 实现与同步严格限定于上游锁更新、上游公有 Hook 模板投影、Task 规划与 RDT SSOT 追溯；所有已退出的 B1–B4 防御性机制与 `scope_too_large` 均保持排除，由 diff 审查与独立 Branch Review 核实。 |
+
+测试策略由[当前 Test](../../test/current/native-compatibility.md) `T734-01..04` 单写，实际执行观察由 [#734 Test](../../requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md) 维护，逐项收敛关系由 [#734 追踪](../../requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/traceability.md) 定位。本节不新增公共 Guru Skill Interface、typed exit、JSON schema、Task/Delivery 数据字段或 ADR；知识整合状态为待提交后独立 Review 审查，不替代质量通过。

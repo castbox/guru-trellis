@@ -46,3 +46,16 @@
 | T752-05 → R752-01..05 | 独立 Architecture phase2和完整candidate Check审实现及全部proposed。原RDT/Architecture final_integration实际写回后，implementation重新绑定actual after，最终Check、TaskCommit、固定development B..H完整独立Review与readiness覆盖真实内容；知识候选或安装成功不替代这些原owner结果。 |
 
 实际命令、首次失败、修复、环境与未验证边界只由 [#752唯一 Test](../../requirements-design-test-contributions/752-current-task-worktree-copies/test.md) 单写。现有仍适用的 legacy/mixed、恢复与严格 source 校验采用其真实证据，只补 current peer 的独立缺口，不添加同质实验或无来源的攻击/竞态/故障矩阵。完整多平台 Release 矩阵、远端 marketplace、新 Guru 软件 Release、真实业务升级和实际 Agent 会话未由本专项策略证明。
+
+## #734 上游 Hook 能力采纳定向验证策略
+
+本节承接 `R734-01..04` / `D734-01..04`；适用完整前驱为 Git `fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e:docs/test/current/native-compatibility.md`。上文 `#630`、`#687`、`#752` 的结果与截止边界保持原义。
+
+| Identity / 对应 | 入口、输入与独立可观察结果 |
+| --- | --- |
+| T734-01 → R734-01 / D734-01 | 核对 canonical 与 installed `trellis-source.json` 字节一致；使用隔离构建的精确 `castbox/Trellis@d58304c6` 目录运行 `validate_fork_source` 核验 commit/parents/tree/CI `49316054576`/build marker/`template_count=213`/CLI `0.7.0-castbox.6`；运行 `check-upstream-ownership.sh --repo . --json` 及 `test_guru_platform_inventory`、`test_upstream_ownership`、`test_fork_preparation`。 |
+| T734-02 → R734-02 / D734-02 | 通过 `guru-upgrade-tools` 完成 `preview -> prepare -> invoke` 并核验 `tools_upgraded`；运行 `check-dogfood-overlay-drift.sh --repo .`、`runtime.validate --root . --mode source --json`、`runtime.validate --root . --mode installed --json`、`verify_dogfood_platform_selection.py --repo . --json`、`verify_dogfood_upstream_projection.py --repo-root . --fork-source <isolated-fork-build> --json`；递归扫描 `.new`/`.bak` sidecar 为 0；检查 `.codex/skills/` 无 `guru-*`。 |
+| T734-03 → R734-02 / D734-02 | 检查同步后的 `.codex/hooks.json`、`.codex/hooks/session-start.py`、`.claude/settings.json` 与四平台 `inject-subagent-context.py`，并以最小标准输入直接冒烟调用 Codex `session-start.py`、Codex `SubagentStart(default)`、Claude `SubagentStart(Explore)`、Antigravity `PreToolUse`（`toolCall.name=invoke_subagent`, `TypeName=research`）与 Cursor `subagentStart(explore)`；运行 `test_dogfood_platform_selection`、`test_verify_dogfood_upstream_projection`、`test_codex_shared_skill_migration`（设置 `GURU_UPSTREAM_DELIVERY_SCRIPTS` 指向隔离构建模板目录）。 |
+| T734-04 → R734-03 / R734-04 / D734-03 / D734-04 | 核对两共享主 checkout 保持原 `HEAD` 且 clean；运行 `git diff --check` 与 `task.py validate`；完整回读本贡献与三层 `native-compatibility.md`，核对 `#734` 映射完整性、共享 README 未修改、无已退出防御性机制引入。 |
+
+实际执行命令、观察结果、夹具前置与未验证边界只由 [#734 唯一 Test](../../requirements-design-test-contributions/734-adopt-upstream-hooks-traceability/test.md) 单写。完整多平台 Release / Throwaway installer 升级矩阵、npm/tag 发布、真实外部业务仓部署升级及多平台生产 IDE 会话未由本专项策略证明；知识整合不替代提交后的独立 `guru-review-branch`、CI 执行或整任务 `Task Completion`。

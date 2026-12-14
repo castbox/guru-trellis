@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Clear technical writing specification required before substantive output"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning-body contract for Delivery planning and verification"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test and validation value and validation scope ownership contract"}
+{"file": "trellis/presets/guru-team/source/trellis-source.json", "reason": "Canonical upstream Trellis source lock to update to d58304c6"}
+{"file": ".trellis/guru-team/skills/packages/guru-upgrade-tools/references/contract.md", "reason": "Single-checkout tools maintenance contract for dogfood and 4-platform projection sync"}
+{"file": "docs/requirements/current/native-compatibility.md", "reason": "Current Requirements SSOT unit for source lock adoption and #734 traceability"}
+{"file": "docs/design/current/native-compatibility.md", "reason": "Current Design SSOT unit for source lock adoption and tools sync"}
+{"file": "docs/test/current/native-compatibility.md", "reason": "Current Test SSOT unit for targeted adoption validation strategy"}

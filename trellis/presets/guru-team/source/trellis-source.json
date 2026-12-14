@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "repository": "https://github.com/castbox/Trellis.git",
-  "commit": "51c4adcfa9358bc0994bd42258fae6fb8a67c222",
+  "commit": "d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9",
   "parents": [
-    "3afb4c160054f7363ea24628c493c883f40a1f97",
-    "95772bfd70cfd543488c0bf3115d17db11282673"
+    "51c4adcfa9358bc0994bd42258fae6fb8a67c222",
+    "54c031b1b5091c2536642adfea8159d3fc41162b"
   ],
-  "tree": "e86530eaff4bbb9b41589c211a4aa44d80c03057",
-  "ci_run_id": 49246005963,
+  "tree": "cb4be58ab9f928d4d7ded60e0807b0fb30619984",
+  "ci_run_id": 49316054576,
   "cli_version": "0.7.0-castbox.6",
   "package_manager": "pnpm@10.32.1"
 }
