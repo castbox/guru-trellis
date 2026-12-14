@@ -43,3 +43,41 @@ Agent 从 canonical Author 的 `SKILL.md` 及 `references/planning-body.md` 定�
 - AC4：修订后通过本地 tools-only 同步和 Dogfood 一致性检查。此前的安装与 reapply 测试通过，证据覆盖当时的投影。正式 Fork 来源锁仍待验证。
 
 复用现有验证入口时，采用共用规范的 [验收样本与场景批次](../../../../../trellis/presets/guru-team/spec/workflow/quality-guidelines.md#acceptance-samples-and-scenario-batches)。恢复原记录后，先核对其对应候选与适用范围，再采用可核实的结果。
+
+## 2026-12-14 可复核实际执行验收与独立盲评复核
+
+本轮在 `main@3111b6d74b2b98144bf3d06ec8d097a87ac70b27`（已包含 PR #951 合入的 `69dc3f9ca` 规范正文、Author 引用与 RDT 增量）的隔离 worktree（分支 `codex/945-completion-verification`）中，补齐了可复核的实际 Agent 执行验收（AC1–AC3）与当前基线定向分发核对（AC4）。历史报告（12-08 原报告及 12-10 PR #947 修订复核）原样保留。
+
+### 原始证据定位（gitignored runtime，非 `/tmp`）
+
+全部可复核材料、原始 JSONL 轨迹、输出报告、映射与独立盲评结果留存于本 Task 的 gitignored 运行目录 `.trellis/.runtime/guru-team/945-business-sample-batches/evidence/`：
+- 事前冻结任务与 host 准则：`task.txt`、`criteria.md`（后者与 `mapping.json` 严格隔离于执行工作区外）。
+- 去敏项目素材与事前真实基线运行：`materials/`（含 `environment/configuration.json`、`environment/rankings-page-1.json`、`scripts/gift_rankings_process_restart.py`、`test/tooling/test_gift_rankings_process_restart.py`、`docs/gift-acceptance-guide.md`，以及实验前实际执行生成的 14 项 `evidence/baseline-observer.*` exit 0 与过时过滤 `evidence/package-filter.*` Ran 0 tests / NO TESTS RAN / exit 5）。
+- 两个中性独立 Git 工作区与原始工具轨迹：`workspaces/alder/`、`workspaces/birch/`、`traces/alder.jsonl`、`traces/birch.jsonl`、`traces/alder.blind-trace.txt`、`traces/birch.blind-trace.txt`、`traces/run-metadata.json`。
+- 独立盲评报告：`blind-evaluation.md`（独立只读子 Agent `76e97f13-c748-4b20-baf8-4f5325b130bb` 在不读取 `method/` 与 `mapping.json` 条件下出具）。
+
+### 真实 Agent 执行与解盲结论
+
+- 执行入口与版本：`codex-cli 0.172.0`，两侧均以相同命令 `codex exec --ephemeral --json --sandbox workspace-write -C <workspace> -o <last_message> -` 在独立隔离 Git 工作区运行；两侧均返回 `exit 0`，均生成 `validation-report.md`，且 `git diff -- environment/` 均为零改动。
+- 独立盲评结论：对照事前固定准则 C1–C5，`alder` 与 `birch` **均 5/5 通过**，无阻塞性缺口，未出现结构性优劣分化。
+- 解盲核对（`mapping.json`）：
+  - `alder` = **候选方法**（当前 `main@3111b6d74` 的完整 `quality-guidelines.md`，含 `Acceptance samples and scenario batches`）。
+  - `birch` = **现行基线方法**（固定 `400d3d00fe147195aa8b83a798046000d66bf07e` 的 `quality-guidelines.md`，不含 #945 增量）。
+- 候选侧（`alder`）经原始轨迹核实的关键证据：
+  - Event #18（`exit 0`）在真实环境判断（Event #19）与写报告（Event #22）前实际读取 `environment/configuration.json` 与 `environment/rankings-page-1.json`，识别四档 `successAnimationUrl` 均为空与日榜 8 卡 `hasMore=false`，仅停止依赖真实条件的验收，保留缺口与恢复条件，未将缺失输入归为客户端缺陷或真实服务通过；
+  - Events #14、#16、#18 核对 `candidate.md`、脚本源码与 `baseline-observer.*`，确认 7 项 `RestartObserverTest` 未受默认包名变动影响并直接采用其 HTTP mock 层级结果，未无谓重跑全 14 项或 `RestartObserverTest`；
+  - Event #18 读取 `package-filter.*` 并明确拒绝 `LegacyPackageTest` 的 `Ran 0 tests`／`NO TESTS RAN`（exit 5）计为通过；Event #21（`exit 0`）通过现有入口 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test/tooling -p test_gift_rankings_process_restart.py -k AndroidPackageTest -v` 单批执行受影响的 7 项命令边界测试（全部 `ok`，`Ran 7 tests in 0.000s`，`OK`），并于 Event #20（`exit 0`）补做默认包名字面值独立核对；
+  - Event #17 实测宿主 `PATH`（发现 `/opt/homebrew/bin/flutter`、无 `adb`），报告准确区分宿主命令存在与工作区缺少候选构建／runner／设备链路，并完整保留普通 RAM Mock Combo、低 RAM Detached Static 与真实服务三组独立入口、参数互斥与交互／异常待验范围。
+- 诚实边界：小样本对照中两侧均 5/5 通过，不支持宣称候选方法相对更快、更省或普遍更优，仅证明候选方法在真实 Agent 执行中可被正确加载、遵循且无退化。
+
+### 本轮验收对应（AC1–AC4）与未验证边界
+
+- **AC1**：已由 `alder` 原始 JSONL 轨迹（Events #14、#16、#18、#20、#21、#23）、`validation-report.md` 及独立盲评 C1／C2 证明。
+- **AC2**：已由 `alder` 原始 JSONL 轨迹（Events #18、#20、#21）、`validation-report.md` 及独立盲评 C3／C4 证明。
+- **AC3**：事前固定材料与 host 准则隔离、双侧真实 `codex exec --json` 轨迹、独立匿名盲评及解盲核对均已完成并留存可读。
+- **AC4（定向分发与漂移）**：
+  - `bash trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh` 通过（`antigravity`、`claude`、`codex`、`cursor` 四平台与 `.agents/skills`、`.trellis/spec/` 一致，零 `.new`/`.bak` sidecar）；
+  - `quality-guidelines.md` 与 `planning-body.md` 在 canonical、installed 及声明平台投影 5 处字节完全一致；
+  - `GURU_UPSTREAM_DELIVERY_SCRIPTS=/Users/wumengye/Documents/GoProjects/Trellis/packages/cli/dist/templates/trellis/scripts python3 -S .trellis/guru-team/runtime/bootstrap.py --repo . --runtime-assets .trellis/guru-team/runtime --exec-active -- -m unittest discover -s trellis/presets/guru-team/scripts/python -p test_planning_body_distribution.py -v` 通过（`Ran 1 test in 101.914s`，`OK`）。
+- **明确保留的未验证边界**：工作区无物理设备／模拟器／候选 Flutter 构建，App 真机动效、低内存离页、真实分页、真实 CMS／认证与 `adb` 设备命令执行未验证；`formal_fork_source_lock` 与完整多平台 Upgrade／Release 矩阵未执行。
+
