@@ -1473,8 +1473,8 @@
       },
       {
         "id": "guru-orchestrate-issue-dag",
-        "interface_sha256": "c5fb1985fb2ecd6789f24816e906f6cccded1858ea9120c9a33d1ff1356e14cc",
-        "tree_sha256": "1bf00cea076286d53c16c66055307188f688e19921de99b8343bfd2476b60c60"
+        "interface_sha256": "5365eb55258410809fde5e4787d942ef47c7a998729c6c586868d0b56c558da2",
+        "tree_sha256": "70eb60ae90ad2ec328ea0d4a057383678afb4a9c683839652105092951c86938"
       },
       {
         "id": "guru-orchestrate-issue-sequence",
