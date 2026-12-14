@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Mandatory clear technical writing specification for all authored and reviewed prose"}
+{"file": ".trellis/spec/workflow/workflow-contract.md", "reason": "Interaction Budget and shared workflow boundary constraints"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value and Validation Scope Ownership standards"}
+{"file": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md", "reason": "Canonical Clarify Delivery scope revision contract (REQ-01, REQ-02)"}
+{"file": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md", "reason": "Canonical Author Delivery Policy and rework contract (REQ-02, REQ-03)"}
+{"file": "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md", "reason": "Canonical Creation slice purity and scope_revision_required contract (REQ-03)"}

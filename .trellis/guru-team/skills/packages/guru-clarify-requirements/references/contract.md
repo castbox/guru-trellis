@@ -721,11 +721,15 @@ judgment does not accept_scope or write PRD.
 When new requirements affect an existing Delivery, decide their allocation
 before adding implementation or acceptance work to that slice. Read the
 complete introduced source and compare it with the already accepted
-requirements, behavior and acceptance contract. Distinguish a correction of
-an original defect or omission, a requirement replacing old behavior, and an
-independent added capability. An instruction to continue the same Task does
-not require the same Delivery; preserve an explicit choice to deliver together
-in the current batch.
+requirements, behavior and acceptance contract. Use that accepted contract as
+the baseline to separate defect repairs or equivalent wording corrections that
+restore the original contract (same-slice rework) from new capabilities beyond
+that contract (added-responsibility allocation), as well as requirements
+replacing old behavior. Do not classify a repair as a new requirement merely
+because observable behavior changes after the fix, and do not rewrite a new
+capability into an existing anchor to bypass allocation judgment. An
+instruction to continue the same Task does not require the same Delivery;
+preserve an explicit choice to deliver together in the current batch.
 
 Explain what the current candidate still lacks, how the new requirement
 depends on it, and whether postponement preserves a lawful independently
@@ -744,13 +748,31 @@ deliverable slice. Apply these conditions through the existing owners:
   performs legal rework or withdrawal/replanning. Old behavior that is no
   longer accepted cannot be published under the old contract.
 
-Ask only for a real business-scope or delivery-timing choice under Interaction
-Budget; consume an existing concrete delegation within its actual scope. Do
-not add a fixed question or approval round. If content is already mixed,
-judge its actual separability before selecting the route. Preserve the
+When new input is confirmed as added responsibility for this Task, ask the
+requester to choose explicitly between the current Delivery and a successor
+Delivery, with no default assignment. Ask only for a real business-scope or
+delivery-timing choice under `.trellis/spec/workflow/workflow-contract.md#interaction-budget`,
+without adding a fixed question or approval round. A prior blanket instruction
+such as "do not ask me" or "use the preferred option" does not override genuine
+new-requirement ambiguity or scope-allocation choices; consume an explicit,
+concrete prior delegation only within its actual scope. If content is already
+mixed, judge its actual separability before selecting the route. Preserve the
 complete fixed B..HEAD and dirty content under the existing Candidate/base
 and Review contracts; a new Delivery identity, fewer selected paths or an
 undelivered commit presented as a delivered predecessor cannot narrow them.
+
+When the current Delivery is in `checking`, `blocked`, or carries known gaps,
+and a new change does not depend on fixing those gaps and can be independently
+verified, proactively propose delivering it as a separate slice. After
+requester confirmation, handle it through the existing Clarify, Author and
+Creation paths above without silently expanding the work to fix the
+pre-existing gaps.
+
+When implementation discovers a pre-existing gap, first explain its impact,
+estimated effort and whether it blocks the current Delivery, then ask the
+requester to choose among fixing it now, deferring it to a successor Delivery,
+or tracking it in a follow-up Issue. A gap that genuinely blocks required
+acceptance of the current Delivery cannot be bypassed through deferral wording.
 
 Clarify owns this allocation judgment. The current stage owner executes its
 legal rework/stop, Author writes the actual slice boundary and unique Policy,

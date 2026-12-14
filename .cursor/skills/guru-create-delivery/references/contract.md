@@ -6,6 +6,12 @@
 
 首次 D1 与后继 D2 在 Planning 写入前调用本 owner。读取 Task 整体需求、历史 Delivery、尚未分配范围和局部依赖；判断一个明确切片是否必要、独立可交付以及与整体责任的关系。局部 provider 缺口只阻塞该场景，不能阻塞已经确认必要且独立的工作。方案返工、base 演进或同 PR 更新保留原 Delivery，不能创建新 identity 掩盖旧结果。
 
+创建切片时，本 owner 按独立用户旅程、依赖关系、兼容性与验收边界判断切片职责是否纯粹：
+
+- 若同一切片包含多个可独立验收交付的业务旅程，或预计范围明显过宽，先评估并给出拆分建议（列明每片职责、顺序与理由）再询问需求方；确因强耦合无法独立交付时，明确说明保留在同一切片的理由。
+- 独立的参数扫描矩阵或专项 QA 巡检归为独立 QA Delivery，不与功能交付混在同一切片；功能自身必需验收仍留在功能片，不得通过切分 QA 片规避功能完成条件。
+- 发现切片职责混杂需要重订范围时，通过既有 `scope_revision_required` 返回原 Clarify，不新增公开出口、schema 或台账，也不设前缀硬拦截或固定数量硬上限。
+
 `delivery_creation` 输入明确 TaskKey、task_ref、scope_ref、交付 profile、一次 continuation_id 与 create/recover_creation 动作。公共 scope_ref/profile 直接交上游 parser，不复制其 schema。创建时一次分配 UUID，然后在同 owner ignored checkpoint 写入该公共 operation 的最小恢复输入，再调用公共 create_delivery/select。它只创建 Delivery 及上游自己的 planning_root，不创建 Task、branch 或 worktree。
 
 `delivery_selection` 输入明确 DeliveryKey 与 task_ref。AI 判断原切片适用并读取现状，真实不同current选择在本owner解决后，有 context 时保留官方 select 的明确切换语义。创建/原创建恢复遇到不同合法current或stale/error先停止，不能静默覆盖或先创建另一个空 Delivery。无 context 时原 projection 校验明确 key、当前 generation、C4 注册 checkout 与官方公共 record/profile/applicability，只返回调用期身份，不写 session。Selection 不产生 Planning pass、不改变公共阶段，也不要求新工作树。
@@ -27,7 +33,7 @@
 ## 公共出口与唯一 consumer
 
 - `created`：明确身份已建立并选中；既有最小 key、task_ref、上游 planning_root 原样交 `guru-delivery-planning-author-router`。首次、选择和原操作恢复走同一出口，wire/schema/exit不变。consumer重新读取同key的公共current selection/phase，核当前generation/root；只有planning中真实尚需初始slice要求且符合Author入口才进delivery_initial_review。其它对象均按唯一continuation的实际义务交原owner，包括已有planning的适用Author/Architecture/Approval或当前approved到Activation；缺失或过期输出回原producer，不从phase倒推重启初始Author。保留identity、phase、规划及适用结果，不重置阶段、不从created推定gate pass。缺source selection回原Clarify；真实mismatch在原owner停止。
-- `scope_revision_required`：AI 判断整体 authority 必须澄清；明确 TaskKey/task_ref 交原 Clarify owner。
+- `scope_revision_required`：AI 判断整体 authority 必须澄清或切片职责混杂需要重订范围；明确 TaskKey/task_ref 交原 Clarify owner。
 - `selection_required`：存在真实切片/身份选择；明确 TaskKey/task_ref 交 `guru-delivery-selection-router`，读取公共列表并完成真实选择后以明确 key 调本 owner，不由 script 或 inventory 唯一项选择。
 - `blocked`：具体缺失事实或不支持版本，停止。
 
