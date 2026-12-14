@@ -293,13 +293,16 @@ Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full. This applies to no-Task, formal Task, task-free, independent Git/GitHub,
-standalone Skill, resumed and compacted sessions. Until loading succeeds, use
-only short progress messages or concrete missing-dependency diagnostics. State
-the current action or missing item; make no unverified claim. If reading fails,
-pause substantive output. When available, read it and resume the original
-request without an additional approval. The writing owner self-checks output;
-review owners apply the same standard only within their existing review scope.
+in full on first entry. Reuse the complete current text already available in
+this same session across turns and same-session Skill switches (the same reuse
+boundary applies to `review-sufficiency.md` under its own contract). This
+applies to no-Task, formal Task, task-free, independent Git/GitHub, standalone
+Skill, resumed and compacted sessions. Until loading succeeds, use only short
+progress messages or concrete missing-dependency diagnostics. State the current
+action or missing item; make no unverified claim. If reading fails, pause
+substantive output. When available, read it and resume the original request
+without an additional approval. The writing owner self-checks output; review
+owners apply the same standard only within their existing review scope.
 
 For child dispatch, provide that installed path and include it in the selected
 Delivery's implementation/check context manifests. A child must not assume
@@ -344,47 +347,55 @@ and Issue-only requests. No current Task is not task-creation consent.
 
 
 [workflow-state:no_current_delivery]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:no_current_delivery]
 
 [workflow-state:task_error]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Load the sole continuation to diagnose the current Task error with its original owner; reuse verified diagnostic facts in this session only while the same error context remains unchanged.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:task_error]
 
 [workflow-state:planning]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:planning]
 
 [workflow-state:implementing]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:implementing]
 
 [workflow-state:checking]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:checking]
 
 [workflow-state:reviewing]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:reviewing]
 
 [workflow-state:publishing]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:publishing]
 
 [workflow-state:delivered]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:delivered]
 
 [workflow-state:stopped]
-Load the sole continuation; resolve the exact public Task/Delivery and original owner.
+Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.
+Load the sole continuation on first entry, state change, or context loss; resolve the exact public Task/Delivery and original owner.
 Phase or artifact presence is not a semantic pass.
 [/workflow-state:stopped]
 
@@ -822,9 +833,13 @@ Before required long-body reads, read only
 Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
-Before substantive output, load the complete current
-`.trellis/spec/workflow/clear-technical-writing.md`. Read it again after context
-loss when its complete current body is unavailable.
+Before substantive output, ensure the complete current
+`.trellis/spec/workflow/clear-technical-writing.md` is available in context.
+Reuse complete, uncompressed shared contract bodies already read in this same
+session (including `clear-technical-writing.md` and `review-sufficiency.md`)
+across turns and same-session Skill switches. Read the full body again on first
+entry, after context loss, compaction, or truncation, or in a new or child
+session without verified complete untruncated native injection.
 
 Read the current request. An explicit TaskId/generation and optional
 DeliveryKey from the request or a real producer enters
@@ -894,10 +909,13 @@ Before required long-body reads, read only
 Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
-Before substantive output on continuation, load the full
-`.trellis/spec/workflow/clear-technical-writing.md` under the Phase Index loading
-contract. If the complete current text is unavailable after resume or compaction,
-read it again. Short progress and missing-file diagnostics follow that contract.
+Before substantive output on continuation, ensure the complete current
+`.trellis/spec/workflow/clear-technical-writing.md` is available under the Phase
+Index loading contract. Reuse complete, uncompressed shared contract bodies
+already read in this same session across turns and same-session Skill switches;
+if the complete current text is unavailable after resume, compaction, or in a
+new or child session, read it again in full. Short progress and missing-file
+diagnostics follow that contract.
 
 A caller that receives an explicit TaskId/generation and optional DeliveryKey
 from a real producer or current request first executes the [explicit receiving-session continuation](#explicit-receiving-session-continuation). An absent binding in that receiving chat
@@ -948,8 +966,9 @@ entries apply only Task preconditions. For engineering evidence, research, and
 explicit read-only work, follow the selected entry's own rules.
 
 The dispatcher gives the receiving caller its execution role, the original
-Skill and profile, the exact TaskId/generation and registered checkout, and the
-DeliveryKey, planning_root or fixed candidate when the profile needs them.
+Skill and profile, the exact TaskId/generation, registered checkout, and
+`task_ref` when known, plus the DeliveryKey, planning_root or fixed candidate
+when the profile needs them.
 Identify the required result type and the applicable write boundary. The
 original Bind and Selection owners may write necessary receiving-session state
 when their entry applies. Preserve the review or worker's approved candidate
@@ -958,11 +977,9 @@ evidence returns to its formal owner for the next judgment. For a delegated
 formal step, return the actual public typed exit to its declared consumer.
 After handback, the next formal caller satisfies its own session prerequisites.
 
-For ordinary execution, the receiving caller invokes
-`guru-establish-task-identity` and `guru-ensure-task-checkout` for the explicit
-TaskId/generation. Consume the actual exits to resolve one current TaskRef and
-registered checkout. Before the first invocation that depends on current
-session state, read that session with the existing public current query:
+For ordinary execution, before the first invocation that depends on current
+session state, first read this receiving session with the existing public
+current query:
 
 ```bash
 bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .
@@ -970,20 +987,32 @@ bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .
 
 Read current state without a target Delivery assertion, then compare the
 result to the received object. A producer's binding, explicit key or working
-directory does not establish the receiver's state. If no current Task is
-reported and context availability must be resolved, use the same query's
-existing `continue_session` input with the explicit Task triple and no
-`delivery_id`. This distinguishes `binding_required` from the supported
-explicit mode without making a Delivery selection.
+directory does not establish the receiver's state. When this read returns a
+matching bound Task (`current` or `no_current_delivery`), it has already verified
+C4 branch binding, registered checkout, and Task identity for that Task. If
+`no_current_task` is reported and context availability must be resolved:
+
+1. If the receiver does not yet hold `task_ref`, invoke
+   `guru-ensure-task-checkout` with the explicit `task_id` and
+   `lifecycle_generation`. Route `binding_required`, `checkout_required`, or
+   `invalid_task_state` to its original Branch (including
+   `task-carrier-recovery`), checkout, or identity owner. On
+   `checkout_resolved`, adopt the verified `task_ref` and `checkout_path`.
+2. Rerun `read-continuation-context.sh` (using `--root <verified-checkout-path>`
+   when resolved above, or `--root .` when `task_ref` was already held) with
+   the existing `continue_session` input, the explicit Task triple (`task_id`,
+   `lifecycle_generation`, `task_ref`), and no `delivery_id`. This distinguishes
+   `binding_required` from the supported explicit mode without making a
+   Delivery selection.
 
 | Receiving caller fact | Mandatory original owner and continuation |
 | --- | --- |
-| Resolver confirms no context key | Use the existing explicit-task projection for the deliberately supplied key; verify current generation, C4, public relationship and supported profile. Do not write a session. |
-| `binding_required` for the explicit Task in this session | Invoke `guru-bind-task-session:delivery_rebind_missing_session`, then reread current. This restores only the missing Task binding. |
-| Same Task/generation, `no_current_delivery`, and an explicit applicable nonterminal key | Invoke `guru-create-delivery:delivery_selection` on that key, then reread current. Do not allocate another slice. |
-| `current` matching the explicit Task/generation/key | Reuse the facts without another binding or selection write; reread phase, scope and public planning_root before the original entry. |
+| Resolver confirms no context key (`mode=explicit`) | Use the verified explicit-task projection for the deliberately supplied key without writing a session; when the receiving step needs an explicit DeliveryKey, also verify that Delivery's record, supported profile, and phase via `--delivery-record -` or `inspect_task` with explicit `delivery_id`. |
+| `binding_required` for the explicit Task in this session | Because `binding_required` returns before checkout and identity checks, run `guru-ensure-task-checkout` if not already completed above (or `task-carrier-recovery` when C4 binding or the Task carrier is absent), then `guru-establish-task-identity` with `--root <verified-checkout-path>`, then `guru-bind-task-session:delivery_rebind_missing_session`, then reread current via `read-continuation-context.sh`. This restores only the missing Task binding. |
+| Same Task/generation, `no_current_delivery`, and an explicit applicable nonterminal key | Reuse the verified `task.task_ref` and `task.checkout_path` directly without Identity, Ensure, or Bind: invoke `guru-create-delivery:delivery_selection` on that key using `--root <verified-checkout-path>`, then reread current via `read-continuation-context.sh`. Do not allocate another slice. |
+| `current` matching the explicit Task/generation/key | Reuse the verified `task` and `delivery` facts directly without Identity, Ensure, Bind, or Selection; use `--delivery-record -` when gate applicability or exact record details are needed, and reread phase, scope and public planning_root before the original entry. |
 | Another Task/key, `terminal_delivery`, or real generation/phase/scope mismatch | Return to the original selection, terminal/release, lifecycle, stage or scope owner for that actual condition. Never overwrite a valid selection or reopen a terminal slice as missing-binding recovery. |
-| `error`, unreadable/corrupt binding, unsupported API, or ambiguous identity/checkout | Preserve the actual first error and its original owner. Stop or recover there; do not classify it as `no_current_task`. |
+| `error`, unreadable/corrupt binding, unsupported API, or ambiguous identity/checkout | Preserve the actual first error and its reported original owner (including Identity, Branch/`task-carrier-recovery`, Ensure, Legacy, or Tools). Stop or recover there; do not classify it as `no_current_task`. |
 
 Each invoked Skill owns its entry checks, semantic judgment and writer; this
 table owns only their mandatory cross-Skill order. After a successful Bind or

@@ -27,10 +27,18 @@ CONTEXT = "continuation-reader-test"
 
 def fixture_owner(name):
     path = GURU / "packages" / name / "runtime/invoke.py"
-    spec = importlib.util.spec_from_file_location("fixture_" + name.replace("-", "_"), path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    runtime_dir = str(path.parent)
+    added = runtime_dir not in sys.path
+    if added:
+        sys.path.insert(0, runtime_dir)
+    try:
+        spec = importlib.util.spec_from_file_location("fixture_" + name.replace("-", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        if added and runtime_dir in sys.path:
+            sys.path.remove(runtime_dir)
 
 
 def files(root):
@@ -336,6 +344,59 @@ class ReadContinuationContextTests(unittest.TestCase):
             native["message"].replace(f"/{CONTEXT}.json", "/<current-session>.json"),
         )
         self.assertEqual(result["diagnostic"]["owner"], "guru-maintain-legacy-task")
+
+    def test_bound_no_delivery_flows_directly_into_delivery_selection_via_verified_checkout(self):
+        self.bind("a")
+        _, key = self.make_delivery("a")
+        located = self.query()
+        self.assertEqual(located["kind"], "no_current_delivery")
+        self.assert_task(located, "a")
+        checkout = Path(located["task"]["checkout_path"])
+        selection_input = {
+            "profile": "delivery_selection",
+            "mode": "standalone",
+            "task_ref": located["task"]["task_ref"],
+            "delivery_key": key,
+        }
+        owner_result = {
+            "typed_exit": "created",
+            "reason": "Direct selection from verified read-continuation-context output.",
+        }
+        with patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": CONTEXT, "PYTHONDONTWRITEBYTECODE": "1"}):
+            selected = fixture_owner("guru-create-delivery").invoke(
+                GURU / "packages/guru-create-delivery", checkout, selection_input, owner_result,
+            )
+        self.assertEqual(selected["exit_id"], "created", selected)
+        self.assertEqual(selected["delivery_key"], key)
+        after = self.query(self.request(previous=located))
+        self.assertEqual(after["kind"], "current")
+        self.assert_task(after, "a")
+        self.assert_delivery(after, key, "planning")
+        for dependency in ("origin", "task", "checkout"):
+            self.assertEqual(located["reuse"][dependency], after["reuse"][dependency])
+        exact = json.loads(self.command([
+            "bash", str(CLI), "--root", after["task"]["checkout_path"], "--delivery-record", "-",
+        ], payload=json.dumps({
+            "schema_version": "1.0",
+            "task": self.task_pin("a"),
+            "delivery_id": after["delivery"]["delivery_id"],
+        })))
+        self.assertEqual(exact["key"], key)
+        self.assertEqual(exact["delivery"]["phase"], "planning")
+
+    def test_bind_and_carrier_recovery_callers_converge_on_read_continuation_context(self):
+        targets = (
+            GURU / "packages/guru-bind-task-session/SKILL.md",
+            GURU / "packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
+        )
+        for path in targets:
+            body = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.name):
+                self.assertIn("read-continuation-context.sh", body)
+                self.assertIn("--delivery-record -", body)
+                self.assertNotIn("task.py current --json", body)
+                self.assertNotIn("delivery.py current --json", body)
+
 
 if __name__ == "__main__":
     unittest.main()

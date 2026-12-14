@@ -1189,11 +1189,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-13T16:04:52Z",
+  "installed_at": "2026-12-14T06:17:44Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "66626ad780be83b46e53c07fa5e9a2aaeb8f8534",
-    "commit": "66626ad780be83b46e53c07fa5e9a2aaeb8f8534",
+    "ref": "d239bc2094e668d577930b30a72ba64fbe3942f1",
+    "commit": "d239bc2094e668d577930b30a72ba64fbe3942f1",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1374,7 +1374,7 @@
       {
         "id": "guru-bind-task-session",
         "interface_sha256": "d3e7a8cae14f5a8ac21fb8df387a3a0604b9150b0cf337960a235c86617c8cd5",
-        "tree_sha256": "93bfdb66403dc30ff0b408eaaa4566448723f1cdf8bd2a657f81799e4361ba42"
+        "tree_sha256": "b0319b8c11e75ed37dc06723124029e186d8cc4dc7a64e8153621ce6d5da5122"
       },
       {
         "id": "guru-bootstrap-repository-ssot",
@@ -1434,7 +1434,7 @@
       {
         "id": "guru-establish-task-branch-binding",
         "interface_sha256": "2adfab99a3be2024f035addda5951401d37ebb8b0a6c2d645a9149f9d9ac1fb8",
-        "tree_sha256": "82fe114054b1e73243770317e02a5c0a1e537de06555cdf910e22abae7fc623a"
+        "tree_sha256": "85957d453670112506111e534cbfbf3b5ed3738de42b2cef4965fc131f0bbb1e"
       },
       {
         "id": "guru-establish-task-identity",
@@ -4716,7 +4716,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-bind-task-session/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md",
-        "sha256": "3f3241a439ec42d1440dd4acc9f961b04fe61ba19420053973cbf9802ae0a8c2",
+        "sha256": "003a6664eca702e64b7edea5eca42c6c581ee5d37bb9a8c9d05ceedaa22e5b03",
         "executable": false,
         "action": "installed"
       },
@@ -9882,7 +9882,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
         "source": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
-        "sha256": "eafc51136d5b878026eb5a48bd5275fd048ba985ba1e01aa329d5747fa6ec4f6",
+        "sha256": "a38b12fe5aed10e08b30aa1e6183f3f450d0e2b11f1609cf11eea62923ce2739",
         "executable": false,
         "action": "installed"
       },
@@ -28103,7 +28103,7 @@
       {
         "path": ".agents/skills/guru-bind-task-session/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md",
-        "sha256": "3f3241a439ec42d1440dd4acc9f961b04fe61ba19420053973cbf9802ae0a8c2",
+        "sha256": "003a6664eca702e64b7edea5eca42c6c581ee5d37bb9a8c9d05ceedaa22e5b03",
         "executable": false,
         "action": "installed"
       },
@@ -28327,7 +28327,7 @@
       {
         "path": ".claude/skills/guru-bind-task-session/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md",
-        "sha256": "3f3241a439ec42d1440dd4acc9f961b04fe61ba19420053973cbf9802ae0a8c2",
+        "sha256": "003a6664eca702e64b7edea5eca42c6c581ee5d37bb9a8c9d05ceedaa22e5b03",
         "executable": false,
         "action": "installed"
       },
@@ -28551,7 +28551,7 @@
       {
         "path": ".cursor/skills/guru-bind-task-session/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md",
-        "sha256": "3f3241a439ec42d1440dd4acc9f961b04fe61ba19420053973cbf9802ae0a8c2",
+        "sha256": "003a6664eca702e64b7edea5eca42c6c581ee5d37bb9a8c9d05ceedaa22e5b03",
         "executable": false,
         "action": "installed"
       },
@@ -28775,7 +28775,7 @@
       {
         "path": ".agent/skills/guru-bind-task-session/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md",
-        "sha256": "3f3241a439ec42d1440dd4acc9f961b04fe61ba19420053973cbf9802ae0a8c2",
+        "sha256": "003a6664eca702e64b7edea5eca42c6c581ee5d37bb9a8c9d05ceedaa22e5b03",
         "executable": false,
         "action": "installed"
       },
@@ -44847,7 +44847,7 @@
       {
         "path": ".agents/skills/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
         "source": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
-        "sha256": "eafc51136d5b878026eb5a48bd5275fd048ba985ba1e01aa329d5747fa6ec4f6",
+        "sha256": "a38b12fe5aed10e08b30aa1e6183f3f450d0e2b11f1609cf11eea62923ce2739",
         "executable": false,
         "action": "installed"
       },
@@ -45043,7 +45043,7 @@
       {
         "path": ".claude/skills/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
         "source": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
-        "sha256": "eafc51136d5b878026eb5a48bd5275fd048ba985ba1e01aa329d5747fa6ec4f6",
+        "sha256": "a38b12fe5aed10e08b30aa1e6183f3f450d0e2b11f1609cf11eea62923ce2739",
         "executable": false,
         "action": "installed"
       },
@@ -45239,7 +45239,7 @@
       {
         "path": ".cursor/skills/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
         "source": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
-        "sha256": "eafc51136d5b878026eb5a48bd5275fd048ba985ba1e01aa329d5747fa6ec4f6",
+        "sha256": "a38b12fe5aed10e08b30aa1e6183f3f450d0e2b11f1609cf11eea62923ce2739",
         "executable": false,
         "action": "installed"
       },
@@ -45435,7 +45435,7 @@
       {
         "path": ".agent/skills/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
         "source": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md",
-        "sha256": "eafc51136d5b878026eb5a48bd5275fd048ba985ba1e01aa329d5747fa6ec4f6",
+        "sha256": "a38b12fe5aed10e08b30aa1e6183f3f450d0e2b11f1609cf11eea62923ce2739",
         "executable": false,
         "action": "installed"
       },

@@ -280,3 +280,13 @@ Workflow 的 Explicit receiving-session continuation 统一协调初次派发、
 - [workflow §1.1](../../../trellis/workflows/guru-team/workflow.md#11-unique-author-and-global-sequence) 由主控在再次派工前纠偏。主控不代写规划，也不替代原独立评审。
 
 把调查放在选择之前，可避免围绕错误前提逐项增加协调和维护成本。既有理由与修订出口已能承接这些判断，无须增加轮数状态或审批。实际调用或生命周期约束改变时，重评受影响的选择。原独立评审覆盖见 [D717](review-sufficiency.md)，验证见 [T960-01](../../test/current/task-delivery-lifecycle.md#t960-01--sc960-planning区分规划行为与方法效果)。
+
+## D944：调用方收敛至 `#899` 只读入口与单向阅读职责
+
+承接 [R944](../../requirements/current/task-delivery-lifecycle.md#r944标准续跑调用方收敛与同会话共享合同复用)，由原 RDT owner 在 `final_integration` 整合并读回（状态 `integrated_pending_review`，待提交后独立 `guru-review-branch` 复核）。
+
+- **D944-01 / CON944-WORKFLOW-BREADCRUMB**：`trellis/workflows/guru-team/workflow.md` 独占 9 个活动态 `[workflow-state:*]` 简短提醒、`Phase Index`/`[trellis-continuation]`/`Caller entry details` 的共享合同复用提示与 `Explicit receiving-session continuation` 跨步骤顺序。保持 `companion-scripts.md#reading-required-contracts-in-full` 导航位于 `clear-technical-writing.md` 之前，保留 `Load the sole continuation` 句首表述，不修改上游 `inject-workflow-state.py` 或向 41 个 `SKILL.md` 批量复制读取规则。
+- **D944-02 / CON944-CALLER-SINGLE-READ**：`guru-bind-task-session/SKILL.md` 与 `guru-establish-task-branch-binding/references/task-carrier-recovery.md` §6 统一改为 `bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .`（按需 `--delivery-record -`）与缺正文时按需执行 `python3 .trellis/scripts/get_context.py --mode continuation`；`guru-publish-task-delivery` 的冲突恢复读回保持原边界。
+- **D944-03 / CON944-RECEIVING-CONTINUITY**：派发方在 `task_ref` 已知时一并传递给接收调用方。接收方先执行 `read-continuation-context.sh --root .`：`current` 匹配直接复用；同 Task/代际 `no_current_delivery` 以已校验 `task.task_ref` 与 `--root <task.checkout_path>` 直进 `guru-create-delivery:delivery_selection`；`no_current_task` 且缺失 `task_ref` 先调用仅需 `task_id`/`lifecycle_generation` 的 `guru-ensure-task-checkout` 取得 `task_ref` 与 `checkout_path` 后再发 `continue_session` 强制三元组查询（不含 `delivery_id`）；`binding_required` 因 `continuation.py` 在 checkout/Identity 校验前提前返回，按是否已执行 Ensure 补齐 Ensure（C4/载体缺失则走 `task-carrier-recovery`）+ Identity（`--root <checkout_path>`）后再进 Bind；`mode=explicit` 需显式 DeliveryKey 时同步通过 `--delivery-record -` 或 `inspect_task`（含 `delivery_id`）核验记录/profile/阶段；独立 Architecture `final_plan` 只读例外及冲突/终态/错误原 owner 停点保持不变。
+
+选择直接复用现有 `#899` 只读入口与共享阅读规范，避免引入已读台账、缓存、锁、预算守卫或新脚本参数，零新增运行时复杂度。受管 dogfood、4 平台投影与 `.trellis/guru-team/extension.json` 唯一通过 `guru-upgrade-tools`（`install` + `local_candidate`）同步；本项经独立 Architecture 评估为 `no_architecture_impact`，不改 Architecture Baseline。验证见 [T944](../../test/current/task-delivery-lifecycle.md#t944续跑调用方收敛与定向验证)。

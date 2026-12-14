@@ -54,7 +54,9 @@ class ActiveTaskContinuationIntegrationTests(unittest.TestCase):
     def test_no_delivery_remains_bound_without_an_empty_delivery(self):
         text = self.hook("继续")
         self.assertIn("continuation-task (no_current_delivery)", text)
+        self.assertIn("Reuse valid continuation context in this session while Task, Delivery, and phase remain unchanged.", text)
         self.assertIn("Load the sole continuation", text)
+        self.assertIn("Phase or artifact presence is not a semantic pass.", text)
         self.assertEqual(text, self.hook("确认继续"))
         self.assertEqual(json.loads((self.task / "task.json").read_text())["deliveries"], [])
 
@@ -99,6 +101,10 @@ p.apply({'api_version':'1.0','operation':'record_gate','key':key,'owner_role':'p
         self.assertNotIn("guru-skill-exit:", body)
         self.assertNotIn("guru-route-target:", body)
         self.assertIn("references/legacy.md", body)
+        self.assertIn("same-session Skill switches", body)
+        self.assertIn("new or child", body)
+        self.assertLess(body.index("companion-scripts.md#reading-required-contracts-in-full"),
+                        body.index("clear-technical-writing.md"))
         native = subprocess.run(
             [sys.executable, str(self.root / ".trellis/scripts/get_context.py"), "--mode", "continuation"],
             cwd=self.root, env=self.environment, capture_output=True, text=True,
