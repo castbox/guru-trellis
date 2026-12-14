@@ -494,6 +494,8 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
         selected_roots.setdefault(platform_roots[platform], set()).add(platform)
     if any((root / ".codex/skills").glob("guru-*")):
         errors.append("retired Codex Guru Skill projection remains in .codex/skills")
+    if any((root / ".agent/skills").glob("guru-*")) or (root / ".agent/workflows/guru-finish-work.md").exists():
+        errors.append("retired Antigravity Guru projection remains in .agent/")
     capability_roots = set(platform_roots.values()) | {Path(".agents/skills")}
     expected_packages: dict[str, dict[str, str]] = {}
     expected_ids_by_root: dict[Path, set[str]] = {
@@ -713,7 +715,8 @@ def _validate_overlays(
         if path_stat and sha256(path)!=item.get("sha256"): errors.append(f"installed overlay file digest drift: {rel.as_posix()}")
         if path_stat and item.get("executable") is not bool(path_stat.st_mode&stat.S_IXUSR): errors.append(f"installed overlay file mode drift: {rel.as_posix()}")
     if seen!=expected: errors.append("installed overlay file provenance inventory is incomplete")
-    _validate_removals(root,overlay.get("removals"),"overlay",allowed,errors)
+    legacy_overlay_removals = {".agent/workflows/guru-finish-work.md"}
+    _validate_removals(root,overlay.get("removals"),"overlay",allowed|legacy_overlay_removals,errors)
     conflicts=overlay.get("conflicts") if isinstance(overlay.get("conflicts"),list) else []
     if conflicts: errors.append("installed overlays have unresolved conflicts")
     declared=_validate_sidecars(root,overlay.get("sidecars"),errors,"overlay"); actual:set[str]=set()

@@ -449,7 +449,7 @@ def canonical_reconciliation(root, cp, old):
         relative = key[5:]
         # Reviewed duplicate retirement can remove a preserved predecessor or
         # its removal notice. Keep the original recovery preimages unchanged.
-        if module.legacy_codex_skill_path(Path(relative)) and current['sha256'] is None:
+        if (module.legacy_skill_path(Path(relative)) or relative in module.LEGACY_OVERLAY_ENTRY_PATHS) and current['sha256'] is None:
             continue
         if relative.endswith('.new') and current['sha256'] is None:
             base = Path(relative[:-4])
@@ -523,6 +523,7 @@ def resume(package, root, recovery, cp, retired_peer_roots=None):
                 path = old.relative_file(root, row['path'])
                 if not path.exists():
                     module.prune_empty_managed_skill_parents(root, path)
+                    module.prune_empty_overlay_parents(root, path)
             preserved = {row['path'] for row in plan['guru_decisions'] if row['action'] == 'preserve'}
             result = module.install_assets(source / 'trellis/workflows/guru-team', root / '.trellis/guru-team', root,
                         set(plan['selected_platforms']), migration_preserved_paths=preserved,

@@ -12,7 +12,7 @@ import verify_dogfood_platform_selection as dogfood
 
 REPO = Path(__file__).resolve().parents[5]
 PACKAGE_IDS = ("guru-check-task", "guru-orchestrate-issue-dag", "guru-orchestrate-issue-sequence")
-ROOTS = (".agent/skills", ".agents/skills", ".claude/skills", ".cursor/skills")
+ROOTS = (".agents/skills", ".claude/skills", ".cursor/skills")
 
 
 class DogfoodPlatformSelectionTests(unittest.TestCase):
@@ -70,6 +70,20 @@ class DogfoodPlatformSelectionTests(unittest.TestCase):
     def test_codex_only_metadata_is_required_in_its_own_projection(self) -> None:
         (self.repo / ".agents/skills" / PACKAGE_IDS[1] / "agents/openai.yaml").unlink()
         with self.assertRaisesRegex(dogfood.DogfoodDriftError, "file set drift|retired Codex"):
+            dogfood.verify(self.repo)
+
+    def test_retired_antigravity_projection_in_dot_agent_is_rejected(self) -> None:
+        legacy_skill = self.repo / ".agent/skills/guru-check-task/SKILL.md"
+        legacy_skill.parent.mkdir(parents=True, exist_ok=True)
+        legacy_skill.write_text("# legacy\n", encoding="utf-8")
+        with self.assertRaisesRegex(dogfood.DogfoodDriftError, "retired Antigravity"):
+            dogfood.verify(self.repo)
+        shutil.rmtree(self.repo / ".agent")
+
+        legacy_workflow = self.repo / ".agent/workflows/guru-finish-work.md"
+        legacy_workflow.parent.mkdir(parents=True, exist_ok=True)
+        legacy_workflow.write_text("# legacy\n", encoding="utf-8")
+        with self.assertRaisesRegex(dogfood.DogfoodDriftError, "retired Antigravity"):
             dogfood.verify(self.repo)
 
 

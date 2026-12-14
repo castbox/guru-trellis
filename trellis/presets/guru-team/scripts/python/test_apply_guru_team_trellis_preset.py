@@ -1423,12 +1423,13 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
 
         second_payload = self.install()
 
-        self.assertTrue((self.repo / ".agent/skills/guru-create-task/SKILL.md").is_file())
+        self.assertTrue((self.repo / ".agents/skills/guru-create-task/SKILL.md").is_file())
+        self.assertFalse((self.repo / ".agent").exists())
         self.assertFalse((self.repo / ".opencode").exists())
         self.assertEqual(second_payload["platforms"], ["antigravity", "claude", "codex", "cursor"])
         self.assertEqual(second_payload["new_copies"], [])
         for relative in (
-            ".agent/workflows/guru-finish-work.md",
+            ".agents/skills/guru-finish-work/SKILL.md",
             ".claude/commands/guru/finish-work.md",
             ".codex/prompts/guru-finish-work.md",
             ".cursor/commands/guru-finish-work.md",
@@ -1438,6 +1439,111 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
                 (self.guru_root / "trellis/presets/guru-team/overlays" / relative).read_bytes(),
             )
         self.assertTrue((self.repo / ".claude/skills/guru-create-task/SKILL.md").is_file())
+
+    def test_non_antigravity_selection_omits_antigravity_finish_work_skill(self) -> None:
+        payload = self.install({"claude", "codex", "cursor"})
+        self.assertEqual(payload["platforms"], ["claude", "codex", "cursor"])
+        self.assertEqual(payload["overlays"]["status"], "ok")
+        self.assertEqual(payload["skill_packages"]["status"], "ok")
+        self.assertTrue((self.repo / ".agents/skills/guru-create-task/SKILL.md").is_file())
+        self.assertFalse((self.repo / ".agents/skills/guru-finish-work/SKILL.md").exists())
+        self.assertFalse((self.repo / ".agent").exists())
+
+    def test_upgrade_from_legacy_antigravity_dot_agent_cleans_managed_files_and_preserves_user_files(self) -> None:
+        self.install()
+        manifest_path = self.install_dst / "extension.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        # Simulate v0.7.0-guru.14 legacy managed Antigravity overlay + skill projections
+        legacy_overlay = self.repo / ".agent/workflows/guru-finish-work.md"
+        legacy_overlay.parent.mkdir(parents=True, exist_ok=True)
+        legacy_overlay_bytes = b"<!-- guru-team-overlay: v1 -->\n# Legacy Antigravity Finish Work\n"
+        legacy_overlay.write_bytes(legacy_overlay_bytes)
+        legacy_overlay_sha = hashlib.sha256(legacy_overlay_bytes).hexdigest()
+
+        legacy_skill = self.repo / ".agent/skills/guru-create-task/SKILL.md"
+        legacy_skill.parent.mkdir(parents=True, exist_ok=True)
+        legacy_skill_bytes = (self.repo / ".agents/skills/guru-create-task/SKILL.md").read_bytes()
+        legacy_skill.write_bytes(legacy_skill_bytes)
+        legacy_skill_sha = hashlib.sha256(legacy_skill_bytes).hexdigest()
+
+        # Remove new Antigravity overlay to simulate pre-upgrade state
+        (self.repo / ".agents/skills/guru-finish-work/SKILL.md").unlink()
+        (self.repo / ".agents/skills/guru-finish-work").rmdir()
+
+        # Replace overlay record in previous manifest with legacy .agent/workflows/guru-finish-work.md
+        manifest["overlays"]["files"] = [
+            item for item in manifest["overlays"]["files"]
+            if item["path"] != ".agents/skills/guru-finish-work/SKILL.md"
+        ] + [{
+            "path": ".agent/workflows/guru-finish-work.md",
+            "source": "trellis/presets/guru-team/overlays/.agent/workflows/guru-finish-work.md",
+            "sha256": legacy_overlay_sha,
+            "executable": False,
+            "action": "installed",
+        }]
+        manifest["skill_packages"]["files"].append({
+            "path": ".agent/skills/guru-create-task/SKILL.md",
+            "source": "trellis/skills/guru-team/packages/guru-create-task/SKILL.md",
+            "sha256": legacy_skill_sha,
+            "executable": False,
+            "action": "installed",
+        })
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        # Also add custom top-level hook in .agents/hooks.json to ensure preset never touches it
+        hooks_path = self.repo / ".agents/hooks.json"
+        hooks_path.parent.mkdir(parents=True, exist_ok=True)
+        custom_hooks = {"trellis": {"enabled": True}, "custom-guard": {"enabled": True}}
+        hooks_path.write_text(json.dumps(custom_hooks, indent=2) + "\n", encoding="utf-8")
+
+        upgraded = self.install()
+        self.assertEqual(upgraded["overlays"]["status"], "ok")
+        self.assertEqual(upgraded["skill_packages"]["status"], "ok")
+        self.assertTrue((self.repo / ".agents/skills/guru-finish-work/SKILL.md").is_file())
+        self.assertFalse(legacy_overlay.exists())
+        self.assertFalse(legacy_skill.exists())
+        self.assertFalse((self.repo / ".agent").exists())
+        self.assertEqual(json.loads(hooks_path.read_text(encoding="utf-8")), custom_hooks)
+        self.assertTrue((self.repo / ".claude/commands/guru/finish-work.md").is_file())
+        self.assertTrue((self.repo / ".codex/prompts/guru-finish-work.md").is_file())
+        self.assertTrue((self.repo / ".cursor/commands/guru-finish-work.md").is_file())
+
+    def test_upgrade_from_legacy_antigravity_preserves_local_edit_and_unmanaged_user_files(self) -> None:
+        self.install()
+        manifest_path = self.install_dst / "extension.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        # Simulate locally edited legacy Antigravity overlay + unmanaged user file under .agent/
+        legacy_overlay = self.repo / ".agent/workflows/guru-finish-work.md"
+        legacy_overlay.parent.mkdir(parents=True, exist_ok=True)
+        original_sha = hashlib.sha256(b"original managed content\n").hexdigest()
+        legacy_overlay.write_bytes(b"user customized content\n")
+
+        user_file = self.repo / ".agent/user-custom.md"
+        user_file.write_text("keep me\n", encoding="utf-8")
+
+        manifest["overlays"]["files"] = [
+            item for item in manifest["overlays"]["files"]
+            if item["path"] != ".agents/skills/guru-finish-work/SKILL.md"
+        ] + [{
+            "path": ".agent/workflows/guru-finish-work.md",
+            "source": "trellis/presets/guru-team/overlays/.agent/workflows/guru-finish-work.md",
+            "sha256": original_sha,
+            "executable": False,
+            "action": "installed",
+        }]
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        upgraded = self.install()
+        self.assertEqual(upgraded["overlays"]["status"], "conflict")
+        self.assertTrue(any(
+            c["path"] == ".agent/workflows/guru-finish-work.md" and c["reason"] == "stale_unknown_local_edit"
+            for c in upgraded["overlays"]["conflicts"]
+        ))
+        self.assertEqual(legacy_overlay.read_bytes(), b"user customized content\n")
+        self.assertTrue((self.repo / ".agent/workflows/guru-finish-work.md.new").is_file())
+        self.assertEqual(user_file.read_text(encoding="utf-8"), "keep me\n")
 
     def test_non_current_installed_manifest_fails_before_reapply(self) -> None:
         self.install()

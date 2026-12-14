@@ -2,9 +2,9 @@
   "schema_version": "4.0",
   "inventory_id": "guru-team-upstream-ownership",
   "target_trellis_cli": "0.7.0-castbox.4",
-  "inventory_source": "castbox/Trellis@43fffc170927c85d9f7fc106cc5a059e80d4530b:packages/cli/src/types/ai-tools.ts#AI_TOOLS",
-  "inventory_version": "trellis-ai-tools-2026-09-19",
-  "inventory_sha256": "bceda2df084a5f649f7661615588c33dc43221e7cce6c196673a9bc0bfa34171",
+  "inventory_source": "castbox/Trellis@51c4adcfa9358bc0994bd42258fae6fb8a67c222:packages/cli/src/types/ai-tools.ts#AI_TOOLS",
+  "inventory_version": "trellis-ai-tools-2026-12-14",
+  "inventory_sha256": "d33f33b949eb3fbedf439428d3f9eac4064e681b39fd48f0a3f97eccdb71c564",
   "overlay_root": "trellis/presets/guru-team/overlays",
   "shared_managed_paths": [
     ".trellis/guru-team/",
@@ -92,10 +92,10 @@
       "id": "antigravity",
       "cli_flag": "antigravity",
       "template_dir": "antigravity",
-      "config_dir": ".agent/workflows",
-      "skill_root": ".agent/skills",
-      "entry_path": ".agent/workflows/guru-finish-work.md",
-      "entry_kind": "markdown_workflow",
+      "config_dir": ".agents",
+      "skill_root": ".agents/skills",
+      "entry_path": ".agents/skills/guru-finish-work/SKILL.md",
+      "entry_kind": "skill_command",
       "actual_load": "projection_contract"
     },
     {

@@ -23,13 +23,14 @@ class DogfoodDriftError(RuntimeError):
     pass
 
 
-def _tree_files(root: Path) -> dict[str, Path]:
+def _tree_files(root: Path, excluded_dirs: set[str] | None = None) -> dict[str, Path]:
     if not root.is_dir() or root.is_symlink():
         return {}
+    excluded = excluded_dirs or set()
     return {
         path.relative_to(root).as_posix(): path
         for skill_root in root.glob("guru-*")
-        if skill_root.is_dir() and not skill_root.is_symlink()
+        if skill_root.is_dir() and not skill_root.is_symlink() and skill_root.name not in excluded
         for path in skill_root.rglob("*")
         if path.is_file()
         and not path.is_symlink()
@@ -38,8 +39,13 @@ def _tree_files(root: Path) -> dict[str, Path]:
     }
 
 
-def _assert_projection(left_files: dict[str, Path], right: Path, label: str) -> None:
-    right_files = _tree_files(right)
+def _assert_projection(
+    left_files: dict[str, Path],
+    right: Path,
+    label: str,
+    excluded_dirs: set[str] | None = None,
+) -> None:
+    right_files = _tree_files(right, excluded_dirs=excluded_dirs)
     if set(left_files) != set(right_files):
         raise DogfoodDriftError(
             f"{label} file set drift: left_only={sorted(set(left_files)-set(right_files))} "
@@ -72,6 +78,8 @@ def verify(repo: Path) -> dict[str, object]:
 
     if any((repo / ".codex/skills").glob("guru-*")):
         raise DogfoodDriftError("retired Codex Guru Skill projection remains in .codex/skills")
+    if any((repo / ".agent/skills").glob("guru-*")) or (repo / ".agent/workflows/guru-finish-work.md").exists():
+        raise DogfoodDriftError("retired Antigravity Guru projection remains in .agent/")
     checked_roots: list[str] = []
     selected_roots = {Path(".agents/skills")}
     for flag in selected:
@@ -110,7 +118,18 @@ def verify(repo: Path) -> dict[str, object]:
                 package = canonical_root / entry["package"]
                 for source in skill_platform_public_files(package):
                     expected[f"{entry['id']}/{source.relative_to(package).as_posix()}"] = source
-            _assert_projection(expected, repo / relative_root, f"{relative_root.as_posix()} skill projection")
+            excluded_entry_dirs = {
+                Path(DESCRIPTORS_BY_FLAG[flag]["entry_path"]).parent.name
+                for flag in selected
+                if DESCRIPTORS_BY_FLAG[flag]["entry_kind"] == "skill_command"
+                and Path(DESCRIPTORS_BY_FLAG[flag]["entry_path"]).parent.parent == relative_root
+            }
+            _assert_projection(
+                expected,
+                repo / relative_root,
+                f"{relative_root.as_posix()} skill projection",
+                excluded_dirs=excluded_entry_dirs,
+            )
     except (OSError, ValueError, SystemExit) as exc:
         raise DogfoodDriftError(f"cannot resolve canonical package projections: {exc}") from exc
 

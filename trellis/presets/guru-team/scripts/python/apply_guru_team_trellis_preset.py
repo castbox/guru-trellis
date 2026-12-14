@@ -52,6 +52,12 @@ PLATFORM_OVERLAY_PREFIXES = {
     flag: (Path(path.parts[0]),)
     for flag, path in GURU_OVERLAY_ENTRY_PATHS.items()
 }
+LEGACY_OVERLAY_ENTRY_PATHS = frozenset({
+    ".agent/workflows/guru-finish-work.md",
+})
+LEGACY_OVERLAY_PREFIXES = (
+    Path(".agent"),
+)
 GURU_OVERLAY_SCHEMA_VERSION = "1.0"
 INSTALLED_EXTENSION_SCHEMA_VERSION = "2.0"
 INSTALLED_EXTENSION_KEYS = {
@@ -134,7 +140,7 @@ def _guru_temporary_directory(entry_id: str):
 
             return temporary_directory(entry_id)
     raise RuntimeError("Guru temporary lifecycle runtime is unavailable")
-ALWAYS_OVERLAY_PREFIXES = (Path(".agents"), Path(".trellis/agents"))
+ALWAYS_OVERLAY_PREFIXES = (Path(".trellis/agents"),)
 CODEX_DISPATCH_HEADER = """#-------------------------------------------------------------------------------
 # Codex (dispatch behavior)
 #-------------------------------------------------------------------------------
@@ -845,7 +851,7 @@ def previous_overlay_hashes(
         if (
             set(item) != {"path", "source", "sha256", "executable", "action"}
             or not isinstance(path, str)
-            or path not in canonical_hashes
+            or (path not in canonical_hashes and path not in LEGACY_OVERLAY_ENTRY_PATHS)
             or path in paths
             or not isinstance(source, str)
             or source != f"trellis/presets/guru-team/overlays/{path}"
@@ -1081,34 +1087,72 @@ SKILL_MANAGED_ROOTS = (
 
 
 LEGACY_CODEX_SKILL_ROOT = Path(".codex/skills")
+LEGACY_ANTIGRAVITY_SKILL_ROOT = Path(".agent/skills")
+LEGACY_SKILL_ROOTS = (
+    LEGACY_CODEX_SKILL_ROOT,
+    LEGACY_ANTIGRAVITY_SKILL_ROOT,
+)
+
+
+def legacy_skill_root(relative: Path) -> Path | None:
+    for root in LEGACY_SKILL_ROOTS:
+        if (
+            root in relative.parents
+            and len(relative.parts) > len(root.parts) + 1
+            and relative.parts[len(root.parts)].startswith("guru-")
+        ):
+            return root
+    return None
+
+
+def legacy_skill_path(relative: Path) -> bool:
+    return legacy_skill_root(relative) is not None
 
 
 def legacy_codex_skill_path(relative: Path) -> bool:
-    return (
-        LEGACY_CODEX_SKILL_ROOT in relative.parents
-        and len(relative.parts) > 3
-        and relative.parts[2].startswith("guru-")
-    )
+    return legacy_skill_root(relative) == LEGACY_CODEX_SKILL_ROOT
 
 
-def legacy_codex_skill_files(repo: Path) -> set[Path]:
+def _legacy_skill_files_for_root(repo: Path, root: Path) -> set[Path]:
     return {
         path.relative_to(repo)
-        for package in (repo / LEGACY_CODEX_SKILL_ROOT).glob("guru-*")
+        for package in (repo / root).glob("guru-*")
         if package.is_dir() and not package.is_symlink()
         for path in package.rglob("*")
         if path.is_file() or path.is_symlink()
     }
 
 
-def legacy_codex_skill_directories(repo: Path) -> set[Path]:
+def _legacy_skill_directories_for_root(repo: Path, root: Path) -> set[Path]:
     return {
         path.relative_to(repo)
-        for package in (repo / LEGACY_CODEX_SKILL_ROOT).glob("guru-*")
+        for package in (repo / root).glob("guru-*")
         if package.is_dir() and not package.is_symlink()
         for path in (package, *package.rglob("*"))
         if path.is_dir() and not path.is_symlink()
     }
+
+
+def legacy_codex_skill_files(repo: Path) -> set[Path]:
+    return _legacy_skill_files_for_root(repo, LEGACY_CODEX_SKILL_ROOT)
+
+
+def legacy_codex_skill_directories(repo: Path) -> set[Path]:
+    return _legacy_skill_directories_for_root(repo, LEGACY_CODEX_SKILL_ROOT)
+
+
+def legacy_skill_files(repo: Path) -> set[Path]:
+    files: set[Path] = set()
+    for root in LEGACY_SKILL_ROOTS:
+        files.update(_legacy_skill_files_for_root(repo, root))
+    return files
+
+
+def legacy_skill_directories(repo: Path) -> set[Path]:
+    directories: set[Path] = set()
+    for root in LEGACY_SKILL_ROOTS:
+        directories.update(_legacy_skill_directories_for_root(repo, root))
+    return directories
 
 
 def skill_path_is_managed(relative: Path) -> bool:
@@ -1118,12 +1162,14 @@ def skill_path_is_managed(relative: Path) -> bool:
 def prune_empty_managed_skill_parents(repo: Path, path: Path) -> None:
     relative = lexical_repo_relative(repo, path)
     managed_root = next((root for root in SKILL_MANAGED_ROOTS if root in relative.parents), None)
-    if legacy_codex_skill_path(relative):
-        managed_root = LEGACY_CODEX_SKILL_ROOT
+    legacy_root = legacy_skill_root(relative)
+    if legacy_root is not None:
+        managed_root = legacy_root
     if managed_root is None:
         return
     current = path.parent
-    stop = Path(os.path.abspath(repo)) / managed_root
+    repo_root = Path(os.path.abspath(repo))
+    stop = repo_root if legacy_root == LEGACY_ANTIGRAVITY_SKILL_ROOT else repo_root / managed_root
     while current != stop and stop in current.parents:
         _, current_stat, error = lstat_repo_path(repo, current)
         if error:
@@ -1146,19 +1192,25 @@ def prune_empty_activated_skill_removals(repo: Path, result: dict[str, Any]) -> 
     for removal in result.get("skill_packages", {}).get("removals", []):
         relative = Path(removal["path"])
         if removal.get("action") != "removed_managed" and not (
-            removal.get("action") == "already_missing" and legacy_codex_skill_path(relative)
+            removal.get("action") == "already_missing" and legacy_skill_path(relative)
         ):
             continue
         target = repo / relative
-        if (skill_path_is_managed(relative) or legacy_codex_skill_path(relative)) and not target.exists():
+        if (skill_path_is_managed(relative) or legacy_skill_path(relative)) and not target.exists():
             prune_empty_managed_skill_parents(repo, target)
-            for root in (*all_skill_roots(), LEGACY_CODEX_SKILL_ROOT, Path(".trellis/guru-team/skills/packages")):
+            for root in (*all_skill_roots(), *LEGACY_SKILL_ROOTS, Path(".trellis/guru-team/skills/packages")):
                 if root not in relative.parents:
                     continue
                 skill_id = relative.relative_to(root).parts[0]
-                if skill_id.startswith("guru-") and skill_id not in active_ids and root != LEGACY_CODEX_SKILL_ROOT:
+                if skill_id.startswith("guru-") and skill_id not in active_ids and root not in LEGACY_SKILL_ROOTS:
                     retired_roots.add(Path(os.path.abspath(repo)) / root / skill_id)
                 break
+    for removal in result.get("overlays", {}).get("removals", []):
+        if removal.get("action") != "removed_managed":
+            continue
+        target = repo / Path(removal["path"])
+        if not target.exists():
+            prune_empty_overlay_parents(repo, target)
 
     # A previous removal may have stopped at a sibling that was removed later.
     for skill_root in retired_roots:
@@ -1208,14 +1260,14 @@ def remove_stale_skill_path(
     provenance_valid: bool,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
     relative = Path(relative_text)
-    if not (skill_path_is_managed(relative) or (legacy_codex_skill_path(relative) and relative_text in previous_hashes)):
+    if not (skill_path_is_managed(relative) or (legacy_skill_path(relative) and relative_text in previous_hashes)):
         return None, skill_conflict(relative_text, "previous_path_outside_skill_roots"), None
     target = Path(os.path.abspath(repo)) / relative
     checked_relative, target_stat, error = lstat_repo_path(repo, target)
     if error or checked_relative != relative:
         return None, skill_conflict(relative_text, "unsafe_stale_path_boundary"), None
     if target_stat is None:
-        if legacy_codex_skill_path(relative):
+        if legacy_skill_path(relative):
             prune_empty_managed_skill_parents(repo, target)
         return {"path": relative_text, "action": "already_missing"}, None, None
     if not stat.S_ISREG(target_stat.st_mode):
@@ -1455,14 +1507,25 @@ def install_skill_packages(
     sidecars = [path for path in sidecars if path not in recovered_sidecars]
     for source, target in desired_files:
         install_one(source, target)
-    for relative in sorted(legacy_codex_skill_files(repo)):
+    for relative in sorted(legacy_skill_files(repo)):
         if relative.as_posix() not in previous_paths | desired_paths:
-            conflicts.append(skill_conflict(relative.as_posix(), "unmanaged_legacy_codex_skill"))
+            reason = (
+                "unmanaged_legacy_codex_skill"
+                if legacy_codex_skill_path(relative)
+                else "unmanaged_legacy_antigravity_skill"
+            )
+            conflicts.append(skill_conflict(relative.as_posix(), reason))
     # A complete replacement must exist before any legacy projection is retired.
     projection_ready = not conflicts and not sidecars
     for stale_path in sorted(previous_paths - desired_paths):
-        if legacy_codex_skill_path(Path(stale_path)) and not projection_ready:
-            conflicts.append(skill_conflict(stale_path, "legacy_codex_replacement_incomplete"))
+        stale_relative = Path(stale_path)
+        if legacy_skill_path(stale_relative) and not projection_ready:
+            reason = (
+                "legacy_codex_replacement_incomplete"
+                if legacy_codex_skill_path(stale_relative)
+                else "legacy_antigravity_replacement_incomplete"
+            )
+            conflicts.append(skill_conflict(stale_path, reason))
             continue
         removal, conflict, sidecar = remove_stale_skill_path(
             repo,
@@ -1477,9 +1540,13 @@ def install_skill_packages(
         if sidecar:
             sidecars.append(sidecar)
     prune_empty_unselected_skill_projections(repo, platforms)
-    if LEGACY_CODEX_SKILL_ROOT not in destination_roots:
-        for package in sorted((repo / LEGACY_CODEX_SKILL_ROOT).glob("guru-*")):
-            conflicts.append(skill_conflict(package.relative_to(repo).as_posix(), "legacy_codex_projection_remaining"))
+    for legacy_root, conflict_reason in (
+        (LEGACY_CODEX_SKILL_ROOT, "legacy_codex_projection_remaining"),
+        (LEGACY_ANTIGRAVITY_SKILL_ROOT, "legacy_antigravity_projection_remaining"),
+    ):
+        if legacy_root not in destination_roots:
+            for package in sorted((repo / legacy_root).glob("guru-*")):
+                conflicts.append(skill_conflict(package.relative_to(repo).as_posix(), conflict_reason))
 
     status = "ok" if provenance_valid and not conflicts and not sidecars else "conflict"
     return {
@@ -1573,6 +1640,13 @@ def path_has_prefix(path: Path, prefix: Path) -> bool:
 
 
 def overlay_selected(relative: Path, platforms: set[str]) -> bool:
+    matching_platforms = {
+        platform
+        for platform, entry_path in GURU_OVERLAY_ENTRY_PATHS.items()
+        if entry_path == relative
+    }
+    if matching_platforms:
+        return bool(matching_platforms.intersection(platforms))
     if any(path_has_prefix(relative, prefix) for prefix in ALWAYS_OVERLAY_PREFIXES):
         return True
     selected_prefixes = [
@@ -1796,10 +1870,11 @@ def remove_legacy_managed_assets(
 
 def prune_empty_overlay_parents(repo: Path, path: Path) -> None:
     relative = lexical_repo_relative(repo, path)
+    is_legacy = any(prefix in relative.parents for prefix in LEGACY_OVERLAY_PREFIXES)
     platform_root = next(
         (
             prefix
-            for prefixes in PLATFORM_OVERLAY_PREFIXES.values()
+            for prefixes in (*PLATFORM_OVERLAY_PREFIXES.values(), LEGACY_OVERLAY_PREFIXES)
             for prefix in prefixes
             if prefix in relative.parents
         ),
@@ -1808,7 +1883,8 @@ def prune_empty_overlay_parents(repo: Path, path: Path) -> None:
     if platform_root is None:
         return
     current = path.parent
-    stop = Path(os.path.abspath(repo)) / platform_root
+    repo_root = Path(os.path.abspath(repo))
+    stop = repo_root if is_legacy else repo_root / platform_root
     while current != stop and stop in current.parents:
         _, current_stat, error = lstat_repo_path(repo, current)
         if error or current_stat is None or not stat.S_ISDIR(current_stat.st_mode):
@@ -1827,7 +1903,7 @@ def remove_stale_overlay_path(
     provenance_valid: bool,
     canonical_hashes: dict[str, str],
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
-    if relative_text not in canonical_hashes:
+    if relative_text not in canonical_hashes and relative_text not in LEGACY_OVERLAY_ENTRY_PATHS:
         return None, skill_conflict(relative_text, "previous_path_outside_overlay_inventory"), None
     relative = Path(relative_text)
     target = Path(os.path.abspath(repo)) / relative
@@ -2006,7 +2082,7 @@ def managed_transaction_paths(
     )
     paths.update(projections)
     paths.update(_manifest_paths(previous_manifest))
-    paths.update(legacy_codex_skill_files(repo))
+    paths.update(legacy_skill_files(repo))
     paths.update(lexical_repo_relative(repo, dst / relative) for relative in LEGACY_MANAGED_ASSET_HASHES)
     # Preserve the existing bounded language-guidance behavior without opening
     # the transaction to arbitrary repository documentation.
@@ -2119,7 +2195,7 @@ def materialize_managed_preimage(
             raise SystemExit(f"Managed transaction target must be regular or symlink: {relative.as_posix()}")
     # Keep empty legacy directories visible to the original staging validator.
     # They add no managed file claim and are never recursively removed.
-    for relative in legacy_codex_skill_directories(repo):
+    for relative in legacy_skill_directories(repo):
         (staging_repo / relative).mkdir(parents=True, exist_ok=True)
     return {"file_count": staged_files, "bytes": staged_bytes}
 

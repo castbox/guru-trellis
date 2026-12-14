@@ -26,6 +26,7 @@ from verify_trellis_compatibility_matrix import MatrixError, validate_fork_sourc
 # must not let an obsolete task/history reader survive a projection refresh.
 RETIRED_OFFICIAL_PATHS = (".trellis/scripts/common/history_paths.py",)
 EDITABLE_PLATFORM_CONFIG_PATHS = frozenset({
+    ".agents/hooks.json",
     ".claude/settings.json", ".codex/config.toml",
     ".codex/hooks.json", ".cursor/hooks.json",
 })

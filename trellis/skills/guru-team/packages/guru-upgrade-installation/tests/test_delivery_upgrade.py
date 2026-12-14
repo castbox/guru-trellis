@@ -91,6 +91,7 @@ class DeliveryUpgradeTests(unittest.TestCase):
             MANAGED_ASSET_PATHS=(),
             managed_transaction_paths=lambda *args: {Path(".trellis/guru-team/extension.json"), Path(".trellis/workflow.md")},
             prune_empty_managed_skill_parents=lambda *args: None,
+            prune_empty_overlay_parents=lambda *args: None,
             managed_source_projections=lambda *args: {},
         )
         self.patch_installer = patch("owner.installer", return_value=self.module)

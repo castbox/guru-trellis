@@ -196,7 +196,12 @@ def guru_owned(path: str) -> bool:
         return True
     if len(parts) >= 3 and parts[1] == "skills" and parts[2].startswith("guru-"):
         return True
-    return path in {".codex/prompts/guru-finish-work.md", ".cursor/commands/guru-finish-work.md", ".claude/commands/guru/finish-work.md"}
+    return path in {
+        ".codex/prompts/guru-finish-work.md",
+        ".cursor/commands/guru-finish-work.md",
+        ".claude/commands/guru/finish-work.md",
+        ".agent/workflows/guru-finish-work.md",
+    }
 
 
 def controls(root: Path, plan: dict) -> dict[str, Path]:
@@ -591,6 +596,7 @@ def resume(package: Path, root: Path, recovery: Path, checkpoint: dict, reviewed
                 path = relative_file(root, row["path"])
                 if not path.exists():
                     module.prune_empty_managed_skill_parents(root, path)
+                    module.prune_empty_overlay_parents(root, path)
             wf = plan["workflow"]
             if wf["action"] == "replace":
                 pending = relative_file(root, ".trellis/workflow.md.new")
