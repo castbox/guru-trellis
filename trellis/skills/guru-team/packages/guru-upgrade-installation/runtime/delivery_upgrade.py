@@ -461,6 +461,7 @@ def resume(package: Path, root: Path, recovery: Path, checkpoint: dict, plan: di
                         raise MigrationError("Old Guru asset changed during migration")
                     path.unlink(missing_ok=True)
                     module.prune_empty_managed_skill_parents(target, path)
+                    module.prune_empty_overlay_parents(target, path)
                 (target / ".trellis/guru-team/extension.json").unlink(missing_ok=True)
             checkpoint["phase"] = "preset"
             save(recovery, checkpoint)

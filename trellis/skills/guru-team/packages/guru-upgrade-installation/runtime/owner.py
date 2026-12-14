@@ -596,6 +596,7 @@ def resume(package: Path, root: Path, recovery: Path, checkpoint: dict, reviewed
                 path = relative_file(root, row["path"])
                 if not path.exists():
                     module.prune_empty_managed_skill_parents(root, path)
+                    module.prune_empty_overlay_parents(root, path)
             wf = plan["workflow"]
             if wf["action"] == "replace":
                 pending = relative_file(root, ".trellis/workflow.md.new")

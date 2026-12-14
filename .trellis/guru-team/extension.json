@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-14T09:31:28Z",
+  "installed_at": "2026-12-14T09:51:45Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "7093b46d2ef19a0318b02aa718345b9d845cbbd2",
-    "commit": "7093b46d2ef19a0318b02aa718345b9d845cbbd2",
+    "ref": "8d0768301abe42efa49a66b7b978ea1bcd92a2a8",
+    "commit": "8d0768301abe42efa49a66b7b978ea1bcd92a2a8",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1548,12 +1548,12 @@
       {
         "id": "guru-upgrade-installation",
         "interface_sha256": "95025b92403dc5ad8eb79e06f77652a757b13c08b7ebdd7f80558262c9dad07d",
-        "tree_sha256": "e03f082027dc19464c3ef8dee6b42e8e578650bc65f9d81915837188048ad060"
+        "tree_sha256": "dbb7cf7b861ec2ee9fa1a9f1f6cc44bb460ed17ccb40fc0798088b5b418e9914"
       },
       {
         "id": "guru-upgrade-tools",
         "interface_sha256": "6ac4d24a069f5ae79915f83654beb88aae6e4328aa8ba542ebd4aa08ec52f3f0",
-        "tree_sha256": "e8459086bfb62578815438b55fd0644fc44f304a62e925a88afa043e7e3a497c"
+        "tree_sha256": "9d7972a33152fe5ba11a38f4fdc81b7a49422e1e0d2b08e69ed4e25230b4d8db"
       },
       {
         "id": "guru-verify-extension-installation",
@@ -21578,7 +21578,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/delivery_upgrade.py",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/runtime/delivery_upgrade.py",
-        "sha256": "450c3b914fd7851ebe6eff7f6fdb101edf4606862b1cb80b7f3f767adebeb4fb",
+        "sha256": "79112120acaff0ad48c2e1fd020a32db40f608e8f9c5de8ba0f94a7622303cf5",
         "executable": false,
         "action": "installed"
       },
@@ -21606,7 +21606,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/runtime/owner.py",
-        "sha256": "ba400654decbc035a10b1bf3620161abee16f6d44480bfde4407cc8689b019b4",
+        "sha256": "732679d44045022b74ae2c0a296795be9474a09a1254a51649f4560b25a25242",
         "executable": false,
         "action": "installed"
       },
@@ -21886,7 +21886,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-tools/runtime/tools_owner.py",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-tools/runtime/tools_owner.py",
-        "sha256": "0b3272c1090419c3026ac15263db00d106e3ba41f27ef4aa2f91b638b05f8963",
+        "sha256": "d724d8f6191adde88c7441b54fa210f99cafc991a2503dc0a76621488984dfe2",
         "executable": false,
         "action": "installed"
       },

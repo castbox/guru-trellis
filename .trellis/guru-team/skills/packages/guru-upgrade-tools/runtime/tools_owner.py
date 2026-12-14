@@ -449,7 +449,7 @@ def canonical_reconciliation(root, cp, old):
         relative = key[5:]
         # Reviewed duplicate retirement can remove a preserved predecessor or
         # its removal notice. Keep the original recovery preimages unchanged.
-        if module.legacy_codex_skill_path(Path(relative)) and current['sha256'] is None:
+        if (module.legacy_skill_path(Path(relative)) or relative in module.LEGACY_OVERLAY_ENTRY_PATHS) and current['sha256'] is None:
             continue
         if relative.endswith('.new') and current['sha256'] is None:
             base = Path(relative[:-4])
