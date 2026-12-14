@@ -549,6 +549,24 @@ question, or an explicit evidence gap. Do not indefinitely turn infrastructure
 repair into a business prerequisite. A retained gap does not pass the acceptance
 that depends on it, and cost alone does not waive contract-required validation.
 
+Assign every acceptance failure to one of three responsibilities:
+
+- **Required acceptance failure**: the current Delivery is incomplete. Return
+  the defect to its original repair owner and re-verify it on a new build.
+- **Independently deferrable item**: route it through the original
+  `guru-clarify-requirements` owner into a subsequent Delivery or follow-up
+  Issue while retaining whole-Task responsibility.
+- **Missing environment or precondition**: record the check as unverified and
+  state the missing condition. Any acceptance criterion that depends on that
+  condition cannot pass.
+
+Keep verification causality-driven. When the build, inputs and environment are
+unchanged and there is no new diagnostic hypothesis or observation goal, do not
+rerun the same failing case. Inspect existing logs and observations first to
+locate the cause, and do not hastily inject diagnostic edits into product code
+after a single environment glitch or timeout. Do not add fixed rerun budgets,
+polling delay ladders or stack-specific infrastructure pre-check fallbacks.
+
 ### Declared test boundary and formal path
 
 First identify the behavior and boundary the test claims to exercise. Compare

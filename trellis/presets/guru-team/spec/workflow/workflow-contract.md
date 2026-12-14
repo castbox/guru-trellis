@@ -576,6 +576,18 @@ implement/check agents. Their terminal results and live repository facts are
 ephemeral engineering evidence for the committed `guru-review-branch` owner. Do not
 create an implementation handoff artifact.
 
+Write long command outputs, raw logs, screenshots and temporary capture
+artifacts to the gitignored `.trellis/.runtime/guru-team/<task-id>/evidence/`
+directory, using the Task's single safe `<task-id>` segment without colliding
+with existing runtime control subdirectories. Keep `prd.md`, `design.md` and
+`implement.md` limited to normative requirements, design contracts, necessary
+conclusions and evidence locators. Do not embed large raw logs in planning
+prose, and do not treat a locator index as durable acceptance evidence or a
+gate pass. Original gates that have a direct consumer retain their minimal
+results under their original owners. Keep secret redaction and permission
+boundaries intact (see `clear-technical-writing.md` GTW-008 and `AGENTS.md`),
+and do not expand read-only reviewers' write boundaries.
+
 After delegation, the executor autonomously completes command waits, routine
 environment diagnosis, the original assertions, artifact retrieval and the
 terminal summary within the delegated work package. The planning-external
@@ -628,6 +640,35 @@ route for that observation. The main coordinator rereads those facts and runs
 `implementation_discovery` before any follow-up dispatch or change. Official
 `trellis-*` agent definitions remain upstream-owned and are not patched by the
 Guru preset.
+
+Keep subagent roles decoupled and platform-neutral across native subagents
+(including Antigravity `invoke_subagent`/`send_message`, Claude Code and Codex)
+and `trellis channel`:
+
+- **Single responsibility**: assign each subagent one clear role —
+  implementation, read-only investigation or independent review — and keep
+  implementers separate from reviewing their own candidate. Within the
+  delegated boundary, the subagent completes in-plan work autonomously; for
+  out-of-plan observations, it returns the candidate shape above and stops.
+- **Explicit independent dispatch**: state the target deliverable, input
+  locators, edit scope, required checks and exit condition explicitly. Run each
+  subagent in an independent context without implicitly inheriting main-session
+  history (for example `fork_turns=none` on Codex or a native isolated child
+  session on Antigravity), select a platform-supported model explicitly by task
+  complexity, and do not hardcode models in role definition files. Preserve
+  existing independent-review first-read isolation (do not preload Architecture
+  or Branch Review reviewers with PRD, acceptance or implementer pass
+  narratives).
+- **Sequential exclusive writes and event-driven collaboration**: hold writes
+  to the same checkout or shared mutable target and exclusive external
+  resources (such as a test device) sequentially under one active executor; do
+  not design multi-writer concurrent edits or lock-contention schedulers.
+  Read-only investigation, independent review and genuinely non-conflicting
+  isolated work run in parallel, and any necessary conflicting write from the
+  main coordinator follows the pause-and-resume handoff above. Prefer
+  asynchronous completion notifications or bounded platform waits over
+  high-frequency polling, and communicate only around real blockers, joint
+  decisions or result handoffs.
 
 After implementation and engineering self-check, the original Architecture/RDT
 owners integrate necessary complete targets and perform actual readback. This is

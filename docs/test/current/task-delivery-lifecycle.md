@@ -333,3 +333,10 @@ Agent读完整来源及整体/切片要求，由Author写规划，独立Architec
 | T964-03 → R964-03、全部 | `guru-upgrade-tools`（`install` + `local_candidate`）同步后执行 `check-dogfood-overlay-drift.sh`、`check-skill-packages.sh --mode installed/source`、`guru-author-task-plan/tests` 与 `test_discovery_exits.py` | `workflow.md` 已移除 `Freshly` 且未复制 step-local 细则；canonical、dogfood 与四平台投影零漂移，零 `.new`/`.bak` 残留，受影响包与路由发现测试通过。 |
 
 未验证边界：本项采用 `local_candidate` 同步（`unverified=[formal_fork_source_lock]`），不扩展为完整多平台 Throwaway installer、升级或 Release 矩阵，也不要求与本单无关的双会话端到端演练或固定耗时/节省比例门槛。
+
+## T976：运行态证据分离与子代理协作定向验证
+
+覆盖 [R976](../../requirements/current/task-delivery-lifecycle.md#r976运行态原始证据分离与单一职责子代理协作) 与 [D976-02](../../design/current/task-delivery-lifecycle.md#d976-02--con976-evidence-subagent运行态证据与子代理协作落点)，由原 RDT owner 在 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
+
+- **T976-01（规范完整性与衔接审核）**：通读 `workflow-contract.md` 与 `workflow.md` 完整 diff 及邻近上下文，确认运行态证据路径与规划正文边界、跨平台单一职责/独立上下文/模型显式选择/顺序独占写与事件驱动协作完整清晰，与 `#779` 冲突写入交接无矛盾，无新增 Skill/DTO/锁/轮询阶梯；最终语义放行由提交后独立 `guru-review-branch` 判断。
+- **T976-02（分发、投影、drift 与单测验证）**：`guru-upgrade-tools`（`install` + `local_candidate`）返回 `tools_upgraded`（`0.7.0-guru.14`），`cmp` 验证 canonical/dogfood 字节一致，`check-skill-packages.sh`（source & installed）、`check-upstream-ownership.sh`、`check-dogfood-overlay-drift.sh`（`antigravity`/`claude`/`codex`/`cursor`）及零 `.new`/`.bak` 扫描均通过，定向单测 24/24 通过（含 `test_clear_technical_writing.py` 完整安装与 reapply 85.577s `OK`）。详细记录见 [#976 测试增量](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md)；未验证边界为 `formal_fork_source_lock`、完整多平台 Throwaway installer/升级/Release 矩阵及真实多平台端到端 Agent 对照实验。

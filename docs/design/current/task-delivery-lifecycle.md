@@ -299,3 +299,11 @@ Workflow 的 Explicit receiving-session continuation 统一协调初次派发、
 - **D964-02 / CON964-STALE-DIAGNOSTIC**：`guru-approve-task-plan/runtime/check.py` 按固定顺序独立校验 `task_ref` → `delivery_key` → `planning_paths` → `reviewed_content_sha256`（并保留 `typed_exit`）；`runtime/invoke.py` 拆分 `planning_paths` 与 `reviewed_content_sha256`（并保留 `owner_result` 与 `architecture_assessment`）。均沿用既有 `CommandError("stale_identity", <精确字段名>, <修复提示>, 3)` 与 `errors/catalog.json`，不新增持久化状态、账本或缓存。
 
 本项经独立 Architecture 评估为 `architecture_impact` / `target_native` / `adr.required=false`，隔离贡献位于 [964-plan-revision-stale-identity.md](../../architecture/contributions/964-plan-revision-stale-identity.md)，并同步由原 Architecture owner 窄更新 `ARCH-CUR-058` 与 `change-contract.md`。受管 dogfood 与四平台投影由 `guru-upgrade-tools` 同步。验证见 [T964](../../test/current/task-delivery-lifecycle.md#t964修订重入与精确失配字段验证)。
+
+## D976-02 / CON976-EVIDENCE-SUBAGENT：运行态证据与子代理协作落点
+
+承接 [R976](../../requirements/current/task-delivery-lifecycle.md#r976运行态原始证据分离与单一职责子代理协作)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`，由原 RDT owner 完成 `final_integration` 并回读（状态 `integrated_pending_review`，待提交后独立 `guru-review-branch` 审核）。
+
+- `trellis/presets/guru-team/spec/workflow/workflow-contract.md#phase-2--implementation-and-check` 单写两项完整细则：运行态原始证据统一落盘 gitignored 的 `.trellis/.runtime/guru-team/<task-id>/evidence/`（已由 `.gitignore`、`reviewed_content.py` 与 preset 事务忽略列表排除）并与规划正文分离；以及跨平台单一职责、显式独立上下文派工、顺序独占写/资源与事件驱动协作规则，与同节 D779 冲突写入暂停/恢复交接平滑衔接，保留独立审核首读隔离。
+- `trellis/workflows/guru-team/workflow.md#21-implementation` 仅作简洁入口声明与引用，不复制长文，不增删 Skill、public DTO、schema、runtime 或 workflow marker。
+- 受管 dogfood、4 默认平台（`antigravity`/`claude`/`codex`/`cursor`）投影与 `.trellis/guru-team/extension.json` 经 `guru-upgrade-tools`（`install` + `local_candidate`）同步；独立 Architecture `candidate_assessment` 与 `final_plan` 均判定 `no_architecture_impact`，不改 Architecture Baseline。验证见 [T976](../../test/current/task-delivery-lifecycle.md#t976运行态证据分离与子代理协作定向验证) 与 [#976 关系](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md)。
