@@ -168,16 +168,18 @@ session pointer; it does not select a Delivery or supply a business gate.
 
 ## 6. Read the real continuation and report each result
 
-From the resolved checkout, read the original public facts and workflow-owned
-continuation:
+From the resolved checkout, read current continuation facts once through the
+public read-only entry (and pass `--delivery-record -` with the verified Task
+triple and Delivery ID when gate applicability or exact Delivery record details
+are needed):
 
 ```bash
-python3 .trellis/scripts/task.py current --json
-python3 .trellis/scripts/delivery.py current --json
-python3 .trellis/scripts/get_context.py --mode continuation
+bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .
 ```
 
-Consume the actual key, phase, scope/root and missing obligations. A valid
+Run `python3 .trellis/scripts/get_context.py --mode continuation` only when
+this session does not already hold the complete current `[trellis-continuation]`
+body. Consume the actual key, phase, scope/root and missing obligations. A valid
 same-Task selection remains selected. `no_current_delivery` goes to the real
 continuation owner for its current obligation; it does not allocate an empty
 Delivery. Files restored, baseline changed, branch associated and session bound

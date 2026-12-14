@@ -60,13 +60,17 @@ missing pointer with rebind, and retain the original switch/manual-recovery
 preconditions for a different or stale pointer. A truly absent context key
 keeps `explicit_task_mode` and writes no session.
 
-After the actual success exit, read native `task.py current --json`,
-`delivery.py current --json` and `get_context.py --mode continuation` from the
-resolved checkout. Consume the real current phase and remaining obligations.
-`no_current_delivery` is not a request to allocate an empty Delivery. Retain
-the original TaskId/generation/Delivery and missing historical Publication,
-Delivery, full_review and readiness; restored binding does not supply a gate,
-business delivery or Task Completion result.
+After the actual success exit, read current continuation facts once from the
+resolved checkout using
+`bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .`
+(and `--delivery-record -` when gate applicability or exact Delivery record
+details are needed). Run `python3 .trellis/scripts/get_context.py --mode
+continuation` only if this session does not already hold the complete current
+`[trellis-continuation]` body. Consume the real current phase and remaining
+obligations. `no_current_delivery` is not a request to allocate an empty
+Delivery. Retain the original TaskId/generation/Delivery and missing historical
+Publication, Delivery, full_review and readiness; restored binding does not
+supply a gate, business delivery or Task Completion result.
 
 Read [JSON inputs and complete invocations](references/json-inputs.md) before
 choosing the two input carriers. Both parameters accept inline JSON, a regular

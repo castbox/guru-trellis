@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "所有实质输出与改写必读的清晰技术写作规范"}
+{"file": ".trellis/spec/workflow/companion-scripts.md", "reason": "Reading Required Contracts In Full 唯一长读与复用规范"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 验证边界与最小证据规则"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "共享规划正文合同"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "全局 workflow canonical 源（活动态面包屑、续接入口与显式接收会话）"}
+{"file": "trellis/skills/guru-team/packages/guru-bind-task-session/SKILL.md", "reason": "绑定成功后续接读取收敛目标"}
+{"file": "trellis/skills/guru-team/packages/guru-establish-task-branch-binding/references/task-carrier-recovery.md", "reason": "载体恢复第 6 节续接读取收敛目标"}
+{"file": ".trellis/guru-team/runtime/delivery_projection/continuation.py", "reason": "#899 只读续接实际校验逻辑参考"}
