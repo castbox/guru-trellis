@@ -96,9 +96,9 @@ retirement call and does not import or read private ports or pending inputs.
 | --- | --- |
 | delivery_initial_review | Explicit Creation result plus original source_selection; converge slice requirements and actual candidate. |
 | delivery_active_task_scope_change | Original Clarify published scope_ready plus selection/revision_refs and affected key; revise only affected slice requirements/candidate after root requirements publication. |
-| delivery_content_revision | Actual content change_refs on this same Delivery; equivalent wording returns plan_ready; changed mechanism returns requirements_ready. |
-| delivery_approval_revision | Actual Approval revision_actions, or Check planning_stale/reapprove_plan revision_actions for every current-scope planning repair, including retained current_scope decisions and same-owner recovered or corrected handoff; execution-plan-only fixes may return plan_ready; requirements/design fixes re-enter candidate assessment. |
-| delivery_delivery_plan_revision | Publication delivery_policy_gap/revision_refs; revise the same key's actual slice policy. Completion next_independent_delivery goes to Creation first, then delivery_initial_review on its new UUID. |
+| delivery_content_revision | Actual content change_refs on this same Delivery; equivalent wording or execution-only edits without requirement/design/architecture semantic change return `plan_ready` (routed by `guru-task-plan-ready-router` using objective `final_plan` identity); any substantive requirement, design, mechanism, or architecture contribution change returns `requirements_ready`. |
+| delivery_approval_revision | Actual Approval revision_actions, or Check planning_stale/reapprove_plan revision_actions for every current-scope planning repair, including retained current_scope decisions and same-owner recovered or corrected handoff; execution-plan-only fixes or equivalent wording without requirement/design/architecture semantic change return `plan_ready` (routed by `guru-task-plan-ready-router` using objective `final_plan` identity); requirements/design/mechanism/contribution fixes return `requirements_ready` to candidate assessment. |
+| delivery_delivery_plan_revision | Publication delivery_policy_gap/revision_refs; revise the same key's actual slice policy (execution-only or semantically equivalent edits return `plan_ready` to `guru-task-plan-ready-router`; substantive design/architecture changes return `requirements_ready`). Completion next_independent_delivery goes to Creation first, then delivery_initial_review on its new UUID. |
 | delivery_requirements_revision | Original Clarify source_selection/revision_refs; converge the current slice without a caller-preselected decision. |
 | delivery_solution_planning | Actual current Architecture candidate_assessment; write design/implement/context using its thin assessment. |
 | delivery_architecture_conflict_resolution | Actual Architecture purpose/conflict_refs; revise the mechanism, returning to fresh candidate assessment or Clarify for a real requirement choice. |
@@ -117,9 +117,7 @@ and any complete content no longer available. Do not restart the same code
 investigation or product interview merely because Task or Delivery identity was
 created. Each profile still owns its current completeness and mechanism
 judgment. Source/scope changes return to Clarify; stale or missing source
-evidence returns to its original owner. The resulting requirements still enter
-Architecture, and the complete plan still enters final Architecture
-before Approval.
+evidence returns to its original owner. The resulting requirements still enter Architecture `candidate_assessment`, and `plan_ready` enters `guru-task-plan-ready-router` before Approval (always running `final_plan` for initial planning or whenever `design.md`, applicable contribution, or matching `final_plan` output changed, and directly projecting an objectively unchanged matching `final_plan` output to `delivery_revision_reentry` on revision profiles).
 
 Use `.trellis/spec/workflow/workflow-contract.md#interaction-budget` when
 candidate/solution work exposes a choice. Reusing a completed interview does not
@@ -213,6 +211,23 @@ in the Delivery PRD and this unique Policy. When responsibility remains for a
 successor, use the existing partial/staged semantics to state the actual slice,
 remaining work and whole-Task Completion conditions. Changing the Policy label
 alone does not change the implementation or acceptance boundary.
+Apply the same [Delivery scope revision](../../guru-clarify-requirements/references/contract.md#delivery-scope-revision)
+boundary for independent-delivery proposals on a `checking`, `blocked`, or
+known-gap slice and for pre-existing gap disposition: do not silently expand an
+independently verifiable change into repairing pre-existing gaps, and do not
+allow deferral wording to pass a gap that genuinely blocks required acceptance
+of the current slice. During same-slice scope rework, also evaluate slice
+purity under [Delivery Creation](../../guru-create-delivery/references/contract.md)
+by independent user journeys, dependencies, compatibility and acceptance
+boundaries. When a slice mixes multiple independently deliverable journeys or
+becomes noticeably too broad, present a split proposal (stating each slice's
+responsibility, order and rationale) before asking the requester, or state the
+tight-coupling rationale when retention is required. Keep standalone
+parameter-sweep matrices or dedicated QA inspections in a separate QA Delivery
+while retaining required feature acceptance in the feature slice without using
+a QA slice to bypass feature completion conditions. When mixed responsibilities
+require redefining scope, return to original Clarify through the existing
+`clarify_scope` exit without adding a new profile, exit, schema or ledger.
 Publication and Completion inspect policy, never write it. Select one
 Docs SSOT strategy (ssot_first, delta_first, bootstrap_or_repair_docs,
 no_docs_update_needed) and name the original RDT writer/direct consumer.
@@ -258,8 +273,10 @@ it does not write planning, decide routes, or replace Approval. No persistent
 Author checkpoint or authorization record is created.
 
 requirements_ready.key/candidate -> Architecture candidate_assessment -> this
-same key's solution_planning; plan_ready.key -> fresh final_plan ->
-adjacent Approval. Candidate assessment cannot substitute for final_plan.
+same key's solution_planning; plan_ready.key -> `guru-task-plan-ready-router`
+(Architecture `final_plan` -> Approval, or direct projection of an objectively
+unchanged matching `final_plan` output to Approval `delivery_revision_reentry`
+on revision profiles). Candidate assessment cannot substitute for final_plan.
 clarify_scope -> original Clarify; blocked -> declared fail-closed stop.
 scope_requirements_ready goes only to whole-scope Clarify, never Architecture.
 
@@ -382,7 +399,11 @@ boundaries, dependencies and unique Policy while preserving its actual
 implementation/acceptance boundary. Same-slice repairs and immediate
 replacement refresh the affected planning and reviews. An invalid old slice
 uses the original coordinator's legal rework or withdrawal/replanning; it
-cannot proceed to publication under superseded behavior. Creation establishes
+cannot proceed to publication under superseded behavior. When the current slice
+is in `checking`, `blocked`, or has known gaps, apply Clarify's
+independent-delivery proposal and pre-existing gap disposition rules without
+silently folding old-gap repairs into an independent change or deferring a gap
+that blocks required acceptance. Creation establishes
 the next Delivery only when successor implementation is needed. Preserve the
 fixed range and actual predecessor facts described above in every route.
 

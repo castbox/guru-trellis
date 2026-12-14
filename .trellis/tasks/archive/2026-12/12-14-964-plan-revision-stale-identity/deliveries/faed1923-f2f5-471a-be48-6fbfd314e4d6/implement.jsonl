@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "All new or changed prose must follow the installed clear technical writing specification"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Apply Test And Validation Value to unit tests and validation boundaries"}
+{"file": "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py", "reason": "Split stale_identity checks into per-field task_ref/delivery_key/planning_paths/reviewed_content_sha256"}
+{"file": "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py", "reason": "Split stale_identity checks into per-field planning_paths/reviewed_content_sha256"}
+{"file": "trellis/workflows/guru-team/references/routing.md", "reason": "Define guru-task-plan-ready-router thin objective projection for revision profiles"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Align final_plan continuation reference and revision routing without copying step-local rules"}
+{"file": "docs/architecture/contributions/964-plan-revision-stale-identity.md", "reason": "Task-isolated Architecture contribution for precommit final_integration"}

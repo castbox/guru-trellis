@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-14T14:50:13Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "12-14-964-plan-revision-stale-identity",
+    "title": "规划局部修订后按受影响边界定向刷新评审并精确报告 stale_identity",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/12-14-964-plan-revision-stale-identity",
+    "archive_dir": ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "feat/964-plan-revision-stale-identity",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "规划局部修订后按受影响边界定向刷新评审并精确报告 stale_identity",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity",
+          ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/finish-summary.json",
+          ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/prd.md",
+          ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#964"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "feat/964-plan-revision-stale-identity"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity",
+        ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/finish-summary.json",
+        ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/prd.md",
+        ".trellis/tasks/archive/2026-12/12-14-964-plan-revision-stale-identity/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "规划局部修订后按受影响边界定向刷新评审并精确报告 stale_identity；#964；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}

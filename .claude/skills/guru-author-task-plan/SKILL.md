@@ -73,7 +73,7 @@ No persistent Author checkpoint or authorization record is created.
   acceptance, with fresh original source selection. It is not Task Planning.
 - `requirements_ready`: `guru-task-plan-requirements-ready-router` projects the
   real candidate into original Architecture `candidate_assessment`.
-- `plan_ready`: `guru-task-plan-ready-router` invokes final-plan Architecture on current docs.
+- `plan_ready`: `guru-task-plan-ready-router` projects a matching, objectively unchanged `final_plan` `baseline_current` output directly to `guru-approve-task-plan:delivery_revision_reentry` on revision profiles, and otherwise invokes Architecture `final_plan` on current docs.
 - `clarify_scope`: original `guru-task-plan-clarify-scope-router` invokes Clarify
   for the precise unresolved choice.
 - `blocked`: stop at `task-plan-author-blocked` with the actual missing refs.

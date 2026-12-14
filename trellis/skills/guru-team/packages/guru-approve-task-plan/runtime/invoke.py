@@ -24,7 +24,8 @@ def run(package_root:Path,command:dict,argv:list[str])->dict:
  assessment=public["architecture_assessment"]
  if assessment["freshness_identity"]!="sha256:"+hashlib.sha256((directory/"design.md").read_bytes()).hexdigest():raise CommandError("stale_identity","architecture_assessment","Refresh final_plan after current Author content and actual design changes.",3)
  paths=sorted(rel(repo,directory/name) for name in ("prd.md","design.md","implement.md"))
- if owner["planning_paths"]!=paths or owner["reviewed_content_sha256"]!=file_set(repo,paths):raise CommandError("stale_identity","planning_paths","Reread the current Delivery plan and refresh only affected owners.",3)
+ if owner["planning_paths"]!=paths:raise CommandError("stale_identity","planning_paths","Rerun planning review against the current Delivery planning file set.",3)
+ if owner["reviewed_content_sha256"]!=file_set(repo,paths):raise CommandError("stale_identity","reviewed_content_sha256","Reread the current Delivery plan and refresh only affected owners.",3)
  exit_id=owner["typed_exit"];out={"exit_id":exit_id}
  if exit_id in {"approved","revision_required","clarify_scope"}:out.update(task_ref=owner["task_ref"],delivery_key=owner["delivery_key"])
  if exit_id=="revision_required":out["revision_actions"]=list(owner["semantic_review"]["revision_actions"])

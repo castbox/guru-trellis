@@ -422,8 +422,9 @@ Author task_scope_requirements → scope_requirements_ready → original Clarify
 task_scope_requirements_acceptance → public accepted scope → explicit Delivery
 Creation → Author delivery_initial_review → requirements_ready → Architecture
 delivery_task_impact_sync candidate_assessment → Author delivery_solution_planning
-→ plan_ready → Architecture
-delivery_task_impact_sync final_plan → adjacent Delivery Approval → current
+→ plan_ready → `guru-task-plan-ready-router` (Architecture
+delivery_task_impact_sync final_plan, or direct projection of an unchanged
+matching final_plan output on revision profiles) → Delivery Approval → current
 presentation/acceptance → Delivery activation.
 
 The current Architecture router dispatches by purpose, never by a guessed
@@ -459,7 +460,7 @@ Load the Author's installed `references/planning-body.md` and profile-selected
 `templates/` through its Skill contract. Original Clarify and Approval
 own their respective acceptance boundaries and consume that same body contract;
 the workflow does not restate its chapter, depth or trimming rules.
-Before presentation, complete current final_plan Architecture and independent Approval.
+Before presentation, ensure current `final_plan` Architecture (fresh or objectively unchanged on a revision profile via `guru-task-plan-ready-router`) and independent Approval are complete.
 
 
 #### 1.5 Delivery activation
@@ -481,8 +482,10 @@ task id, path, branch, SHA, digest, summary repetition, or prescribed wording.
 A question, challenge, revision request, partial choice, or ambiguous reply is
 not acceptance. Answer a question and keep the same pause when the plan is
 unchanged. If a planning artifact or the Docs SSOT Plan changes materially,
-re-enter Author for the affected dependency, repeat final_plan
-Architecture → Approval, then present the new
+re-enter Author for the affected dependency, route `plan_ready` through
+`guru-task-plan-ready-router` (refreshing `final_plan` Architecture whenever
+`design.md`, applicable contribution, or matching `final_plan` output changed)
+→ Approval, then present the new
 plan; no reply about an older presentation may be reused. Scope or requirement
 authority change enters the existing clarification route and repeats the
 affected Phase 1 chain. An open AI finding, unresolved scope, or material plan
@@ -1123,7 +1126,7 @@ or deliberate selection. PR or Task inventory never selects a Task or Delivery.
 | Finished archive / unfinished closeout | Normal finished archive enters Reactivate with new generation; incomplete closeout returns to its original transaction, never new Task or Reactivate. |
 | Actual planning content changed | In legal planning, invoke original Author delivery_content_revision for the same key and actual change_refs; other stages first use their original rework owner. |
 | Required prewrite Architecture output was lost or candidate facts changed | Re-enter the original Author candidate producer, then Architecture candidate_assessment 3.0 before solution writing. |
-| Final Architecture is absent or stale after current Author content | Freshly invoke original Architecture final_plan 3.0 on the current design; its result goes directly to Approval. |
+| Final Architecture is absent or stale after current Author content | Invoke original Architecture final_plan 3.0 on the current design under `guru-maintain-architecture-baseline`'s existing independent continuation and coverage reuse contract; its result goes directly to Approval. |
 
 Local dependency gaps block only their true dependent work. The original scope
 and stage owners continue independent necessary consumers and retain the exact

@@ -322,6 +322,18 @@ Agent读完整来源及整体/切片要求，由Author写规划，独立Architec
 
 未验证边界：本次同步采用 `local_candidate`（`unverified=[formal_fork_source_lock]`），不扩展为完整多平台 Throwaway installer、升级或 Release 矩阵，也不为本项重跑整套多代理独立审查流水线或采集跨宿主长期节省比例。
 
+## T964：修订重入与精确失配字段验证
+
+覆盖 [R964](../../requirements/current/task-delivery-lifecycle.md#r964规划局部修订定向路由与精确-stale_identity-诊断) 与 [D964](../../design/current/task-delivery-lifecycle.md#d964薄路由客观分流与精确-stale_identity-字段诊断)，由原 RDT owner 在 `final_integration` 整合并读回（状态 `integrated_pending_review`）。
+
+| 场景 → 要求 / 设计 | 真实入口与输入 | 预期观察与证据边界 |
+| --- | --- | --- |
+| T964-01 → R964-01、D964-01 | `guru-approve-task-plan/tests/test_contract.py`（`test_delivery_revision_reentry_reuses_matching_final_plan_and_rejects_design_change`）与六份合同文档逐文件核对 | 仅修改 `implement.md` 且 `design.md` 未变时，沿用匹配 `final_plan` 输出进入 `delivery_revision_reentry` 通过校验并产出新 `planning_result_id`；修改 `design.md` 后沿用旧 `final_plan` 触发 `stale_identity`（exit `3`，`field_path="architecture_assessment"`）。合同表述一致且不改 `plan_ready` schema。 |
+| T964-02 → R964-02、D964-02 | `guru-approve-task-plan/tests/test_contract.py`（`test_check_and_invoke_report_exact_stale_identity_field_paths`） | 分别触发 `check.py` 的 `task_ref`、`delivery_key`、`planning_paths`、`reviewed_content_sha256` 失配以及 `invoke.py` 的 `planning_paths`、`reviewed_content_sha256` 失配，全部返回 exit `3`、`code="stale_identity"` 及各自精确 `field_path` 与非空修复提示。 |
+| T964-03 → R964-03、全部 | `guru-upgrade-tools`（`install` + `local_candidate`）同步后执行 `check-dogfood-overlay-drift.sh`、`check-skill-packages.sh --mode installed/source`、`guru-author-task-plan/tests` 与 `test_discovery_exits.py` | `workflow.md` 已移除 `Freshly` 且未复制 step-local 细则；canonical、dogfood 与四平台投影零漂移，零 `.new`/`.bak` 残留，受影响包与路由发现测试通过。 |
+
+未验证边界：本项采用 `local_candidate` 同步（`unverified=[formal_fork_source_lock]`），不扩展为完整多平台 Throwaway installer、升级或 Release 矩阵，也不要求与本单无关的双会话端到端演练或固定耗时/节省比例门槛。
+
 ## T976：运行态证据分离与子代理协作定向验证
 
 覆盖 [R976](../../requirements/current/task-delivery-lifecycle.md#r976运行态原始证据分离与单一职责子代理协作) 与 [D976-02](../../design/current/task-delivery-lifecycle.md#d976-02--con976-evidence-subagent运行态证据与子代理协作落点)，由原 RDT owner 在 `final_integration` 整合并回读（状态 `integrated_pending_review`）。

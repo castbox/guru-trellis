@@ -31,16 +31,32 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     value = load(repo, package_root, str(path), "artifact")
     validate_json(value, package_root / "schemas/planning-approval-delivery.schema.json", "artifact")
     paths = sorted(rel(repo, directory / name) for name in ("prd.md", "design.md", "implement.md"))
-    if (
-        value["task_ref"] != rel(repo, task_dir)
-        or value["delivery_key"] != key
-        or value["planning_paths"] != paths
-        or value["reviewed_content_sha256"] != file_set(repo, paths)
-    ):
+    if value["task_ref"] != rel(repo, task_dir):
         raise CommandError(
             "stale_identity",
-            "artifact",
-            "Rerun planning review from current files.",
+            "task_ref",
+            "Rerun planning review for the exact current task_ref.",
+            3,
+        )
+    if value["delivery_key"] != key:
+        raise CommandError(
+            "stale_identity",
+            "delivery_key",
+            "Rerun planning review for the exact current delivery_key.",
+            3,
+        )
+    if value["planning_paths"] != paths:
+        raise CommandError(
+            "stale_identity",
+            "planning_paths",
+            "Rerun planning review against the current Delivery planning file set.",
+            3,
+        )
+    if value["reviewed_content_sha256"] != file_set(repo, paths):
+        raise CommandError(
+            "stale_identity",
+            "reviewed_content_sha256",
+            "Reread the current Delivery planning files and rerun planning review.",
             3,
         )
     if args.require_exit and value["typed_exit"] != args.require_exit:

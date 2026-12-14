@@ -544,8 +544,7 @@ obligations. No Task solution-planning state or automatic empty Delivery exists.
 The same Author's Delivery profiles own their three planning documents and
 official planning JSONL. Their `requirements_ready` enters the original Architecture
 owner's planning `candidate_assessment`; that current result returns to Author
-for solution writing. Author `plan_ready` enters Architecture `final_plan`; only that current result enters adjacent
-Approval. The packages own their local contracts, including source-design
+for solution writing. Author `plan_ready` enters `guru-task-plan-ready-router`: initial planning and any revision whose `design.md`, applicable contribution, or matching `final_plan` output changed enter Architecture `final_plan`; a revision profile with an objectively unchanged matching `final_plan` `baseline_current` output projects directly to `guru-approve-task-plan:delivery_revision_reentry`. Only an actual current `final_plan` result enters Approval. The packages own their local contracts, including source-design
 disposition, Delivery Policy and Docs SSOT Plan. Automatically consume each
 declared typed exit. Task scope is distinct from the per-Delivery plan. The first and subsequent
 Delivery are created/selected through `guru-create-delivery` before the existing
@@ -557,8 +556,10 @@ boundary. No base-pair observation is required. No Task planning/in_progress wri
 Same-Delivery rework uses the same owner rather than first/subsequent activation.
 The exact profiles and output-loss recovery are step-local package contracts.
 Questions, revision requests, partial choices and ambiguous replies remain
-paused. Material plan changes re-enter the earliest affected Author/dependency
-and repeat current final Architecture and Approval before presentation.
+paused. Material plan changes re-enter the earliest affected Author/dependency,
+route `plan_ready` through `guru-task-plan-ready-router` (refreshing `final_plan`
+Architecture whenever design/contribution or matching `final_plan` output changed),
+and complete Approval before presentation.
 Explicit autonomous execution omits only the ordinary unchanged-plan pause;
 scope, authority, material design or risk changes retain their existing boundary.
 

@@ -291,6 +291,15 @@ Workflow 的 Explicit receiving-session continuation 统一协调初次派发、
 
 选择直接复用现有 `#899` 只读入口与共享阅读规范，避免引入已读台账、缓存、锁、预算守卫或新脚本参数，零新增运行时复杂度。受管 dogfood、4 平台投影与 `.trellis/guru-team/extension.json` 唯一通过 `guru-upgrade-tools`（`install` + `local_candidate`）同步；本项经独立 Architecture 评估为 `no_architecture_impact`，不改 Architecture Baseline。验证见 [T944](../../test/current/task-delivery-lifecycle.md#t944续跑调用方收敛与定向验证)。
 
+## D964：薄路由客观分流与精确 stale_identity 字段诊断
+
+承接 [R964](../../requirements/current/task-delivery-lifecycle.md#r964规划局部修订定向路由与精确-stale_identity-诊断)，由原 RDT owner 在 `final_integration` 整合并读回（状态 `integrated_pending_review`，待提交后独立 `guru-review-branch` 复核）。
+
+- **D964-01 / CON964-THIN-ROUTER**：`trellis/workflows/guru-team/references/routing.md#guru-task-plan-ready-router` 独占四项客观前置条件（来源为三种修订 profile 之一、当前调用上下文持有匹配 `task_ref + delivery_key` 的合法 `final_plan` `baseline_current` 输出、`freshness_identity` 等于当前 `design.md` 原文字节 SHA-256、且 `impact_kind=architecture_impact` 时 `contribution_locator`/`contribution_identity` 仍匹配当前常规文件字节），全部满足才直接投影至 `guru-approve-task-plan:delivery_revision_reentry`，否则 fail closed 回到 Architecture `final_plan`。`workflow.md`、`workflow-contract.md`、`guru-author-task-plan` 与 `guru-approve-task-plan` 同步对齐，不修改 `plan_ready` public schema，不复制 step-local 审查者延续细则。
+- **D964-02 / CON964-STALE-DIAGNOSTIC**：`guru-approve-task-plan/runtime/check.py` 按固定顺序独立校验 `task_ref` → `delivery_key` → `planning_paths` → `reviewed_content_sha256`（并保留 `typed_exit`）；`runtime/invoke.py` 拆分 `planning_paths` 与 `reviewed_content_sha256`（并保留 `owner_result` 与 `architecture_assessment`）。均沿用既有 `CommandError("stale_identity", <精确字段名>, <修复提示>, 3)` 与 `errors/catalog.json`，不新增持久化状态、账本或缓存。
+
+本项经独立 Architecture 评估为 `architecture_impact` / `target_native` / `adr.required=false`，隔离贡献位于 [964-plan-revision-stale-identity.md](../../architecture/contributions/964-plan-revision-stale-identity.md)，并同步由原 Architecture owner 窄更新 `ARCH-CUR-058` 与 `change-contract.md`。受管 dogfood 与四平台投影由 `guru-upgrade-tools` 同步。验证见 [T964](../../test/current/task-delivery-lifecycle.md#t964修订重入与精确失配字段验证)。
+
 ## D976-02 / CON976-EVIDENCE-SUBAGENT：运行态证据与子代理协作落点
 
 承接 [R976](../../requirements/current/task-delivery-lifecycle.md#r976运行态原始证据分离与单一职责子代理协作)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`，由原 RDT owner 完成 `final_integration` 并回读（状态 `integrated_pending_review`，待提交后独立 `guru-review-branch` 审核）。

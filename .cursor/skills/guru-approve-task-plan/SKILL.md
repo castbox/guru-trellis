@@ -96,9 +96,12 @@ other complexity without a named direct consumer. Treat the 3000-line limit for
 every touched non-generated code file as a mandatory mechanical-split or small-
 decoupling review trigger.
 
-Before that review may return `approved`, consume a fresh
+Before that review may return `approved`, consume a current
 `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)`
-`baseline_current` result from the adjacent upstream invocation and reread its project-owned Architecture Baseline,
+`baseline_current` result from the adjacent upstream invocation (or, on a revision
+profile routed via `guru-task-plan-ready-router` to `delivery_revision_reentry`,
+the matching current `final_plan` `baseline_current` output whose `design.md` and
+applicable contribution bytes remain unchanged) and reread its project-owned Architecture Baseline,
 design-constitution authority, and Architecture change-contract authority.
 That current result proves the contract-selected Architecture AI owner already
 completed its semantic authoring and formal invocation. Do not search for a
@@ -213,13 +216,19 @@ including remaining work/stages and whole-task Completion conditions where
 applicable, original RDT writer and precommit integration/readback followed by independent
 committed Review.
 
-Only adjacent current final_plan Architecture output is eligible for approval;
-candidate_assessment cannot establish final currentness. Final task design and
-real contribution/necessary ADR must remain current at this boundary. Preserve
-original eight dimensions and qualification owners. Approval never writes
-business planning. revision_required 2.0 projects actual revision_actions to
-its workflow router, which invokes Author approval_revision; afterwards refresh
-the earliest affected gates and re-enter Approval with its current input.
+Only an actual current `final_plan` Architecture output (from the adjacent
+upstream invocation, or retained on a revision profile via
+`guru-task-plan-ready-router` when `design.md` and applicable contribution bytes
+remain unchanged) is eligible for approval; candidate_assessment cannot establish
+final currentness. Final task design and real contribution/necessary ADR must
+remain current at this boundary. Preserve original eight dimensions and
+qualification owners. Approval never writes business planning. revision_required
+2.0 projects actual revision_actions to its workflow router, which invokes
+Author approval_revision; afterwards `guru-task-plan-ready-router` routes
+`plan_ready` to `delivery_revision_reentry` when the matching `final_plan` output
+remains objectively unchanged, or refreshes `final_plan` Architecture first
+whenever `design.md`, applicable contribution, or matching `final_plan` output
+changed.
 The Delivery checkpoint preserves the 4.0 semantic constraints, and the old revision self-writer edge is
 retired by MIGRATION-292. Approved/Activation identity semantics stay unchanged.
 
@@ -239,12 +248,19 @@ retired by this same owner on output, never read by another owner.
 The prior Task planning/activation inputs require the pinned complete old
 installation. No activity fallback or Task status mutation exists in this graph.
 
-Current Delivery input 2.0 consumes only the actual adjacent final_plan output
-through architecture_assessment. Its purpose must be final_plan and its design
-freshness current. Reread the identified baseline and constitution and judge
-impact/promotion eligibility yourself; do not synthesize an assessment from
-phase or files. The deterministic wrapper checks identity/freshness, while
-Approval remains the original semantic gate and never writes public Planning.
+Current Delivery input 2.0 consumes only an actual current `final_plan` output
+through `architecture_assessment` (either from an adjacent upstream `final_plan`
+invocation or carried directly by `guru-task-plan-ready-router` on a revision
+profile when `design.md` and applicable contribution bytes remain unchanged).
+Its purpose must be `final_plan` and its design freshness current. Reread the
+current planning files, identified baseline, constitution, and change contract
+and judge impact/promotion eligibility yourself; do not synthesize an assessment
+from phase or files. The deterministic wrapper checks exact identity and
+freshness fields (`check.py` reports `task_ref`, `delivery_key`, `planning_paths`,
+`reviewed_content_sha256`, and `typed_exit`; `invoke.py` reports `owner_result`,
+`architecture_assessment`, `planning_paths`, and `reviewed_content_sha256` with
+`stale_identity` and exit `3`), while Approval remains the original semantic gate
+and never writes public Planning.
 
 For selected legacy control inspection/retirement, load `references/legacy-maintenance.md` and use its separate `scripts/legacy-maintenance.sh` entry. Normal current profiles are unchanged.
 
