@@ -1,0 +1,694 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-14-976-acceptance-evidence-subagent",
+  "id": "976-acceptance-evidence-subagent",
+  "name": "976-acceptance-evidence-subagent",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 976,
+    "disposition": "exact_source"
+  },
+  "title": "补齐验收失败归口、运行态证据分离与单一职责子代理协作规范",
+  "description": "承接 Issue #976，在 quality-guidelines.md、workflow-contract.md 与 workflow.md 补齐验收失败职责归口与因果驱动验证、运行态原始证据与规划正文分离、以及跨平台单一职责与独立上下文子代理协作规范，并同步 canonical/dogfood 及 4 个默认平台投影。",
+  "dev_type": null,
+  "scope": "修订 canonical quality-guidelines.md、workflow-contract.md 与 workflow.md，同步 dogfood 与 antigravity/claude/codex/cursor 4 个默认平台投影，并完成 drift/reapply/sidecar 与相关校验；不引入重跑预算、轮询阶梯、并发锁、特定技术栈预检或新增 Skill/DTO/生命周期阶段。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-14",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+    "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+  },
+  "deliveries": [
+    {
+      "id": "462672ec-3e81-4457-b9a2-b3758a0a7002",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+          "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+        },
+        "anchors": [
+          "REQ-01",
+          "REQ-02",
+          "REQ-03",
+          "REQ-04",
+          "REQ-05",
+          "AC-01",
+          "AC-02",
+          "AC-03",
+          "AC-04"
+        ]
+      },
+      "planning_root": "deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+        "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+      },
+      "candidate": {
+        "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+        "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+        "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-approve-task-plan/SKILL.md",
+          ".agents/skills/guru-approve-task-plan/references/contract.md",
+          ".agents/skills/guru-author-task-plan/SKILL.md",
+          ".agents/skills/guru-author-task-plan/references/authoring.md",
+          ".agents/skills/guru-clarify-requirements/references/contract.md",
+          ".agents/skills/guru-create-delivery/references/contract.md",
+          ".claude/skills/guru-approve-task-plan/SKILL.md",
+          ".claude/skills/guru-approve-task-plan/references/contract.md",
+          ".claude/skills/guru-author-task-plan/SKILL.md",
+          ".claude/skills/guru-author-task-plan/references/authoring.md",
+          ".claude/skills/guru-clarify-requirements/references/contract.md",
+          ".claude/skills/guru-create-delivery/references/contract.md",
+          ".cursor/skills/guru-approve-task-plan/SKILL.md",
+          ".cursor/skills/guru-approve-task-plan/references/contract.md",
+          ".cursor/skills/guru-author-task-plan/SKILL.md",
+          ".cursor/skills/guru-author-task-plan/references/authoring.md",
+          ".cursor/skills/guru-clarify-requirements/references/contract.md",
+          ".cursor/skills/guru-create-delivery/references/contract.md",
+          ".trellis/guru-team/references/routing.md",
+          ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+          ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+          ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+          ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+          ".trellis/spec/workflow/quality-guidelines.md",
+          ".trellis/spec/workflow/workflow-contract.md",
+          ".trellis/workflow.md",
+          "docs/architecture/01-current/system.md",
+          "docs/architecture/06-governance/change-contract.md",
+          "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+          "docs/design/current/behavior-validation-method.md",
+          "docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+          "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+          "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+          "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+          "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+          "docs/requirements/current/behavior-validation-method.md",
+          "docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/test/current/behavior-validation-method.md",
+          "docs/test/current/task-delivery-lifecycle.md",
+          "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+          "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+          "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+          "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+          "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+          "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+          "trellis/workflows/guru-team/references/routing.md",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:6f41a6d7-da27-4e67-9314-16fb55108268",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+              "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+            "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/prd.md",
+              "revision": "sha256:bde2bd0bfa4691194b648708ee30f4f2eda9a7d1bd6d052dbda7afd0e859fdcb"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+              "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/implement.md",
+              "revision": "sha256:aed79f009c0ad8294f08a8bf7b4fe9c251cb641768a028a399cdaa259c07f2d8"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:3a7426786ba80e743d9ffd51538c957dd9282c6bef739100f5aae0579984c3db",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+              "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+            "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+          },
+          "candidate": {
+            "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+            "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+            "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-approve-task-plan/SKILL.md",
+              ".agents/skills/guru-approve-task-plan/references/contract.md",
+              ".agents/skills/guru-author-task-plan/SKILL.md",
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".agents/skills/guru-clarify-requirements/references/contract.md",
+              ".agents/skills/guru-create-delivery/references/contract.md",
+              ".claude/skills/guru-approve-task-plan/SKILL.md",
+              ".claude/skills/guru-approve-task-plan/references/contract.md",
+              ".claude/skills/guru-author-task-plan/SKILL.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-clarify-requirements/references/contract.md",
+              ".claude/skills/guru-create-delivery/references/contract.md",
+              ".cursor/skills/guru-approve-task-plan/SKILL.md",
+              ".cursor/skills/guru-approve-task-plan/references/contract.md",
+              ".cursor/skills/guru-author-task-plan/SKILL.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-clarify-requirements/references/contract.md",
+              ".cursor/skills/guru-create-delivery/references/contract.md",
+              ".trellis/guru-team/references/routing.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+              "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+              "trellis/workflows/guru-team/references/routing.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:6f41a6d7-da27-4e67-9314-16fb55108268",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/implement.md",
+              "revision": "sha256:aed79f009c0ad8294f08a8bf7b4fe9c251cb641768a028a399cdaa259c07f2d8"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:3a7426786ba80e743d9ffd51538c957dd9282c6bef739100f5aae0579984c3db",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+              "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+            "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+          },
+          "candidate": {
+            "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+            "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+            "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-approve-task-plan/SKILL.md",
+              ".agents/skills/guru-approve-task-plan/references/contract.md",
+              ".agents/skills/guru-author-task-plan/SKILL.md",
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".agents/skills/guru-clarify-requirements/references/contract.md",
+              ".agents/skills/guru-create-delivery/references/contract.md",
+              ".claude/skills/guru-approve-task-plan/SKILL.md",
+              ".claude/skills/guru-approve-task-plan/references/contract.md",
+              ".claude/skills/guru-author-task-plan/SKILL.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-clarify-requirements/references/contract.md",
+              ".claude/skills/guru-create-delivery/references/contract.md",
+              ".cursor/skills/guru-approve-task-plan/SKILL.md",
+              ".cursor/skills/guru-approve-task-plan/references/contract.md",
+              ".cursor/skills/guru-author-task-plan/SKILL.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-clarify-requirements/references/contract.md",
+              ".cursor/skills/guru-create-delivery/references/contract.md",
+              ".trellis/guru-team/references/routing.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+              "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+              "trellis/workflows/guru-team/references/routing.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "check:3a7426786ba80e743d9ffd51538c957dd9282c6bef739100f5aae0579984c3db",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/implement.md",
+              "revision": "sha256:aed79f009c0ad8294f08a8bf7b4fe9c251cb641768a028a399cdaa259c07f2d8"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:e94ecd6f2c57b3011e85a48db30054caac1fb4ef3535c8cd596592359ab0a79d",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+              "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/design.md",
+            "revision": "sha256:4261859ae442214ecb47cb83cbc8bcf614c8749e64c862b159f879b2afd67fc3"
+          },
+          "candidate": {
+            "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+            "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+            "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-approve-task-plan/SKILL.md",
+              ".agents/skills/guru-approve-task-plan/references/contract.md",
+              ".agents/skills/guru-author-task-plan/SKILL.md",
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".agents/skills/guru-clarify-requirements/references/contract.md",
+              ".agents/skills/guru-create-delivery/references/contract.md",
+              ".claude/skills/guru-approve-task-plan/SKILL.md",
+              ".claude/skills/guru-approve-task-plan/references/contract.md",
+              ".claude/skills/guru-author-task-plan/SKILL.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-clarify-requirements/references/contract.md",
+              ".claude/skills/guru-create-delivery/references/contract.md",
+              ".cursor/skills/guru-approve-task-plan/SKILL.md",
+              ".cursor/skills/guru-approve-task-plan/references/contract.md",
+              ".cursor/skills/guru-author-task-plan/SKILL.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-clarify-requirements/references/contract.md",
+              ".cursor/skills/guru-create-delivery/references/contract.md",
+              ".trellis/guru-team/references/routing.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+              "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+              "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+              "trellis/workflows/guru-team/references/routing.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:3a7426786ba80e743d9ffd51538c957dd9282c6bef739100f5aae0579984c3db",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/462672ec-3e81-4457-b9a2-b3758a0a7002/implement.md",
+              "revision": "sha256:aed79f009c0ad8294f08a8bf7b4fe9c251cb641768a028a399cdaa259c07f2d8"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:40958c9c7a07c9144c73b776932f47ce70c05db20e9977a4cb7d86433370b7da",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/980",
+            "revision": "sha256:04b2995b25d7e9eb6d76a8d99f4cc0b397aebe0a3e236c6a44211eb98e181af3"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+          "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+          "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-approve-task-plan/SKILL.md",
+            ".agents/skills/guru-approve-task-plan/references/contract.md",
+            ".agents/skills/guru-author-task-plan/SKILL.md",
+            ".agents/skills/guru-author-task-plan/references/authoring.md",
+            ".agents/skills/guru-clarify-requirements/references/contract.md",
+            ".agents/skills/guru-create-delivery/references/contract.md",
+            ".claude/skills/guru-approve-task-plan/SKILL.md",
+            ".claude/skills/guru-approve-task-plan/references/contract.md",
+            ".claude/skills/guru-author-task-plan/SKILL.md",
+            ".claude/skills/guru-author-task-plan/references/authoring.md",
+            ".claude/skills/guru-clarify-requirements/references/contract.md",
+            ".claude/skills/guru-create-delivery/references/contract.md",
+            ".cursor/skills/guru-approve-task-plan/SKILL.md",
+            ".cursor/skills/guru-approve-task-plan/references/contract.md",
+            ".cursor/skills/guru-author-task-plan/SKILL.md",
+            ".cursor/skills/guru-author-task-plan/references/authoring.md",
+            ".cursor/skills/guru-clarify-requirements/references/contract.md",
+            ".cursor/skills/guru-create-delivery/references/contract.md",
+            ".trellis/guru-team/references/routing.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+            ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/06-governance/change-contract.md",
+            "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+            "docs/design/current/behavior-validation-method.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+            "docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/behavior-validation-method.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+            "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+            "trellis/workflows/guru-team/references/routing.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 980,
+        "reviewed_head": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/980",
+          "revision": "sha256:04b2995b25d7e9eb6d76a8d99f4cc0b397aebe0a3e236c6a44211eb98e181af3"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:cec3a54dba33965256d3bae07655d347e5aa3df3",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/980",
+            "revision": "cec3a54dba33965256d3bae07655d347e5aa3df3"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "cec9945db1194a4453a6c8d672c972aced066658",
+          "content_ref": "sha256:b068216335285136d929e31fe6a27e7b1108bf46da3cc121069994e1894da1f4",
+          "head_ref": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-approve-task-plan/SKILL.md",
+            ".agents/skills/guru-approve-task-plan/references/contract.md",
+            ".agents/skills/guru-author-task-plan/SKILL.md",
+            ".agents/skills/guru-author-task-plan/references/authoring.md",
+            ".agents/skills/guru-clarify-requirements/references/contract.md",
+            ".agents/skills/guru-create-delivery/references/contract.md",
+            ".claude/skills/guru-approve-task-plan/SKILL.md",
+            ".claude/skills/guru-approve-task-plan/references/contract.md",
+            ".claude/skills/guru-author-task-plan/SKILL.md",
+            ".claude/skills/guru-author-task-plan/references/authoring.md",
+            ".claude/skills/guru-clarify-requirements/references/contract.md",
+            ".claude/skills/guru-create-delivery/references/contract.md",
+            ".cursor/skills/guru-approve-task-plan/SKILL.md",
+            ".cursor/skills/guru-approve-task-plan/references/contract.md",
+            ".cursor/skills/guru-author-task-plan/SKILL.md",
+            ".cursor/skills/guru-author-task-plan/references/authoring.md",
+            ".cursor/skills/guru-clarify-requirements/references/contract.md",
+            ".cursor/skills/guru-create-delivery/references/contract.md",
+            ".trellis/guru-team/references/routing.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
+            ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+            ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-create-delivery/references/contract.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/06-governance/change-contract.md",
+            "docs/architecture/contributions/964-plan-revision-stale-identity.md",
+            "docs/design/current/behavior-validation-method.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/design.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/manifest.yaml",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/requirements.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md",
+            "docs/requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md",
+            "docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/behavior-validation-method.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-approve-task-plan/tests/test_contract.py",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+            "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md",
+            "trellis/workflows/guru-team/references/routing.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 980,
+        "reviewed_head": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3",
+        "merge_commit": "cec3a54dba33965256d3bae07655d347e5aa3df3",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:cec3a54dba33965256d3bae07655d347e5aa3df3",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/980",
+          "revision": "cec3a54dba33965256d3bae07655d347e5aa3df3"
+        },
+        {
+          "locator": "branch-review:full-review",
+          "revision": "full-review:3a7426786ba80e743d9ffd51538c957dd9282c6bef739100f5aae0579984c3db"
+        },
+        {
+          "locator": "architecture:acceptance_finish",
+          "revision": "pr-980-merged:cec3a54dba33965256d3bae07655d347e5aa3df3"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/49342309264",
+          "revision": "0ff2ba1fa06d88f41877cb85b4e79128edd970c3"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+        "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+      },
+      "delivery_result_ids": [
+        "delivery:cec3a54dba33965256d3bae07655d347e5aa3df3"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:e537ab26b23e498367826e1a",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/976",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/closeout/closure/Y2xvc3VyZTplNTM3YWIyNmIyM2U0OTgzNjc4MjZlMWE.json",
+          "revision": "sha256:2b9e59c0e92027cb609cb0f88c7ce750c5ed71ab321c67d2268b0a2211505eb6"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:cec3a54dba33965256d3bae07655d347e5aa3df3",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/976",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
