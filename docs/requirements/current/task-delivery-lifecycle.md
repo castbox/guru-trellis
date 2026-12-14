@@ -320,3 +320,13 @@ Author完成完整规划和自检后，独立Architecture final_plan直接进入
 - **R944-04 / BEH944-RECEIVING-ORDER**：`Explicit receiving-session continuation` 先调用 `read-continuation-context.sh --root .` 核对当前会话事实，再按实际缺口单步进入对应 owner：已匹配直接复用；仅缺 Delivery 选择复用已校验 `task_ref` 与 `checkout_path` 直进 `guru-create-delivery:delivery_selection`；`no_current_task` 且缺失 `task_ref` 先经 `guru-ensure-task-checkout` 解析后再发 `continue_session` 显式三元组查询；`binding_required` 完整保留 `#912` Ensure（或 `task-carrier-recovery`）+ Identity 前置再进 Bind；`mode=explicit` 需显式 DeliveryKey 时同步校验目标 Delivery 记录、profile 与阶段。
 
 对应 [D944](../../design/current/task-delivery-lifecycle.md#d944调用方收敛至-899-只读入口与单向阅读职责) 与 [T944](../../test/current/task-delivery-lifecycle.md#t944续跑调用方收敛与定向验证)。追溯与起点见 [#944 追踪](../../requirements-design-test-contributions/944-continuation-caller-convergence/traceability.md)。
+
+## R964：规划局部修订定向路由与精确 stale_identity 诊断
+
+本节由原 RDT owner 在 `final_integration` 整合并读回，状态为 `integrated_pending_review`（待提交后独立 committed Review 复核）。来源为 [Issue #964](https://github.com/castbox/guru-trellis/issues/964) 及其[审核评论](https://github.com/castbox/guru-trellis/issues/964#issuecomment-7670129060)。
+
+- **R964-01 / BEH964-PLAN-READY-ROUTER**：`guru-author-task-plan` 独占修订语义分流（实质需求/设计/机制/架构贡献变化返回 `requirements_ready` 回 `candidate_assessment`；仅纯执行修复或无需求/架构语义变化的等效修订返回 `plan_ready`）。当 `plan_ready` 来自修订路径（`delivery_approval_revision`、`delivery_content_revision`、`delivery_delivery_plan_revision`），且当前真实持有同 `task_ref + delivery_key` 的合法 `final_plan` `baseline_current` 输出，且其 `freshness_identity`（以及 `impact_kind=architecture_impact` 时的 `contribution_locator`/`contribution_identity`）仍与当前文件字节一致时，`guru-task-plan-ready-router` 直接将该既有输出投影至 `guru-approve-task-plan:delivery_revision_reentry`；初次 `delivery_solution_planning`、`design.md` 或适用 contribution 任何字节变化或缺少匹配合法 `final_plan` 输出时，继续进入 Architecture `final_plan`。不修改 `plan_ready` public schema，不弱化 Approval 重读与校验。
+- **R964-02 / BEH964-STALE-IDENTITY**：`guru-approve-task-plan/runtime/check.py` 逐项独立校验 `task_ref`、`delivery_key`、`planning_paths`、`reviewed_content_sha256`（保留 `typed_exit`），失配时分别返回 `stale_identity`（退出码 `3`）及精确 `field_path` 与修复提示，不再合并报 `artifact`；`runtime/invoke.py` 拆分 `planning_paths` 与 `reviewed_content_sha256` 校验（保留 `owner_result` 与 `architecture_assessment`）。脚本不判断受影响评审结论，不持久化逐文件 hash。
+- **R964-03 / BEH964-FINAL-PLAN-CONTINUATION**：`trellis/workflows/guru-team/workflow.md` 去除 `final_plan` 缺失或过期路由中的 `Freshly` 措辞，改为按 `guru-maintain-architecture-baseline` 既有独立延续与覆盖复用合同调用原 Architecture `final_plan`，不在 `workflow.md` 复制 step-local 细则。
+
+对应 [D964](../../design/current/task-delivery-lifecycle.md#d964薄路由客观分流与精确-stale_identity-字段诊断) 与 [T964](../../test/current/task-delivery-lifecycle.md#t964修订重入与精确失配字段验证)。

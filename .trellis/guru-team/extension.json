@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-14T14:59:10Z",
+  "installed_at": "2026-12-14T15:45:40Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "cec9945db1194a4453a6c8d672c972aced066658",
-    "commit": "cec9945db1194a4453a6c8d672c972aced066658",
+    "ref": "6c9b816596e1f3c75281204c5f4b34672fd4ed99",
+    "commit": "6c9b816596e1f3c75281204c5f4b34672fd4ed99",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1283,7 +1283,7 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "b512725e53a46e5dbbe823a82b9758013d03703ae30ca55c522667c291c123e2",
+      ".trellis/spec/workflow/workflow-contract.md": "1c96ad73ad18eb01f435a684c8f3e68773b75ae5030bd2d6364ae4b761aa1789",
       ".trellis/spec/workflow/skill-package-contract.md": "140965499e19a25a9b3253f1a850513322f77ccca324962c20da1773b12d2ccd",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
@@ -1363,12 +1363,12 @@
       {
         "id": "guru-approve-task-plan",
         "interface_sha256": "9c7d86f314ba70f5edff1c57e01c76c34db41eaf61a28754e54b0e17b0fb4698",
-        "tree_sha256": "d48df73dff56872014396d74bfec0e6157cc712a7b99bd8c372b76a34fe4b7d9"
+        "tree_sha256": "98d73502cb22abc74243ffc647857cfb02af17517740c25518101ec6d664c9e7"
       },
       {
         "id": "guru-author-task-plan",
         "interface_sha256": "16231a06009d382b5da57a5d585ef4c645728b3f02db1c5c6f23847301db698c",
-        "tree_sha256": "5baa7382dde2635c2b2ff8edbbe18b61ce21f7c4f4888c1b3a909b3e71d1b5f9"
+        "tree_sha256": "ac79360742b161108f087cecd1677e90ecfb5801b61c6c051b81282dfca5e599"
       },
       {
         "id": "guru-bind-task-session",
@@ -3392,7 +3392,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-approve-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
-        "sha256": "601afa570a61f90fe13a2261fccb2bc944695b8eddfd974ecc0be313a84905c2",
+        "sha256": "ac85de6bcbc61cf58f0a512e5cee5b9fc3a54444f9f58f711f30073c53f8049a",
         "executable": false,
         "action": "installed"
       },
@@ -3693,7 +3693,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-approve-task-plan/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
-        "sha256": "3f4c622d479120ddeeac882f57cff98a2a1f9d40f54c5e417aefad87c4a11950",
+        "sha256": "0ef19cb13cec189fe6b115b60ce8d8ea92173f783568ff72ffe14d8f57cd2fc7",
         "executable": false,
         "action": "installed"
       },
@@ -3714,7 +3714,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/check.py",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/check.py",
-        "sha256": "05675396a0d59eaa4886f12a05b85ef16123e92ca45635780699410697bba7df",
+        "sha256": "e0bd27d7f9dd1aac8ae01560c4514bebc27f132687887ec0722a3c6379e24534",
         "executable": false,
         "action": "installed"
       },
@@ -3728,7 +3728,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-approve-task-plan/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/runtime/invoke.py",
-        "sha256": "9c1933168f5f4fad7a5c95779a2bd0cf17066006228f4b60c1fbeda3ff12489f",
+        "sha256": "a37bab330f14891392fdfcf4b8683f1de02cc7b95ea3aa6699db98c67010dd23",
         "executable": false,
         "action": "installed"
       },
@@ -4015,7 +4015,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
-        "sha256": "809b079f82c2579c7005f440ba586d6b6002aceb4c4cd57d824ee53840209e12",
+        "sha256": "7ce8fd22e0dde43b712e6b726aab1e60f0f9358c202b5fc29633658ac0c20203",
         "executable": false,
         "action": "installed"
       },
@@ -4428,7 +4428,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6a5bf75e2978328e2f963fecf715a25e2596b80fa546e3b9acb505befc300346",
+        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
         "executable": false,
         "action": "installed"
       },
@@ -23657,7 +23657,7 @@
       {
         "path": ".agents/skills/guru-approve-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
-        "sha256": "601afa570a61f90fe13a2261fccb2bc944695b8eddfd974ecc0be313a84905c2",
+        "sha256": "ac85de6bcbc61cf58f0a512e5cee5b9fc3a54444f9f58f711f30073c53f8049a",
         "executable": false,
         "action": "installed"
       },
@@ -23860,7 +23860,7 @@
       {
         "path": ".agents/skills/guru-approve-task-plan/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
-        "sha256": "3f4c622d479120ddeeac882f57cff98a2a1f9d40f54c5e417aefad87c4a11950",
+        "sha256": "0ef19cb13cec189fe6b115b60ce8d8ea92173f783568ff72ffe14d8f57cd2fc7",
         "executable": false,
         "action": "installed"
       },
@@ -24098,7 +24098,7 @@
       {
         "path": ".claude/skills/guru-approve-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
-        "sha256": "601afa570a61f90fe13a2261fccb2bc944695b8eddfd974ecc0be313a84905c2",
+        "sha256": "ac85de6bcbc61cf58f0a512e5cee5b9fc3a54444f9f58f711f30073c53f8049a",
         "executable": false,
         "action": "installed"
       },
@@ -24301,7 +24301,7 @@
       {
         "path": ".claude/skills/guru-approve-task-plan/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
-        "sha256": "3f4c622d479120ddeeac882f57cff98a2a1f9d40f54c5e417aefad87c4a11950",
+        "sha256": "0ef19cb13cec189fe6b115b60ce8d8ea92173f783568ff72ffe14d8f57cd2fc7",
         "executable": false,
         "action": "installed"
       },
@@ -24539,7 +24539,7 @@
       {
         "path": ".cursor/skills/guru-approve-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/SKILL.md",
-        "sha256": "601afa570a61f90fe13a2261fccb2bc944695b8eddfd974ecc0be313a84905c2",
+        "sha256": "ac85de6bcbc61cf58f0a512e5cee5b9fc3a54444f9f58f711f30073c53f8049a",
         "executable": false,
         "action": "installed"
       },
@@ -24742,7 +24742,7 @@
       {
         "path": ".cursor/skills/guru-approve-task-plan/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-approve-task-plan/references/contract.md",
-        "sha256": "3f4c622d479120ddeeac882f57cff98a2a1f9d40f54c5e417aefad87c4a11950",
+        "sha256": "0ef19cb13cec189fe6b115b60ce8d8ea92173f783568ff72ffe14d8f57cd2fc7",
         "executable": false,
         "action": "installed"
       },
@@ -24980,7 +24980,7 @@
       {
         "path": ".agents/skills/guru-author-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
-        "sha256": "809b079f82c2579c7005f440ba586d6b6002aceb4c4cd57d824ee53840209e12",
+        "sha256": "7ce8fd22e0dde43b712e6b726aab1e60f0f9358c202b5fc29633658ac0c20203",
         "executable": false,
         "action": "installed"
       },
@@ -25302,7 +25302,7 @@
       {
         "path": ".agents/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6a5bf75e2978328e2f963fecf715a25e2596b80fa546e3b9acb505befc300346",
+        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
         "executable": false,
         "action": "installed"
       },
@@ -25582,7 +25582,7 @@
       {
         "path": ".claude/skills/guru-author-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
-        "sha256": "809b079f82c2579c7005f440ba586d6b6002aceb4c4cd57d824ee53840209e12",
+        "sha256": "7ce8fd22e0dde43b712e6b726aab1e60f0f9358c202b5fc29633658ac0c20203",
         "executable": false,
         "action": "installed"
       },
@@ -25904,7 +25904,7 @@
       {
         "path": ".claude/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6a5bf75e2978328e2f963fecf715a25e2596b80fa546e3b9acb505befc300346",
+        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
         "executable": false,
         "action": "installed"
       },
@@ -26184,7 +26184,7 @@
       {
         "path": ".cursor/skills/guru-author-task-plan/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/SKILL.md",
-        "sha256": "809b079f82c2579c7005f440ba586d6b6002aceb4c4cd57d824ee53840209e12",
+        "sha256": "7ce8fd22e0dde43b712e6b726aab1e60f0f9358c202b5fc29633658ac0c20203",
         "executable": false,
         "action": "installed"
       },
@@ -26506,7 +26506,7 @@
       {
         "path": ".cursor/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6a5bf75e2978328e2f963fecf715a25e2596b80fa546e3b9acb505befc300346",
+        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
         "executable": false,
         "action": "installed"
       },

@@ -70,9 +70,13 @@ Planning names complete task-owned proposed targets, not early current writes.
 
 The global workflow mandatory invokes
 `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)` before
-this owner can approve Planning. Its fresh `baseline_current` is the adjacent
-upstream result and proves that the contract-selected Architecture AI owner has
-already completed semantic authoring and the formal deterministic invocation.
+this owner can approve Planning. Its `baseline_current` output is either the
+adjacent upstream result or, on a revision profile routed by
+`guru-task-plan-ready-router` to `delivery_revision_reentry`, the matching
+current `final_plan` output whose `design.md` and applicable contribution bytes
+remain unchanged; in both cases it proves that the contract-selected Architecture
+AI owner has already completed semantic authoring and the formal deterministic
+invocation.
 For a new Planning assessment, that owner is the fresh independent subagent
 selected by the Architecture contract's Independent assessment entry. An
 approval caller's self-authored result or a checker pass is insufficient.
@@ -265,10 +269,12 @@ owner reviews the sole design.md matrix commitment by commitment, actual
 retain landing points, change/reject rationale/impact and required upstream
 handling; no provenance flag substitutes. Check implement's unique Delivery
 Policy and Docs SSOT Plan with their actual remaining-work/Completion and RDT
-reconciliation consumers. Only current Author final_plan Architecture output
+reconciliation consumers. Only a current `final_plan` Architecture output (from adjacent `final_plan` or
+objectively unchanged on a revision profile via `guru-task-plan-ready-router`)
 is eligible; candidate_assessment never substitutes. Revision returns actual
 revision_actions through the workflow router to Author approval_revision, then
-fresh dependent gates and this owner's revision_reentry. The old Approval
+routes `plan_ready` through `guru-task-plan-ready-router` to either refreshed
+`final_plan` or direct `delivery_revision_reentry`. The old Approval
 self-writing edge and private 3.0 checkpoint are retired; the Delivery checkpoint and
 revision_actions handoff are the current selectors. Approved output and #468 semantics remain.
 
@@ -291,15 +297,25 @@ installation. No activity fallback or Task status mutation exists in this graph.
 ## Adjacent final-plan input 2.0
 
 Each current Delivery profile uses its independent 2.0 input. The actual
-Architecture final_plan stdout supplies architecture_assessment via one thin
-projection: planning_purpose routes only final_plan; freshness_identity binds
-current selected design; baseline_identity and constitution_identity/status
-are the authorities this semantic owner rereads; impact_kind selects the
-applicable contribution judgment; promotion_state is this owner's current
-eligibility prerequisite. Do not hand-author this assessment from files or use
-candidate_assessment as final proof. No Architecture private result crosses.
-The invocation objectively checks design freshness, and semantic Approval
-still checks adequate current authority/contribution and full planning scope.
+Architecture `final_plan` stdout (either from the adjacent upstream invocation or
+projected unchanged by `guru-task-plan-ready-router` on a revision profile when
+`design.md` and applicable contribution bytes remain unchanged) supplies
+`architecture_assessment` via one thin projection: `planning_purpose` routes only
+`final_plan`; `freshness_identity` binds the current selected `design.md` raw
+bytes; `baseline_identity` and `constitution_identity`/`status` are the
+authorities this semantic owner rereads; `impact_kind` selects the applicable
+contribution judgment; `promotion_state` is this owner's current eligibility
+prerequisite. Do not hand-author this assessment from files or use
+`candidate_assessment` as final proof. No Architecture private result crosses.
+The deterministic scripts objectively check and report exact mismatched
+`stale_identity` fields (exit `3`): `check.py` checks `task_ref`,
+`delivery_key`, `planning_paths`, `reviewed_content_sha256`, and `typed_exit`
+independently; `invoke.py` checks `owner_result`, `architecture_assessment`,
+`planning_paths`, and `reviewed_content_sha256` independently. Scripts never
+decide which semantic conclusions are affected and never persist per-file hashes.
+Semantic Approval always rereads the current planning files, baseline,
+constitution, and change contract to judge full planning scope and affected
+conclusions.
 The older Delivery1.0 input without that actual final producer is retained as
 a validation asset and fails closed at current invocation. Lost output refreshes
 final Architecture after Author, not an inferred approval from public phase.
