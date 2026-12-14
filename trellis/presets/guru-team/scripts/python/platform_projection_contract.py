@@ -15,9 +15,9 @@ from guru_platform_inventory import (
 )
 
 PLATFORM_INVENTORY_SOURCE = PINNED_INVENTORY_SOURCE
-PLATFORM_INVENTORY_VERSION = "trellis-ai-tools-2026-09-19"
+PLATFORM_INVENTORY_VERSION = "trellis-ai-tools-2026-12-14"
 PLATFORM_INVENTORY_SHA256 = (
-    "bceda2df084a5f649f7661615588c33dc43221e7cce6c196673a9bc0bfa34171"
+    "d33f33b949eb3fbedf439428d3f9eac4064e681b39fd48f0a3f97eccdb71c564"
 )
 DEFAULT_PLATFORM_FLAGS = CORE_DEFAULT_PLATFORM_FLAGS
 DOGFOOD_PLATFORM_FLAGS = DEFAULT_PLATFORM_FLAGS
@@ -55,7 +55,7 @@ PLATFORM_DESCRIPTORS = (
     _descriptor("kilo", "kilo", "kilo", ".kilocode", ".kilocode/skills", ".kilocode/workflows/guru-finish-work.md", "markdown_workflow"),
     _descriptor("kiro", "kiro", "kiro", ".kiro/skills", ".kiro/skills", ".kiro/skills/guru-finish-work/SKILL.md", "skill_command"),
     _descriptor("gemini", "gemini", "gemini", ".gemini", ".agents/skills", ".gemini/commands/guru/finish-work.toml", "toml_command"),
-    _descriptor("antigravity", "antigravity", "antigravity", ".agent/workflows", ".agent/skills", ".agent/workflows/guru-finish-work.md", "markdown_workflow"),
+    _descriptor("antigravity", "antigravity", "antigravity", ".agents", ".agents/skills", ".agents/skills/guru-finish-work/SKILL.md", "skill_command"),
     _descriptor("devin", "devin", "devin", ".devin/workflows", ".devin/skills", ".devin/workflows/guru-finish-work.md", "markdown_workflow"),
     _descriptor("qoder", "qoder", "qoder", ".qoder", ".qoder/skills", ".qoder/commands/guru-finish-work.md", "markdown_command"),
     _descriptor("codebuddy", "codebuddy", "codebuddy", ".codebuddy", ".codebuddy/skills", ".codebuddy/commands/guru/finish-work.md", "markdown_command"),

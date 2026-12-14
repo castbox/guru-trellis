@@ -138,7 +138,18 @@ class PlatformInventoryTest(unittest.TestCase):
             for platform in inventory.DEFAULT_PLATFORM_FLAGS
         }
         self.assertEqual(len(dogfood_entries), 4)
-        self.assertIn(Path(".agent/workflows/guru-finish-work.md"), dogfood_entries)
+        self.assertIn(Path(".agents/skills/guru-finish-work/SKILL.md"), dogfood_entries)
+        self.assertTrue(
+            preset.overlay_selected(
+                Path(".agents/skills/guru-finish-work/SKILL.md"), {"antigravity"}
+            )
+        )
+        self.assertFalse(
+            preset.overlay_selected(
+                Path(".agents/skills/guru-finish-work/SKILL.md"),
+                {"claude", "codex", "cursor"},
+            )
+        )
         self.assertTrue(
             preset.overlay_selected(
                 Path(".kilocode/workflows/guru-finish-work.md"), {"kilo"}

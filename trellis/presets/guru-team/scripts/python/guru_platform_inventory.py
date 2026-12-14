@@ -9,7 +9,7 @@ from typing import Any, Iterable
 
 
 PINNED_INVENTORY_SOURCE = (
-    "castbox/Trellis@43fffc170927c85d9f7fc106cc5a059e80d4530b:"
+    "castbox/Trellis@51c4adcfa9358bc0994bd42258fae6fb8a67c222:"
     "packages/cli/src/types/ai-tools.ts#AI_TOOLS"
 )
 DEFAULT_PLATFORM_FLAGS = ("antigravity", "claude", "codex", "cursor")
@@ -40,7 +40,7 @@ UPSTREAM_PLATFORMS = (
     PlatformDescriptor("kilo", "kilo", ".kilocode", "kilo", (Path(".kilocode/skills"),)),
     PlatformDescriptor("kiro", "kiro", ".kiro/skills", "kiro", (Path(".kiro/skills"),)),
     PlatformDescriptor("gemini", "gemini", ".gemini", "gemini", (Path(".agents/skills"),)),
-    PlatformDescriptor("antigravity", "antigravity", ".agent/workflows", "antigravity", (Path(".agent/skills"),)),
+    PlatformDescriptor("antigravity", "antigravity", ".agents", "antigravity", (Path(".agents/skills"),)),
     PlatformDescriptor("devin", "devin", ".devin/workflows", "devin", (Path(".devin/skills"),)),
     PlatformDescriptor("qoder", "qoder", ".qoder", "qoder", (Path(".qoder/skills"),)),
     PlatformDescriptor("codebuddy", "codebuddy", ".codebuddy", "codebuddy", (Path(".codebuddy/skills"),)),

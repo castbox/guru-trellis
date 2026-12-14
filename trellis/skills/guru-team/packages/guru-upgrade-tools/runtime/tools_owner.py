@@ -523,6 +523,7 @@ def resume(package, root, recovery, cp, retired_peer_roots=None):
                 path = old.relative_file(root, row['path'])
                 if not path.exists():
                     module.prune_empty_managed_skill_parents(root, path)
+                    module.prune_empty_overlay_parents(root, path)
             preserved = {row['path'] for row in plan['guru_decisions'] if row['action'] == 'preserve'}
             result = module.install_assets(source / 'trellis/workflows/guru-team', root / '.trellis/guru-team', root,
                         set(plan['selected_platforms']), migration_preserved_paths=preserved,

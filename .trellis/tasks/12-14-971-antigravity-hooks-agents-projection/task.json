@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "id": "971-antigravity-hooks-agents-projection",
+  "name": "971-antigravity-hooks-agents-projection",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 971,
+    "disposition": "exact_source"
+  },
+  "title": "承接上游 Antigravity 完整适配：接入原生 Hooks 并收敛至 .agents/ 投影",
+  "description": "锁定合入 castbox/Trellis#73 的上游提交，将 Antigravity 投影收敛至 .agents/skills 与 skill_command guru-finish-work，补齐从 v0.7.0-guru.14 升级清理与安装态校验。",
+  "dev_type": null,
+  "scope": "castbox/guru-trellis#971 完整验收范围",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-14",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/prd.md",
+    "revision": "sha256:24f5b5ee1e6d6956db7c5afec4ec86e825126c0d98a37054e21ab0ac7352e63a"
+  },
+  "deliveries": [
+    {
+      "id": "6425dc45-a377-4098-ac41-5e03a6578908",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/prd.md",
+          "revision": "sha256:24f5b5ee1e6d6956db7c5afec4ec86e825126c0d98a37054e21ab0ac7352e63a"
+        },
+        "anchors": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4"
+        ]
+      },
+      "planning_root": "deliveries/6425dc45-a377-4098-ac41-5e03a6578908",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/deliveries/6425dc45-a377-4098-ac41-5e03a6578908/design.md",
+        "revision": "sha256:e8af6326a776e51c355a05acf267645c2ff123e69c3c894b056fcc68e6a29ad5"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:4ca32915-f90c-45b5-8109-6f769c5ab197",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/prd.md",
+              "revision": "sha256:24f5b5ee1e6d6956db7c5afec4ec86e825126c0d98a37054e21ab0ac7352e63a"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/deliveries/6425dc45-a377-4098-ac41-5e03a6578908/design.md",
+            "revision": "sha256:e8af6326a776e51c355a05acf267645c2ff123e69c3c894b056fcc68e6a29ad5"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/deliveries/6425dc45-a377-4098-ac41-5e03a6578908/prd.md",
+              "revision": "sha256:bcac77923ba0b38e284df5aae2cef46e09dea98de2c3e8350ff2f9cb16374dee"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/deliveries/6425dc45-a377-4098-ac41-5e03a6578908/design.md",
+              "revision": "sha256:e8af6326a776e51c355a05acf267645c2ff123e69c3c894b056fcc68e6a29ad5"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-971-antigravity-hooks-agents-projection/deliveries/6425dc45-a377-4098-ac41-5e03a6578908/implement.md",
+              "revision": "sha256:56bbb8445c98f113e3091eaabe03233c089718163594cd50d69ae0063e621705"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
