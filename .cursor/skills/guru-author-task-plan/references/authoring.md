@@ -211,6 +211,23 @@ in the Delivery PRD and this unique Policy. When responsibility remains for a
 successor, use the existing partial/staged semantics to state the actual slice,
 remaining work and whole-Task Completion conditions. Changing the Policy label
 alone does not change the implementation or acceptance boundary.
+Apply the same [Delivery scope revision](../../guru-clarify-requirements/references/contract.md#delivery-scope-revision)
+boundary for independent-delivery proposals on a `checking`, `blocked`, or
+known-gap slice and for pre-existing gap disposition: do not silently expand an
+independently verifiable change into repairing pre-existing gaps, and do not
+allow deferral wording to pass a gap that genuinely blocks required acceptance
+of the current slice. During same-slice scope rework, also evaluate slice
+purity under [Delivery Creation](../../guru-create-delivery/references/contract.md)
+by independent user journeys, dependencies, compatibility and acceptance
+boundaries. When a slice mixes multiple independently deliverable journeys or
+becomes noticeably too broad, present a split proposal (stating each slice's
+responsibility, order and rationale) before asking the requester, or state the
+tight-coupling rationale when retention is required. Keep standalone
+parameter-sweep matrices or dedicated QA inspections in a separate QA Delivery
+while retaining required feature acceptance in the feature slice without using
+a QA slice to bypass feature completion conditions. When mixed responsibilities
+require redefining scope, return to original Clarify through the existing
+`clarify_scope` exit without adding a new profile, exit, schema or ledger.
 Publication and Completion inspect policy, never write it. Select one
 Docs SSOT strategy (ssot_first, delta_first, bootstrap_or_repair_docs,
 no_docs_update_needed) and name the original RDT writer/direct consumer.
@@ -382,7 +399,11 @@ boundaries, dependencies and unique Policy while preserving its actual
 implementation/acceptance boundary. Same-slice repairs and immediate
 replacement refresh the affected planning and reviews. An invalid old slice
 uses the original coordinator's legal rework or withdrawal/replanning; it
-cannot proceed to publication under superseded behavior. Creation establishes
+cannot proceed to publication under superseded behavior. When the current slice
+is in `checking`, `blocked`, or has known gaps, apply Clarify's
+independent-delivery proposal and pre-existing gap disposition rules without
+silently folding old-gap repairs into an independent change or deferring a gap
+that blocks required acceptance. Creation establishes
 the next Delivery only when successor implementation is needed. Preserve the
 fixed range and actual predecessor facts described above in every route.
 
