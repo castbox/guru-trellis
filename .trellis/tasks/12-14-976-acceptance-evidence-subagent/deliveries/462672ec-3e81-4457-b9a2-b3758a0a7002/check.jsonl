@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Required writing standard for review"}
+{"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "Common review sufficiency rules"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test and Validation Value & Validation Scope Ownership"}
+{"file": ".trellis/spec/workflow/workflow-contract.md", "reason": "Phase 2 contract and validation requirements"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning body contract"}

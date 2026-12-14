@@ -545,8 +545,16 @@ mode/profile. Neither a stopped slice nor the projection decides Completion.
 #### 2.1 Implementation
 
 Load `.trellis/spec/workflow/workflow-contract.md#phase-2--implementation-and-check`
-for delegated execution and result consumption before dispatching or continuing
-delegated work. Apply [Explicit receiving-session continuation](#explicit-receiving-session-continuation)
+for delegated execution, single-responsibility and independent-context subagent
+collaboration (across native subagents and `trellis channel`), runtime raw
+evidence separation (`.trellis/.runtime/guru-team/<task-id>/evidence/`), and
+result consumption before dispatching or continuing delegated work. Keep
+implementation, read-only investigation and independent review decoupled, hold
+writes and exclusive external resources sequentially under one active executor,
+explicitly choose a platform-supported model by task complexity without
+hardcoding models in role files, and prefer asynchronous completion
+notifications or bounded waits over high-frequency polling. Apply
+[Explicit receiving-session continuation](#explicit-receiving-session-continuation)
 when the delegated worker or the caller receiving its result takes over a formal
 step with a Task or Delivery session prerequisite.
 

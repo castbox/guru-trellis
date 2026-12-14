@@ -320,3 +320,12 @@ Author完成完整规划和自检后，独立Architecture final_plan直接进入
 - **R944-04 / BEH944-RECEIVING-ORDER**：`Explicit receiving-session continuation` 先调用 `read-continuation-context.sh --root .` 核对当前会话事实，再按实际缺口单步进入对应 owner：已匹配直接复用；仅缺 Delivery 选择复用已校验 `task_ref` 与 `checkout_path` 直进 `guru-create-delivery:delivery_selection`；`no_current_task` 且缺失 `task_ref` 先经 `guru-ensure-task-checkout` 解析后再发 `continue_session` 显式三元组查询；`binding_required` 完整保留 `#912` Ensure（或 `task-carrier-recovery`）+ Identity 前置再进 Bind；`mode=explicit` 需显式 DeliveryKey 时同步校验目标 Delivery 记录、profile 与阶段。
 
 对应 [D944](../../design/current/task-delivery-lifecycle.md#d944调用方收敛至-899-只读入口与单向阅读职责) 与 [T944](../../test/current/task-delivery-lifecycle.md#t944续跑调用方收敛与定向验证)。追溯与起点见 [#944 追踪](../../requirements-design-test-contributions/944-continuation-caller-convergence/traceability.md)。
+
+## R976：运行态原始证据分离与单一职责子代理协作
+
+来源为 [Issue #976](https://github.com/castbox/guru-trellis/issues/976) 及其[复审收敛评论](https://github.com/castbox/guru-trellis/issues/976#issuecomment-7700747912)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`；由原 RDT owner 在 `final_integration` 整合并回读，状态为 `integrated_pending_review`。
+
+- **R976-02 / BEH976-RUNTIME-EVIDENCE**：长命令输出、原始日志、截图和临时采集结果统一写入 gitignored 的 `.trellis/.runtime/guru-team/<task-id>/evidence/`（单一安全 `<task-id>` 路径段，不与既有 runtime 控制子目录冲突）。`prd.md`、`design.md`、`implement.md` 只承载规范性需求、设计合同、必要结论与证据定位索引，不混入大体积原始日志，也不以索引冒充长期验收证据或 gate pass；原 gate 有直接 consumer 的最小结果仍归原 owner，保留脱敏与只读 reviewer 写集边界。
+- **R976-03 / BEH976-SUBAGENT-COLLAB**：跨原生子代理（含 Antigravity `invoke_subagent`/`send_message`、Claude Code、Codex）与 `trellis channel` 保持单一职责解耦（实现、只读调查、独立审核分离；实现者不审核自己写的候选；计划内自主、计划外按既有规则交回候选后结束）、显式独立派工（显式目标交付物、输入位置、改动范围、必要检查、退出条件；独立上下文不隐式继承主会话历史，如 Codex `fork_turns=none` 与 Antigravity 原生独立子会话；按复杂度显式选择平台受支持模型且角色定义文件不硬编码模型；保留独立审核首读隔离），以及顺序独占与事件驱动协作（同一 checkout/可变目标写操作与独占外部资源由单一执行者顺序持有，不设计并发抢锁调度；只读与无冲突隔离工作自然并行，主协调者冲突写入沿 R779 暂停/恢复交接；优先异步完成通知或平台有界等待，不高频空轮询；仅围绕真实阻塞、共同决策或结果交接通信）。
+
+对应 [D976-02](../../design/current/task-delivery-lifecycle.md#d976-02--con976-evidence-subagent运行态证据与子代理协作落点) 与 [T976](../../test/current/task-delivery-lifecycle.md#t976运行态证据分离与子代理协作定向验证)；追溯见 [#976 关系](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md)。

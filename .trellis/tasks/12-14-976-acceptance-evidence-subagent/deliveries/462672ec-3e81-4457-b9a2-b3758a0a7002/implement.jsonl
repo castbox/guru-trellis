@@ -1,0 +1,9 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Required writing standard before substantive prose edits"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning body contract for Delivery D1"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "Delivery design template reference"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "Delivery implement template reference"}
+{"file": "trellis/presets/guru-team/spec/workflow/quality-guidelines.md", "reason": "Canonical target for REQ-01/REQ-02 failure attribution and causal discipline"}
+{"file": "trellis/presets/guru-team/spec/workflow/workflow-contract.md", "reason": "Canonical target for REQ-03 runtime evidence separation and REQ-04 subagent collaboration"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Canonical target for REQ-04 Phase 2.1 workflow entry pointer"}
+{"file": "docs/requirements/current/behavior-validation-method.md", "reason": "Existing RDT current unit for #735/#747/#826/#945 delta_first integration"}
+{"file": "docs/requirements/current/task-delivery-lifecycle.md", "reason": "Existing RDT current unit for #779 delta_first integration"}

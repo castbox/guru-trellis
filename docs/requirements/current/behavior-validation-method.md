@@ -77,3 +77,12 @@ Author 在所属 PRD 和设计正文区分实际存在的局部确认、后台�
 实际 Agent 的普通任务输入、工具记录和产物证明采用；方法文件存在、自述或命令成功不能替代。比较方法时继承 R826-02 的事前材料、host 准则隔离及匿名独立评价，不新增评价平台或生命周期阶段。对应 D945-01、T945-02/SC945-BATCH、T945-03。不得从本地 observer／命令替身推断 App 动效、设备内存或真实分页通过。
 
 本单元的 #945 增量由原 RDT owner 在批准规划、实际实现、Agent 观察及定向分发工程验证后，于 main@400d3d00fe147195aa8b83a798046000d66bf07e 的 Task 隔离 checkout 完成 final_integration；来源及替代范围见 [#945 关系](../../requirements-design-test-contributions/945-business-sample-batches/traceability.md)。整合状态为 integrated_pending_review，待 TaskCommit 与独立 committed Review，不产生质量或 Completion 通过。
+
+## R976-01 / BEH976-FAILURE-ATTRIBUTION：验收失败三类职责归口与因果驱动验证
+
+来源为 [Issue #976](https://github.com/castbox/guru-trellis/issues/976) 及其[复审收敛评论](https://github.com/castbox/guru-trellis/issues/976#issuecomment-7700747912)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`；由原 RDT owner 完成 `final_integration` 并回读，状态为 `integrated_pending_review`。
+
+- 明确三类验收失败的职责归口：必需验收失败表示当前 Delivery 未完成，退回原修复 owner 修复并在新构建上回归验证；可独立延期项经原 `guru-clarify-requirements` 归入后继 Delivery 或后续 Issue，保留整体责任；环境或前置条件缺失记为“未验证”并说明缺失条件，依赖该条件的验收不得通过。
+- 坚持因果驱动，避免无新信息空跑：当构建、输入与环境均未变化且没有新的诊断假设或观察目标时，不重复运行同一次失败用例；先基于已有日志与观察定位归因，不因单次环境或超时现象草率向产品代码注入诊断改动。不引入重跑次数预算、轮询时间阶梯、并发排他锁或具体技术栈预检兜底。
+
+对应 [D976-01](../../design/current/behavior-validation-method.md#d976-01--con976-failure-attribution验收失败归口与因果纪律落点) 与 [T976-01/T976-02](../../test/current/behavior-validation-method.md#t976验收失败归口与分发验证)；追踪与窄增加边界见 [#976 关系](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md)。
