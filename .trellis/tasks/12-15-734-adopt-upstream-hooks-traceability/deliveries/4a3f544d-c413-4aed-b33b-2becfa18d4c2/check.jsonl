@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Clear technical writing rules"}
+{"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "Review sufficiency rules"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Quality and validation scope guidelines"}
+{"file": "trellis/presets/guru-team/source/trellis-source.json", "reason": "Canonical upstream fork source lock"}
+{"file": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md", "reason": "Canonical Architecture independent assessment contract"}
+{"file": "docs/architecture/04-integrations/review-execution.md", "reason": "Architecture review execution boundary unit"}
+{"file": "docs/requirements/current/native-compatibility.md", "reason": "RDT requirements current unit"}
+{"file": "docs/test/current/native-compatibility.md", "reason": "RDT test current unit"}
