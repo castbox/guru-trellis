@@ -80,18 +80,3 @@ cycles plus post-Completion chain specified in `quality-guidelines.md`. The
 historical benchmark compared Happy Path and compatibility argument branches
 against sanitized fixtures with `terminal.post_exit_operation=0` and command/read
 reduction targets across Commit, Publication, Finalizer, and Merge.
-
-## Historical Targeted Issue Validation Notes (#250 / #577 / #636)
-
-- **#250 targeted Intake validation**: Proved six Clarify profiles and four
-  context returns through public wrappers, qualifier `scope_confirmation_required`
-  projections, source-selection relay to Planning, and one representative clean
-  and existing update/reapply target.
-- **Manual archive resume (#577)**: Exercised matching public pair, preserved raw
-  archive/source, original owner attribution and retirement/restore, active
-  ambiguity rejection, and same-operation retry/output-loss/rollback on a
-  representative old-installation topology.
-- **Draft Migration Validation (#636 / #794)**: Exercised pre-review Commit
-  producer, clean reentry, single Review/readiness chain, rejection of retired
-  early publish/content-review inputs, and fixed old complete provider recovery
-  for already-executed Commit/Draft actions without remote mutation.

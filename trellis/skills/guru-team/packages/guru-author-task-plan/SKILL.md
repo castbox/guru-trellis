@@ -27,43 +27,45 @@ Across candidate formation and `prd.md / design.md / implement.md` authoring,
 enforce `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` and
 [adopted-mechanism-review.md](../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md):
 
-- **6 Positive Requirements**: single responsibility & clean entry/domain/utility
-  decoupling (strictly separating business identity, persisted literals, and
-  display copy); shortest direct completion path (single atomic boundary, Pure
-  Read queries, batch I/O); complete supported business branch/boundary &
-  structured error coverage; subtraction-first direct evolution without hack
-  fallbacks; environment/client-version decoupling & out-of-band one-off
-  migrations; behavior-driven validation & closed-loop delivery slices.
-- **9 Negative Signals (never author into candidates, `design.md`, or
-  `implement.md` unless explicitly confirmed as the core business deliverable
-  itself)**: (1) feature enable/pause switches or business-code config-approval
-  gates; (2) test/CI assertions on config keys/values or private locks/order;
-  (3) concurrency locks/leases/CAS/single-writer assumptions or TOCTOU
-  re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
-  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
-  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
-  budgets; (7) multi-level fallbacks, permanent dual-read/write, or single-caller
-  `extensions/metadata` hooks; (8) **non-security-framework custom encryption,
-  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
-  tamper-proof digest chains** on cursors, parameters, state, callbacks, or
-  ordinary authenticated endpoints; (9) env/client-version business branching,
-  N+1 loop I/O, or error-string matching. Preserve genuine auth, server-side
-  permission filtering, secret redaction, and password hashing.
+- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
+  decoupling (separating business identity, persisted literals, and display copy);
+  shortest direct completion path (single atomic boundary, Pure Read queries,
+  batch I/O); complete supported business branch/boundary & structured error
+  coverage; subtraction-first direct evolution without hack fallbacks;
+  env/client-version & out-of-band one-off migration decoupling; behavior-driven
+  validation & closed-loop delivery slices.
+- **9 Negative Signals & 4-Layer Boundary**: never author into candidates,
+  `prd.md`, `design.md`, or `implement.md` any unrequested feature switches/config
+  gates, config key/value or private-lock test assertions, locks/leases/CAS/TOCTOU
+  re-reads, custom idempotency/receipt tables or write-in-read/cache-as-authority,
+  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
+  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
+  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
+  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
+  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
+  or env/version branching, N+1 I/O, and error-string matching. Allow a listed
+  mechanism only when explicitly user-confirmed as the core business deliverable
+  itself (never for generic technical rationale); preserve genuine auth,
+  server-side permission/ownership filtering, secret redaction, standard password
+  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
 
 ## Qualification Applicability
 
-At this Skill's candidate boundary, first read the short
+For Delivery profiles at this Skill's candidate boundary, first read the short
 [normal](../guru-qualify-normal-scenario/references/applicability.md),
 [solution](../guru-qualify-solution-mechanism/references/applicability.md), and
 [root](../guru-qualify-root-cause/references/applicability.md) conditions before
 loading any qualifier body. Judge each independently, adopt still-applicable
 conclusions, and explicitly load/invoke only triggered owners with real nonempty
-sets (`requirements_scope_set` for whole scope; `author_candidate_set` with input
-2.0 for Delivery profiles, loading
+sets under `author_candidate_set` (input 2.0, loading
 [explicit-target contract](../guru-qualify-normal-scenario/references/contract.md#explicit-taskdelivery-target)
 and [file-set identity](../guru-qualify-normal-scenario/references/contract.md#file-set-identity)
-only when a current invocation is required, supplying `target.delivery_key`
-after receiving-session checks). Untriggered owners emit no input or skipped result.
+only when a current invocation is required, supplying `target.delivery_key` after
+receiving-session checks; root consumes current scenario/authority judgments and
+only actually triggered upstream outcomes; untriggered owners emit no input or
+skipped result). `task_scope_requirements` never calls `requirements_scope_set`
+itself—return genuine whole-scope disputes via `clarify_scope` to
+`guru-clarify-requirements`.
 
 ## Receiving Session, Invocation & Typed Exits
 
@@ -84,9 +86,21 @@ writing, semantic review, and any real choice confirmation, then invoke
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `scripts/invoke.sh`, verify:
-1. Normative source design commitments are uniquely accounted for in `design.md`
-   §3, roles are cleanly decoupled, and all 9 negative defensive/pseudo-security/config-assertion
-   categories are absent from `prd.md`, `design.md`, and `implement.md`.
-2. Unique Delivery Policy, unique Docs SSOT Plan, and official `task.py add-context`
-   entries match current `scope_ref` anchors, and no user authorization is persisted.
+Before calling `scripts/invoke.sh`, verify for the target profile and exit:
+1. **Stage-bounded artifacts**:
+   - `scope_requirements_ready` (`task_scope_requirements`): whole-Task root
+     `prd.md` and concrete source locators are complete (no Delivery, `design.md`,
+     `implement.md`, or context JSONL required).
+   - `requirements_ready` (`delivery_initial_review` / requirements revisions):
+     selected Delivery `prd.md`, applicable context, and `candidate` are complete
+     without demanding unstarted `design.md` or `implement.md`.
+   - `plan_ready`: `design.md` §3 uniquely accounts for normative source design
+     commitments, and `implement.md`'s unique Delivery Policy, unique Docs SSOT
+     Plan, and official `task.py add-context` JSONL entries match `scope_ref`.
+   - `clarify_scope` / `blocked`: supply exact `scope_question_refs` or
+     `missing_refs` without claiming completed planning.
+2. **4-layer design boundary & dialogue privacy**: Every authored body obeys
+   `clean-design-and-anti-defensive-policy.md` (unrequested 9 negative categories
+   absent; confirmed core business deliverables, genuine auth/permission/redaction/password
+   hashing, and inherent protocol `timeout/cancel` + existing bounded LLM retries
+   preserved), and no user authorization state is persisted.

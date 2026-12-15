@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "核验四层正负向适用边界在首尾热区、参考与模板中的逻辑等价性"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "核验 Test And Validation Value 有界读取终点、活跃验证章节恢复与 41/227/122 实时计数"}
+{"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "核验独立审核覆盖、同源排查与诚实证据边界"}

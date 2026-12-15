@@ -1,8 +1,10 @@
 # DOMAIN Ownership
 
+**核心职责单写与反防御归属原则（置顶不变量）**：每个领域语义判断由唯一既有 Skill owner 在其原门禁内独立承担，跨技术栈清洁设计与反防御四层边界由 canonical `clean-design-and-anti-defensive-policy.md` 单写并由需求/规划/架构/审批/Task-free 各原 owner 在首尾热区与阶段限定终检内直接执行（不新增机械关键词扫描器、评分器、资格台账或额外审批链）；确定性脚本与静态清单模块只承担执行、结构校验与资产列举。
+
 | Identity | Domain | Authority |
 | --- | --- | --- |
-| `ARCH-DOM-001` | workflow lifecycle | global workflow + 23 step-local Skill interfaces |
+| `ARCH-DOM-001` | workflow lifecycle | global workflow + live registry active step-local Skill interfaces（当前 41 个 active packages；历史 23 包快照见 `system.md` `ARCH-CUR-001`） |
 | `ARCH-DOM-002` | task/workspace/history | task scripts、workspace creator、finalizer、merge owner |
 | `ARCH-DOM-003` | semantic governance | planning/check/review/publication/SSOT Skills |
 | `ARCH-DOM-004` | deterministic runtime | canonical shared runtime 与 package runtime |
@@ -212,7 +214,7 @@ native只供合法事实和运输，不能代当前owner填语义、派生身份
 
 ## #986 跨技术栈工程规范与四热区注意力内聚归属（关联 `ARCH-DOM-008` / `ARCH-DOM-051` / `ARCH-DOM-055` / `ARCH-DOM-056`）
 
-本节由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)）：
+本节（含第 1 代 Delivery D2 后继保义收敛）由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md) 与 [986-design-iron-laws-gen1.md](../contributions/986-design-iron-laws-gen1.md)）：
 
-- `clean-design-and-anti-defensive-policy.md` 由 canonical preset 单写跨技术栈通用正负向工程准则，与 `subtraction-first-compatibility.md`（减法兼容对话与大文件拆分触发）和 `quality-guidelines.md#test-and-validation-value`（测试分层、替身语义与证据去重复用）职责正交、互不复制；本仓 `design-constitution.md` 继续独占仓库架构五原则。
-- Issue 创建/澄清/就绪审核（`guru-create-issue`、`guru-clarify-requirements`、`guru-review-change-request` 及 `issue-content.md`）、Phase 1 规划与 `delivery-design.md` 模板（`guru-author-task-plan`）、独立架构评估与规划审批（`guru-maintain-architecture-baseline`、`guru-approve-task-plan`）以及 Task-free 执行（`guru-execute-task-free-change`）四个热区各自在原单一语义 owner 门禁内应用同一规范，当轮直接剔除或退回无依据防御性/伪安全机制，不新增机械关键词扫描器、评分器、资格状态存储或额外审批阶段。
+- `clean-design-and-anti-defensive-policy.md` 由 canonical preset 单写跨技术栈通用正负向工程准则与四层适用边界，与 `subtraction-first-compatibility.md`（减法兼容对话与 3000 行拆分触发）和 `quality-guidelines.md#test-and-validation-value`（跨包有界读取止于 `## Validation Scope Ownership` 前，定义测试分层、替身语义与证据去重复用）职责正交、互不复制；本仓 `design-constitution.md` 继续独占仓库架构五原则；预设安装器的纯声明式受管资产清单归 `preset_managed_inventory.py`，安装执行与事务编排归 `apply_guru_team_trellis_preset.py`。
+- Issue 创建/澄清/就绪审核（`guru-create-issue`、`guru-clarify-requirements`、`guru-review-change-request` 及 `issue-content.md`）、Phase 1 规划与 `delivery-design.md` 模板（`guru-author-task-plan`）、独立架构评估与规划审批（`guru-maintain-architecture-baseline`、`guru-approve-task-plan`）以及 Task-free 执行（`guru-execute-task-free-change`）四个热区各自在原单一语义 owner 门禁与阶段/profile/出口限定终检内应用同一规范（保持各自既有封闭 Schema、Qualifier caller profile 与执行检查入口），当轮直接剔除或退回无依据防御性/伪安全机制，完整保留用户确认的核心业务交付物及必要安全/协议有界机制。

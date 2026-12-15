@@ -137,6 +137,6 @@ Task context validation 通过（13 implement / 11 check）；404 个 Guru Pytho
 
 运行源码与安装合同校验、平台投影、sidecar 和 drift 检查。记录完整工具更新的实际结论。普通任务验证范围以本轮入口为准。对应 D887-01/02。
 
-## T986-01 / SC986-CLEAN-ISSUE：Issue 热区铁律与 22 平台分发回归
+## T986-01 / SC986-CLEAN-ISSUE：Issue 热区铁律、封闭 Schema 边界与 22 平台分发回归
 
-R986-01 → D986-01（前驱 `main@b87c24257461109d611225a2159049a0890bf759`，状态 `integrated_pending_review`）。在隔离工作树经 `guru-upgrade-tools`（`install` + `local_candidate`）同步后，`guru-create-issue`（18/18 `OK`）、`guru-clarify-requirements`（39/39 `OK`）、`guru-review-change-request`（27/27 `OK`）、`test_stage0_fixtures.py`（10/10 `OK`）与 `test_issue_content_distribution.py`（22 声明平台真实 writer/reapply，89.900s `OK`）全部通过。完整观察与未验证边界见 [#986 测试记录](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。
+R986-01 → D986-01（第 0 代前驱 `main@b87c24257461109d611225a2159049a0890bf759`；第 1 代后继纠错前驱 `main@4dcaa4503e0f5c84ff35509ba4c00185c56a34ed`，状态 `integrated_pending_review`）。第 1 代在隔离工作树经 `guru-upgrade-tools`（`install` + `local_candidate`）同步后，`guru-create-issue`（18/18 `OK`, 0.036s）、`guru-clarify-requirements`（39/39 `OK`, 36.463s）、`guru-review-change-request`（27/27 `OK`, 1.670s）、`test_stage0_fixtures.py`（10/10 `OK`, 148.439s）、`test_issue_content_distribution.py`（22 声明平台真实 writer/reapply，170.145s `OK`）及 `SC05`/`SC06`/`SC09`/`SC10`/`SC12`/`SC13` 真实封闭 Schema 与语义边界核验全部通过（确认 `issue-review-owner-2.0.schema.json` 严格拒绝额外 `findings`/`scope_conclusion`/`ai_review_gate.reviewer`、`advisory` 候选设计不升格为 `design_constraint` 且保留证明自身承诺必需的最小集成/环境验证）。历史与后继记录分别见 [#986 测试记录（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 测试记录（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md)。

@@ -34,30 +34,27 @@ publishing or updating a review comment) and enforce
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` at the
 requirement source:
 
-- **6 Positive Requirements**: single responsibility & clean entry/domain/utility
-  role decoupling (strictly separating business identity, persisted literals, and
-  display copy); shortest direct completion path (Pure Read queries, batch I/O);
-  complete real business branch/boundary & structured error coverage;
-  subtraction-first direct evolution without hack fallbacks; environment/client-version
-  decoupling & out-of-band one-off migrations; behavior-driven observable
-  acceptance at the outermost boundary within this Issue's responsibility.
-- **9 Negative Signals (eliminate in-round unless explicitly confirmed as the
-  core business deliverable itself)**: (1) feature enable/pause switches or
-  business-code config-approval/global startup gates; (2) test/CI assertions on
-  config keys/values or private lock/order details; (3) locks, leases, CAS,
-  single-writer assumptions, or TOCTOU re-read/snapshot checks; (4) custom
-  idempotency keys, operation/receipt tables, dynamic-list freezing, write
-  side effects in pure reads, or cache-as-authority; (5) non-accounting ledgers
-  or internal business version fields; (6) token/quota/call/rate/retry budgets;
-  (7) multi-level infrastructure fallbacks, permanent dual-read/write, or
-  single-caller `extensions/metadata` hooks; (8) **non-security-framework
-  custom encryption/AES/RSA, HMAC/JWT signing, `KeyRing` rotation, parameter TTL,
-  replay nonces, or tamper-proof digest chains** across pagination cursors,
-  opaque parameters, state, callbacks, or ordinary authenticated endpoints;
-  (9) env-name/client-version business branching, N+1 loop I/O, error-string
-  matching, or swallowed-error fake success. Never turn eliminated defensive
-  bloat into a clarification question or follow-up; preserve genuine auth,
-  server-side permission filtering, secret redaction, and standard password hashing.
+- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
+  role decoupling (separating business identity, persisted literals, and display
+  copy); shortest direct completion path (Pure Read queries, batch I/O); complete
+  real business branch/boundary & structured error coverage; subtraction-first
+  direct evolution without hack fallbacks; env/client-version & out-of-band
+  one-off migration decoupling; behavior-driven observable acceptance at the
+  outermost boundary within this Issue's responsibility.
+- **9 Negative Signals & 4-Layer Boundary**: eliminate in-round (never turning
+  into user questions or follow-ups) any unrequested feature switches/config
+  gates, config key/value or private-lock test assertions, locks/leases/CAS/TOCTOU
+  re-reads, custom idempotency/receipt tables or write-in-read/cache-as-authority,
+  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
+  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
+  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
+  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (across
+  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
+  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
+  mechanism only when explicitly user-confirmed as the core business deliverable
+  itself (never for generic technical rationale); preserve genuine auth,
+  server-side permission/ownership filtering, secret redaction, standard password
+  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
 
 ## Qualification Applicability
 
@@ -85,7 +82,8 @@ exact authority choice and return to the original owner without re-qualifying.
   requests to review an Issue (“审核 Issue”, “评审 Issue”, “检查 Issue 需求是否完整”),
   follow [standalone-issue-review.md](references/standalone-issue-review.md),
   read live Issue + discussion first, and return `issue_reviewed` without
-  mutating GitHub or starting Task intake. Explicit readiness requests belong to
+  mutating GitHub or starting Task intake. A request only to read Issue status is
+  an information query, not this review. Explicit readiness requests belong to
   `guru-review-change-request`; explicit read-only Issue/draft wording requests
   use `standalone_wording_review` ([wording-review.md](references/wording-review.md));
   explicit Markdown files use `guru-review-change:explicit_files` (`wording_only`).
@@ -96,7 +94,8 @@ exact authority choice and return to the original owner without re-qualifying.
   is loaded as an exploration method). For `issue_readiness_supplement`, read
   [issue-readiness-supplement.md](references/issue-readiness-supplement.md) and
   resolve only the named Readiness gap back to the same Issue/source/continuation.
-- **Current schema2 whole-Task & Delivery scope (`scope_ready` 2.0)**: Read
+- **Current schema2 whole-Task & Delivery scope (`scope_ready` 2.0) & source
+  topology**: Read
   [planning-body.md](../guru-author-task-plan/references/planning-body.md) (and
   `templates/task-prd.md` on acceptance). `delivery_active_task_scope_change`
   (with `DeliveryKey`) and `delivery_task_scope_revision` (with `TaskKey`,
@@ -104,20 +103,25 @@ exact authority choice and return to the original owner without re-qualifying.
   single Direct Source (`source.repo_ref + number` or legal `no_issue`) and
   return `source_selection` / `revision_refs` / `scope_action` (`revised`,
   `no_change`, `withdrawal_required`) to Author `task_scope_requirements` without
-  writing planning or calling `accept_scope`. `task_scope_requirements_acceptance`
-  freshly reviews Author's root `prd.md` and publishes `AuthorityRef`
-  (`{locator, revision: "sha256:<raw-bytes-hex>"}`) via public `accept_scope`,
-  returning post-acceptance `scope_ready` with `task_key` so the current stage
-  owner performs legal rework/stop, Creation, or Completion. (Historical
-  pre-schema2 notes live in [historical-migrations.md](references/historical-migrations.md).)
+  writing planning or calling `accept_scope`. A Coordination Issue changing
+  without a Direct Source/scope change does not automatically change this task;
+  external revisions to Direct Source use existing scope-change routes; Related
+  Work affects this round only through explicit necessary dependency/evidence/completion
+  use, while informational and out-of-scope Follow-up items add no obligations,
+  and repository location or link direction never selects a source or topology.
+  `task_scope_requirements_acceptance` freshly reviews Author's root `prd.md` and
+  publishes `AuthorityRef` (`{locator, revision: "sha256:<raw-bytes-hex>"}`) via
+  public `accept_scope`, returning post-acceptance `scope_ready` with `task_key`
+  so the current stage owner performs legal rework/stop, Creation, or Completion.
+  (Historical pre-schema2 notes live in [historical-migrations.md](references/historical-migrations.md).)
 
 Apply `Questions And Convergence` in `references/contract.md`: resolve
 repository-answerable gaps from evidence first. Record only clarification rounds
 and answers that actually occurred; unknown, unasked, or unanswered choices are
 not refused, deferred, or answered—express unobtainable required choices via
 `blocked` rather than fabricated rounds, while still completing independent
-`target_disposition` whenever target facts suffice (`null` disposition is never
-a blocked shortcut).
+`target_disposition` on target-bearing profiles whenever target facts suffice
+(`null` disposition is never a blocked shortcut).
 
 ## CLI Wrappers & Transport Plumbing
 
@@ -142,11 +146,19 @@ matching `schemas/semantic-scope-continuation-2.0.schema.json` directly to
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `record` / `invoke.sh`, verify:
-1. Live source commitments, single responsibility, and outermost within-boundary
-   observable acceptance are complete, with all 9 negative defensive/pseudo-security/config-assertion
-   categories removed in-round rather than turned into questions or follow-ups.
-2. Only real clarification rounds and actual user answers are recorded, and no
-   authorization wording, timestamp, or digest is serialized anywhere.
-3. Selected `source_selection` roles (`requirement` / `design_constraint` / `advisory`),
-   `target_disposition`, and unique typed exit match current live facts.
+Before calling `record` / `invoke.sh`, verify for the selected profile and exit:
+1. **Positive ready / scope-acceptance exits**: Live source commitments, single
+   responsibility, and outermost within-boundary observable acceptance are
+   complete and obey all 4 boundary distinctions of
+   `clean-design-and-anti-defensive-policy.md` (unrequested 9 negative categories
+   removed in-round; user-confirmed core business deliverables, genuine
+   auth/permission/redaction/password hashing, and inherent protocol
+   `timeout/cancel` + existing bounded LLM retries preserved).
+2. **Non-ready & closed-schema profile boundaries**: `needs_context`,
+   `awaiting_user`, `refresh_context`, `retarget_context`, `withdrawal_required`,
+   scope-confirmation, and `blocked` exits record only real clarification rounds
+   and actual answers without claiming completed acceptance; schema2 scope
+   profiles omit `target_disposition`, standalone read-only profiles use their
+   direct wrappers (`issue_reviewed` / wording output), target-bearing profiles
+   set `target_disposition` whenever target facts suffice, and no authorization
+   wording, timestamp, or digest is serialized anywhere.

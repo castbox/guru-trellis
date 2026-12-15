@@ -3,7 +3,7 @@
   "artifact_origin": ".trellis/tasks/12-15-986-design-iron-laws",
   "id": "986-design-iron-laws",
   "name": "986-design-iron-laws",
-  "lifecycle_generation": 0,
+  "lifecycle_generation": 1,
   "source": {
     "kind": "issue",
     "repo_ref": "castbox/guru-trellis",
@@ -1226,6 +1226,75 @@
         "merge_commit": "270d8d5adce1a5f51233266370752b8f63ed6920",
         "target_ref": "main"
       },
+      "stop_result": null
+    },
+    {
+      "id": "3db9a302-730f-43e3-b363-56817cd67b8b",
+      "lifecycle_generation": 1,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-15-986-design-iron-laws/prd.md",
+          "revision": "sha256:3375ed34fc6e575922a20fb2d9df4887c52e352fe7d54dfdb0f6a278301683ef"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/3db9a302-730f-43e3-b363-56817cd67b8b",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/3db9a302-730f-43e3-b363-56817cd67b8b/design.md",
+        "revision": "sha256:3b7adf7b2e687719d88c8f945c22283a1b52f76186b2bf36d13e76e76d6bb591"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:fe452431-d3c9-4ba4-acf1-62dd2374bcae",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/prd.md",
+              "revision": "sha256:3375ed34fc6e575922a20fb2d9df4887c52e352fe7d54dfdb0f6a278301683ef"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/3db9a302-730f-43e3-b363-56817cd67b8b/design.md",
+            "revision": "sha256:3b7adf7b2e687719d88c8f945c22283a1b52f76186b2bf36d13e76e76d6bb591"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/3db9a302-730f-43e3-b363-56817cd67b8b/prd.md",
+              "revision": "sha256:e93125e685bfe3cda2aaf191d4f8925a0e98bb7c6eb11d46abe8cfbc3b7631d7"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/3db9a302-730f-43e3-b363-56817cd67b8b/design.md",
+              "revision": "sha256:3b7adf7b2e687719d88c8f945c22283a1b52f76186b2bf36d13e76e76d6bb591"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/3db9a302-730f-43e3-b363-56817cd67b8b/implement.md",
+              "revision": "sha256:1794e3ff0fb43ac811435845fe0cfa411909f80b36cfa15ff00ac50f31534f61"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
       "stop_result": null
     }
   ],

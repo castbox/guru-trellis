@@ -12,9 +12,11 @@ provider (`trellis/presets/guru-team/spec/workflow` in source, or
 Trellis to receive external review). Before substantive output, read
 `.trellis/spec/workflow/clear-technical-writing.md` in full (using only brief
 progress or missing-path diagnostics until loaded). Read
-`.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards`, the
-bounded `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value`
-section (through `## Validation Scope Ownership`),
+`.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards` (do
+not require unrelated full product/system-design packages or accept a specialist
+pass as this owner's planning approval), the bounded
+`.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` section
+(stopping before `## Validation Scope Ownership`),
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget`,
 `.trellis/spec/workflow/causal-completion-semantics.md`,
 `.trellis/spec/workflow/subtraction-first-compatibility.md`,
@@ -23,8 +25,11 @@ section (through `## Validation Scope Ownership`),
 
 ## Core Eight-Dimension Approval Gate & Cross-Stack Design Iron Laws
 
-`judgment_mode=semantic`. Read live Direct Source (`source.repo_ref + number` or
-legal `no_issue`), whole-Task `accepted_scope`, and the selected Delivery's
+`judgment_mode=semantic`. Read live Direct Source (`source.repo_ref + number`,
+even when that repository differs from the execution repository, or legal
+`no_issue`; Coordination, Related Work, and Follow-up links supply only uses
+explicitly required by `accepted_scope` and add no source identity, topology, or
+Closure authority), whole-Task `accepted_scope`, and the selected Delivery's
 `planning_root/{prd,design,implement}.md`. Review all eight dimensions
 (`requirement_authority`, `scope_boundary`, `design_adequacy`,
 `implementation_plan`, `acceptance_verifiability`, `docs_ssot`, `provenance`,
@@ -34,31 +39,30 @@ source-design disposition matrix commitment by commitment plus `implement.md`'s
 unique Delivery Policy and Docs SSOT Plan, and enforce
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`:
 
-- **6 Positive Requirements & Maintainability Gate**: single responsibility &
-  clean entry/domain/utility decoupling (separating business identity, persisted
+- **6 Positive Anchors & Maintainability Gate**: single responsibility & clean
+  entry/domain/utility decoupling (separating business identity, persisted
   literals, and display copy); shortest direct completion path (Pure Read queries,
   batch I/O); complete supported business branch/boundary & structured error
   coverage; subtraction-first direct deletion/evolution without hack fallbacks
   (treating the 3000-line limit on every touched non-generated code file as a
-  mandatory mechanical-split or decoupling review trigger); environment/client-version
-  decoupling & out-of-band one-off migrations; behavior-driven validation &
+  mandatory mechanical-split or decoupling review trigger); env/client-version &
+  out-of-band one-off migration decoupling; behavior-driven validation &
   closed-loop delivery.
-- **9 Negative Signals (reject via `revision_required` unless explicitly
-  confirmed as the core business deliverable itself; require a named direct consumer
-  for every field/mechanism)**: (1) feature enable/pause switches or business-code
-  config-approval/global startup gates; (2) test/CI assertions on config
-  keys/values or private locks/order; (3) concurrency locks/leases/CAS/single-writer
-  assumptions or TOCTOU re-reads/snapshots; (4) custom idempotency keys/operation/receipt
-  tables, dynamic-list freezing, write side effects in pure reads, or
-  cache-as-authority; (5) non-accounting ledgers or internal business versions;
-  (6) token/quota/call/rate/retry budgets; (7) multi-level infrastructure
-  fallbacks, permanent dual-read/write, or single-caller `extensions/metadata`
-  hooks; (8) **non-security-framework custom encryption, HMAC/JWT signing,
-  `KeyRing` rotation, parameter TTL, replay nonces, or tamper-proof digest
-  chains** on cursors, parameters, state, callbacks, or ordinary authenticated
-  endpoints; (9) env/client-version business branching, N+1 loop I/O, or
-  error-string matching. Preserve genuine auth, server-side permission filtering,
-  secret redaction, and password hashing.
+- **9 Negative Signals & 4-Layer Boundary**: reject via `revision_required`
+  (requiring a named direct consumer for every field/mechanism) any unrequested
+  feature switches/config gates, config key/value or private-lock test assertions,
+  locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipt tables or
+  write-in-read/cache-as-authority, non-accounting ledgers/internal business
+  versions, token/quota/call/rate/retry budgets, multi-level fallbacks/permanent
+  dual-read-write/speculative hooks, **non-security-framework custom encryption,
+  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
+  tamper-proof digest chains** (on cursors, parameters, state, callbacks, or
+  ordinary authenticated endpoints), and env/version branching, N+1 I/O, or
+  error-string matching. Allow a listed mechanism only when explicitly
+  user-confirmed as the core business deliverable itself (never for generic
+  technical rationale); preserve genuine auth, server-side permission/ownership
+  filtering, secret redaction, standard password hashing, inherent protocol
+  `timeout/cancel`, and existing bounded LLM API call retries.
 
 Before returning `approved`, consume a current
 `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)`
@@ -69,9 +73,10 @@ output whose `design.md` and applicable contribution bytes remain unchanged) and
 reread its project-owned Architecture Baseline, design-constitution authority,
 and Architecture change-contract authority. That result proves the
 contract-selected Architecture AI owner already completed its semantic authoring
-and formal invocation: do not search for a second external owner, do not copy the Architecture owner's reasoning,
-and remember that Planning cannot approve a missing or stale Architecture result
-(`no_architecture_impact` creates no contribution or ADR burden).
+and formal invocation: do not search for a second external owner, do not copy the
+Architecture owner's reasoning, and remember that Planning cannot approve a
+missing or stale Architecture result (`no_architecture_impact` creates no
+contribution or ADR burden).
 
 ## Qualification Applicability
 
@@ -85,13 +90,14 @@ loading any qualifier body. Judge each independently, adopt still-applicable
 conclusions, and explicitly load/invoke only triggered owners with real nonempty
 sets under `planning_scenario_set` (input 2.0, loading
 [explicit-target contract](../guru-qualify-normal-scenario/references/contract.md#explicit-taskdelivery-target)
-and supplying `target.delivery_key` after receiving-session checks; root
-consumes current scenario/authority judgments and only actually triggered
-upstream outcomes; untriggered owners emit no input or skipped result). Rejected
-normal candidates never become scope questions, tests, or work;
-`mechanism_revision_required` removes/replaces only the task-introduced mechanism
-and re-enters; root `diagnosis_required` pauses unsupported repair for bounded
-investigation; `blocked` stops.
+and supplying `target.delivery_key` after receiving-session checks; root consumes
+current scenario/authority judgments and only actually triggered upstream
+outcomes; untriggered owners emit no input or skipped result). A candidate
+receives no severity or revision action before a `classified` outcome establishes
+eligibility; rejected normal candidates never become scope questions, tests, or
+work; `mechanism_revision_required` removes/replaces only the task-introduced
+mechanism and re-enters; root `diagnosis_required` pauses unsupported repair for
+bounded investigation; `blocked` stops.
 
 ## Receiving Session, Checkpoint Plumbing & Typed Exits
 
@@ -115,10 +121,15 @@ emit one exit: `approved` (carrying `planning_result_id` to Activation),
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `record` / `invoke.sh`, verify:
-1. All eight dimensions, `design.md` §3's sole disposition matrix, `implement.md`
-   Delivery Policy / Docs SSOT Plan, and adjacent `final_plan` Architecture
-   freshness are verified against live files.
-2. Zero unrequested defensive mechanisms, config switches, config key/value test
-   assertions, or non-security-framework crypto/signing/`KeyRing` designs remain,
-   and no user authorization state is persisted.
+Before calling `record` / `invoke.sh`, verify for the selected exit:
+1. **For `approved`**: All eight dimensions, `design.md` §3's sole disposition
+   matrix, `implement.md` unique Delivery Policy / Docs SSOT Plan, and adjacent
+   `final_plan` Architecture freshness pass against live files, and all 4
+   boundary distinctions of `clean-design-and-anti-defensive-policy.md` hold
+   (zero unrequested negative mechanisms; confirmed core business deliverables,
+   genuine auth/permission/redaction/password hashing, and inherent protocol
+   `timeout/cancel` + existing bounded LLM retries preserved).
+2. **For `revision_required`, `clarify_scope`, or `blocked`**: Do not edit
+   planning files—leave offending mechanisms or gaps in place, supply concrete
+   `revision_actions`, `scope_proposals`, or `blocking_reasons` for the target
+   owner, and never persist user authorization state.

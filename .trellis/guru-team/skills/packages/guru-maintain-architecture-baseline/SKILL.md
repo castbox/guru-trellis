@@ -32,40 +32,44 @@ During independent `candidate_assessment`, `final_plan`, `implementation_discove
 design constitution together with `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`
 and `adopted-mechanism-review.md`:
 
-- **6 Positive Requirements & Document Primacy Rule**: single responsibility &
-  clean entry/domain/utility decoupling (separating business identity, persisted
+- **6 Positive Anchors & Document Primacy Rule**: single responsibility & clean
+  entry/domain/utility decoupling (separating business identity, persisted
   literals, and display copy); shortest direct completion path (Pure Read queries,
-  batch I/O); complete real business branch/error coverage; subtraction-first
-  direct convergence (`target_native` preferred, deleting retired/consumerless
-  assets without hack fallbacks); environment/client-version decoupling &
-  out-of-band one-off migrations; behavior-driven validation. **When authoring or
-  promoting Architecture Baseline and domain authority documents, always keep
-  universal principles and absolute boundaries at the top (primacy zone), and
-  place historical task evolution notes and named transitional/exception
-  qualifiers at the bottom or in separate historical/index files.**
-- **9 Negative Signals (inadmissible by default unless explicitly confirmed as
-  the core business deliverable itself; reject or return for removal/replacement)**:
-  (1) feature enable/pause switches or business-code config-approval/global
-  startup gates; (2) test/CI assertions on config keys/values or private
-  locks/order; (3) concurrency locks/leases/CAS/single-writer assumptions or
-  TOCTOU re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
-  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
-  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
-  budgets; (7) multi-level infrastructure fallbacks, permanent dual-read/write,
-  or single-caller `extensions/metadata` hooks; (8) **non-security-framework
+  batch I/O); complete real business branch & structured error coverage;
+  subtraction-first direct convergence (`target_native` preferred, deleting
+  retired/consumerless assets without hack fallbacks); env/client-version &
+  out-of-band one-off migration decoupling; behavior-driven validation. **When
+  authoring or promoting Architecture Baseline and domain authority documents,
+  always keep universal principles and absolute boundaries at the top (primacy
+  zone), and place historical task evolution notes and named
+  transitional/exception qualifiers at the bottom or in separate historical/index files.**
+- **9 Negative Signals & 4-Layer Boundary**: reject or route for removal any
+  unrequested feature switches/config gates, config key/value or private-lock
+  test assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipt
+  tables or write-in-read/cache-as-authority, non-accounting ledgers/internal
+  business versions, token/quota/call/rate/retry budgets, multi-level
+  fallbacks/permanent dual-read-write/speculative hooks, **non-security-framework
   custom encryption, HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay
-  nonces, or tamper-proof digest chains** on cursors, parameters, state,
-  callbacks, or ordinary authenticated endpoints; (9) env/client-version business
-  branching, N+1 loop I/O, or error-string matching. Preserve genuine auth,
-  server-side permission filtering, secret redaction, and password hashing.
+  nonces, or tamper-proof digest chains** (on cursors, parameters, state,
+  callbacks, or ordinary authenticated endpoints), and env/version branching,
+  N+1 I/O, or error-string matching. Admit a listed mechanism only when
+  explicitly user-confirmed as the core business deliverable itself and no
+  simpler direct path can satisfy it (never for generic technical rationale);
+  preserve genuine auth, server-side permission/ownership filtering, secret
+  redaction, standard password hashing, inherent protocol `timeout/cancel`, and
+  existing bounded LLM API call retries.
 
 ## Independent Assessment, Stage Profiles & Authoring Rules
 
 - **Authority-first isolation**: The first assessment (`planning`,
   `implementation_discovery`, or `branch_review`) uses a fresh independent
-  subagent with empty task history (checking execution conditions via
-  `inspect-review-execution.sh` before large reads and reading constitution /
-  baseline / change-contract before candidate facts, never preloading PRD or pass
+  subagent with empty task history: `planning` (`--purpose planning
+  --planning-purpose candidate_assessment|final_plan`) and `branch_review`
+  (`--purpose branch_review --base-ref <B> --head-ref <H>`) check execution
+  conditions via `guru-review-branch/scripts/inspect-review-execution.sh` before
+  large reads, whereas `implementation_discovery` checks its actual native
+  prelude and object locators directly before reading constitution / baseline /
+  change-contract ahead of candidate facts (never preloading PRD or pass
   narratives; the caller never self-fills a reviewer pass). Planning `final_plan`
   validates the explicit object read-only without writing Task/Delivery session
   selection; other purposes execute `Explicit receiving-session continuation`
@@ -119,10 +123,17 @@ AI review, reads, result authoring, or formal invocation.
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `scripts/invoke.sh --invocation -`, verify:
-1. Authority-first isolation held, simpler direct paths were actively tested,
-   and all 9 negative defensive/pseudo-security/config-assertion signals were
-   rejected or routed for removal.
-2. Any promoted baseline/domain prose keeps universal principles at the top and
-   historical/named qualifiers at the bottom, `freshness_identity` matches exact
-   candidate/design bytes, and no user authorization is serialized anywhere.
+Before calling `scripts/invoke.sh --invocation -`, verify for the selected profile, stage, and exit:
+1. **Independent assessment & 4-layer boundary**: On assessment profiles,
+   authority-first isolation held, simpler direct paths were actively tested, and
+   `clean-design-and-anti-defensive-policy.md`'s 4 boundary distinctions were
+   enforced (unrequested 9 negative signals rejected or routed via declared
+   conflict/regression exits; confirmed core business deliverables, genuine
+   auth/permission/redaction/password hashing, and inherent protocol
+   `timeout/cancel` + existing bounded LLM retries preserved; archived read-only
+   entries emit only `baseline_current` or `blocked` with zero writes).
+2. **Stage-accurate freshness & primacy layout**: `freshness_identity` matches
+   exact `candidate` JSON or `design.md` bytes on `stage=planning` (and binds the
+   caller's stage token on non-planning profiles); any written or promoted
+   baseline/domain prose keeps universal principles at the top and historical or
+   named qualifiers at the bottom; no user authorization is serialized anywhere.

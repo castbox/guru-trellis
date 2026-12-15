@@ -16,43 +16,46 @@ editing.
 ## Core Bounded Execution Loop & Cross-Stack Design Iron Laws
 
 `judgment_mode=semantic`. Invoke only after `guru-select-workflow-mode:task_free`.
-The AI owns the complete semantic loop—read local checkout/task/dirty facts
-(never querying branch protection), judge pre-write suitability, perform only the
-bounded edit in a suitable linked non-base worktree, run risk-matched targeted
-checks, and complete post-write scope/risk review—while scripts only validate
-the AI-authored result and emit one typed exit.
+The caller authors the current request summary, bounded target paths,
+continuation identity, and whether selection was automatic or explicit; the
+selector contributes only its existing `exit_id`, and checkout facts never enter
+the selector DTO. The AI owns the complete semantic loop—read local
+checkout/task/dirty facts (never querying branch protection), judge pre-write
+suitability, perform only the bounded edit in a suitable linked non-base
+worktree, run risk-matched targeted checks, and complete post-write scope/risk
+review—while scripts only validate the AI-authored result and emit one typed exit.
 
 Because `task_free` skips Phase 1 formal planning, enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` strictly at
-**both pre-write suitability and post-write risk review**:
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` symmetrically
+at **both pre-write suitability and post-write risk review**:
 
-- **6 Positive Requirements**: single responsibility & clean entry/domain/utility
+- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
   decoupling (separating business identity, persisted literals, and display copy);
   shortest direct completion path (Pure Read queries, batch I/O); complete
   supported branch/boundary & structured error coverage; subtraction-first clean
-  deletion/evolution without hack fallbacks; environment/client-version
-  decoupling; behavior-driven targeted tests observing consumer outputs.
-- **9 Negative Signals (forbid introducing in bounded edits or targeted tests
-  unless explicitly confirmed as the core business deliverable itself)**:
-  (1) feature enable/pause switches or business-code config-approval gates;
-  (2) test assertions on config keys/values or private locks/order;
-  (3) concurrency locks/leases/CAS/single-writer assumptions or TOCTOU
-  re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
-  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
-  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
-  budgets; (7) multi-level fallbacks, permanent dual-read/write, or speculative
-  `extensions/metadata` hooks; (8) **non-security-framework custom encryption,
-  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
-  tamper-proof digest chains** on cursors, parameters, state, callbacks, or
-  ordinary authenticated endpoints; (9) env/client-version business branching,
-  N+1 loop I/O, or error-string matching. Preserve genuine auth, server-side
-  permission filtering, secret redaction, and password hashing.
+  deletion/evolution without hack fallbacks; env/client-version decoupling;
+  behavior-driven targeted tests observing consumer outputs.
+- **9 Negative Signals & 4-Layer Boundary**: forbid introducing in bounded edits
+  or targeted tests any unrequested feature switches/config gates, config
+  key/value or private-lock test assertions, locks/leases/CAS/TOCTOU re-reads,
+  custom idempotency/receipt tables or write-in-read/cache-as-authority,
+  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
+  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
+  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
+  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
+  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
+  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
+  mechanism only when explicitly user-confirmed as the core business deliverable
+  itself (never for generic technical rationale); preserve genuine auth,
+  server-side permission/ownership filtering, secret redaction, standard password
+  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
 
 ## Qualification Applicability
 
 Before pre-write suitability (`task_free_pre_write`) and whenever execution
-discovers a new behavior, scope, test, or risk candidate (stopping further
-target writes immediately and using `task_free_evolution`), first read the short
+discovers a new behavior, scope, test, or risk candidate (stopping
+further target writes immediately and using `task_free_evolution`), first read
+the short
 [normal](../guru-qualify-normal-scenario/references/applicability.md),
 [solution](../guru-qualify-solution-mechanism/references/applicability.md), and
 [root](../guru-qualify-root-cause/references/applicability.md) conditions before
@@ -79,14 +82,18 @@ receipts; only `invoke.sh` emits one formal exit:
 
 - `completed`: requires `pre_write_review`, actual edited paths, passed targeted checks, `post_write_review`, and unverified boundaries.
 - `reselect_mode` / `explicit_choice_required`: require partial-edit `evolution_evidence` with `stop_after_detection=true` and remaining writes unperformed.
-- `location_required` / `resume_active_task` / `scope_change` / `blocked`: route per `references/contract.md`.
+- `location_required` / `resume_active_task` / `scope_change` / `blocked`: pre-write routes per `references/contract.md`.
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `record` / `invoke.sh`, verify:
-1. Edits stay strictly within bounded targets on a suitable linked non-base
-   worktree, roles remain decoupled, and zero unrequested defensive branches,
-   config switches, config key/value assertions, or pseudo-security crypto/signing
-   mechanisms were introduced.
-2. Targeted checks verify observable behavior, unverified boundaries are stated
-   honestly, and no user authorization state is persisted.
+Before calling `record` / `invoke.sh`, verify for the selected exit:
+1. **For `completed`**: Edits stay strictly within bounded targets on a suitable
+   linked non-base worktree, obey all 4 boundary distinctions of
+   `clean-design-and-anti-defensive-policy.md` at both pre-write and post-write
+   reviews, pass behavior-driven targeted checks, and report unverified boundaries
+   honestly.
+2. **For pre-write or evolution exits**: `location_required`,
+   `resume_active_task`, `scope_change`, and `blocked` perform zero target edits;
+   `reselect_mode` and `explicit_choice_required` record partial-edit
+   `evolution_evidence` (`stop_after_detection=true`) with remaining writes
+   unperformed; no user authorization state is persisted anywhere.

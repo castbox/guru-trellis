@@ -1,0 +1,22 @@
+task_ref: 986-design-iron-laws-gen1
+status: integrated_pending_review
+applicable_git_revision: 4dcaa4503e0f5c84ff35509ba4c00185c56a34ed
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements:
+    - docs/requirements/current/issue-content.md
+    - docs/requirements/current/behavior-validation-method.md
+    - docs/requirements/current/qualifier-applicability.md
+  design:
+    - docs/design/current/issue-content.md
+    - docs/design/current/behavior-validation-method.md
+    - docs/design/current/qualifier-applicability.md
+  test:
+    - docs/test/current/issue-content.md
+    - docs/test/current/behavior-validation-method.md
+    - docs/test/current/qualifier-applicability.md
