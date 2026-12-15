@@ -1,5 +1,7 @@
 # INTEGRATION
 
+**受管投影与跨包有界读取置顶原则**：canonical `trellis/**` 规范与 Skill 包（含按需参考短文件）是唯一分发源，经声明式清单 `preset_managed_inventory.py` 与预设安装器投影至目标仓 `.trellis/**` 及所选平台发现根，保持字节、mode、相对链接锚点与受管哈希一致并保护用户本地编辑；跨包引用 `quality-guidelines.md#test-and-validation-value` 一律在 `## Validation Scope Ownership` 前停止，避免把本仓内部矩阵/包校验规则泄漏至普通业务仓加载窗口。
+
 - `ARCH-INT-001`：canonical registry/interface/schema/runtime 经 preset inventory 投影到 dogfood 与平台 Skills；version/mode/bytes 必须一致。
 - `ARCH-INT-002`：Trellis marketplace 通过 `trellis/index.json` 与 workflow id `guru-team` 暴露；preset 在 workflow 安装后补齐 runtime/platform assets。
 - `ARCH-INT-003`：Git/GitHub 是 base、Issue、PR、merge、release live facts provider；Task archive 仅保留 closeout history，不替代 live provider。
@@ -346,7 +348,7 @@ Discovery 执行 AI 先核 Sync transition 与公开 Git 事实，原 record/che
 
 ## #986 受管正负向规范与按需短参考分发一致性（关联 `ARCH-INT-039` / `ARCH-INT-054` / `ARCH-INT-058` / `ARCH-INT-059`）
 
-本节由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)）：
+本节（含第 1 代 Delivery D2 后继保义收敛）由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md) 与 [986-design-iron-laws-gen1.md](../contributions/986-design-iron-laws-gen1.md)）：
 
-- `clean-design-and-anti-defensive-policy.md` 与 `quality-guidelines-historical.md` 在 `apply_guru_team_trellis_preset.py` 的 `MANAGED_SPEC_PATHS` 中追加于 `[0]`（`clear-technical-writing.md`）之后，纳入受管资产哈希、reapply、用户本地修改保护与漂移校验。
-- Skill 包内新增的独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md` 及各包按需历史参考 `references/historical-migrations.md` 经 `skill_file_projection.py` 递归分发至 `.trellis/guru-team/skills/packages/` 与所选平台发现根，跨包相对链接与稳定锚点（`#qualification-applicability`、`#adopted-mechanism-review`、`#test-and-validation-value`）在 canonical、dogfood 与声明平台投影中一致可达；本轮定向 22 平台 writer/reapply 与本工作树 `guru-upgrade-tools`（`local_candidate`）观察及未验证边界唯一见 [#986 Test](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。
+- `clean-design-and-anti-defensive-policy.md` 与 `quality-guidelines-historical.md` 在 `preset_managed_inventory.py`（由 `apply_guru_team_trellis_preset.py` 加载并原名导出，主文件行数收敛至 `2,777 <= 3,000`）的 `MANAGED_SPEC_PATHS` 中追加于 `[0]`（`clear-technical-writing.md`）之后，纳入受管资产哈希、reapply、`.new` 用户本地修改保护与漂移校验。
+- Skill 包内新增的独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md` 及各包按需历史参考 `references/historical-migrations.md` 经 `skill_file_projection.py` 递归分发至 `.trellis/guru-team/skills/packages/` 与所选平台发现根，跨包相对链接与稳定锚点（`#qualification-applicability`、`#adopted-mechanism-review`、`#test-and-validation-value`）在 canonical、dogfood 与声明平台投影中一致可达；其中 `test_review_sufficiency_distribution.py` 覆盖 `claude`/`codex`/`cursor` 三平台投影加项目共享 `.trellis/spec/workflow/` 受管规范哈希/reapply/`.new` 保护，`test_issue_content_distribution.py` 与 `test_planning_body_distribution.py` 覆盖 22 个声明平台真实 writer/reapply，本工作树 `guru-upgrade-tools`（`local_candidate`）同步 4 默认平台（`antigravity`/`claude`/`codex`/`cursor`）；实际观察与未验证边界唯一见 [#986 Test（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 Test（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md)。

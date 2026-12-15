@@ -34,8 +34,10 @@ current conversation before coding, compatibility tests, or self-fixing.
 
 ## Public Entry
 
-Public input schema delivery-1.0 is a route DTO. Each profile carries only the owner
-entry identity needed for direct consumption:
+Each current Delivery profile uses its 2.0 route-and-freshness input DTO
+(`schemas/public-delivery-*-input-2.0.schema.json`), carrying only the owner
+entry identity and adjacent `final_plan` `architecture_assessment` projection
+needed for direct consumption:
 
 - `delivery_initial_review`: mode, TaskRef, DeliveryKey, and source route;
 - `delivery_revision_reentry`: the same identity plus a task-local revision reason;
@@ -136,10 +138,12 @@ rejection. Out-of-plan scope or authority changes use the existing routes.
 
 For implementation planning and acceptance verifiability, read only the bounded
 `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` section
-(through `## Validation Scope Ownership`) and apply it to the proposed tests and
-gates. Reject any test/CI assertion on configuration keys/values or private
-locks/internal call ordering. Judge whether the planned entry, observed behavior
-and defect detection prove the accepted scope at the stated layer. Revise
+(stopping before `## Validation Scope Ownership`) and apply it to the proposed
+tests and gates. Unless configuration or installer behavior itself is the
+explicitly confirmed core deliverable, reject any test/CI assertion on mutable
+configuration keys/values or private locks/internal call ordering. Judge whether
+the planned entry, observed behavior and defect detection prove the accepted
+scope at the stated layer. Revise
 ineffective validation through the existing task-local revision loop before
 approval; use existing clarification or blocked routes for actual authority
 choices or evidence gaps. Keep the judgment in the existing dimensions.
@@ -280,11 +284,20 @@ Approval never calls public `record_gate` (`guru-activate-delivery` alone writes
 Each current Delivery profile uses its 2.0 input consuming actual Architecture
 `final_plan` stdout (from the adjacent upstream invocation or projected unchanged
 by `guru-task-plan-ready-router` on a revision profile when `design.md` and
-applicable contribution bytes remain unchanged). Deterministic scripts report
-exact mismatched `stale_identity` fields (exit `3`) without deciding which
-semantic conclusions are affected; Approval always rereads current planning
-files, baseline, design-constitution, and change-contract. Historical migration
-notes live in [historical-migrations.md](historical-migrations.md).
+applicable contribution bytes remain unchanged). The closed
+`architecture_assessment` projection binds `planning_purpose="final_plan"`,
+`freshness_identity` (exact SHA-256 of the selected Delivery `design.md`),
+`baseline_identity`, `constitution_identity`, `constitution_status="current"`,
+`impact_kind` (`architecture_impact` or `no_architecture_impact`), and
+`promotion_state` (`no_change`, `reviewed_candidate`, or `reviewed_promoted`).
+Deterministic scripts report exact mismatched `stale_identity` fields (exit `3`:
+`check.py` validates `task_ref`, `delivery_key`, `planning_paths`,
+`reviewed_content_sha256`, and optional `typed_exit`; `invoke.py` independently
+validates `owner_result`, `architecture_assessment`, `planning_paths`, and
+`reviewed_content_sha256`) without deciding which semantic conclusions are
+affected; Approval always rereads current planning files, baseline,
+design-constitution, and change-contract. Historical migration notes live in
+[historical-migrations.md](historical-migrations.md).
 
 ## Applicable authority and fixed candidate
 

@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "唯一跨技术栈清洁设计与反防御受管规范（四层适用边界基准）"}
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "清晰技术写作与语义保真规范 GTW-001 至 GTW-012"}
+{"file": ".trellis/spec/workflow/subtraction-first-compatibility.md", "reason": "减法优先与触及非生成源码 3000 行可维护阈值约束"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "规划正文共享规则与模板章节边界"}

@@ -134,10 +134,15 @@ literals, and display copy), derive the shortest direct feasible path to the
 supported caller's promised result (Pure Read queries, batch I/O), and reject
 in-round any unrequested feature switches/config gates, config key/value test
 assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipts,
-non-accounting ledgers/internal business versions, token/call/rate budgets,
+non-accounting ledgers/internal business versions, token/call/rate/retry budgets,
 multi-level fallbacks/speculative hooks, or non-security-framework custom
 encryption, HMAC/JWT signing, `KeyRing` rotation, TTL, replay nonces, and
-tamper-proof digest chains. For asynchronous choices, follow completion through
+tamper-proof digest chains—admitting a listed mechanism only when explicitly
+user-confirmed as the core business deliverable itself (never for generic
+technical rationale), while preserving genuine auth, server-side
+permission/ownership filtering, secret redaction, standard password hashing,
+inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
+For asynchronous choices, follow completion through
 the usable result; an earlier acceptance response is not completion.
 Read the standalone
 [Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
@@ -154,7 +159,7 @@ Apply Contract continuity through consumers in
 to the actual candidate and solution. Make the producer-to-consumer and reused
 parameter prerequisites concrete in the existing design; read only the bounded
 `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` section
-(through `## Validation Scope Ownership`) for the planned test boundary,
+(stopping before `## Validation Scope Ownership`) for the planned test boundary,
 fixtures and formal-path conditions. Carry remaining evidence and adoption
 obligations in the existing Policy and Docs Plan; a successful producer or
 public source change does not discharge them.

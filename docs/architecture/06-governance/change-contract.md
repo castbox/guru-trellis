@@ -2,6 +2,8 @@
 
 Identity：`guru-trellis-architecture-change-contract-v1`；状态：`current`；required concern set：`guru-trellis-architecture-change-concerns-v1`。本文件是本仓库 task-local Architecture change contract 与 project-check protocol 的项目 authority；Guru Team public package只定义可复用 shape 和 routes。
 
+**权威文档首尾注意力与四层反防御治理原则（置顶不变量）**：架构基线、领域权威与变更合同必须保持**通用架构原则、核心不变量与绝对职责边界永远置顶**，历史批次演进说明、已退役兼容边界与具名过渡限定一律置底或置于独立历史/索引文件；Planning、独立 Architecture 评估、Approval 与提交后完整 Review 统一消费 `clean-design-and-anti-defensive-policy.md` 四层边界与有界 `quality-guidelines.md#test-and-validation-value`（读至 `## Validation Scope Ownership` 前停止），既在当轮剔除无依据 9 类防御/伪安全复杂度，又完整保留经用户确认的核心业务交付目标及真实认证/权限/脱敏/标准密码哈希与协议有界机制。
+
 ## Required concerns
 
 | Concern | Required current meaning |
@@ -89,7 +91,7 @@ RDT 与 Architecture 的原维护方分别维护自身正文；新增、修改�
 
 [技术基线选择](../00-foundation/stack-selection.md)定位本项目选定的公共技术栈源、准确版本、项目约束和差异。Architecture owner 在本项目范围维护投影，源维护方在公共源范围维护完整定义。源或引用缺失、范围冲突、迁移未完成时，明确受影响结论并进入原 repair/澄清，保留原 authority。源版本推进不自动替换已选版本或要求旧 Task 重写。当前组织候选的迁移与普通读取退出由 [MIGRATION-331](../../../trellis/presets/guru-team/MIGRATION-331.md)定位，最终状态由原 owner 晋升和真实 Test/EVIDENCE 决定。
 
-为符合 LLM 首尾注意力机制（#986 `final_integration` 整合并读回，状态 `integrated_pending_review`；隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)），架构基线与领域权威文档必须保持**通用架构原则、核心不变量与绝对职责边界永远置顶**，历史批次演进说明、已退役兼容边界与具名过渡/例外限定一律置底或置于独立历史/索引文件，严禁在文档首部逐轮堆叠历史补丁稀释首部核心约束注意力。
+按上述置顶首尾注意力治理原则（#986 第 0 代与第 1 代 Delivery D2 `final_integration` 整合并读回，状态 `integrated_pending_review`；隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md) 与 [986-design-iron-laws-gen1.md](../contributions/986-design-iron-laws-gen1.md)），日常权威维护在对应主题首部直接合入通用原则与职责边界，仅在文末或独立历史文件保留批次溯源说明，禁止在文档首部逐轮堆叠历史补丁稀释核心约束注意力。
 
 ## 审查前远端路径退出与原事务恢复（ADR-033 的窄替代）
 

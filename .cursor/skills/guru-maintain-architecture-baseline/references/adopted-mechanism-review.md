@@ -35,18 +35,22 @@ future extensions.
    constraints. Derive the direct feasible completion path to the caller's
    promised result before adding coordination or recovery machinery (an earlier
    acceptance response alone does not lower end-to-end completion latency).
-2. **Default inadmissibility**: Additional shared writes, serialization,
-   waiting stages, independently maintained state, and all 9 negative categories
-   in `clean-design-and-anti-defensive-policy.md` (feature switches/config gates,
-   config key/value assertions, concurrency locks/leases/CAS/TOCTOU re-reads,
-   custom idempotency/receipts, non-accounting ledgers/internal business
-   versions, token/call/rate budgets, multi-level fallbacks/speculative hooks,
-   non-security-framework crypto/signing/`KeyRing` rotation/replay nonces/digest
-   chains, and env/version branching or N+1 loop I/O) are **inadmissible by
-   default** unless the current assessment proves why a simpler direct path
-   cannot satisfy an explicitly confirmed core business requirement. Generic
-   safety claims, existing technical habits, mechanism names, or tests asserting
-   the mechanism never establish admission.
+2. **Default inadmissibility & 4-layer boundary**: Additional shared writes,
+   serialization, waiting stages, independently maintained state, and all 9
+   negative categories in `clean-design-and-anti-defensive-policy.md` (feature
+   switches/config gates, config key/value assertions, concurrency
+   locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipts, non-accounting
+   ledgers/internal business versions, token/call/rate/retry budgets, multi-level
+   fallbacks/speculative hooks, non-security-framework crypto/signing/`KeyRing`
+   rotation/replay nonces/digest chains, and env/version branching or N+1 loop
+   I/O) are **inadmissible by default** unless the current assessment proves why
+   a simpler direct path cannot satisfy an explicitly user-confirmed core
+   business deliverable itself (never widened into generic technical rationale).
+   Genuine authentication, server-side permission/ownership filtering, secret
+   redaction, standard password hashing, external transport-protocol inherent
+   `timeout/cancel`, and existing bounded LLM API call retries remain preserved
+   under their contracts. Generic safety claims, existing technical habits,
+   mechanism names, or tests asserting the mechanism never establish admission.
 3. **Active simpler-alternative search**: The author first attempts removal,
    narrower consistency scope, existing atomic capabilities, or a cleaner
    responsibility boundary. Before selecting a Planning candidate, test the
@@ -77,6 +81,14 @@ future extensions.
   choice is retained, narrowed, replaced, or removed, naming its direct
   consumer, removal consequence, feasible alternatives, normal-request/maintenance
   costs, and deletion/reconsideration conditions.
+- **Documentation sufficiency & cross-stage reuse**: Sufficient documentation can
+  establish capability, responsibility, and applicability without repeated source
+  archaeology. Read implementation selectively when actual behavior, performance,
+  the complete set of affected consumers, or conflicting documentation leaves a
+  material gap. Finding an explanation of how a mechanism works does not
+  establish its necessity. Reuse an applicable prior rationale and engineering
+  facts concisely when they cover the same constraints; stage or version changes
+  alone do not require all commands or all reasoning to be repeated.
 - **Protection qualification**: New or strengthened protection consumes
   `guru-qualify-root-cause`'s Protection judgment, where the proposer (author,
   reviewer, or template) bears the evidence burden (genuine confidentiality and

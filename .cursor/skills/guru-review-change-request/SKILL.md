@@ -34,28 +34,30 @@ in full before judging readiness. Across the ten readiness dimensions
 `target_authority_current`, `prerequisite_hash_linkage`), enforce
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`:
 
-- **Positive requirements**: single responsibility & clean entry/domain/utility
+- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
   decoupling (separating business identity, persisted literals, and display copy);
   shortest direct completion path (Pure Read queries, batch I/O); complete real
-  business branch/error coverage; subtraction-first evolution without hack
-  fallbacks; environment/client-version decoupling; coherent closed-loop delivery
-  unit with behavior-driven observable acceptance within this Issue's boundary.
-- **9 Negative Signals (block and route back to Clarify for removal unless
-  explicitly confirmed as the core business deliverable itself)**: (1) feature
-  enable/pause flags or business-code config-approval/global startup gates;
-  (2) test/CI assertions on config keys/values or private locks/order;
-  (3) concurrency locks/leases/CAS/single-writer assumptions or TOCTOU
-  re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
-  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
-  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
-  budgets; (7) multi-level fallbacks, permanent dual-read/write, or single-caller
-  `extensions/metadata` hooks; (8) **non-security-framework custom encryption,
-  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
-  tamper-proof digest chains** on cursors, parameters, state, callbacks, or
-  ordinary authenticated endpoints; (9) env/client-version business branching,
-  N+1 loop I/O, or error-string matching. Do not let unrequested defensive
-  designs pass readiness into Phase 1 as normative source commitments, and do
-  not turn routine unsettled technical elaboration into a product requirement gap.
+  business branch & structured error coverage; subtraction-first evolution
+  without hack fallbacks; env/client-version & out-of-band migration decoupling;
+  coherent closed-loop delivery unit with minimal behavior-driven observable
+  acceptance within this Issue's boundary.
+- **9 Negative Signals & 4-Layer Boundary**: block and route back to Clarify for
+  removal any unrequested feature switches/config gates, config key/value or
+  private-lock test assertions, locks/leases/CAS/TOCTOU re-reads, custom
+  idempotency/receipt tables or write-in-read/cache-as-authority, non-accounting
+  ledgers/internal business versions, token/quota/call/rate/retry budgets,
+  multi-level fallbacks/permanent dual-read-write/speculative hooks,
+  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
+  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
+  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
+  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
+  mechanism only when explicitly user-confirmed as the core business deliverable
+  itself (never for generic technical rationale); preserve genuine auth,
+  server-side permission/ownership filtering, secret redaction, standard password
+  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call
+  retries. Never let unrequested defensive designs pass into Phase 1 as normative
+  source commitments, nor turn routine unsettled technical elaboration into a
+  product requirement gap.
 
 ## Qualification Applicability
 
@@ -86,8 +88,8 @@ pauses unsupported repair for bounded gap investigation; `blocked` stops.
 - **Existing-Issue Intake (`existing_issue_intake` / `issue_review_return`)**:
   Used after `guru-sync-base` or a local supplement return without requiring
   full-chain Discovery/Clarify receipts; comments are review evidence judged
-  semantically by AI (`ready`, targeted supplement, full chain, base refresh, or
-  `blocked`).
+  semantically by AI (`ready`, `supplement_context`, `supplement_requirements`,
+  `full_intake_required`, `refresh_issue_baseline`, or `blocked`).
 - **Retained full-chain profiles (`current_issue`, `proposed_draft`,
   `standalone_request`)**: Consume actual Clarify `clarity_current` 4.0 (or
   original `context_current` when routing `clarify_requirements`), preserving
@@ -107,15 +109,27 @@ replacing `owner_result` with record receipt `result` -> `invoke.sh` adding
 `validation_receipt`), following
 [Producer-Bound Draft Recipe](references/contract.md#producer-bound-draft-recipe)
 and [Same-Scope Authoring Recovery](references/contract.md#same-scope-authoring-recovery);
-`existing_issue_intake` / `standalone_issue_readiness` follow `references/issue-intake.md`.
+`existing_issue_intake` / `issue_review_return` / `standalone_issue_readiness`
+follow `references/issue-intake.md`.
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `record` / `invoke.sh`, verify:
-1. All ten dimensions, `findings` (including `[]`), `scope_conclusion`, and
-   `ai_review_gate` (`status`, `reviewer`, `summary`) reflect live authority and
-   block any unrequested defensive/pseudo-security/config-assertion obligations
-   or fragmented layer-only slices.
-2. Evidence deduplication follows `quality-guidelines.md#test-and-validation-value`,
-   no producer transition or private linkage was fabricated, and no authorization
-   state is persisted.
+Before calling `record` / `invoke.sh`, verify by selected profile and exit:
+1. **Profile-specific closed schema**:
+   - `existing_issue_intake` & `issue_review_return` (`schemas/issue-review-owner-2.0.schema.json`):
+     supply only `public_input`, `typed_exit`, `result_summary`, `source_refs`,
+     `source_selection`, ten `dimensions` (`{id, conclusion}`), and
+     `ai_review_gate` (`{status, summary}`), plus `gap` on supplement exits and
+     `review_focus` strictly when `typed_exit="supplement_requirements"`—**never**
+     add `findings`, `scope_conclusion`, or `ai_review_gate.reviewer`.
+   - `standalone_issue_readiness`: use the direct read-only review wrapper with
+     no upstream transition or prerequisite hashes, returning `issue_reviewed`.
+   - Retained full-chain profiles (`current_issue`, `proposed_draft`,
+     `standalone_request`): verify all ten dimensions, `findings` (including `[]`),
+     `scope_conclusion`, and `ai_review_gate` (`status`, `reviewer`, `summary`).
+2. **Semantic & boundary rules**: `ready` passes only when fragmented layer-only
+   slices and unrequested negative mechanisms are absent under all 4 boundary
+   distinctions of `clean-design-and-anti-defensive-policy.md`; evidence
+   deduplication follows `quality-guidelines.md#test-and-validation-value`
+   (stopping before `## Validation Scope Ownership`), no producer transition is
+   fabricated, and no authorization state is persisted.

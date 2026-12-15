@@ -53,7 +53,7 @@ names, a prior pass or a second checklist.
   in full, `workflow-contract.md#candidate-applicability-and-coverage`,
   `semantic-retrieval.md`, and
   `quality-guidelines.md#specialist-review-standards` and the bounded
-  `quality-guidelines.md#test-and-validation-value` section (through
+  `quality-guidelines.md#test-and-validation-value` section (stopping before
   `## Validation Scope Ownership`) from this provider.
   Read every subsection of Candidate Applicability And Coverage and Test And
   Validation Value, including Contract continuity through consumers and

@@ -33,8 +33,13 @@ class WorkflowLifecycleProseTest(unittest.TestCase):
             for row in active
             if (PACKAGES.parent / row["package"] / "commands.json").exists()
         )
-        cls.invoke_count = cls.workflow.count("<!-- guru-skill-invoke:")
-        cls.workflow_exit_count = cls.workflow.count("<!-- guru-skill-exit:")
+        routing_texts = [cls.workflow]
+        for line in cls.workflow.splitlines():
+            if line.startswith("<!-- guru-routing-reference:") and line.endswith("-->"):
+                ref_payload = json.loads(line.removeprefix("<!-- guru-routing-reference:").removesuffix("-->").strip())
+                routing_texts.append((WORKFLOW.parent / ref_payload["path"]).read_text(encoding="utf-8"))
+        cls.invoke_count = sum(text.count("<!-- guru-skill-invoke:") for text in routing_texts)
+        cls.workflow_exit_count = sum(text.count("<!-- guru-skill-exit:") for text in routing_texts)
 
     def test_external_work_item_owner_is_post_completion_closure(self) -> None:
         prose = section(self.workflow, "### External work item and closure")

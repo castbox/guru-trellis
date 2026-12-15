@@ -165,11 +165,12 @@ rg "wait-timeout|progress-observed|continue-waiting|supersedes_agent_id|default 
 ## Test And Validation Value
 
 > **Section-bounded read rule**: External callers referencing
-> `quality-guidelines.md#test-and-validation-value` (and `#validation-scope-ownership`
-> when selecting validation scope) need only read from `## Test And Validation Value`
-> through the end of `## Validation Scope Ownership`; later sections in this file
-> govern Guru-repository package/runtime internals and need not be loaded for
-> ordinary business issue or task planning.
+> `quality-guidelines.md#test-and-validation-value` for ordinary business issue
+> or task planning and review need only read `## Test And Validation Value`
+> (stopping before `## Validation Scope Ownership`); `## Validation Scope Ownership`
+> (`#validation-scope-ownership`) and later sections govern Guru-extension
+> repository validation scope and package/runtime internals and are loaded only
+> when selecting validation scope inside the Guru repository.
 
 Every test and validation gate must serve an explicit requirement, observable
 behavior, or actual defect detection. This applies to unit, integration,
@@ -825,8 +826,8 @@ edges, private artifact ids, examples, the 160-case/5-invocation production
 control, and eval case bindings. Versioned v2/v3/v4 files are immutable legacy
 assets and are not alternate current selectors, input projectors, or fixtures.
 Then validate the current package closure
-at 38 active Skills, 187 external exits, and 114 commands, while the integrated business
-workflow projection is 36 invokes and 180 exits. Derive workflow and stop target
+at 41 active Skills, 227 external exits, and 122 commands, while the integrated business
+workflow projection is 33 invokes and 191 exits. Derive workflow and stop target
 cardinalities from the current registry and Interface declarations. The older
 32/142/102 and 22/98 counts are pinned-old, not alternate current selectors.
 Negative tests cover missing, extra,
@@ -1401,8 +1402,8 @@ crash protocol or attack model is added outside accepted normal-path scope.
   unconsumed business field, and an
   over-specified planned target contract.
 + Source, installed, shared/Codex/Claude/Cursor and representative local throwaway
-  validation prove the 38-Skill/187-exit/114-command current package closure
-  and the integrated business graph at 36 invokes and 180 exits. Derive target
+  validation prove the 41-Skill/227-exit/122-command current package closure
+  and the integrated business graph at 33 invokes and 191 exits. Derive target
   cardinalities from the current registry and Interface declarations. The older
   32/142/102 and 22/98 counts are pinned-old, not current acceptance. Update
   and preset reapply must reproduce the current closure with zero unresolved
@@ -1749,9 +1750,38 @@ later owners; absence of those runs is not a C2 defect.
 
 Root qualification validates diagnosis/mitigation/fix/protection separately, using paired factual cases, counterfactual/sample observations, actual native semantic execution, wrapper routes, normal stale/reentry, zero qualification residue and installed/platform/update/reapply checks. Native context receives facts and contracts without expected classifications. Stage reuse and material-change reentry are AI behavior checks, not digest caches. Full release installer matrices remain with their dedicated owner.
 
+## #250 targeted Intake validation
+
+Prove all six Clarify profiles and four context returns through actual public
+wrappers, including repeated returns and ordinary stale/source changes. Execute
+both original qualifier record/check/invoke chains and project their actual
+scope_confirmation_required stdout to distinct confirmation profiles and exact
+original consumers. Source-selection relay must reach current Planning while
+final design disposition remains there. Native prompts, brainstorm method
+selection/reuse, zero/one/partial convergence and real resume remain Agent
+evidence; fixture/schema/string checks do not prove them. One representative
+clean and existing update/reapply target supplies focused distribution proof.
+Full multi-platform Release compatibility remains with its dedicated owner.
+
+## Manual archive resume (#577)
+
+Archive-resume validation exercises a matching public pair, preserved raw archive/source, original owner attribution and exact retirement/restore, returned active identity, real active ambiguity, same-operation retry/output loss/rollback and later-work protection. One representative old-installation topology must execute target-native continuation and the next actual Guru semantic owner. Report formal source-lock adoption, real business adoption and full Release matrix separately; none follows from local_candidate or fixture results.
+
+## Draft Migration Validation (#636 / #794)
+
+Exercise the current pre-review Commit producer, exact clean reentry and same
+commit output-loss recovery, then the actual single Review/readiness chain.
+Current runtime rejects retired early publish/content-review inputs. Test fixed
+old complete provider recovery for already-executed Commit/Draft actions separately;
+current remote recovery reports completed facts and returns pending actions to
+current review/readiness without remote mutation. Preserve same Task/key/commit/PR.
+No old Check or Draft result becomes current pass. Fixture ports, real GitHub,
+matching installation and full Release evidence are distinct layers. Retain the
+ordinary Issue's bounded validation scope.
+
 ## Historical Retired Validation Gates
 
 See [quality-guidelines-historical.md](quality-guidelines-historical.md) for
-historical retired validation fixtures (#389 Workspace, Publication Review,
-Task Finalization, Closeout budget, and #250/#577/#636 migration notes); they
-do not define current runtime behavior.
+historical pre-#434 retired validation fixtures (#389 Workspace, Transactional
+Finalizer Finish Matrix, Task Publication Review, Task Finalization, and
+Closeout budget); they do not define current runtime behavior.

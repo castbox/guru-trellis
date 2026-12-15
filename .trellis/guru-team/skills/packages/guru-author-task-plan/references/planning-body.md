@@ -2,7 +2,7 @@
 
 ## 1. 使用与职责
 
-这是四类规划正文的唯一共享规则源。Author 在每次写作前实际读取本文件、当前 profile 的模板、完整当前来源及其关联条件。先完整读取安装的 `.trellis/spec/workflow/clear-technical-writing.md` 与 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`；语言规则只由前者定义，跨技术栈 6 项正向要求、9 类负向信号与核心业务目标例外边界只由后者定义。本文件和模板不改变 Skill Interface、原 owner、接受出口或 freshness 规则。
+这是四类规划正文的唯一共享规则源。Author 在每次写作前实际读取本文件、当前 profile 的模板、完整当前来源及其关联条件。先完整读取安装的 `.trellis/spec/workflow/clear-technical-writing.md` 与 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`；语言规则只由前者定义，跨技术栈 6 项正向要求、9 类负向信号与四层适用边界（无依据机制当轮剔除、显式确认核心业务交付物本身例外且禁泛化、真实认证/权限/脱敏/密码哈希保留、协议固有 `timeout/cancel` 与既有有界 LLM 调用重试保留）只由后者定义。本文件和模板不改变 Skill Interface、原 owner、接受出口或 freshness 规则。
 
 | 正文 | 模板（相对本文件） | 职责与完成边界 |
 | --- | --- | --- |
@@ -41,7 +41,7 @@
 
 草稿和返工允许有具体缺口；写明缺什么、待哪个原 owner 处理、阻塞哪一阶段。到第1节对应接受边界前补齐当前阶段。空标题、TBD、“沿用原方案”、宽泛编号及预填 pass 不算完成。确实没有必要未决问题时如实说明；后续非阻塞观察不能混为当前缺口。
 
-验证方法由安装的 `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` 单写。Author 仅按节精读该节（至 `## Validation Scope Ownership` 结束，无需整篇加载后续本仓内部包检查章节），在 design 和 implement 的现有验证章节关联消费者可观察条件、动作、结果与独立断言（严禁对配置 key/value 做 `assert` 或固化私有实现），采用仍适用的覆盖并补足实际缺口。按该方法选择足够层级、执行顺序，区分长期回归与临时诊断，写明适用停止条件；不从模板另造固定红绿、重复回退或每项测试的理由文件。必要验收和受影响回归仍按当前合同安排。
+验证方法由安装的 `.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` 单写。Author 仅按节精读该节（至 `## Validation Scope Ownership` 前停止，无需整篇加载后续本仓内部验证范围与包检查章节），在 design 和 implement 的现有验证章节关联消费者可观察条件、动作、结果与独立断言（除配置或安装器行为本身即显式核心交付目标外，严禁对可变配置 key/value 做 `assert` 或固化私有实现），采用仍适用的覆盖并补足实际缺口。按该方法选择足够层级、执行顺序，区分长期回归与临时诊断，写明适用停止条件；不从模板另造固定红绿、重复回退或每项测试的理由文件。必要验收和受影响回归仍按当前合同安排。
 
 规划依赖真实环境的验收或需要分组的相关场景时，应用同节 `Acceptance samples and scenario batches`。即使沿用现有验证入口，也在现有验证章节写明所需业务样本、可观察结果和适用批次。建立或维护项目验证入口时，应用 `Project behavior verification and maintenance`。评价 workflow 或 Skill 方法变化时，应用 `Real Agent method comparison`。
 
@@ -57,6 +57,6 @@ implement 保留唯一 Delivery Policy 和唯一 Docs SSOT Plan，具体策略�
 
 ## 5. 写作自检、原审核与示例
 
-输出前由 Author 对照完整来源、适用模板、`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` 和实际正文自检：当前阶段是否完成，场景→要求→设计→实施→验证→验收能否对应，引用是否实际读取，来源角色、条件与历史身份是否保持；**设计是否遵循单一职责与角色解耦、最短直接路径、减法优先无 hack 旁路，且已彻底清零无核心业务目标授权的功能开关、配置键值断言、并发锁/TOCTOU 重读、自造幂等/回执、流水账本/内部版本、调用预算、多级 fallback 及非底层安全框架自造加解密/签名/密钥轮换**。原审核 owners 只在原范围判断；不新增通用 reviewer。脚本只检查分发、引用、投影及既定机器条件，不能凭章节数、关键词或文件存在证明充分性。
+输出前由 Author 对照完整来源、适用模板、`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` 和实际正文自检：当前阶段要求的正文是否已在自身边界内完成（不提前索要后续阶段产物），场景→要求→设计→实施→验证→验收能否对应，引用是否实际读取，来源角色（区分 `design_constraint` 与 `advisory`）、条件与历史身份是否保持；**设计是否遵循单一职责与角色解耦、最短直接路径、减法优先无 hack 旁路，且已严格按四层适用边界清零未经用户显式确认为核心业务交付目标的功能开关、可变配置键值断言、并发锁/TOCTOU 重读、自造幂等/回执、非账务账本/内部版本、调用预算、多级 fallback 及非底层安全框架自造加解密/签名/密钥轮换，同时保留真实认证/权限过滤/脱敏/密码哈希以及协议固有 `timeout/cancel` 与既有有界 LLM 调用重试**。原审核 owners 只在原范围判断；不新增通用 reviewer。脚本只检查分发、引用、投影及既定机器条件，不能凭章节数、关键词或文件存在证明充分性。
 
 [详细来源示例](../examples/planning-body/detailed/process.md) 展示技术约束、全量正文、部分及后续切片和具体修订。[简略来源示例](../examples/planning-body/brief/process.md) 展示事实调查、真实问题待答分支、无来源设计和简单任务裁剪。[连续操作示例](../examples/planning-body/journey/process.md) 展示从真实入口推导可见阶段、写明资源交接并审核实际顺序。示例是去敏教学材料，不能当作当前需求、真实用户答复或测试证据。只有当前 accepted scope 要求实际 Agent 行为验证时，才由原 owners 经正常入口执行并单独报告；本次 #154 的 V1–V7 不成为所有业务 Task 的固定验证义务。

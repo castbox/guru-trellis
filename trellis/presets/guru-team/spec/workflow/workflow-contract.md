@@ -244,12 +244,15 @@ dialogue-local and is never persisted.
 
 ## Integrated Public Graph
 
-The current source registry has 38 active packages, 187 package exits, and 114
-commands. The business-task workflow declares 36 mandatory invocations and 180
-external exits; `guru-verify-extension-installation` and
-`guru-upgrade-installation` are standalone-only. These
-counts are checks against the live registry and workflow markers, not an
-alternative routing authority.
+The current source registry has 41 active packages, 227 package exits, and 122
+commands. The business-task workflow routing table declares 33 mandatory
+invocations and 191 external exits; standalone-only and explicit maintenance or
+orchestration owners (`guru-verify-extension-installation`,
+`guru-upgrade-installation`, `guru-maintain-legacy-task`, `guru-upgrade-tools`,
+`guru-orchestrate-issue-dag`, `guru-orchestrate-issue-sequence`, plus explicit
+check/readiness/wording entry profiles) operate outside that integrated business
+spine. These counts are checks against the live registry and workflow markers,
+not an alternative routing authority.
 
 The production spine starts at `guru-sync-base` and the object-specific base
 router. Existing Issues enter the original Readiness owner first, with local

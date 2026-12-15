@@ -94,7 +94,7 @@ for cross-stack positive design requirements and inadmissible defensive/pseudo-s
 [Specialist Review Standards](quality-guidelines.md#specialist-review-standards)
 for selecting professional methods, and the bounded
 [Test And Validation Value](quality-guidelines.md#test-and-validation-value)
-section (through `## Validation Scope Ownership`) for test effectiveness,
+section (stopping before `## Validation Scope Ownership`) for test effectiveness,
 responsibility boundaries, minimal evidence and each round's proposed acceptance
 or verification obligations. Read that bounded section and apply its boundary,
 deduplication and reuse method before forming review output; this common loading
