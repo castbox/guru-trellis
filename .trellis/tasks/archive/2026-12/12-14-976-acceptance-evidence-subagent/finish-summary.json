@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T17:18:21Z",
+  "generated_at": "2026-12-15T04:31:04Z",
   "generator": "guru-team.finalize-task",
   "task": {
     "slug": "12-14-976-acceptance-evidence-subagent",
@@ -11,7 +11,7 @@
   },
   "git": {
     "base_branch": "main",
-    "branch": "feat/976-acceptance-evidence-subagent",
+    "branch": "feat/976-acceptance-evidence-subagent-gen1",
     "commits": [],
     "changed_paths": []
   },
@@ -47,7 +47,7 @@
       ],
       "pr_refs": [],
       "branches": [
-        "feat/976-acceptance-evidence-subagent"
+        "feat/976-acceptance-evidence-subagent-gen1"
       ],
       "paths": [
         ".trellis/tasks/archive/2026-12/12-14-976-acceptance-evidence-subagent",
