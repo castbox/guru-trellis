@@ -3,7 +3,7 @@
   "artifact_origin": ".trellis/tasks/12-14-975-scope-allocation-purity",
   "id": "975-scope-allocation-purity",
   "name": "975-scope-allocation-purity",
-  "lifecycle_generation": 0,
+  "lifecycle_generation": 1,
   "source": {
     "kind": "issue",
     "repo_ref": "castbox/guru-trellis",
@@ -26,7 +26,7 @@
   "meta": {},
   "accepted_scope": {
     "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
-    "revision": "sha256:394b081d63ed7f0c818e68e2b2cafd3f67fd953f59377784b9ded9eaae65889c"
+    "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
   },
   "deliveries": [
     {
@@ -564,6 +564,333 @@
         "target_ref": "main"
       },
       "stop_result": null
+    },
+    {
+      "id": "e7084660-d126-464f-b7a7-4f27e242c910",
+      "lifecycle_generation": 1,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+          "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+        },
+        "anchors": [
+          "REQ-05",
+          "REQ-06",
+          "REQ-07",
+          "AC-03",
+          "AC-04"
+        ]
+      },
+      "planning_root": "deliveries/e7084660-d126-464f-b7a7-4f27e242c910",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+        "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+      },
+      "candidate": {
+        "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+        "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+        "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-author-task-plan/references/authoring.md",
+          ".claude/skills/guru-author-task-plan/references/authoring.md",
+          ".cursor/skills/guru-author-task-plan/references/authoring.md",
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+          "docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+          "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+          "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+          "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+          "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+          "docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/test/current/task-delivery-lifecycle.md",
+          "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:45182f71-7bf7-4338-b069-53d210a49032",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+              "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+            },
+            "anchors": [
+              "REQ-05",
+              "REQ-06",
+              "REQ-07",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+            "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/prd.md",
+              "revision": "sha256:dbb7e4e2b84a9e78f2c7f6387f12d99f9d96105a39b8b66604dc3d564638a1a2"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+              "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/implement.md",
+              "revision": "sha256:cf94c735bf1831fcd1ac403dcde2fbd028705cc49cb48569ab862d34d9c6df14"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:e4a6cdcb8f1e856bdc2b07837fc5e1ba5a9fea9424b692fc06fd783377942e98",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+              "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+            },
+            "anchors": [
+              "REQ-05",
+              "REQ-06",
+              "REQ-07",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+            "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+          },
+          "candidate": {
+            "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+            "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+            "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:45182f71-7bf7-4338-b069-53d210a49032",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/implement.md",
+              "revision": "sha256:cf94c735bf1831fcd1ac403dcde2fbd028705cc49cb48569ab862d34d9c6df14"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:e4a6cdcb8f1e856bdc2b07837fc5e1ba5a9fea9424b692fc06fd783377942e98",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+              "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+            },
+            "anchors": [
+              "REQ-05",
+              "REQ-06",
+              "REQ-07",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+            "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+          },
+          "candidate": {
+            "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+            "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+            "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+            ]
+          },
+          "predecessor_result_id": "check:e4a6cdcb8f1e856bdc2b07837fc5e1ba5a9fea9424b692fc06fd783377942e98",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/implement.md",
+              "revision": "sha256:cf94c735bf1831fcd1ac403dcde2fbd028705cc49cb48569ab862d34d9c6df14"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:2de477cebf3b490fdebe2aea479ea4d314c6d322602c5176e89cbcc3fae864e1",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+              "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+            },
+            "anchors": [
+              "REQ-05",
+              "REQ-06",
+              "REQ-07",
+              "AC-03",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/design.md",
+            "revision": "sha256:5e44d9b92baa3d9714ac536971acec78f80683be6e85ad758613b20856e8d916"
+          },
+          "candidate": {
+            "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+            "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+            "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-author-task-plan/references/authoring.md",
+              ".claude/skills/guru-author-task-plan/references/authoring.md",
+              ".cursor/skills/guru-author-task-plan/references/authoring.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+              "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:e4a6cdcb8f1e856bdc2b07837fc5e1ba5a9fea9424b692fc06fd783377942e98",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/implement.md",
+              "revision": "sha256:cf94c735bf1831fcd1ac403dcde2fbd028705cc49cb48569ab862d34d9c6df14"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:19fe09a6b23f4694be0865574be943544f4a85b10da8e35bb8fb6dd591636e7c",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/988",
+            "revision": "sha256:017cd4eadca8ac5e91c4b67322f5cee5b0837829c8face82c720bbbd0f763463"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+          "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+          "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-author-task-plan/references/authoring.md",
+            ".claude/skills/guru-author-task-plan/references/authoring.md",
+            ".cursor/skills/guru-author-task-plan/references/authoring.md",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 988,
+        "reviewed_head": "801d4364260612907f719d19d28a88173eb1c082",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/988",
+          "revision": "sha256:017cd4eadca8ac5e91c4b67322f5cee5b0837829c8face82c720bbbd0f763463"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:8aa8f9aa6078b32b0010a8ef38e0a1855bcb7360",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/988",
+            "revision": "8aa8f9aa6078b32b0010a8ef38e0a1855bcb7360"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+          "content_ref": "sha256:f13fb1fd1eb81b882c073e2605d4316ca27c7c882a2c584a6027d147666a0490",
+          "head_ref": "801d4364260612907f719d19d28a88173eb1c082",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-author-task-plan/references/authoring.md",
+            ".claude/skills/guru-author-task-plan/references/authoring.md",
+            ".cursor/skills/guru-author-task-plan/references/authoring.md",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/design.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/manifest.yaml",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/requirements.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md",
+            "docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 988,
+        "reviewed_head": "801d4364260612907f719d19d28a88173eb1c082",
+        "merge_commit": "8aa8f9aa6078b32b0010a8ef38e0a1855bcb7360",
+        "target_ref": "main"
+      },
+      "stop_result": null
     }
   ],
   "completion_results": [
@@ -593,6 +920,38 @@
         "delivery:620b5b0b7b0bc8375ded7412788013474950d919"
       ],
       "outcome": "completed"
+    },
+    {
+      "result_id": "completion:975-scope-allocation-purity-gen1-d2-full",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/979",
+          "revision": "620b5b0b7b0bc8375ded7412788013474950d919"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/988",
+          "revision": "8aa8f9aa6078b32b0010a8ef38e0a1855bcb7360"
+        },
+        {
+          "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/deliveries/e7084660-d126-464f-b7a7-4f27e242c910/implement.md",
+          "revision": "sha256:cf94c735bf1831fcd1ac403dcde2fbd028705cc49cb48569ab862d34d9c6df14"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/975",
+          "revision": "2026-12-14T16:15:38Z"
+        }
+      ],
+      "lifecycle_generation": 1,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/prd.md",
+        "revision": "sha256:20fa32bc1ff050060111e7cc7303bac3fe4ff4784053574c450a3ced15e3e833"
+      },
+      "delivery_result_ids": [
+        "delivery:620b5b0b7b0bc8375ded7412788013474950d919",
+        "delivery:8aa8f9aa6078b32b0010a8ef38e0a1855bcb7360"
+      ],
+      "outcome": "completed"
     }
   ],
   "closure_results": [
@@ -611,6 +970,27 @@
       ],
       "lifecycle_generation": 0,
       "completion_result_id": "completion:975-scope-allocation-purity-d1-full",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/975",
+        "revision": "CLOSED"
+      }
+    },
+    {
+      "result_id": "closure:08e6638337ed73624859e82e",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/975",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-14-975-scope-allocation-purity/closeout/closure/Y2xvc3VyZTowOGU2NjM4MzM3ZWQ3MzYyNDg1OWU4MmU.json",
+          "revision": "sha256:9391d2f6f30f6ee15a1ab9b78fda41b2ad5b18c6f0fac9c180c4e6194bcea77b"
+        }
+      ],
+      "lifecycle_generation": 1,
+      "completion_result_id": "completion:975-scope-allocation-purity-gen1-d2-full",
       "disposition": "source_closed",
       "source_result": {
         "locator": "https://github.com/castbox/guru-trellis/issues/975",

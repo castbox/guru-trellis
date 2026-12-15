@@ -10,11 +10,12 @@
 | SRC-04 | `trellis/presets/guru-team/spec/workflow/workflow-contract.md` | `Phase 2 — Implementation and check`、`Docs SSOT And External Work Items`、`Platform And Ownership Boundary` | 约定设计约束 | 现有 Phase 2 委托、证据边界与平台投影合同落点，避免与 `#779` 重复 |
 | SRC-05 | `trellis/workflows/guru-team/workflow.md` | `Phase 2: Execute`（`2.1 Implementation`）及 `Human artifacts` | 约定设计约束 | 现有 workflow 运行合同落点，承载子代理协作与委托引用 |
 | SRC-06 | `AGENTS.md` | 第 1、2、2.1、6、7、10、12 节 | 约定设计约束 | 规范 Markdown 与脚本分层、诚实协作、canonical/dogfood 同步与验证范围 |
+| SRC-07 | `https://github.com/castbox/guru-trellis/issues/734` | `### R3 失败分类、长命令与设备` 及验收复核发现（基线 `origin/main@b87c24257461109d611225a2159049a0890bf759`） | 要求（Post-acceptance 续接来源） | 定义 gen-1 补齐的两条 `#734` R3 正常非防御条款、运行态证据命名空间纠偏及直接编辑文件内 3→4 平台 dogfood 措辞更新 |
 
 术语说明：
 - **Delivery**：Task 内选定的独立交付切片；Delivery 合并不等于 Task 整体完成（Task Completion）。
 - **规划正文**：Task/Delivery 下的 `prd.md`、`design.md`、`implement.md` 等规范性计划文档，不承载原始大体积运行输出。
-- **运行态原始证据**：验证或排查过程中产生的长命令输出、原始日志、截图与临时采集结果，统一置于 gitignored 的 `.trellis/.runtime/guru-team/<task-id>/evidence/`。
+- **运行态原始证据**：验证或排查过程中产生的长命令输出、原始日志、截图与临时采集结果，统一置于 gitignored 的 `.trellis/.runtime/guru-team/evidence/<task-id>/`（gen-1 由原 `<task-id>/evidence/` 纠偏以避免与 `.trellis/.runtime/guru-team/` 下顶级控制子目录命名空间冲突）。
 - **单一职责子代理**：每次派工仅承担一项明确职责（实现、只读调查或独立审核之一）并使用独立上下文执行的子代理，适用于原生子代理与 `trellis channel`。
 
 ## 2. 背景与问题
@@ -92,6 +93,9 @@
   4. 平台中性：同时适用于原生子代理（含 Antigravity `invoke_subagent`/`send_message`、Claude Code、Codex）与 `trellis channel`。
   5. 与 `#779` 既有委托介入、冲突写入交接条款衔接而不重复；`workflow.md` 保持精简入口与引用，避免与 `workflow-contract.md` 重复堆砌长段规则。
 - **REQ-05（分发、投影与抗漂移同步，来源 SRC-01/SRC-06，对应 SC-04）**：同步 canonical 至 dogfood 副本及 `antigravity`/`claude`/`codex`/`cursor` 4 个默认平台投影，完成 reapply、drift、upstream-ownership、skill-package 及零 sidecar 检查。
+- **REQ-06（gen-1 运行态原始证据路径命名空间纠偏，来源 SRC-07）**：将 `trellis/presets/guru-team/spec/workflow/workflow-contract.md`、`trellis/workflows/guru-team/workflow.md`（及对应 dogfood 副本与 RDT `docs/{requirements,design,test}/current/task-delivery-lifecycle.md`）中的运行态原始证据路径统一修改为 `.trellis/.runtime/guru-team/evidence/<task-id>/`，结构上与 `.trellis/.runtime/guru-team/` 下顶级控制子目录（`python/`、`owner-checkpoints/`、`task-commit-plans/`、`tools-upgrade/`、`evals/` 等，按 `ARCH-CUR-045` 均属合法 `TaskId`）完全隔离，并移除不可强制执行的文字防碰撞警告。
+- **REQ-07（gen-1 补齐 `#734` R3 两条正常非防御条款，来源 SRC-07）**：在 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md#failure-attribution-and-infrastructure-limits`（及对应 dogfood 副本与 RDT `docs/{requirements,design,test}/current/behavior-validation-method.md`）中补齐两条简洁规范条款（严禁引入重跑预算、轮询阶梯或并发锁）：（a）查看既有日志与观察后仍无法分类的验收失败，作为可能产品故障交回原 owner 继续有界诊断，并说明预计投入；（b）真正修复测试设施机制本身的改动保留其适用正确性与根因判断，不得按文件路径一律豁免。
+- **REQ-08（gen-1 更新直接编辑文件内陈旧 3 平台 dogfood 措辞，来源 SRC-07）**：将本次直接编辑的两份文件中陈旧的 3 平台 dogfood 措辞——`workflow-contract.md`（`the guru-trellis dogfood set is Claude, Codex, and Cursor` 与 `three-platform dogfood drift`）与 `quality-guidelines.md`（`Codex/Claude/Cursor equality` 与 `three-platform dogfood`）及对应 dogfood 副本——统一更新为当前 4 平台 dogfood 集合（`Antigravity, Claude, Codex, and Cursor` / `four-platform dogfood`，与 `ADR-ANTIGRAVITY-DEFAULT-PLATFORM` 及 `ARCH-DOM-020` 一致）。
 
 ## 6. 约束与依赖
 
@@ -109,6 +113,11 @@
 | AC-02 | REQ-03 / SC-02 | 人工与独立审核读取 `trellis/presets/guru-team/spec/workflow/workflow-contract.md` 完整变更及上下文 | 明确长输出/原始日志/截图/临时采集落入 gitignored 的 `.trellis/.runtime/guru-team/<task-id>/evidence/`，规划正文只放规范性内容/结论/定位索引且索引不冒充长期证据，原 gate 最小结果归原 owner | 静态验证 `.gitignore` 覆盖 `.trellis/.runtime/`；规范语义由独立审核判断 |
 | AC-03 | REQ-04 / SC-03 | 人工与独立审核读取 `trellis/presets/guru-team/spec/workflow/workflow-contract.md` 与 `trellis/workflows/guru-team/workflow.md` 完整变更及上下文 | 完整覆盖单一职责解耦、显式独立上下文派工、按复杂度显式选模型且角色文件不硬编码、顺序独占写/资源与事件驱动等待、跨平台中性（Antigravity/Claude Code/Codex/`trellis channel`）；与 `#779` 无重复或冲突；无新增 Skill/DTO/生命周期 | 规范语义由独立审核判断；不声称已执行真实多平台端到端 Agent 对比实验 |
 | AC-04 | REQ-05 / SC-04 | 在隔离 worktree 运行 `check-skill-packages.sh --mode source/installed`、`check-upstream-ownership.sh`、`check-dogfood-overlay-drift.sh`、preset `apply.sh --repo .`（或确认 reapply 幂等）及递归 `.new`/`.bak` sidecar 扫描 | canonical 与 dogfood 字节一致，4 默认平台（`antigravity`/`claude`/`codex`/`cursor`）投影一致，所有脚本退出码 0 且零 `.new`/`.bak` 残留 | 按 `Validation Scope Ownership` 属普通规范变更，不执行完整多平台 Throwaway installer 矩阵（记为明确未验证边界） |
+| AC-05 | REQ-06 / gen-1 P2-1 | 读取 `workflow-contract.md`、`workflow.md`（canonical 与 dogfood）及 RDT `task-delivery-lifecycle.md` 完整 diff | 运行态原始证据路径统一为 `.trellis/.runtime/guru-team/evidence/<task-id>/`，已移除不可强制执行的碰撞警告，`.gitignore`/`reviewed_content.py`/installer 排除规则继续完整覆盖 | 规范语义由独立审核确认 |
+| AC-06 | REQ-07 / gen-1 P2-2 | 读取 `quality-guidelines.md#failure-attribution-and-infrastructure-limits`（canonical 与 dogfood）及 RDT `behavior-validation-method.md` 完整 diff | 完整包含“仍无法分类时作为可能产品故障交原 owner 有界诊断并说明预计投入”及“测试设施机制本身修复保留适用正确性与根因判断、不按文件路径豁免”两条条款，零预算/阶梯/锁扩张 | 规范语义由独立审核确认 |
+| AC-07 | REQ-08、REQ-05 / gen-1 P2-3 | 读取 `workflow-contract.md`、`quality-guidelines.md`（canonical 与 dogfood）目标行并运行 `guru-upgrade-tools` 同步与包/所有权/漂移/sidecar 校验 | 4 处陈旧 3 平台 dogfood 措辞全部更新为 4 平台（`Antigravity, Claude, Codex, and Cursor` / `four-platform dogfood`），canonical/dogfood/4 平台投影零漂移、零 sidecar | 按 `Validation Scope Ownership` 不扩为完整多平台 Throwaway 矩阵 |
+
+> **历史代际说明**：generation 0（Delivery D1，PR `#980`，合并提交 `cec3a54dba33965256d3bae07655d347e5aa3df3`，簿记 PR `#982` 合并提交 `fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e`）已交付 `REQ-01..REQ-05` 与 `AC-01..AC-04`。generation 1 经 `guru-reactivate-task` 在 `origin/main@b87c24257461109d611225a2159049a0890bf759` 重激活，承接 `REQ-06..REQ-08`、`AC-05..AC-07` 及受影响的 `REQ-05`/`AC-04` 同步验证。
 
 ## 8. 实际未决项
 

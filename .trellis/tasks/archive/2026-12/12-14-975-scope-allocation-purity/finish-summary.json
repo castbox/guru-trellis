@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T16:16:22Z",
+  "generated_at": "2026-12-15T05:50:22Z",
   "generator": "guru-team.finalize-task",
   "task": {
     "slug": "12-14-975-scope-allocation-purity",
@@ -11,7 +11,7 @@
   },
   "git": {
     "base_branch": "main",
-    "branch": "guru/975-scope-allocation-purity",
+    "branch": "feat/975-scope-allocation-purity-gen1",
     "commits": [],
     "changed_paths": []
   },
@@ -47,7 +47,7 @@
       ],
       "pr_refs": [],
       "branches": [
-        "guru/975-scope-allocation-purity"
+        "feat/975-scope-allocation-purity-gen1"
       ],
       "paths": [
         ".trellis/tasks/archive/2026-12/12-14-975-scope-allocation-purity",

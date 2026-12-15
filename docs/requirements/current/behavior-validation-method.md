@@ -80,12 +80,13 @@ Author 在所属 PRD 和设计正文区分实际存在的局部确认、后台�
 
 ## R976-01 / BEH976-FAILURE-ATTRIBUTION：验收失败三类职责归口与因果驱动验证
 
-来源为 [Issue #976](https://github.com/castbox/guru-trellis/issues/976) 及其[复审收敛评论](https://github.com/castbox/guru-trellis/issues/976#issuecomment-7700747912)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`；由原 RDT owner 完成 `final_integration` 并回读，状态为 `integrated_pending_review`。
+来源为 [Issue #976](https://github.com/castbox/guru-trellis/issues/976)、[复审收敛评论](https://github.com/castbox/guru-trellis/issues/976#issuecomment-7700747912)（第 0 代起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`）及第 1 代续作（适用起点 `origin/main@b87c24257461109d611225a2159049a0890bf759`，Delivery `57cbb058-8693-4f66-8d39-5466803de79d`）；由原 RDT owner 完成 `final_integration` 并回读，状态为 `integrated_pending_review`。
 
 - 明确三类验收失败的职责归口：必需验收失败表示当前 Delivery 未完成，退回原修复 owner 修复并在新构建上回归验证；可独立延期项经原 `guru-clarify-requirements` 归入后继 Delivery 或后续 Issue，保留整体责任；环境或前置条件缺失记为“未验证”并说明缺失条件，依赖该条件的验收不得通过。
 - 坚持因果驱动，避免无新信息空跑：当构建、输入与环境均未变化且没有新的诊断假设或观察目标时，不重复运行同一次失败用例；先基于已有日志与观察定位归因，不因单次环境或超时现象草率向产品代码注入诊断改动。不引入重跑次数预算、轮询时间阶梯、并发排他锁或具体技术栈预检兜底。
+- 补齐两项常规归因与基础设施修复规则：在检查既有日志与观察后仍无法归类的验收失败，按潜在产品缺陷退回原修复 owner 做有界诊断并说明预期工作量；对测试基础设施机制本身的真实修复保留适用的正确性与根因判断，不因文件路径豁免。
 
-对应 [D976-01](../../design/current/behavior-validation-method.md#d976-01--con976-failure-attribution验收失败归口与因果纪律落点) 与 [T976-01/T976-02](../../test/current/behavior-validation-method.md#t976验收失败归口与分发验证)；追踪与窄增加边界见 [#976 关系](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md)。
+对应 [D976-01](../../design/current/behavior-validation-method.md#d976-01--con976-failure-attribution验收失败归口与因果纪律落点) 与 [T976-01/T976-02](../../test/current/behavior-validation-method.md#t976验收失败归口与分发验证)；追踪与窄增加边界见 [#976 关系（第 0 代）](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md) 与 [#976 关系（第 1 代）](../../requirements-design-test-contributions/976-acceptance-evidence-subagent-gen1/traceability.md)。
 
 ## R986-02 / BEH986-CLEAN-POLICY-AND-WRITING：跨技术栈正负向工程规范单写、有界读取与清晰写作瘦身
 

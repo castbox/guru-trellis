@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-15T05:38:37Z",
+  "installed_at": "2026-12-15T07:21:52Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "b87c24257461109d611225a2159049a0890bf759",
-    "commit": "b87c24257461109d611225a2159049a0890bf759",
+    "ref": "18fec8c61a4ad27cbb7a00445ef34e2f5257ccf5",
+    "commit": "18fec8c61a4ad27cbb7a00445ef34e2f5257ccf5",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1286,11 +1286,11 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "a1512be7c4d13ae02ee547069b9a908d530089588eb687df59aaf7b168c9745a",
+      ".trellis/spec/workflow/workflow-contract.md": "4054aad1e68f217dd59c54e332390377804deb4f891bf7ae2962b753713ff0cb",
       ".trellis/spec/workflow/skill-package-contract.md": "140965499e19a25a9b3253f1a850513322f77ccca324962c20da1773b12d2ccd",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
-      ".trellis/spec/workflow/quality-guidelines.md": "66ef5191027bfdd62222bf13d114257aa2283771ad899e4a391a44b65e75e144",
+      ".trellis/spec/workflow/quality-guidelines.md": "552d9e2399956dafc41f3a8d472a6bc94854e2bf8a3e68dadce93a4c6505f539",
       ".trellis/spec/workflow/quality-guidelines-historical.md": "b25333a513b0f314e6b19c0e2b1a9d213e49fd0a9ad2aa1726d03428a9007747",
       ".trellis/guru-team/MIGRATION-900.md": "e286c81326af78adb99c756b0a7cbbc0c24407efdd815682671363a6d0eb74d9",
       ".trellis/guru-team/MIGRATION-850.md": "56fd584605ac6f36184a743edeeb5ed89666246f639d4637678b31d0e31ec6a4",
@@ -1372,7 +1372,7 @@
       {
         "id": "guru-author-task-plan",
         "interface_sha256": "16231a06009d382b5da57a5d585ef4c645728b3f02db1c5c6f23847301db698c",
-        "tree_sha256": "bedff904da5c7c720d1b92c5cac12607074f8c82149392cd4b4293c35cc707dd"
+        "tree_sha256": "71fe93cf9e4dafed783cc5b4d023d28f4e0badff4806207b7a45ebe6c50bc40b"
       },
       {
         "id": "guru-bind-task-session",
@@ -4439,7 +4439,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "086fb4877e67a9802630825ae5e2c2cb1a6399497fc6d66b9d24cc952a539ce8",
+        "sha256": "d4904b6836cade64aa2b3df31ac0b0885327d80b0971bde7e64dced36ff4c496",
         "executable": false,
         "action": "installed"
       },
@@ -25369,7 +25369,7 @@
       {
         "path": ".agents/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "086fb4877e67a9802630825ae5e2c2cb1a6399497fc6d66b9d24cc952a539ce8",
+        "sha256": "d4904b6836cade64aa2b3df31ac0b0885327d80b0971bde7e64dced36ff4c496",
         "executable": false,
         "action": "installed"
       },
@@ -25978,7 +25978,7 @@
       {
         "path": ".claude/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "086fb4877e67a9802630825ae5e2c2cb1a6399497fc6d66b9d24cc952a539ce8",
+        "sha256": "d4904b6836cade64aa2b3df31ac0b0885327d80b0971bde7e64dced36ff4c496",
         "executable": false,
         "action": "installed"
       },
@@ -26587,7 +26587,7 @@
       {
         "path": ".cursor/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "086fb4877e67a9802630825ae5e2c2cb1a6399497fc6d66b9d24cc952a539ce8",
+        "sha256": "d4904b6836cade64aa2b3df31ac0b0885327d80b0971bde7e64dced36ff4c496",
         "executable": false,
         "action": "installed"
       },

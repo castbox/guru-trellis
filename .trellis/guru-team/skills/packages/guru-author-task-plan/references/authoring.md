@@ -224,18 +224,11 @@ boundary for independent-delivery proposals on a `checking`, `blocked`, or
 known-gap slice and for pre-existing gap disposition: do not silently expand an
 independently verifiable change into repairing pre-existing gaps, and do not
 allow deferral wording to pass a gap that genuinely blocks required acceptance
-of the current slice. During same-slice scope rework, also evaluate slice
-purity under [Delivery Creation](../../guru-create-delivery/references/contract.md)
-by independent user journeys, dependencies, compatibility and acceptance
-boundaries. When a slice mixes multiple independently deliverable journeys or
-becomes noticeably too broad, present a split proposal (stating each slice's
-responsibility, order and rationale) before asking the requester, or state the
-tight-coupling rationale when retention is required. Keep standalone
-parameter-sweep matrices or dedicated QA inspections in a separate QA Delivery
-while retaining required feature acceptance in the feature slice without using
-a QA slice to bypass feature completion conditions. When mixed responsibilities
-require redefining scope, return to original Clarify through the existing
-`clarify_scope` exit without adding a new profile, exit, schema or ledger.
+of the current slice. During same-slice scope rework, also review slice purity
+against [Delivery Creation](../../guru-create-delivery/references/contract.md).
+When mixed responsibilities require redefining scope, return to original Clarify
+through the existing `clarify_scope` exit without adding a new profile, exit,
+schema or ledger.
 Publication and Completion inspect policy, never write it. Select one
 Docs SSOT strategy (ssot_first, delta_first, bootstrap_or_repair_docs,
 no_docs_update_needed) and name the original RDT writer/direct consumer.

@@ -1,0 +1,6 @@
+{"file": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md", "reason": "P3-1 去重目标：收敛 L219-230 切片纯度条款为单 SSOT 引用"}
+{"file": "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md", "reason": "切片纯度准绳唯一 SSOT（只读对照，不改动）"}
+{"file": "docs/requirements/current/task-delivery-lifecycle.md", "reason": "P3-2 RDT Requirements Current Unit 整合目标（须保留 #976 第 1 代更新）"}
+{"file": "docs/design/current/task-delivery-lifecycle.md", "reason": "P3-2 RDT Design Current Unit 整合目标（须保留 #976 第 1 代更新）"}
+{"file": "docs/test/current/task-delivery-lifecycle.md", "reason": "P3-2 RDT Test Current Unit 整合目标（须保留 #976 第 1 代更新）"}
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "清晰技术写作规范"}
