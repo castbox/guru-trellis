@@ -87,3 +87,10 @@ Author 在所属 PRD 和设计正文区分实际存在的局部确认、后台�
 - 补齐两项常规归因与基础设施修复规则：在检查既有日志与观察后仍无法归类的验收失败，按潜在产品缺陷退回原修复 owner 做有界诊断并说明预期工作量；对测试基础设施机制本身的真实修复保留适用的正确性与根因判断，不因文件路径豁免。
 
 对应 [D976-01](../../design/current/behavior-validation-method.md#d976-01--con976-failure-attribution验收失败归口与因果纪律落点) 与 [T976-01/T976-02](../../test/current/behavior-validation-method.md#t976验收失败归口与分发验证)；追踪与窄增加边界见 [#976 关系（第 0 代）](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md) 与 [#976 关系（第 1 代）](../../requirements-design-test-contributions/976-acceptance-evidence-subagent-gen1/traceability.md)。
+
+## R986-02 / BEH986-CLEAN-POLICY-AND-WRITING：跨技术栈正负向工程规范单写、有界读取与清晰写作瘦身
+
+来源为 [Issue #986](https://github.com/castbox/guru-trellis/issues/986)，适用前驱 `main@b87c24257461109d611225a2159049a0890bf759`，由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
+
+- 受管工作流规范 `clean-design-and-anti-defensive-policy.md` 单写跨技术栈 6 项正向设计要求、9 类负向信号与核心业务交付目标唯一例外边界（同时保留真实认证、权限校验、敏感信息脱敏与密码哈希），不耦合特定语言或技术栈。
+- `quality-guidelines.md#test-and-validation-value` 明确跨包有界读取边界（至 `## Validation Scope Ownership` 前），并将末尾已退役历史夹具迁入独立 `quality-guidelines-historical.md`；`clear-technical-writing.md` 压缩为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界，100% 保留 `GTW-001`–`GTW-012` 全部语义与义务强度。对应 [D986-02](../../design/current/behavior-validation-method.md)、[T986-02](../../test/current/behavior-validation-method.md) 与 [#986 追踪](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md)。

@@ -6,137 +6,101 @@ description: Create one reviewed Issue, reread its content and review comment, a
 # Create Issue
 
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full. If it is unavailable, report the exact missing path and resume after
-reading it. Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget`
-before any confirmation, choice or clarification.
+in full (reporting only the missing path if unavailable) and
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` before any
+confirmation, choice, or clarification.
 
-## Intent and content
+## Core Semantic Gate & Cross-Stack Design Iron Laws
 
-Load this Skill when the user asks to create a GitHub Issue or explicitly
-invokes this Skill. A reply confirming a concrete Issue retains the original
-preview and scope. Quoting a trigger phrase to discuss this Skill is outside
-this entry.
+`judgment_mode=semantic`. Load this Skill when the user asks to create a GitHub
+Issue or explicitly invokes it (quoting trigger phrases to discuss routing is
+outside this entry). Select **Issue-only direct entry** by default, or **Complete
+Intake entry** when consuming an actual `guru-review-change-request:ready`
+(`target.kind="proposed_draft"`) transition or when unbounded coverage requires
+full Intake.
 
-Start with the direct entry for an Issue-only request. If the original workflow
-supplies an actual `ready` result for a proposed draft or the current request
-requires complete Intake, use the complete Intake entry.
+For every entry, read the full shared
+[Issue content specification](../guru-clarify-requirements/references/issue-content.md)
+and [review comment rule](../guru-clarify-requirements/references/issue-review-comment.md)
+before preparing or previewing the write. Review the complete final title, body,
+acceptance criteria, and exact review comment against live sources and enforce
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` **before the
+first GitHub write**:
 
-For either entry, read the full shared content and comment rules from
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/references/issue-content.md`
-and `.trellis/guru-team/skills/packages/guru-clarify-requirements/references/issue-review-comment.md`.
-Review the complete title, body and acceptance criteria against the effective
-request and necessary sources. Apply the shared responsibility and acceptance
-rules. Review the exact comment against the reviews actually completed. Keep
-the current requested scope and applicable evidence across returns.
+- **Positive requirements**: single responsibility & clean entry/domain/utility
+  decoupling (separating business identity, persisted literals, and display copy);
+  shortest direct completion path (Pure Read queries, batch I/O); complete
+  supported business branch/error coverage; subtraction-first evolution without
+  hack fallbacks; environment/client-version decoupling; minimal behavior-driven
+  observable acceptance within this Issue's own boundary.
+- **9 Negative Signals (reject and strip in-round unless explicitly confirmed as
+  the core business deliverable itself)**: feature enable/pause flags or
+  business-code config-approval gates; test/CI assertions on config keys/values
+  or private locks/order; concurrency locks/leases/CAS/single-writer assumptions
+  or TOCTOU re-reads/snapshots; custom idempotency keys/operation/receipt tables,
+  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
+  non-accounting ledgers or internal business versions; token/quota/call/rate/retry
+  budgets; multi-level fallbacks, permanent dual-read/write, or speculative
+  `extensions/metadata` hooks; **non-security-framework custom encryption,
+  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
+  tamper-proof digest chains** on cursors, parameters, state, callbacks, or
+  ordinary authenticated endpoints; env/client-version business branching, N+1
+  loop I/O, or error-string matching. Never create first and patch later; preserve
+  genuine auth, server-side permission filtering, secret redaction, and password hashing.
 
-## Issue-only direct entry
+## Entry Profiles
 
-`judgment_mode=semantic`. Verify the target repository with the repo-bound
-GitHub CLI. Read the draft, the effective request, and the related sources
-that could change the scope or acceptance. Check live duplicate candidates in
-that repository. Use the relevant terms and exact identifiers under
-`.trellis/spec/workflow/semantic-retrieval.md`. Review candidates that could
-change the disposition. When you decide to create a new Issue, capture the
-actual UTC time as `reviewed_at`.
+- **Issue-only direct entry (`issue_creation_direct`)**: Verify the target
+  repository via repo-bound `gh`, inspect related sources, and search live
+  duplicate candidates using relevant terms and exact identifiers under
+  `.trellis/spec/workflow/semantic-retrieval.md`. Route unresolved intent/scope
+  gaps to Clarify and unresolved delivery/prerequisite gaps to Readiness (or
+  enter full Intake if coverage cannot be bounded). Once `create_new` and full
+  content/comment review pass, capture current UTC `reviewed_at` and run
+  read-only preparation (see [prepare-input-1.0.json](examples/prepare-input-1.0.json)):
+  `"$pkg/scripts/prepare-issue-creation.sh" --input -`. Preview the exact repo,
+  full title/body, labels, and review comment for one dialogue-local write
+  confirmation, then pass the receipt's unchanged `result` to `invoke.sh`.
+  On pre-GitHub `direct_review_refresh`: if `reviewed_time_not_current`, refresh
+  live duplicate search and re-prepare the unchanged confirmed draft with fresh
+  UTC `reviewed_at` when `create_new` still holds; if `reviewed_draft_stale` or
+  disposition/visible write changed, refresh the affected review and preview for
+  new confirmation.
+- **Complete Intake entry (`issue_creation`)**: Consume current
+  `guru-review-change-request:ready` (`proposed_draft`). Verify repo, title,
+  body, labels, and duplicate disposition; capture UTC `reviewed_at` and fixed
+  `reviewed_label_identity_sha256` over canonical
+  `{"reviewed_target": target.identity_sha256, "labels": sorted_unique_casefolded_labels}`
+  (see [public-create-input.json](examples/public-create-input.json)). Preview
+  and confirm before `invoke.sh`; stale draft/time returns `refresh_review` to Sync/Intake.
 
-If the materials are sufficient, express the established scope and acceptance
-in the exact title and body. Decide whether the complete Issue and comment meet
-the shared content rules. Clarify owns unresolved intent, scope and acceptance.
-Readiness owns unresolved independent delivery and start prerequisites. If a
-material gap remains, return the affected question to the original owner with
-the still applicable evidence. If the necessary coverage cannot be bounded,
-or the original owner requires it, enter the existing complete Intake chain.
-Keep the Issue-only scope. Continue only after the applicable review is
-sufficient.
+## Execution, Freshness & Recovery Plumbing
 
-After the semantic review and a `create_new` disposition, prepare the input
-from a stable conversation-local `draft_id`, the complete reviewed draft,
-its exact review comment and the captured `reviewed_at`. Use the
-[preparation input example](examples/prepare-input-1.0.json) as the shape and
-replace all its values with actual facts.
+From repository root (`pkg=.trellis/guru-team/skills/packages/guru-create-issue`),
+pass reviewed input on stdin to `"$pkg/scripts/invoke.sh" --input -` (see
+`.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10`; keep
+any temporary stdin file outside the repo and delete after consumption).
+`reviewed_at` must be ≤60s old; creation waits until the next whole second to
+match GitHub `createdAt` precision, creates the Issue (with hidden attempt
+marker), rereads title/body, posts the exact review comment, and rereads the
+comment by ID before emitting `created` (Issue-only requests stop here;
+create-and-start enters Sync and `existing_issue_intake` Readiness on the formal
+Issue). `blocked` stops at `issue-creation-blocked`.
 
-```bash
-pkg=.trellis/guru-team/skills/packages/guru-create-issue
-"$pkg/scripts/prepare-issue-creation.sh" --input - < /path/to/reviewed-preparation.json
-```
+Fix pre-provider argument/JSON errors directly and retry. If writer output is
+lost or provider effect is unknown, keep the original payload and `reviewed_at`
+and call `invoke.sh` with `action=recover_created_issue_result` (which locates
+the Issue via attempt marker/content/lower-bound time and posts only a verified
+missing comment; `check-issue-creation-result` remains read-only; pre-comment
+historical provider recovery uses `MIGRATION-819`).
 
-Preparation is read-only. It returns one intermediate receipt with
-`formal_exit: false` and the complete `issue_creation_direct` input in
-`result`. Preview the exact repository, full title and body, labels and
-review comment for one concrete write confirmation. After confirmation pass
-the receipt's unchanged `result` to `"$pkg/scripts/invoke.sh" --input -`.
-Keep the original receipt and payload in the current call for this action and
-its recovery. If a stdin carrier needs a temporary file, keep it outside the
-repository and remove it after the consumer finishes.
+## Pre-Invoke Semantic Self-Check
 
-`direct_review_refresh` returns to this same entry using the original draft
-and the reported reason. If `reviewed_time_not_current`, refresh the live
-duplicate search and check for relevant changes since review. If the evidence
-and visible write remain applicable, retain the completed content review and
-its confirmation. If the search still supports `create_new`, prepare the same
-draft with the newly observed UTC time. If the disposition changes, complete
-the corresponding review before any write. If `reviewed_draft_stale`,
-reconcile the pending input against the original reviewed draft or refresh
-the affected review. For a changed visible write, present the revised preview
-and obtain confirmation.
-
-Both direct refresh reasons mean this invocation stopped before GitHub
-access. If an earlier attempt may already have written, use the original
-attempt through the shared recovery path.
-
-## Complete Intake entry
-
-`judgment_mode=semantic`. Use `issue_creation` with a current actual
-`guru-review-change-request:ready` transition whose `target.kind` is
-`proposed_draft`. If that input is required, obtain it through initial Intake
-or the applicable active scope owner. Check the exact repository, title,
-body, labels and duplicate disposition before mutation. At this Skill's
-semantic gate, capture `reviewed_label_identity_sha256` by canonically
-digesting `{"reviewed_target": target.identity_sha256, "labels": sorted_label_set}`.
-Use sorted, unique, case-folded reviewed label names. Keep this identity
-fixed through creation and recovery. Capture the UTC `reviewed_at` when you
-decide the duplicate disposition. The
-[complete creation input example](examples/public-create-input.json) shows the
-draft and comment fields. A stale draft or time returns `refresh_review` to
-Sync and fresh Intake.
-
-## Shared execution and recovery
-
-Preview the exact Issue and comment, and obtain confirmation for that write.
-From the repository root, pass the reviewed input on stdin to
-`.trellis/guru-team/skills/packages/guru-create-issue/scripts/invoke.sh --input -`.
-Only this wrapper emits a formal exit. The intermediate receipt contract
-is in `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10`.
-
-Creation requires a current duplicate decision timestamp no more than
-60 seconds old. It starts at or after the next whole second following
-`reviewed_at` to match GitHub's `createdAt` precision. Waiting for confirmation
-may exceed the freshness window. Follow the selected entry's refresh exit
-when the wrapper reports it before GitHub access.
-
-The wrapper creates one Issue, then rereads and compares the live Issue
-identity and content with the reviewed draft. The executor appends a hidden
-attempt marker to the Issue body. After a successful readback, it publishes the
-exact review comment and gets that comment by ID. It verifies the comment
-body and its parent Issue before returning `created`.
-
-For an argument or JSON error before provider access, correct the named
-field and retry the original command. If the writer output is lost or the
-provider effect is unknown, retain the actual failure and keep the original
-payload and `reviewed_at`. Resolve the tool failure, then invoke the same
-wrapper with `action=recover_created_issue_result`. Supply all other
-fields from the original execution. Recovery finds the same Issue using the
-exact attempt marker, content and next-second lower bound. It then locates the
-same comment. When a complete live comment listing shows the comment is absent,
-recovery may perform only that remaining comment write. A missing or ambiguous
-Issue, ambiguous comment, or mismatched original payload stops recovery.
-The original `check-issue-creation-result` command remains read-only.
-For an in-flight operation from a pinned pre-comment provider, use its
-original recovery contract in MIGRATION-819.
-
-`created` returns the live repository, Issue number and URL. The Issue-only
-request ends after comment readback. If the user also requests to start work,
-the workflow invokes the original Sync and existing Issue Readiness using the
-formal Issue and live comment. Applicable evidence may be reused when its
-source and scope still match. That entry makes its own readiness judgment.
-`blocked` stops at `issue-creation-blocked`.
+Before previewing or invoking `invoke.sh`, verify:
+1. Complete title, body, design notes, and acceptance satisfy `issue-content.md`
+   and contain zero unrequested defensive mechanisms, config switches, config
+   key/value assertions, or non-security-framework crypto/signing/KeyRing schemes.
+2. Live duplicate search is current, `issue-review-comment.md` accurately states
+   actual review coverage and open prerequisites, and no user authorization state
+   is serialized into JSON payloads or comments.

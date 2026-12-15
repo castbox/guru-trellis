@@ -375,3 +375,10 @@ ADR-034 与 [MIGRATION-637](../../../trellis/presets/guru-team/MIGRATION-637.md)
 当前 Git-object authoring 组合为 pre_task 4.0、context_request 2.0、owner-result 4.0 和 context_ready 5.0；同步来源 owner-result 3.0 保留为明确兼容资产。普通同范围 authoring 错误保留首次失败，原 owner 重读同一来源、上游 public output 和仍适用的语义审查后，可用完整正确输入重跑原 record/check/invoke；该普通纠正不要求重复无副作用确认。真实内部故障仍交包维护 owner。
 
 本条不增加 public DTO、wrapper、缓存、授权状态或第二 owner。实际 source/installed/Agent 结果由本 Task 的 Check 与完整 Review 分别判断，不由本文或知识晋升推定。
+
+## #986 跨技术栈正负向工程规范与注意力收敛（关联 `ARCH-CUR-068` / `ARCH-CUR-072` / `ARCH-CUR-073`）
+
+本单元的 #986 窄更新由原 Architecture owner 在 `final_integration` 整合并读回（状态 `integrated_pending_review`，待 `TaskCommit` 与独立 committed Review 判定 `reviewed_promoted`；隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)，`adr.required=false`）：
+
+- 新增跨技术栈工程设计与反防御受管工作流规范 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 与历史验证参考 [quality-guidelines-historical.md](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md)，经 `MANAGED_SPEC_PATHS` 分发至目标仓库 `.trellis/spec/workflow/`，在不复制本仓 `design-constitution.md` 五原则正文的前提下为目标仓库提供 6 项正向设计要求、9 类负向信号与核心业务交付目标唯一例外边界（同时保留真实认证、权限校验、脱敏与密码哈希）。
+- `clear-technical-writing.md` 收敛为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界（100% 保留 `GTW-001`–`GTW-012` 语义）；`Adopted-mechanism review` 提取为独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`；`quality-guidelines.md#test-and-validation-value` 明确跨包有界小节读取；7 个需求/规划/架构/Task-free Skill 按“核心语义置顶、机械接口置中后、退出终检置尾”收敛，合并三段重复 `Qualification Applicability` 为单段并将历史 `MIGRATION / Retired / pinned-old` 说明移入按需 `references/historical-migrations.md`。全部公共 Skill API、JSON Schema、typed exits 与路由图保持不变；实际验证与未验证边界由 [#986 Test](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 拥有。

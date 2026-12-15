@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Mandatory clear technical writing specification (GTW-001..012)"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning body contract"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "Delivery PRD template"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "Delivery design template"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "Delivery implement template"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value and Validation Scope Ownership"}
+{"file": ".trellis/spec/workflow/subtraction-first-compatibility.md", "reason": "Subtraction-first compatibility boundary"}
+{"file": "docs/architecture/contributions/986-design-iron-laws.md", "reason": "Task-isolated Architecture contribution for D1"}

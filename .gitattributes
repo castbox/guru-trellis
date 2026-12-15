@@ -66,10 +66,12 @@
 /.trellis/guru-team/**/*.yml text eol=lf
 /.trellis/spec/workflow/bootstrap-repository-ssot.md text eol=lf
 /.trellis/spec/workflow/causal-completion-semantics.md text eol=lf
+/.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md text eol=lf
 /.trellis/spec/workflow/clear-technical-writing.md text eol=lf
 /.trellis/spec/workflow/companion-scripts.md text eol=lf
 /.trellis/spec/workflow/data-contracts.md text eol=lf
 /.trellis/spec/workflow/issue-orchestration.md text eol=lf
+/.trellis/spec/workflow/quality-guidelines-historical.md text eol=lf
 /.trellis/spec/workflow/quality-guidelines.md text eol=lf
 /.trellis/spec/workflow/requirements-design-test-ssot.md text eol=lf
 /.trellis/spec/workflow/review-sufficiency.md text eol=lf
