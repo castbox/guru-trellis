@@ -11,7 +11,7 @@ Usage: check-dogfood-overlay-drift.sh [--repo <path>]
 
 Validate the current Guru-owned claims and managed asset/package closure, then
 compare the canonical Guru Team workflow with installed dogfood copies, verify
-the exact Claude/Codex/Cursor installed selection and selected native
+the exact Antigravity/Claude/Codex/Cursor installed selection and selected native
 projections, and verify managed workflow specs exist and match. These checks
 provide normal version/drift binding, not an
 authenticity boundary. The command is read-only and exits non-zero on ownership

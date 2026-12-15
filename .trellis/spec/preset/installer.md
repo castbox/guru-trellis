@@ -174,13 +174,13 @@ Planned ids and test fixtures are never installed.
 The canonical extension manifest owns one closed
 `public_api.platform_capabilities` inventory. It binds the pinned upstream `AI_TOOLS`
 registry source/version/digest, all upstream rows, their projection
-descriptors, and the three-platform default. Installer selection, source validation, installed
+descriptors, and the four-platform default. Installer selection, source validation, installed
 validation, and the compatibility matrix consume that authority and fail
 closed when their roots, flags, ownership claims, or platform declarations
 drift. Every upstream `cliFlag` is selectable; a truly unknown name fails
 argument validation. Directory presence is never platform-support authority.
 The target manifest records the exact installed selection. The no-flag default
-is Claude, Codex, and Cursor; it does not add a third authority layer.
+is Antigravity, Claude, Codex, and Cursor; it does not add a third authority layer.
 
 The descriptor-selected additive platform entries use their own top-level `overlays`
 provenance domain in `.trellis/guru-team/extension.json`. Its closed fields are
@@ -240,7 +240,7 @@ including dangling, internal, external, and multilevel chains, fails closed.
 The atomic current package inventory is derived from the active registry and
 each selected Interface, consumer authoring seed, production manifest binding,
 and canonical source validation. It includes Completion's Interface 1.7
-variants without changing the published 1.4 bytes. Installed, shared, Codex,
+variants without changing the published 1.4 bytes. Installed, shared, Antigravity, Codex,
 Cursor, and Claude copies carry byte-identical public contracts; a partial
 old/new handoff graph fails before target mutation.
 
@@ -587,7 +587,7 @@ trellis/presets/guru-team/scripts/bash/apply.sh --repo <repo> \
 
 ### 3. Contracts
 
-- With no `--platform`, select Claude, Codex, and Cursor. Codex shares
+- With no `--platform`, select Antigravity, Claude, Codex, and Cursor. Antigravity and Codex share
   `.agents/skills`; Claude and Cursor retain their descriptor-selected roots.
 - `--platform <name>` is repeatable and installs shared overlays plus exactly
   the selected platform overlay groups.
@@ -601,7 +601,7 @@ trellis/presets/guru-team/scripts/bash/apply.sh --repo <repo> \
 
 | Condition | Expected behavior |
 | --- | --- |
-| no platform flags | install `.agents/`, `.claude/`, `.codex/`, `.cursor/`; do not create `.opencode/` |
+| no platform flags | install `.agents/` (shared plus Antigravity Finish entry), `.claude/`, `.codex/`, `.cursor/`; do not create `.opencode/` |
 | repeated `--platform codex --platform cursor` | install `.agents/`, `.codex/`, `.cursor/`; do not create `.claude/` |
 | `--platform claude` | install `.agents/` and `.claude/`; do not create `.codex/` or `.cursor/` |
 | `--platform opencode` | install `.agents/` and `.opencode/`; do not create `.codex/`, `.cursor/`, or `.claude/` |
@@ -609,10 +609,10 @@ trellis/presets/guru-team/scripts/bash/apply.sh --repo <repo> \
 
 ### 5. Good/Base/Bad Cases
 
-- Good: no-flag new install selects Claude/Codex/Cursor; business upgrades
+- Good: no-flag new install selects Antigravity/Claude/Codex/Cursor; business upgrades
   replay the target manifest with repeated `--platform` arguments.
 - Base: this repository explicitly reapplies
-  `--platform claude --platform codex --platform cursor` for dogfood.
+  `--platform antigravity --platform claude --platform codex --platform cursor` for dogfood.
 - Bad: Installer recursively copies all platform overlays after a Codex +
   Cursor init and relies on an AI prompt to delete `.claude/` later.
 
@@ -621,7 +621,7 @@ trellis/presets/guru-team/scripts/bash/apply.sh --repo <repo> \
 - Unit tests for default platform selection, repeated platform flags,
   `--platform claude`, `--platform opencode`, and invalid platform names.
 - Temporary repo behavior test or throwaway install validation that asserts the
-  default three-platform path does not create `.opencode/`.
+  default four-platform path does not create `.opencode/`.
 - OpenCode actual-load validation must use a fresh isolated HOME/XDG state for
   each probe. The default probe may resolve byte-identical Guru Skills through
   OpenCode's native, shared, or Claude-compatible discovery roots; a second
@@ -682,10 +682,11 @@ or disposable copy and verify:
   and 22 additive overlays; a non-current ownership or installed manifest
   fails current-contract validation before mutation
 - scripts remain executable
-- `.codex/prompts/guru-finish-work.md`,
+- `.agents/skills/guru-finish-work/SKILL.md`,
+  `.codex/prompts/guru-finish-work.md`,
   `.claude/commands/guru/finish-work.md`, and
   `.cursor/commands/guru-finish-work.md` are installed from canonical bytes,
-  are the complete additive overlay set, and route only through the live
+  are the complete dogfood additive overlay set, and route only through the live
   workflow and three stable Finish Skill ids
 - `language_guidance` reports checked/updated `.trellis/spec/**` and bootstrap
   paths without modifying business `docs/**` or `.trellis/workspace/**`
@@ -713,7 +714,7 @@ Canonical eval schemas, adapter descriptors/wrappers, public command wrappers,
 package-private tests, and the package-local kernel live under `trellis/`.
 The preset installs the active package's public runtime projection, excluding
 its `tests/` tree, below `.trellis/guru-team/skills/packages/` and the shared
-kernel below `.trellis/guru-team/runtime/`. Shared/Codex/Claude/
+kernel below `.trellis/guru-team/runtime/`. Shared/Antigravity/Codex/Claude/
 Cursor discovery roots receive only the public projection: `SKILL.md`,
 interface, references, public schemas/examples/evals and the public invocation
 wrapper. They never receive package `runtime/`, `tests/`, `errors/`, private
@@ -801,7 +802,7 @@ platform copies in one transaction. The transaction validates the complete
 current package graph before publishing any destination; only the current
 contract manifest and its declared assets are installed. Update/reapply accepts
 only the complete current manifest and reproduces
-identical canonical, installed, shared, Codex, Cursor, and Claude bytes and
+identical canonical, installed, shared, Antigravity, Codex, Cursor, and Claude bytes and
 executable modes without `.new` or `.bak` sidecars.
 
 ## Branch Review Package Activation
@@ -883,7 +884,7 @@ and direct standalone stop consumers. It has no global workflow marker or
 Finalizer projection.
 
 The installed verifier package also carries execution facts schema 5.0 and the
-matrix failure projection contract. Canonical, installed, shared, Codex,
+matrix failure projection contract. Canonical, installed, shared, Antigravity, Codex,
 Cursor, and Claude copies must agree on parser/schema/example bytes. Focused
 tests may inject bounded failures, but preset activation must not claim the full
 release matrix was executed.

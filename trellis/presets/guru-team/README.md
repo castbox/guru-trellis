@@ -358,10 +358,15 @@ Guru 消费公共家族/key 及目标 native 前驱关系；AI 仍审核原安�
 authority。peer 原 bytes/modes 保留，不进入 lifecycle、session、Delivery 或私有转换。
 匹配构建、目标安装和各专项验收须分别核验，source lock 更新不证明这些步骤通过。
 `.14` 保持 CLI/Core `0.7.0-castbox.6`。其 source lock 对应的 Fork 包含
-[Trellis #72](https://github.com/castbox/Trellis/pull/72) 的平台补装修复。补装 Antigravity 时，
+[Trellis #72](https://github.com/castbox/Trellis/pull/72) 的平台补装修复，以及
+[castbox/Trellis#75](https://github.com/castbox/Trellis/issues/75)（PR `#77` / `#78`）的跨平台 Hook
+能力：支持 Codex `SessionStart`、Claude `SessionStart(resume)` 与四默认平台通用子代理 Hook 精简上下文注入，
+通用 Hook 绑定当前会话自身上下文（禁止经 `TRELLIS_CONTEXT_ID` 跨会话借用活动 Task），且 Antigravity 内置非工作区子代理
+（`browser`、`image-generator`）保持纯透传；精确 Fork 提交与构建身份见 [source lock](source/trellis-source.json)，
+跨仓独立审查首读隔离不变量见 [review-execution.md](../../../docs/architecture/04-integrations/review-execution.md)。补装 Antigravity 时，
 匹配的 CLI 保留已有模板哈希，只记录本次新增的原生模板。
 构建使用当前 pnpm，保留所选 checkout 的 package-manager 声明。
-这些来源身份不替代实际目标安装、Guru 集成或各专项验收。
+这些来源身份不替代实际目标安装、Guru 集成、多平台真实 IDE 会话端到端验证或各专项验收。
 已有 Fork `.4` tarball `castbox-v0.7.0-castbox.4` 属于历史配对来源，
 不证明当前 lock 的匹配构建。使用干净 source workspace 的正常 CLI/Core 依赖布局，
 保留模板原 mode；不以相同版本号选择另一构建或放宽 `source_locked`。
