@@ -66,7 +66,7 @@ Canonical package semantics live only under `trellis/skills/guru-team/`.
 Preset apply installs byte-identical active package copies to:
 
 - Shared: `.agents/skills/guru-*/**`;
-- Codex: the same shared `.agents/skills/guru-*/**` root, de-duplicated;
+- Antigravity and Codex: the same shared `.agents/skills/guru-*/**` root, de-duplicated;
 - Claude: `.claude/skills/guru-*/**`;
 - Cursor: `.cursor/skills/guru-*/**`.
 - every other selected upstream platform: the descriptor's `skill_root`.
@@ -95,7 +95,7 @@ support. The selected Codex platform also contributes its exclusive packages
 to that same root. Platform flags select the descriptor package roots and
 explicit Guru finish entries; no flag creates a retired Codex Skill root:
 
-- default: Shared + Claude, Codex, and Cursor;
+- default: Shared + Antigravity, Claude, Codex, and Cursor;
 - `--platform <name>`: Shared + exactly the selected platforms;
 - unknown platforms: fail closed before writes.
 
@@ -148,7 +148,7 @@ full apply, use:
 
 ```bash
 trellis/presets/guru-team/scripts/bash/apply.sh --repo . \
-  --platform claude --platform codex --platform cursor --json
+  --platform antigravity --platform claude --platform codex --platform cursor --json
 trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh
 ```
 
@@ -166,7 +166,7 @@ trellis/presets/guru-team/scripts/bash/check-upstream-ownership.sh --repo . --js
 trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh
 ```
 
-Success requires exactly 22 canonical overlay files, exactly three dogfood
+Success requires exactly 22 canonical overlay files, exactly four dogfood
 entries, no unexpected installed overlay path, exact canonical/dogfood bytes,
 correct executable modes for managed scripts,
 and no unresolved `.new`/`.bak` anywhere in the installed extension surface.

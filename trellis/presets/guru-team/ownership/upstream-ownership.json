@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "inventory_id": "guru-team-upstream-ownership",
-  "target_trellis_cli": "0.7.0-castbox.4",
+  "target_trellis_cli": "0.7.0-castbox.6",
   "inventory_source": "castbox/Trellis@51c4adcfa9358bc0994bd42258fae6fb8a67c222:packages/cli/src/types/ai-tools.ts#AI_TOOLS",
   "inventory_version": "trellis-ai-tools-2026-12-14",
   "inventory_sha256": "d33f33b949eb3fbedf439428d3f9eac4064e681b39fd48f0a3f97eccdb71c564",

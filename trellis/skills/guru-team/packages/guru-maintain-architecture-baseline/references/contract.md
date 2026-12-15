@@ -196,10 +196,44 @@ actual prelude. For Codex, use a fresh generic worker rather than an official
 `trellis-check`, `trellis-implement` or `trellis-research` role whose task
 context injection would preload narratives. A changed role name or different
 worker id alone does not prove isolation. Do not patch upstream hooks or agent
-definitions. If compliant dispatch is unavailable, the worker did not execute
-or finish, or its result is missing/mismatched, stop through the existing
-blocked/re-entry route; never degrade to the caller authoring the assessment.
-Do not add a reviewer ledger, public reviewer fields or another state machine.
+definitions.
+
+Cross-repository generic subagent hook `actual prelude` invariant (owned here
+as the single reusable public contract; `guru-review-branch` and
+`guru-review-change` consume it by reference without duplicating its body or
+adding a mechanical prelude scanner):
+
+- Upstream `castbox/Trellis` exclusively owns cross-platform hook templates.
+  Guru must not patch upstream hooks or agent definitions.
+- Allowed prelude content: an upstream generic subagent hook may inject only
+  concise workspace pointers, caller or active-task pointers, `.trellis/spec/`
+  directory paths, and `.trellis/workflow.md` entry locators.
+- Forbidden prelude content and cross-session isolation: generic subagent
+  preludes must never inline task PRDs, acceptance criteria, implementation
+  summaries, prior passes, or scope defenses. Upstream generic hooks must bind
+  only the current session's own context and must never borrow another
+  session's active task via the `TRELLIS_CONTEXT_ID` environment variable.
+- Explicit review target precedence: hook-injected workspace or task pointers
+  are orientation hints only. They must never override an explicit review
+  object, repository root, or active Task/Delivery locator given by the caller
+  or user in either formal `guru-maintain-architecture-baseline` /
+  `guru-review-branch` reviews or task-free `guru-review-change` reviews.
+- Platform behavior boundaries: Antigravity built-in non-workspace subagents
+  (`browser` and `image-generator`) stay pure passthrough
+  (`{"decision":"allow"}` with no `Prompt` overwrite). Antigravity `self` and
+  `research`, together with Codex and Claude Code generic subagents, receive
+  the concise workspace context above. Cursor generic subagents stay silent
+  while dedicated Trellis roles such as `trellis-research` retain upstream
+  behavior.
+- Re-evaluation trigger: if upstream hook injection structure, platform hook
+  trigger events, the non-workspace passthrough subagent set, or independent
+  review first-read isolation rules change, the original Author and
+  Architecture owners must re-evaluate this invariant.
+
+If compliant dispatch is unavailable, the worker did not execute or finish, or
+its result is missing/mismatched, stop through the existing blocked/re-entry
+route; never degrade to the caller authoring the assessment. Do not add a
+reviewer ledger, public reviewer fields or another state machine.
 
 Before the first large authority read, the actual executor checks its native
 prelude and object/execution facts under the minimum engineering rules.
