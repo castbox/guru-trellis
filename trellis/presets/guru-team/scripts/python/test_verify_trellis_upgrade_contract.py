@@ -285,12 +285,12 @@ class VerifyTrellisUpgradeContractTests(unittest.TestCase):
         expected = {
             REPO / ".trellis/spec/preset/installer.md": (
                 "pinned upstream `AI_TOOLS`",
-                "Claude, Codex, and Cursor",
+                "Antigravity, Claude, Codex, and Cursor",
                 "exact installed selection",
             ),
             REPO / ".trellis/spec/preset/overlay-guidelines.md": (
                 "pinned upstream `AI_TOOLS`",
-                "Claude, Codex, and Cursor",
+                "Antigravity, Claude, Codex, and Cursor",
                 "exact installed selection",
             ),
             REPO / ".trellis/spec/preset/upstream-ownership.md": (

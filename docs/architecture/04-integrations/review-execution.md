@@ -1,14 +1,6 @@
 # 独立审查的执行条件与正式结果
 
-Identity：`guru-review-execution-boundary`。状态：`integrated_pending_review`。Owner：原 Architecture 维护方；公共执行方法由原 Architecture／Review／Bind packages 拥有。本文记录提交前整合定义，当前第 1 代修订的独立 committed Review 尚未完成。
-
-## 适用来源与整合边界
-
-本单元初始定义来自 [Issue #929](https://github.com/castbox/guru-trellis/issues/929)、Task `929-review-startup-recovery/g0`、Delivery `166dac49-79f1-4190-82e3-fd51ca1915a0` 的已接受 Planning，以及[原隔离贡献](../contributions/929-review-execution.md)和其[完整 proposed leaf](../contributions/929-review-execution/proposed/docs/architecture/04-integrations/review-execution.md)（固定前驱 before authority 为 Git `63e71ffd72300dee4f5bfdc030c2a5f342b97f32`）。
-
-本轮修订来自 [Issue #734](https://github.com/castbox/guru-trellis/issues/734)（Task `734-adopt-upstream-hooks-traceability/g1`、Delivery `4a3f544d-c413-4aed-b33b-2becfa18d4c2`）及上游 [castbox/Trellis#75](https://github.com/castbox/Trellis/issues/75)（PR `#77` @ `d58304c6`、PR `#78` @ `313ff7a0f3a3f900d30e417d13d6675225c72c14`），以及[第 1 代隔离贡献](../contributions/734-generic-subagent-prelude-invariant.md)和其[完整 proposed leaf](../contributions/734-generic-subagent-prelude-invariant/proposed/docs/architecture/04-integrations/review-execution.md)。本轮固定 before authority 为 Git `01585d86b3b0a11fecee96f7f13e857b40bebbcd` 下的 Architecture Baseline、design constitution 和 change contract。根 authority identity 保持 `guru-trellis-architecture`。
-
-原 Architecture maintenance owner 在 `final_integration` 消费实际实现、工程结果和完整 proposal，写入本单元并读回。该整合不产生独立质量 pass、发布资格或整体完成结论。TaskCommit 应纳入真实 after，随后由独立 committed reviewer 判断固定 B..H 的 before/after。原贡献保留其当时的候选状态和观察截止，不成为第二份 current 定义。本次沿用 ADR-POSTCOMMIT-INDEPENDENT-REVIEW、ADR-KNOWLEDGE-NAVIGATION-ISOLATION 和 ADR-EXPLICIT-REVIEW-OBJECT，不新增 ADR 或共享登记。
+Identity：`guru-review-execution-boundary`。状态：`integrated_pending_review`。Owner：原 Architecture 维护方；公共执行方法由原 Architecture／Review／Bind packages 拥有。本文记录提交前整合定义，当前 `#994` 排版修订的独立 committed Review 尚未完成。
 
 ## 责任与顺序
 
@@ -56,4 +48,14 @@ generic／CLI 已承担审查职责则直接完成，不递归派发同职责。
 
 能力、正式 Bind、完整独立 Review、恢复与安装／采用各自记录真实观察，任何一项不能替代其他项。截至 `#929` 原整合观察截止，V3 的真实 fresh Agent 完整正式 Review、V5 的真实直接执行／历史处理和中性方法对照仍未验证；平台额外委托注入及内部 worker 无反馈底因仍未知；进行中的 call-local 对照不提前计入结果；完整多平台 Release 矩阵与业务后端修复不在 `#929` 证据范围。
 
-`#734` gen-1 的上游 Hook 采纳与四平台真实事件脚本冒烟观察由 [#734 gen-1 验证记录](../../requirements-design-test-contributions/734-adopt-upstream-hooks-traceability-gen1/test.md) 独立维护；完整多平台 Release / Throwaway installer 升级矩阵、npm/tag 发布、真实外部业务仓生产升级、多平台真实 IDE 生产会话端到端验收以及 `local_candidate` 模式的 `formal_fork_source_lock` 保持为 `#734` gen-1 未验证边界。本单元不将源码、fixture、脚本冒烟绿色或单次成功写为普遍 `root_cause_fixed`，也不声明通用时间或 token 成本降幅。
+`#734` gen-1 的上游 Hook 采纳与四平台真实事件脚本冒烟观察由 [#734 gen-1 验证记录](../../requirements-design-test-contributions/734-adopt-upstream-hooks-traceability-gen1/test.md) 独立维护；完整多平台 Release / Throwaway installer 升级矩阵、npm/tag 发布、真实外部业务仓生产升级、多平台真实 IDE 生产会话端到端验收以及 `local_candidate` 模式的 `formal_fork_source_lock` 保持为 `#734` gen-1 未验证边界。本单元不将源码、fixture、脚本冒烟绿色或单次成功写为普遍 `root_cause_fixed`，也不声明通用时间或 token 成本降幅。`#994` 仅执行首部注意力重排，不改变上述任何规范条款、重评条件或工程／未验证边界。
+
+## 适用来源与整合边界
+
+本单元初始定义来自 [Issue #929](https://github.com/castbox/guru-trellis/issues/929)、Task `929-review-startup-recovery/g0`、Delivery `166dac49-79f1-4190-82e3-fd51ca1915a0` 的已接受 Planning，以及[原隔离贡献](../contributions/929-review-execution.md)和其[完整 proposed leaf](../contributions/929-review-execution/proposed/docs/architecture/04-integrations/review-execution.md)（固定前驱 before authority 为 Git `63e71ffd72300dee4f5bfdc030c2a5f342b97f32`）。
+
+本单元第 1 代内容修订来自 [Issue #734](https://github.com/castbox/guru-trellis/issues/734)（Task `734-adopt-upstream-hooks-traceability/g1`、Delivery `4a3f544d-c413-4aed-b33b-2becfa18d4c2`）及上游 [castbox/Trellis#75](https://github.com/castbox/Trellis/issues/75)（PR `#77` @ `d58304c6`、PR `#78` @ `313ff7a0f3a3f900d30e417d13d6675225c72c14`），以及[第 1 代隔离贡献](../contributions/734-generic-subagent-prelude-invariant.md)和其[完整 proposed leaf](../contributions/734-generic-subagent-prelude-invariant/proposed/docs/architecture/04-integrations/review-execution.md)（固定 before authority 为 Git `01585d86b3b0a11fecee96f7f13e857b40bebbcd`）。
+
+本轮首部注意力重排来自 [Issue #994](https://github.com/castbox/guru-trellis/issues/994)（Task `994-historical-drift-review-execution-primacy/g0`、Delivery `eb8342be-f2da-4a9d-8873-f9efd1e47abe`）以及[本批隔离贡献](../contributions/994-historical-drift-review-execution-primacy.md)和其[完整 proposed leaf](../contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md)。本轮固定 before authority 为 Git `36d88b0afa304240de2d0008063cf309ccdde72d` 下的 Architecture Baseline、design constitution 和 change contract。根 authority identity 保持 `guru-trellis-architecture`。
+
+原 Architecture maintenance owner 在 `final_integration` 消费实际实现、工程结果和完整 proposal，写入本单元并读回。该整合不产生独立质量 pass、发布资格或整体完成结论。TaskCommit 应纳入真实 after，随后由独立 committed reviewer 判断固定 B..H 的 before/after。原贡献保留其当时的候选状态和观察截止，不成为第二份 current 定义。本次沿用 ADR-POSTCOMMIT-INDEPENDENT-REVIEW、ADR-KNOWLEDGE-NAVIGATION-ISOLATION 和 ADR-EXPLICIT-REVIEW-OBJECT，不新增 ADR 或共享登记。
