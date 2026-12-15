@@ -1,0 +1,16 @@
+task_ref: 734-adopt-upstream-hooks-traceability
+status: integrated_pending_review
+applicable_git_revision: 01585d86b3b0a11fecee96f7f13e857b40bebbcd
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements:
+    - docs/requirements/current/native-compatibility.md
+  design:
+    - docs/design/current/native-compatibility.md
+  test:
+    - docs/test/current/native-compatibility.md
