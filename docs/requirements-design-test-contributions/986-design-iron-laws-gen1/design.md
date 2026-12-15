@@ -8,7 +8,7 @@
 承接 `R986-01`，整合目标：`docs/design/current/issue-content.md`。
 
 - `issue-content.md`（65 行）在 §1–§5 完整对齐四层设计边界：在 §3 显式区分已确认 `design_constraint` 与未定案 `advisory` 候选/建议方案，并补齐“本 Issue 自身已承诺行为必须经该集成或目标/共享环境才能证明”的最小验证保留条件，同时统一跨包有界读取至 `## Validation Scope Ownership` 前停止，恢复简短完整原正文保留、单处完整规则定义、基本行为独立可理解与禁多义务硬塞单条验收规则。
-- `guru-create-issue/SKILL.md`（105 行）、`guru-clarify-requirements/SKILL.md`（153 行）与 `guru-review-change-request/SKILL.md`（135 行）统一采用浓缩近距锚点与尾部 `## Pre-Invoke Semantic Self-Check`：`guru-review-change-request` 按 `issue-review-owner-2.0.schema.json`（禁止 `findings`/`scope_conclusion`/`ai_review_gate.reviewer`）、`standalone_issue_readiness`（直接 `issue_reviewed`）与完整链 profile 分层自检；`guru-create-issue` 恢复确认等待 > 60 秒补查重、同尝试共享恢复不刷 `reviewed_at` 及创建后开工复用语义；`guru-clarify-requirements` 恢复多单拓扑（Coordination/Related Work/Follow-up）与纯状态查询排除规则。
+- `guru-create-issue/SKILL.md`（120 行）、`guru-clarify-requirements/SKILL.md`（164 行）与 `guru-review-change-request/SKILL.md`（135 行）统一采用浓缩近距锚点与尾部 `## Pre-Invoke Semantic Self-Check`：`guru-review-change-request` 按 `issue-review-owner-2.0.schema.json`（禁止 `findings`/`scope_conclusion`/`ai_review_gate.reviewer`）、`standalone_issue_readiness`（直接 `issue_reviewed`）与完整链 profile 分层自检；`guru-create-issue` 恢复确认等待 > 60 秒补查重、同尝试共享恢复不刷 `reviewed_at` 及创建后开工复用语义；`guru-clarify-requirements` 恢复多单拓扑（Coordination/Related Work/Follow-up）与纯状态查询排除规则。
 
 ## D986-02（第 1 代窄修订）：静态受管清单拆分、有界读取统一与有效规范/计数修复
 
@@ -22,5 +22,5 @@
 承接 `R986-03..04`，整合目标：`docs/design/current/qualifier-applicability.md`。
 
 - `guru-author-task-plan/SKILL.md`（106 行）按 `scope_requirements_ready`（仅根 `prd.md`）、`requirements_ready`（切片 `prd.md` + `candidate`）、`plan_ready`（`design.md` §3 + `Delivery Policy` + `Docs SSOT Plan` + 官方 context JSONL）与 `clarify_scope`/`blocked`（`scope_question_refs`/`missing_refs`）分层自检，并恢复仅对所选 Delivery 使用 `author_candidate_set`（2.0）、整体范围争议经 `clarify_scope` 回 Clarify。
-- `guru-maintain-architecture-baseline/SKILL.md`（139 行）区分 `planning`/`branch_review` 使用 `inspect-review-execution.sh` 与 `implementation_discovery` 直接核查原生 prelude 和对象定位器，并在 `adopted-mechanism-review.md`（87 行）补齐文档充分性与跨阶段理由复用边界；`guru-approve-task-plan`（`SKILL.md` 130 行、`references/contract.md` 300 行）补齐跨仓 Direct Source、specialist 非替代、资格分类前不赋级、2.0 六字段 `architecture_assessment` 投影与 `stale_identity` 诊断边界；`guru-execute-task-free-change/SKILL.md`（99 行）统一写前/写后四层边界与 caller/selector DTO 归属。
+- `guru-maintain-architecture-baseline/SKILL.md`（139 行）区分 `planning`/`branch_review` 使用 `inspect-review-execution.sh` 与 `implementation_discovery` 直接核查原生 prelude 和对象定位器，并在 `adopted-mechanism-review.md`（100 行）补齐文档充分性与跨阶段理由复用边界；`guru-approve-task-plan`（`SKILL.md` 135 行、`references/contract.md` 311 行）补齐跨仓 Direct Source、specialist 非替代、资格分类前不赋级、2.0 六字段 `architecture_assessment` 投影与 `stale_identity` 诊断边界；`guru-execute-task-free-change/SKILL.md`（99 行）统一写前/写后四层边界与 caller/selector DTO 归属。
 - 在本仓 `docs/architecture/{01-current/system.md,03-domains/ownership.md,04-integrations/distribution.md,06-governance/change-contract.md}` 对应主题首部置顶跨技术栈清洁设计与注意力不变量，批次整合说明保留于文末并同步最新模块与分发边界。

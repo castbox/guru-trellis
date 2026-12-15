@@ -46,13 +46,13 @@
 
 ### 2.4 分阶段实际必读内容净减重新评估（区分文件总行数、新增必读文件与有界读取窗口）
 
-- **静态文件维度**：原 18 个常规文件由 Base（`01585d86b`）`7,218` 行 / `502,868` B → D1（`4dcaa4503`）`5,886` 行 / `402,200` B → D2（恢复全部被误删条件并浓缩重复清单后）`6,017` 行 / `414,137` B；计入 2 个新增必读短文件（`clean-design-and-anti-defensive-policy.md` 31 行 + `adopted-mechanism-review.md` 87 行）后静态总计为 `6,135` 行 / `428,232` B（较 Base 净减 `-1,083` 行 / `-74,636` B）。
-- **各业务阶段实际必读窗口维度**（Base 时 `quality-guidelines.md` 无有界停止点需读全文 `2,070` 行 / `135,211` B；D2 统一在 `## Validation Scope Ownership` 前停止，Mode 1 精确小节为 `471` 行 / `30,504` B，Mode 2 从第 1 行读至停止点为 `635` 行 / `40,921` B，已全额计入新增必读规范）：
+- **静态文件维度**：原 18 个常规文件由 Base（`01585d86b`）`7,218` 行 / `502,868` B → D1（`4dcaa4503`）`5,886` 行 / `402,200` B → D2（恢复全部被误删条件并浓缩重复清单后）`6,017` 行 / `414,137` B；计入 2 个新增必读短文件（`clean-design-and-anti-defensive-policy.md` 31 行 / `7,336` B + `adopted-mechanism-review.md` 100 行 / `6,759` B）后 20 文件静态总计为 `6,148` 行 / `428,232` B（较 Base 净减 `-1,070` 行 / `-74,636` B）。
+- **各业务阶段实际必读窗口维度**（Base 时 `quality-guidelines.md` 无有界停止点需读全文 `2,070` 行 / `135,211` B，且 `Author`/`Approve` 在 Base 按原引用计入 `guru-maintain-architecture-baseline/references/contract.md` 内 `### Adopted-mechanism review` 小节 `127` 行 / `8,507` B；D2 统一在 `## Validation Scope Ownership` 前停止，Mode 1 精确小节为 `471` 行 / `30,504` B，Mode 2 从第 1 行读至停止点为 `635` 行 / `40,921` B，全部 7 阶段均全额计入 `clean-design-and-anti-defensive-policy.md` `31` 行 / `7,336` B，且 `Author`、`Approve`、`Architecture` 三阶段同时全额计入 `adopted-mechanism-review.md` `100` 行 / `6,759` B）：
   - **Create Issue**：Base `2,524L / 195,238B` → D2 Mode 1 `754L / 69,737B`（**`-64.3%`** 字节）、Mode 2 `918L / 80,154B`（**`-58.9%`** 字节）。
   - **Clarify Requirements**：Base `3,783L / 275,194B` → D2 Mode 1 `1,799L / 136,009B`（**`-50.6%`** 字节）、Mode 2 `1,963L / 146,426B`（**`-46.8%`** 字节）。
   - **Readiness Review**：Base `3,224L / 237,959B` → D2 Mode 1 `1,421L / 109,574B`（**`-54.0%`** 字节）、Mode 2 `1,585L / 119,991B`（**`-49.6%`** 字节）。
-  - **Author Task Plan**：Base `2,923L / 222,161B` → D2 Mode 1 `1,233L / 107,669B`（**`-51.5%`** 字节）、Mode 2 `1,397L / 118,086B`（**`-46.8%`** 字节）。
-  - **Approve Task Plan**：Base `3,119L / 228,524B` → D2 Mode 1 `1,345L / 106,851B`（**`-53.2%`** 字节）、Mode 2 `1,509L / 117,268B`（**`-48.7%`** 字节）。
+  - **Author Task Plan**：Base `3,050L / 230,668B`（若 Base 不单独计原 `Adopted-mechanism review` 小节则为 `2,923L / 222,161B`） → D2 Mode 1 `1,333L / 114,428B`（同口径 **`-50.4%`** 字节；保守不含 Base 原小节为 `-48.5%`）、Mode 2 `1,497L / 124,845B`（同口径 **`-45.9%`** 字节；保守不含 Base 原小节为 `-43.8%`）。
+  - **Approve Task Plan**：Base `3,246L / 237,031B`（若 Base 不单独计原 `Adopted-mechanism review` 小节则为 `3,119L / 228,524B`） → D2 Mode 1 `1,345L / 106,851B`（同口径 **`-54.9%`** 字节；保守不含 Base 原小节为 `-53.2%`）、Mode 2 `1,509L / 117,268B`（同口径 **`-50.5%`** 字节；保守不含 Base 原小节为 `-48.7%`）。
   - **Architecture Assessment**：Base `3,703L / 260,765B` → D2 Mode 1 `1,822L / 130,856B`（**`-49.8%`** 字节）、Mode 2 `1,986L / 141,273B`（**`-45.8%`** 字节）。
   - **Task-Free Execution**：Base `2,394L / 176,371B` → D2 Mode 1 `668L / 56,178B`（**`-68.1%`** 字节）、Mode 2 `832L / 66,595B`（**`-62.2%`** 字节）。
 
