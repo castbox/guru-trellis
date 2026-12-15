@@ -1,0 +1,453 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy",
+  "id": "994-historical-drift-review-execution-primacy",
+  "name": "994-historical-drift-review-execution-primacy",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 994,
+    "disposition": "exact_source"
+  },
+  "title": "修复历史平台/CLI 漂移并按 Primacy Zone 重排 review-execution.md 核心不变量",
+  "description": "修复 #734 复验标注的四类历史漂移（四平台措辞、upstream-ownership target_trellis_cli=0.7.0-castbox.6、preset README #75 Hook 记述与 dogfood 同步），并将 review-execution.md 核心不变量置顶、批次来源说明置底。",
+  "dev_type": null,
+  "scope": "docs/architecture/{04-integrations/review-execution.md,01-current/system.md}、.trellis/spec/preset/{installer.md,overlay-guidelines.md}、trellis/presets/guru-team/{ownership/upstream-ownership.{json,schema.json},scripts/python/validate_upstream_ownership.py,scripts/bash/check-dogfood-overlay-drift.sh,README.md} 及受管 dogfood 投影。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-15",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+    "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+  },
+  "deliveries": [
+    {
+      "id": "eb8342be-f2da-4a9d-8873-f9efd1e47abe",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+          "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+        },
+        "anchors": [
+          "R994-01",
+          "R994-02",
+          "R994-03",
+          "R994-04",
+          "AC-994-01",
+          "AC-994-02",
+          "AC-994-03",
+          "AC-994-04"
+        ]
+      },
+      "planning_root": "deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+        "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+      },
+      "candidate": {
+        "kind": "git",
+        "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+        "paths": [
+          ".trellis/spec/preset/installer.md",
+          ".trellis/spec/preset/overlay-guidelines.md",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+          ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+          "docs/architecture/01-current/system.md",
+          "docs/architecture/04-integrations/review-execution.md",
+          "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+          "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+          "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+          "trellis/presets/guru-team/README.md",
+          "trellis/presets/guru-team/ownership/upstream-ownership.json",
+          "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+          "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+          "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+          "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+        ],
+        "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+        "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df"
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:1e39387e-2fea-4b31-835a-f16880d2f4b1",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+            },
+            "anchors": [
+              "R994-01",
+              "R994-02",
+              "R994-03",
+              "R994-04",
+              "AC-994-01",
+              "AC-994-02",
+              "AC-994-03",
+              "AC-994-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+              "revision": "sha256:75033572de4227f42ce1d006476efe2dd803b4eb3eac7d45dd2ffe143b5a3466"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+              "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              "revision": "sha256:6080edfdc4eed27514b4c90011a7e5f0d0301bcc76e4b8dfce1a6081ff5dfa51"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:9e13c62543fa6ab876ff52c3d2f3ad41df89891727f0e9dc45402fbfc25b7aeb",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+            },
+            "anchors": [
+              "R994-01",
+              "R994-02",
+              "R994-03",
+              "R994-04",
+              "AC-994-01",
+              "AC-994-02",
+              "AC-994-03",
+              "AC-994-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+          },
+          "candidate": {
+            "kind": "git",
+            "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+            "paths": [
+              ".trellis/spec/preset/installer.md",
+              ".trellis/spec/preset/overlay-guidelines.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/ownership/upstream-ownership.json",
+              "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+              "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+              "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+              "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+            ],
+            "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+            "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df"
+          },
+          "predecessor_result_id": "planning-accepted:1e39387e-2fea-4b31-835a-f16880d2f4b1",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              "revision": "sha256:6080edfdc4eed27514b4c90011a7e5f0d0301bcc76e4b8dfce1a6081ff5dfa51"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:9e13c62543fa6ab876ff52c3d2f3ad41df89891727f0e9dc45402fbfc25b7aeb",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+            },
+            "anchors": [
+              "R994-01",
+              "R994-02",
+              "R994-03",
+              "R994-04",
+              "AC-994-01",
+              "AC-994-02",
+              "AC-994-03",
+              "AC-994-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+          },
+          "candidate": {
+            "kind": "git",
+            "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+            "paths": [
+              ".trellis/spec/preset/installer.md",
+              ".trellis/spec/preset/overlay-guidelines.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/ownership/upstream-ownership.json",
+              "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+              "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+              "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+              "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+            ],
+            "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+            "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df"
+          },
+          "predecessor_result_id": "check:9e13c62543fa6ab876ff52c3d2f3ad41df89891727f0e9dc45402fbfc25b7aeb",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              "revision": "sha256:6080edfdc4eed27514b4c90011a7e5f0d0301bcc76e4b8dfce1a6081ff5dfa51"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:79275bd3dcdddfa7d5e4738a01667c5bd3ccf6a1062658f2286adcaf08f7b266",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+            },
+            "anchors": [
+              "R994-01",
+              "R994-02",
+              "R994-03",
+              "R994-04",
+              "AC-994-01",
+              "AC-994-02",
+              "AC-994-03",
+              "AC-994-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            "revision": "sha256:6b88a2dd7dfa6be9f44d849c37437c7bff64964df8b968b903d1e5b5d10a1957"
+          },
+          "candidate": {
+            "kind": "git",
+            "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+            "paths": [
+              ".trellis/spec/preset/installer.md",
+              ".trellis/spec/preset/overlay-guidelines.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+              ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+              "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/ownership/upstream-ownership.json",
+              "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+              "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+              "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+              "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+            ],
+            "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+            "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df"
+          },
+          "predecessor_result_id": "full-review:9e13c62543fa6ab876ff52c3d2f3ad41df89891727f0e9dc45402fbfc25b7aeb",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+              "revision": "sha256:6080edfdc4eed27514b4c90011a7e5f0d0301bcc76e4b8dfce1a6081ff5dfa51"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:ef298fa8272a2355eef022c6297c8adc6e0ed3ed063359f46ba02709d79055b8",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/995",
+            "revision": "sha256:38362301a03b180020029d508a017ece3ba7567c691e4402b2769c3f65585e8f"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+          "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+          "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df",
+          "kind": "git",
+          "paths": [
+            ".trellis/spec/preset/installer.md",
+            ".trellis/spec/preset/overlay-guidelines.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/ownership/upstream-ownership.json",
+            "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+            "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+            "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+            "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 995,
+        "reviewed_head": "cd49a8f47734769549a4aa5a65395ddba33e11df",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/995",
+          "revision": "sha256:38362301a03b180020029d508a017ece3ba7567c691e4402b2769c3f65585e8f"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:0e46660f17b0a5c03333f26d9a40af1879e3ff2d",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/995",
+            "revision": "0e46660f17b0a5c03333f26d9a40af1879e3ff2d"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "36d88b0afa304240de2d0008063cf309ccdde72d",
+          "content_ref": "sha256:d15e72bd135f978a5c6fbe6fde4afc25e95c1e7088ac19022252b6f6366992e4",
+          "head_ref": "cd49a8f47734769549a4aa5a65395ddba33e11df",
+          "kind": "git",
+          "paths": [
+            ".trellis/spec/preset/installer.md",
+            ".trellis/spec/preset/overlay-guidelines.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/check.jsonl",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/design.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.jsonl",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/implement.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/deliveries/eb8342be-f2da-4a9d-8873-f9efd1e47abe/prd.md",
+            ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/01-current/system.md",
+            "docs/architecture/contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/ownership/upstream-ownership.json",
+            "trellis/presets/guru-team/ownership/upstream-ownership.schema.json",
+            "trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh",
+            "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+            "trellis/presets/guru-team/scripts/python/validate_upstream_ownership.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 995,
+        "reviewed_head": "cd49a8f47734769549a4aa5a65395ddba33e11df",
+        "merge_commit": "0e46660f17b0a5c03333f26d9a40af1879e3ff2d",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:0e538e05-eee0-496e-9b05-4247ebf60d28",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/995",
+          "revision": "0e46660f17b0a5c03333f26d9a40af1879e3ff2d"
+        },
+        {
+          "locator": "full-review:9e13c62543fa6ab876ff52c3d2f3ad41df89891727f0e9dc45402fbfc25b7aeb",
+          "revision": "cd49a8f47734769549a4aa5a65395ddba33e11df"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/prd.md",
+        "revision": "sha256:eea6cee14e92b0fc41a5f8a5e930444a7fbe655dd08a300c58dfd7b52099f445"
+      },
+      "delivery_result_ids": [
+        "delivery:0e46660f17b0a5c03333f26d9a40af1879e3ff2d"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:7aca5c66552bc91daca6c341",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/994",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-15-994-historical-drift-review-execution-primacy/closeout/closure/Y2xvc3VyZTo3YWNhNWM2NjU1MmJjOTFkYWNhNmMzNDE.json",
+          "revision": "sha256:98946798ccc120540f555b588e5fb0b65133dfea4d49b163e618e8e0ebf96f09"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:0e538e05-eee0-496e-9b05-4247ebf60d28",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/994",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
