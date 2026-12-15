@@ -157,6 +157,10 @@ MANAGED_SPEC_PATHS = (
         Path(".trellis/spec/workflow/clear-technical-writing.md"),
     ),
     (
+        Path("trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md"),
+        Path(".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md"),
+    ),
+    (
         Path("trellis/presets/guru-team/spec/workflow/review-sufficiency.md"),
         Path(".trellis/spec/workflow/review-sufficiency.md"),
     ),
@@ -211,6 +215,10 @@ MANAGED_SPEC_PATHS = (
     (
         Path("trellis/presets/guru-team/spec/workflow/quality-guidelines.md"),
         Path(".trellis/spec/workflow/quality-guidelines.md"),
+    ),
+    (
+        Path("trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md"),
+        Path(".trellis/spec/workflow/quality-guidelines-historical.md"),
     ),
 )
 MANAGED_SOURCE_PATHS = (

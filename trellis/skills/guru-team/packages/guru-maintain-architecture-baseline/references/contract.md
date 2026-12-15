@@ -37,6 +37,11 @@ judgment and retains every profile, public I/O and typed route.
 Within Architecture, keep FOUNDATION, CURRENT, TARGET, GAP, PLAN, ADR and
 EVIDENCE semantically distinct. A current unit states the complete applicable
 decision, responsibility, conditions and compatibility limits directly.
+**Always place universal principles and absolute responsibility boundaries at
+the top (primacy zone) of Architecture Baseline and domain authority documents;
+place historical task evolution notes, superseded batch observations, and named
+transitional/exception qualifiers at the bottom or in separate historical/index
+files so universal constraints are never diluted.**
 When a successor replaces only part of a rule, retain the surviving conditions
 and state the precise replacement range. Do not leave the current execution
 point as an obsolete instruction followed by a chain of override notes.
@@ -120,130 +125,11 @@ classifiers, public fields, or a second constitution checklist.
 
 ### Adopted-mechanism review
 
-Review mechanisms newly introduced, modified, reused or used more widely by the
-candidate, together with their direct effects and consumers. A mechanism is a
-choice carrying behavior or constraints, including data authority, responsibility,
-coordination, failure handling or lifecycle. Reuse can bring those constraints
-into a new path even when the original utility has no diff. Ordinary helpers
-and causally unrelated dependencies do not each require a review unit. No actual
-Architecture impact retains the original lightweight route.
-
-Cover the smallest independently consequential choices, including fields,
-versions, cursors, tokens, checkpoints, configuration/defaults/fallbacks,
-interfaces, guards, retries, runtime/deployment units, tests, diagnostics and
-current guidance. Group choices only when their consumer, responsibility and
-lifecycle genuinely share one rationale; do not hide an independent state,
-cost or failure effect inside that grouping. Trace whether each adopted
-dependency can remain local or forces unrelated startup, readiness, release,
-worker or operator lifecycles to participate. Local replaceability must serve
-a present boundary, not a speculative future extension.
-
-First reconstruct supported observable completion and its necessary business,
-data, permission and external constraints. Derive a direct feasible completion
-path before choosing coordination or recovery machinery. Compare the complete
-path to the caller's promised result; an earlier acceptance response alone does
-not establish lower completion latency.
-
-Additional shared writes, serialization, waiting stages and independently
-maintained state are inadmissible by default unless the current assessment
-establishes why a simpler path cannot satisfy an accepted requirement. This
-applies to new, modified, extended and reused choices. Purpose, generic safety
-claims, existing technical rules and tests asserting a mechanism do not establish
-admission. Do not classify necessity from mechanism names.
-
-The author first attempts removal, narrower consistency scope, existing atomic
-capabilities or a more direct responsibility boundary. The independent reviewer
-actively attempts simpler alternatives and judges their feasibility instead of
-only checking the author's argument for consistency. When the original choice
-is already minimal or no simpler alternative is feasible, explain the actual
-constraints; do not invent a feasible replacement to satisfy the review.
-
-After locating the design basis, judge correctness and completion cost together.
-Establish the actual behavior served; who decides, supplies facts and maintains
-state; and which objects and periods the mechanism coordinates or rejects.
-Examine added I/O, shared write contention, sequential dependencies, queue
-waiting and recovery prerequisites across affected users, resources and process
-instances. Retain necessary constraints at their minimum justified scope and
-cost. Reject avoidable coordination cost on supported normal requests even when
-functional assertions pass. Fewer lines or a faster acceptance response cannot
-justify moving that cost to another stage or owner.
-
-Compare removal, narrowing, replacement or retention using risk-matched evidence.
-These are focused reasoning questions, not a required questionnaire, a new
-approval stage, a global optimization exercise or a performance benchmark for
-every helper. Finally check effects on legitimate normal requests.
-
-Before selecting a Planning candidate, check the assumption most likely to
-change the choice. For example, trace who creates, uses and releases a resource
-and what its direct callers actually share. Two views may need separate scroll
-positions but share a feed. If closing one view would release the other's
-position, retain the necessary isolation. Compare the smallest alternatives
-against that behavior, not the number of objects. Use applicable evidence first;
-resolve a material gap with focused source inspection or a small experiment
-permitted at this stage. Explain the deciding fact in the existing rationale.
-The independent assessment tests that premise before accepting the tradeoff.
-
-At Planning, the author supplies the candidate and simpler alternatives;
-candidate_assessment judges their actual constraints before solution planning,
-and final_plan checks the complete resulting design and consumers. At committed
-Review, independently challenge both mechanism necessity and the baseline
-decision being adopted, rather than checking design/code/test agreement alone.
-For each finding and repair, distinguish a missing necessary mechanism from an
-unnecessary one; reject new state, guards or fallbacks that merely mask the
-original coupling. Judge tests and diagnostics by the real behavior or consumer
-they protect, not by assertions that preserve the chosen implementation.
-These are responsibilities inside existing entries, not extra assessments.
-
-For each substantive decision, architecture finding or repair, state concisely
-in the existing design, contribution or review evidence: retained, narrowed,
-replaced or removed; the direct consumer and necessary responsibility; the
-removal consequence and feasible alternatives; coupling removed and retained;
-normal-request, deployment, recovery and maintenance costs; and the owner,
-remaining debt, deletion or reconsideration conditions. Explain unique necessity
-for retained choices, not uniqueness of their current implementation. Expose
-cost tradeoffs and uncertainty rather than inventing a single score or a
-performance measurement. Reuse applicable rationale; add no per-field records,
-public DTO fields, mandatory table, durable ledger or empty no-impact result.
-
-Use applicable complete RDT and Architecture units under the shared
-current-knowledge contract. Sufficient documentation can establish capability,
-responsibility and applicability without repeated source archaeology. Read
-implementation selectively when actual behavior, performance, the complete set
-of affected consumers or conflicting documentation leaves a material gap. Finding
-an explanation of how the mechanism works does not establish its necessity.
-Reuse an applicable prior rationale and engineering facts concisely when they
-cover the same constraints; stage or version changes alone do not require all
-commands or all reasoning to be repeated.
-
-Preserve real business and external contracts when comparing alternatives. When
-an existing technical rule is itself under review, it cannot prove its own
-necessity or exclude an alternative merely for omitting that rule. Evaluate the
-candidate through the original reviewed-change contract, implement through its
-lawful owner, and promote at the original stage. Do not change CURRENT first to
-make the candidate conform or demand early promotion before implementation.
-Existing, platform-native or installed capabilities and new code all require
-current applicability. New abstractions, wrappers, conversions, configuration
-and future provisions require a present responsibility and direct consumer.
-Fewer keys or lines alone do not show lower total cost, especially when a new
-ledger or manual coordination carries the displaced burden. A smaller diff must
-not omit necessary responsibility boundaries, consumer adaptation or old-path exit.
-
-For new or strengthened protection, consume the original
-`guru-qualify-root-cause` contract's Protection judgment. Its proposer, including
-an author, reviewer or template, bears the evidence burden. A missing technical
-measure alone does not create a finding or validation obligation. Necessary
-confidentiality or permission protection does not require a prior incident.
-Protection eligibility alone does not approve the Architecture choice; apply
-the simpler-path and completion-cost judgment above.
-When a new protection lacks basis, obtain evidence, revise or withdraw it before
-making it mandatory. When an existing protection lacks basis, do not delete it
-or treat missing evidence as successful reuse. Limit only the adoption or
-promotion conclusion that depends on that basis; unrelated work continues.
-Established necessity, disproved necessity or scope, and insufficient evidence
-must remain distinct conclusions under the existing revision owners and routes.
-An established defect requires bounded correction and necessary consumer
-adaptation through those owners. An evidence gap requires bounded investigation,
-not expansion of the mechanism or an unsupported deletion.
+Read and apply the standalone
+[Adopted-mechanism review](adopted-mechanism-review.md) reference in full,
+together with `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`.
+External callers load `adopted-mechanism-review.md` directly so they do not pull
+unrelated stage-plumbing sections of this contract into context.
 
 ## Public and owner boundary
 
@@ -759,10 +645,9 @@ return to Author's architecture_conflict_resolution via original planning
 router; actual scope choice then uses Clarify. Regression uses existing
 implementation/check correction; blocked remains a stop.
 
-Retire task-impact planning 2.0 at the matching graph switch, without a legacy
-reader, guessed purpose or second parser. Bootstrap and repair keep their
-fixed contracts; current nonplanning impact and promotion use 6.0 / Delivery 4.0. The sync router is only the thin owner-preserving transition
-needed to retain purpose across maintenance; it owns no assessment or writer.
+Historical planning 2.0 and Task-level examples are retired to
+[historical-migrations.md](historical-migrations.md). The sync router is only
+the thin owner-preserving transition needed to retain purpose across maintenance.
 
 ## Delivery Architecture projection
 
@@ -828,15 +713,12 @@ write boundary; it never grants or requires Task branch synchronization.
 
 ## Final-integration promotion 6.0 / Delivery 4.0
 
-This section replaces the candidate-Check prerequisite and premature reviewed-promotion claim. `promotion` selects
-schema_version=6.0; `delivery_promotion` selects delivery-4.0. Both require
-stage=final_integration and sync_kind=promotion_required. Nonplanning impact
-uses the matching 6.0 / delivery-4.0 input and owner-result schema. Planning's
-two purpose-specific branches, bootstrap and repair retain their contracts.
-The old 4.0 / delivery-2.0 schemas remain fixed historical validation assets.
-The current runtime rejects those inputs. Use the matching complete installation
-under MIGRATION-794 or retain the pinned complete old installation; do not
-convert an old pass into a current result.
+`promotion` selects `schema_version=6.0`; `delivery_promotion` selects
+`delivery-4.0`. Both require `stage=final_integration` and
+`sync_kind=promotion_required`. Nonplanning impact uses the matching `6.0 /
+delivery-4.0` input and owner-result schema; Planning, bootstrap, and repair
+retain their contracts (retired pre-6.0 / `MIGRATION-794` notes live in
+[historical-migrations.md](historical-migrations.md)).
 
 For `baseline_current`, the owner result explicitly includes `baseline_identity`
 and `constitution_identity`, including no-impact work. Read both from the

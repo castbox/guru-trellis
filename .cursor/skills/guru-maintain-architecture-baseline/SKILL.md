@@ -5,287 +5,124 @@ description: Maintain and assess the repository Architecture Baseline, including
 
 # Guru Maintain Architecture Baseline
 
-## Common review sufficiency
+Before reviewing this owner's object, read `review-sufficiency.md` and
+`clean-design-and-anti-defensive-policy.md` in full from the complete Guru
+provider (`trellis/presets/guru-team/spec/workflow` in source, or
+`.trellis/spec/workflow` after installation; target projects need not install
+Trellis to receive external review). Before substantive output, read
+`.trellis/spec/workflow/clear-technical-writing.md` in full (using only brief
+progress or missing-path diagnostics until loaded). Apply
+`.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards`,
+`.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`,
+and `.trellis/spec/workflow/workflow-contract.md#interaction-budget` within
+this owner's authority-first order. Load [references/contract.md](references/contract.md) completely before acting.
+Also read [references/adopted-mechanism-review.md](references/adopted-mechanism-review.md)
+and `.trellis/guru-team/skills/packages/guru-maintain-requirements-design-test-ssot/references/current-knowledge.md`.
 
-Before reviewing this owner's object, read `review-sufficiency.md` in full from
-the complete Guru provider that supplies this Skill. Its workflow-spec root is
-`trellis/presets/guru-team/spec/workflow` in source, or `.trellis/spec/workflow`
-after installation. Resolve target-project authority separately; the target
-need not install Trellis to receive review from another provider. Apply the
-common rules within this owner's original scope, order and stage conditions.
+## Core Architecture Gate & Cross-Stack Design Iron Laws
 
-Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full and apply it within this entry's existing scope. Until that read succeeds,
-use only short progress messages or concrete missing-dependency diagnostics.
-State the current action or missing item; make no unverified claim. If the file
-cannot be read, pause substantive output, then read it and resume the same
-request when available. No additional approval is needed for that recovery.
+`judgment_mode=semantic`. This Skill owns `bootstrap_foundation`, `promotion`,
+`repair`, whole-Task `task_impact_sync(stage=acceptance_finish)`, and explicit
+Delivery `delivery_bootstrap_foundation`, `delivery_promotion`, `delivery_repair`,
+and `delivery_task_impact_sync` (`candidate_assessment`, `final_plan`,
+`implementation_discovery`, `branch_review`, `publication`).
 
-Apply `.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards`
-within this owner's authority-first independent assessment order. When the
-project adopts backend overview or detailed-design standards and the current
-object requires their review, load the corresponding specialist methods and
-same-source standards. Judge their current evidence within the existing
-Architecture concerns and project checks; a specialist pass neither replaces
-this stage's assessment nor changes authority, promotion or route ownership.
+During independent `candidate_assessment`, `final_plan`, `implementation_discovery`,
+`branch_review`, and baseline `promotion` / `repair`, enforce the project's
+design constitution together with `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`
+and `adopted-mechanism-review.md`:
 
-Read and apply `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`
-for shared candidate coverage, engineering facts and recovery. This package
-retains its own current judgment, formal result and action boundary.
+- **6 Positive Requirements & Document Primacy Rule**: single responsibility &
+  clean entry/domain/utility decoupling (separating business identity, persisted
+  literals, and display copy); shortest direct completion path (Pure Read queries,
+  batch I/O); complete real business branch/error coverage; subtraction-first
+  direct convergence (`target_native` preferred, deleting retired/consumerless
+  assets without hack fallbacks); environment/client-version decoupling &
+  out-of-band one-off migrations; behavior-driven validation. **When authoring or
+  promoting Architecture Baseline and domain authority documents, always keep
+  universal principles and absolute boundaries at the top (primacy zone), and
+  place historical task evolution notes and named transitional/exception
+  qualifiers at the bottom or in separate historical/index files.**
+- **9 Negative Signals (inadmissible by default unless explicitly confirmed as
+  the core business deliverable itself; reject or return for removal/replacement)**:
+  (1) feature enable/pause switches or business-code config-approval/global
+  startup gates; (2) test/CI assertions on config keys/values or private
+  locks/order; (3) concurrency locks/leases/CAS/single-writer assumptions or
+  TOCTOU re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
+  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
+  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
+  budgets; (7) multi-level infrastructure fallbacks, permanent dual-read/write,
+  or single-caller `extensions/metadata` hooks; (8) **non-security-framework
+  custom encryption, HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay
+  nonces, or tamper-proof digest chains** on cursors, parameters, state,
+  callbacks, or ordinary authenticated endpoints; (9) env/client-version business
+  branching, N+1 loop I/O, or error-string matching. Preserve genuine auth,
+  server-side permission filtering, secret redaction, and password hashing.
 
-Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
-any confirmation, choice or clarification. This Skill retains its own action
-plan, confirmation boundary and execution/recovery contract.
+## Independent Assessment, Stage Profiles & Authoring Rules
 
-`judgment_mode=semantic`. This Skill is the reusable Architecture Baseline
-owner for repository `bootstrap_foundation`, `promotion`, `repair`, and
-whole-Task `task_impact_sync(stage=acceptance_finish)`, plus the corresponding
-`delivery_bootstrap_foundation`, `delivery_promotion`, `delivery_repair`, and
-`delivery_task_impact_sync` profiles with explicit public Delivery identity.
+- **Authority-first isolation**: The first assessment (`planning`,
+  `implementation_discovery`, or `branch_review`) uses a fresh independent
+  subagent with empty task history (checking execution conditions via
+  `inspect-review-execution.sh` before large reads and reading constitution /
+  baseline / change-contract before candidate facts, never preloading PRD or pass
+  narratives; the caller never self-fills a reviewer pass). Planning `final_plan`
+  validates the explicit object read-only without writing Task/Delivery session
+  selection; other purposes execute `Explicit receiving-session continuation`
+  when required. Later candidates follow `Candidate Applicability And Coverage`.
+- **Two-stage Delivery Planning (`schema_version="delivery-1.0"`, purpose-bound
+  Planning 3.0)**: Every Delivery enters `delivery_task_impact_sync` twice:
+  `candidate_assessment` consumes prewrite `design_facts`/`constraint_refs` (or
+  `design_locator`), omits `promotion_state` / contribution fields, and routes
+  `baseline_current` to Author `delivery_solution_planning`; `final_plan`
+  consumes Author's `design_locator` and actual task-local contribution /
+  necessary ADR and routes `baseline_current` directly to Approval (`candidate_assessment`
+  never substitutes for `final_plan`).
+- **Pre-commit promotion & post-commit review (`6.0 / delivery-4.0`)**:
+  `delivery_promotion(stage=final_integration)` rereads live expected-current
+  targets, writes complete definitions, reads back every write, and returns
+  `baseline_current` (`promotion_state=integrated_pending_review`) for
+  `TaskCommit` (routing `phase2` repair/bootstrap maintenance via call-local
+  continuation when needed). The new independent committed reviewer performs
+  Architecture before/after judgment once at `branch_review` over fixed `B..H`
+  to establish `reviewed_promoted`; `publication` and `acceptance_finish` accept
+  only `no_change` or `reviewed_promoted` (archived read-only sources
+  `review_refresh_required` / `archived_review_passed` / `archived_ready` emit
+  only `baseline_current` or `blocked` without writes). Historical migration
+  notes live in [historical-migrations.md](references/historical-migrations.md).
+- **Minimal branch-valid result**: Author the smallest result valid for the
+  selected branch matching the Planning 3.0, nonplanning 6.0, or matching Delivery schema.
+  In particular, a `no_architecture_impact` owner result uses `promotion_state=no_change` and omits
+  `change_path`, contribution fields, project-check descriptor/result fields,
+  and `review`; optional schema properties are not universally valid across
+  semantic branches. Every `baseline_current` requires `authority_status=current`
+  and an existing regular file at `constitution.authority_locator`.
 
-Load [references/contract.md](references/contract.md) completely before acting.
-Also read the shared current-knowledge contract in full at
-`.trellis/guru-team/skills/packages/guru-maintain-requirements-design-test-ssot/references/current-knowledge.md`.
-The matching canonical source is
-`trellis/skills/guru-team/packages/guru-maintain-requirements-design-test-ssot/references/current-knowledge.md`.
-Use the installed path for repository execution; source maintenance may read
-the canonical source. A missing required contract uses the existing incomplete
-installation/blocked route; do not copy it into this package or invent a fallback.
-The contract selects the executor: the first assessment uses a fresh independent
-subagent; later candidates and stages follow its independent continuation and
-applicability rules. Downstream eligibility and baseline maintenance retain
-their existing owners. Follow the contract's Independent assessment entry
-before reading task narratives or authoring a first result. The caller only
-coordinates and consumes the actual output; it never fills a reviewer pass.
+## Invocation Plumbing & Error Boundary
 
-Before large authority reads, apply the contract's execution-condition check
-with the actual purpose and prelude. This supplies no semantic judgment and
-preserves the final_plan read-only exception. After authority-first reads,
-a receiving Delivery reviewer applies the
-contract's purpose-specific entry. Planning `final_plan` validates the complete
-explicit object read-only without creating a Task binding or Delivery selection.
-Other purposes and stages execute the installed workflow's `Explicit
-receiving-session continuation` through the original Identity/Ensure/Bind and
-Selection owners when required. Their ordinary execution recovery may write
-only its owned session runtime. Reuse matching facts; preserve different
-selection, terminal state and actual errors for their original owners.
-Workflow and standalone use the same entry. Preserve the interrupted purpose
-and applicable producer output. Neither entry preloads task narratives,
-inherits the caller's binding or manufactures an assessment pass.
+Execute in order: validate caller/profile & public input -> apply authority-first
+read order -> determine complete scope, risks, consumers, and current project
+checks -> author complete `owner_result` -> submit `{public_input, owner_result}`
+once via `scripts/invoke.sh --invocation -` (see
+`.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10`) ->
+consume one declared exit (`baseline_current`, `sync_required`,
+`baseline_incomplete`, `architecture_conflict`, `contract_incomplete`,
+`fitness_regression`, or `blocked`).
 
-Execute one profile in this order:
+`owner_not_yet_executed` is an internal prompt to complete semantic authoring
+and invocation, not a typed stop or routine confirmation request. On
+deterministic schema, identity, freshness, consumer, or route validation failure,
+report the exact error and stop the current invocation; any correction requires
+fresh Skill re-entry with reread facts and a newly authored envelope—it is not a retry within the same semantic round.
+Report missing capability only when the platform truly cannot provide the contract-required
+AI review, reads, result authoring, or formal invocation.
 
-1. validate the caller/profile and read the exact public input;
-2. apply the selected assessment or eligibility entry and its read order;
-3. determine the complete scope, risks, consumers and applicable check set before
-   inspecting prior results; perform current semantic project checks and apply
-   the contract's Engineering execution facts rules to supporting commands;
-   judge applicability, blocking effect and before/after meaning;
-4. make the applicable judgments as the contract-selected AI owner;
-5. author one complete result matching the selected Planning 3.0, nonplanning 6.0, or matching Delivery schema;
-6. submit `public_input` plus that `owner_result` once through the formal
-   `scripts/invoke.sh --invocation -` boundary; and
-7. consume exactly one declared typed exit.
+## Pre-Invoke Semantic Self-Check
 
-`owner_not_yet_executed` is an internal prompt to finish steps 2-6, not a typed
-stop and not a reason to ask for routine confirmation. Map genuinely missing
-authority or project-check facts to the existing incomplete or blocked routes.
-On deterministic schema, identity, freshness, consumer, or route validation
-failure, report the exact error and stop the current invocation. Any correction
-requires fresh Skill re-entry with reread facts and a newly authored envelope;
-it is not a retry within the same semantic round. Report execution capability
-as missing only when the platform truly cannot provide the contract-required
-AI review, reads, result authoring, or formal invocation. User confirmation is
-required only for a real choice or side effect; it never supplies the semantic
-result and is never recorded in the owner result or another authorization
-artifact.
-
-Every Delivery, including D1, enters `delivery_task_impact_sync` twice at Planning:
-first `candidate_assessment` on actual prewrite facts, then `final_plan` on current Author
-design. Read the purpose-specific contract below before either invocation. The AI rereads the
-project Architecture Baseline, design-constitution authority, project
-change-contract identity, task scope, and applicable project-check protocol.
-It returns either a reviewed `no_architecture_impact` result or exactly one of
-`target_native`, `legacy_boundary_convergence`, and
-`dedicated_refactor_slice`.
-
-Implementation discovery invalidates the prior result when scope, risk,
-authority, persistence, SDK, external, owner, or architecture boundaries
-expand. Planning retains its independent candidate and final assessments.
-After implementation, the new independent committed reviewer performs the
-Architecture before/after judgment once at `branch_review`, before reading
-Task narratives and completing the merged quality review. No independent
-Phase 2 Architecture assessment or candidate Check precedes integration.
-Publication and Acceptance/Finish consume only applicable no-change or
-reviewed-promoted authority through their existing eligibility entries.
-
-The project authority owns all architecture and constitution prose. This
-package consumes only authority status, locators, verifiable identities, the
-five stable principle identities/short names, and task-local change/evidence
-contracts. It does not turn principles into a scorecard and does not encode
-language, framework, or business-specific checks.
-
-At `delivery_promotion(stage=final_integration)`, the original maintenance
-owner consumes approved Planning, the complete implementation, genuine
-engineering results and full proposed targets. It rereads actual targets,
-reconciles intervening changes, writes the complete definitions and reads
-back every write. `baseline_current` with
-`promotion_state=integrated_pending_review` records that integration only.
-The current router retains before authority and the actual after candidate for
-implementation and committed Review, and routes the integrated content to
-TaskCommit. The commit includes every body, relationship and navigation write.
-The same independent committed reviewer later judges the actual fixed B..H
-before/after and may return `reviewed_promoted`. Integration alone cannot
-establish independent quality pass or readiness.
-
-The AI owns applicability, sufficiency, conflict, regression, contribution,
-ADR, promotion, and route judgment. The deterministic runtime validates only
-purpose-bound Planning 3.0 semantics and current nonplanning 6.0 / Delivery 4.0 contracts, exact identity/freshness binding,
-project-check shape, unique consumer, and minimal typed projection. Missing or
-1.0 input is rejected; it is never upgraded or dual-read.
-
-Author the smallest result valid for the selected branch. In particular, a
-`no_architecture_impact` owner result uses `promotion_state=no_change` and omits
-`change_path`, contribution fields, project-check descriptor/result fields,
-and `review`; optional schema properties are not universally valid across
-semantic branches.
-
-The public input carries only caller route and live authority identities, plus
-the exact committed range when the stage needs one. The AI rereads the project
-Architecture change-contract authority and records its current project-check
-descriptors together with descriptor-identity-bound results in the owner
-result. A no-impact current output projects its concise reviewed reason but no
-contribution, descriptor, check, or ADR fields.
-
-Bootstrap may project `baseline_current` only from an active successor at the
-same locator with a distinct identity. Repair always starts from an active
-baseline. Branch Review binds the caller-supplied committed range. Promotion binds the
-actual worktree candidate and the complete reviewed target contents.
-
-Every `baseline_current` requires `authority_status=current`, an existing
-regular repository file at the constitution locator, and carries its exact
-`source_profile`. Only the matching `task_impact_sync` or `delivery_task_impact_sync` profile
-may resume its corresponding stage. Bootstrap and repair current results rerun that affected
-`task_impact_sync` stage, except the final-integration maintenance continuation
-defined below; promotion current results return the actual integrated candidate for TaskCommit,
-then fixed-candidate independent committed Review.
-
-Public exits are `baseline_current`, `sync_required`, `baseline_incomplete`,
-`architecture_conflict`, `contract_incomplete`, `fitness_regression`, and
-`blocked`. Unknown, multiple, stale, or unmapped exits fail closed.
-
-Archived read-only callers still invoke this owner independently at each stage:
-`review_refresh_required` selects `branch_review`, `archived_review_passed`
-selects `publication`, and `archived_ready` selects `acceptance_finish` through
-the existing `source_exit` input. For these exact sources, judge within the
-read-only scope and return only `baseline_current` with current/no-change or
-already-promoted authority, or `blocked` with the actual missing prerequisite.
-Do not write a contribution, promote, repair, or start implementation to make
-this invocation pass. Runtime rejects an incompatible stage or writing route;
-it never changes an AI-selected route. Ordinary sources retain all seven exits.
-
-Read `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for receipts and `result` projection.
-Only the declared public invocation emits a formal exit; follow its consumer and positive-exit conditions.
-
-## Purpose-specific Planning 3.0 migration
-
-Planning task impact retains purpose-bound Planning 3.0 semantics and requires
-planning_purpose. Current Delivery Planning selects delivery_task_impact_sync
-with schema_version=delivery-1.0, the exact public DeliveryKey and planning_root.
-Read [Delivery Architecture projection](#delivery-architecture-projection) and
-references/contract.md's Planning 3.0 section before assembling either purpose.
-Historical schema_version=3.0 Task Planning examples are validation assets,
-not inputs for current Delivery Planning. Candidate assessment consumes
-current call-local design_facts/constraint_refs or the current design_locator;
-it never requires an unwritten contribution, projects promotion_state, or
-claims reviewed_candidate. Its current router returns only to Author
-solution_planning. Final assessment consumes current Author design_locator
-and actual task-local contribution/necessary ADR; current returns directly to
-Approval. The first result is never reused as the second result.
-
-All seven planning exits bind the same purpose. Sync goes through the thin
-sync router back to this original owner and preserves the original purpose;
-bootstrap/repair current reruns fresh task impact for that purpose. Conflict or
-contract gap returns through the planning router to Author's corresponding
-conflict profile; fitness regression and blocked retain their original meaning.
-No new Architecture owner or lifecycle stage is introduced.
-
-Old task-impact planning 2.0 input fails closed; interrupted old planning fresh
-re-enters Author. Bootstrap and repair retain their fixed contracts. Nonplanning task impact and
-promotion select 6.0 / Delivery 4.0 under MIGRATION-638. Historical schemas are validation assets only, never a planning
-fallback. MIGRATION-292 defines the matching workflow/preset update boundary.
-
-## Delivery Architecture projection
-
-Nonplanning development stages select delivery_task_impact_sync (schema_version
-delivery-4.0; Planning retains delivery-1.0 and purpose-bound 3.0 semantics), carrying the exact opaque DeliveryKey and public planning_root
-in addition to this owner's original stage authorities. Read the selected
-Delivery's three planning documents and the Task's overall scope separately.
-The installed public API validates key/relationship and planning_root; the
-semantic owner result binds both fields and its exact public input. Independent
-assessment, required concerns, contribution, ADR, project checks and promotion
-remain under this original Architecture owner and contract. No second judgment
-or public Planning writer is added. Whole-task acceptance_finish may have no
-current Delivery and retains task_impact_sync; other development invocations
-without an explicit key are rejected. Delivery exits carry key/root to the
-original route; source_profile=delivery_task_impact_sync distinguishes them.
-Old Task development inputs require the pinned old complete installation.
-
-Delivery stage recovery uses `delivery_promotion`, `delivery_repair`, or
-`delivery_bootstrap_foundation` with the explicit original DeliveryKey and
-planning_root. These profiles execute the same baseline owner algorithms and
-return the original stage identity; promotion specifically selects final_integration.
-Whole-task/global bootstrap, promotion and
-repair retain their existing profiles and never infer a Delivery from private state.
-
-`sync_required` has the sole workflow consumer
-`guru-architecture-baseline-sync-router`. It uses only the closed DTO shape and
-sync_kind to project the exact Task or Delivery promotion/repair/impact entry
-to this same owner. It performs no second semantic assessment and infers no identity.
-
-For maintenance requested by `promotion|delivery_promotion(stage=final_integration)`,
-retain the original promotion profile, stage, Task/DeliveryKey and planning_root
-only in the current call-local continuation. Project the maintenance call to
-the existing `repair|bootstrap_foundation(stage=phase2)` profile, or its
-Delivery equivalent. Bootstrap accepts `planning|phase2`; phase2 serves this
-final-integration maintenance return. Select its existing 2.0 / delivery-1.0 schema and
-`guru-maintain-architecture-baseline:2.0` contract identity; preserve the actual
-project authority identities and same key/root. After maintenance, return to
-the original 6.0 / delivery-4.0 final-integration promotion. Reread its authority,
-targets and complete candidate and author the current result. A maintenance
-current result is not a promotion result. Do not pass final_integration to the
-old maintenance schema or relabel its output as reviewed_promoted. Missing
-call-local continuation requires fresh original-owner entry, not a guessed
-route or a new persistent handoff.
-
-## Final-integration promotion 6.0 / Delivery 4.0
-
-Read the matching section in references/contract.md. Current promotion is
-final_integration/promotion_required only. Other stale authority uses fresh impact sync;
-project-contract repair retains repair. Current selectors reject old inputs;
-no future committed Review is a promotion prerequisite.
-
-The public `baseline`, `expected_current_identity` and `current_identity` bind
-the before authority. The owner result and output `baseline_identity` name the
-actual active authority after the reviewed write. Ordinary leaf-only promotion
-retains that identity and does not write the root entry or another shared
-per-unit index. Follow current-knowledge.md for directory/identity discovery
-and isolated navigation. A real root identity, scope, status, location,
-discovery-contract or necessary-relationship migration may write the baseline
-entry among its reviewed targets;
-the owner reads its complete after content and returns the actual after
-identity. A different after identity requires an actual changed baseline target
-with before/after content, completed readback and current applicability. The
-validator checks those facts without interpreting identity prose in Markdown.
-
-The original Architecture owner writes and recovers complete proposed targets with
-ordinary file tools. The wrapper is a recorder/validator and writes no target
-or persistent intent. Read back the same call-local intent after partial write
-or output loss. Continue only uniquely recoverable, conflict-free pending
-writes; never repeat a completed write or overwrite a conflict.
-
-For current nonplanning `before_authority`, declare `absent_locators` only when
-one or more of its three authority files are truly absent in the fixed before
-Git revision. Omitted or empty means all three files exist. Read each existing
-before file and the full new current authority/candidate. Retain fixed B and
-current H for committed Review; absence does not waive the normal gates.
+Before calling `scripts/invoke.sh --invocation -`, verify:
+1. Authority-first isolation held, simpler direct paths were actively tested,
+   and all 9 negative defensive/pseudo-security/config-assertion signals were
+   rejected or routed for removal.
+2. Any promoted baseline/domain prose keeps universal principles at the top and
+   historical/named qualifiers at the bottom, `freshness_identity` matches exact
+   candidate/design bytes, and no user authorization is serialized anywhere.

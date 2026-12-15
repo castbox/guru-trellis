@@ -94,3 +94,7 @@ Python 结果只支持 HTTP observer／命令边界和本地同条件批次。�
 
 - **T976-01（规范语义与去重审核）**：通读 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md` diff 及上下文，确认三类验收失败归口与无新信息不空跑/先日志归因/不草率改产品代码条款完整，无重跑预算、轮询阶梯、并发锁或特定栈预检兜底，与 `#735`/`#826`/`#945` 无重复矛盾；最终语义放行归提交后独立 `guru-review-branch`。
 - **T976-02（分发与 4 平台投影定向验证）**：隔离 worktree 通过 `guru-upgrade-tools`（`install` + `local_candidate`）同步后，`cmp` 验证 canonical/dogfood 字节一致，`check-skill-packages.sh --mode source/installed`、`check-upstream-ownership.sh`、`check-dogfood-overlay-drift.sh`（`antigravity`/`claude`/`codex`/`cursor`）与零 `.new`/`.bak` 扫描全部通过，定向单测 24/24 通过（含 `test_clear_technical_writing.py` 完整安装与 reapply 85.577s `OK`）。详细记录见 [#976 测试增量](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/test.md)；`formal_fork_source_lock`、完整多平台 Throwaway Upgrade/Release 矩阵与真实多平台端到端 Agent 对比保留为未验证边界。
+
+## T986-02 / SC986-CLEAN-POLICY-AND-WRITING：正负向受管规范、有界读取与清晰写作瘦身验证
+
+R986-02 → D986-02（前驱 `main@b87c24257461109d611225a2159049a0890bf759`，状态 `integrated_pending_review`）。`test_clear_technical_writing.py`（88.253s `OK`）、`test_review_sufficiency_distribution.py`（含 `clean-design-and-anti-defensive-policy.md` 与 `quality-guidelines-historical.md` 22 平台字节与受管哈希校验，29.837s `OK`）、`test_bytecode_hygiene.py` 文档内存编译校验（3/3 适用项 `OK`）、`test_434_workflow_prose.py` `quality-guidelines` 专项（3/3 `OK`）与 `test_preset_transaction_installer.py` 规范新装/重应用闭合均通过。详细记录与未验证边界见 [#986 测试记录](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。

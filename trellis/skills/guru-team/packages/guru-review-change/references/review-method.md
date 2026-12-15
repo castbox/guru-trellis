@@ -35,10 +35,11 @@ names, a prior pass or a second checklist.
 - Read the complete RDT [Current Effective Knowledge](../../guru-maintain-requirements-design-test-ssot/references/current-knowledge.md).
   It owns applicable complete units, sources and status, technical-stack source
   boundaries, current versus historical knowledge, and migration/retirement.
-- In the Architecture [contract](../../guru-maintain-architecture-baseline/references/contract.md), read
+- Read the standalone
+  [Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md).
+  In the Architecture [contract](../../guru-maintain-architecture-baseline/references/contract.md), read
   [Complete current knowledge and two source boundaries](../../guru-maintain-architecture-baseline/references/contract.md#complete-current-knowledge-and-two-source-boundaries),
   [Constitution applicability and existing revision owners](../../guru-maintain-architecture-baseline/references/contract.md#constitution-applicability-and-existing-revision-owners),
-  [Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/contract.md#adopted-mechanism-review),
   [Independent assessment entry](../../guru-maintain-architecture-baseline/references/contract.md#independent-assessment-entry),
   [Engineering execution facts and current project-check results](../../guru-maintain-architecture-baseline/references/contract.md#engineering-execution-facts-and-current-project-check-results),
   [Responsibility and change causality](../../guru-maintain-architecture-baseline/references/contract.md#responsibility-and-change-causality),
@@ -48,11 +49,12 @@ names, a prior pass or a second checklist.
   [Stage facts, gaps and current results](../../guru-review-task-completion/SKILL.md#stage-facts-gaps-and-current-results)
   as the semantic source for observation layers and unfinished work versus
   missing evidence. It does not select formal Completion or its routes.
-- Read `review-sufficiency.md` in full,
-  `workflow-contract.md#candidate-applicability-and-coverage`,
+- Read `review-sufficiency.md` and `clean-design-and-anti-defensive-policy.md`
+  in full, `workflow-contract.md#candidate-applicability-and-coverage`,
   `semantic-retrieval.md`, and
-  `quality-guidelines.md#specialist-review-standards` and
-  `quality-guidelines.md#test-and-validation-value` from this provider.
+  `quality-guidelines.md#specialist-review-standards` and the bounded
+  `quality-guidelines.md#test-and-validation-value` section (through
+  `## Validation Scope Ownership`) from this provider.
   Read every subsection of Candidate Applicability And Coverage and Test And
   Validation Value, including Contract continuity through consumers and
   Declared test boundary and formal path; their headings are not summaries

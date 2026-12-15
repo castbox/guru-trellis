@@ -209,3 +209,10 @@ AGENTS core/preset精确projection由正式Fork collector/installer拥有；migr
 R710 的完整结果合法消费、freshness、业务变化拒旧及同 owner 精确恢复继续。MIGRATION-710 的 record完整输入退出保原历史，MIGRATION-794 将重复 Check profiles退出，旧受支持操作由固定完整provider准确恢复而不转换 pass。正常语义 authoring、已录完整结果消费和恢复是不同入口，不能删除消费者来避免迁移，也不新增双parser/兼容开关/第二结果store。
 
 native只供合法事实和运输，不能代当前owner填语义、派生身份或答案；首次失败与修订分别记录。提交前整合、TaskCommit及提交后固定候选 Review 按 ARCH-DOM-053执行。原 #710专项轨迹与实际结果仍由 [#710 Test](../../requirements-design-test-contributions/710-phase2-recorder-authoring/test.md) 拥有，不成为本轮固定次数或重复阶段。
+
+## #986 跨技术栈工程规范与四热区注意力内聚归属（关联 `ARCH-DOM-008` / `ARCH-DOM-051` / `ARCH-DOM-055` / `ARCH-DOM-056`）
+
+本节由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)）：
+
+- `clean-design-and-anti-defensive-policy.md` 由 canonical preset 单写跨技术栈通用正负向工程准则，与 `subtraction-first-compatibility.md`（减法兼容对话与大文件拆分触发）和 `quality-guidelines.md#test-and-validation-value`（测试分层、替身语义与证据去重复用）职责正交、互不复制；本仓 `design-constitution.md` 继续独占仓库架构五原则。
+- Issue 创建/澄清/就绪审核（`guru-create-issue`、`guru-clarify-requirements`、`guru-review-change-request` 及 `issue-content.md`）、Phase 1 规划与 `delivery-design.md` 模板（`guru-author-task-plan`）、独立架构评估与规划审批（`guru-maintain-architecture-baseline`、`guru-approve-task-plan`）以及 Task-free 执行（`guru-execute-task-free-change`）四个热区各自在原单一语义 owner 门禁内应用同一规范，当轮直接剔除或退回无依据防御性/伪安全机制，不新增机械关键词扫描器、评分器、资格状态存储或额外审批阶段。

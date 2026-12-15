@@ -164,6 +164,13 @@ rg "wait-timeout|progress-observed|continue-waiting|supersedes_agent_id|default 
 
 ## Test And Validation Value
 
+> **Section-bounded read rule**: External callers referencing
+> `quality-guidelines.md#test-and-validation-value` (and `#validation-scope-ownership`
+> when selecting validation scope) need only read from `## Test And Validation Value`
+> through the end of `## Validation Scope Ownership`; later sections in this file
+> govern Guru-repository package/runtime internals and need not be loaded for
+> ordinary business issue or task planning.
+
 Every test and validation gate must serve an explicit requirement, observable
 behavior, or actual defect detection. This applies to unit, integration,
 contract, static, E2E, CI/CD, deployment and release checks, and validation
@@ -1160,20 +1167,6 @@ unrelated active tasks. The old task/workspace runtime mapping is not an input
 or expected projection. Current Issue and Task creation tests use their own
 active package interfaces and may not synthesize an old Workspace result.
 
-### Retired #389 Task Workspace Fixture (historical only)
-
-The #389 `guru-create-task-workspace` corpus belongs to the complete pinned-old
-graph. It recorded old `readiness_current` -> workspace `created` routing,
-runtime mapping, source-checkout preconditions, issue creation carryover,
-mutation/recovery, and two independent task merge orders. Its old plan/result
-schemas, three exits, `task.json.branch`-era fixtures and script entrypoints do
-not define current Intake behavior or required checks on a #434 installation.
-Historical regression may run only against a pinned complete old graph; the
-current Issue, TaskId, branch binding, registered checkout and lifecycle routes
-are verified with their active package interfaces and the current checkout
-boundary above. No old Workspace result is synthesized to make the current
-graph pass.
-
 ### Current Delivery Publish And Closeout Checks
 
 When changing Delivery PR publish behavior, include tests or dry-runs for both a blocked
@@ -1198,20 +1191,11 @@ two commit parents, post-merge subject/body, remote base identity, terminal
 recovery without repeated mutation, and rejection of Issue close-keyword
 references at any position in the subject, summary, or body.
 
-The following transactional Finalizer finish matrix is historical-only; current
-Finish tests cover Closure-result binding, unique archive projection, separate
+Current Finish tests cover Closure-result binding, unique archive projection, separate
 bookkeeping commit/PR/merge, target-baseline verification, ledger seal and
 same-transaction recovery without a business Delivery or Issue close effect.
-Historical transactional finish tests injected failure at prepare, reviewed-content
-push, verifier, draft create/reuse, final projection, archive move, archive
-commit, archive push, remote/PR HEAD check, and draft-to-ready. Every case also
-asserts that no separate pre-draft metadata commit/push occurs, plus active/archive locator and public Task/Delivery identity,
-PR none/draft/ready state, local/remote/PR HEAD, dirty and staged path sets, and
-the one legal next transition. Include regressions for the 2026-07-03
-post-archive identity failure, 2026-07-04 dry-run/archive drift, and issue #100
-pending marketplace evidence. Recovery tests must reject partial move subsets,
-wrong transaction/archive parents, stale task-relative verifier digests, and final
-summary bytes outside the immutable sentinel template.
+Historical pre-#434 Finalizer finish matrix details live in
+[quality-guidelines-historical.md](quality-guidelines-historical.md).
 
 When changing user-facing workflow command examples, especially closeout or
 publish examples, add regression coverage or explicit grep checks for both the
@@ -1510,165 +1494,6 @@ parity, no mixed old/new graph, and no old Publication, Finalizer, PR Merge or
 Restore DTO accepted by the active graph. Derive cardinalities from the live
 registry/interfaces/markers rather than historical fixed counts.
 
-### Retired Task Publication Review Quality (historical only)
-
-The following pre-#434 Publication/Finalizer corpus, schema, count, and
-transaction details are retained for historical or pinned-old validation only.
-Their imperative wording does not define current production acceptance or
-allow an old DTO to enter the active Delivery graph.
-
-Phase 3 publication review uses active semantic
-`guru-review-task-publication`. The AI reviews diff/outcome consistency, Issue
-scope closure, PR body quality, validation claims, Branch Review summary, Docs
-SSOT reconciliation, safety/deployment impact, finish-summary semantics,
-metadata-tail integrity, and artifact-binding freshness. Every dimension has
-current evidence and every finding has a stable ref, scope basis, route,
-status, and closure evidence.
-
-Global-route tests must prove the normal authoring order independently of eval
-fixtures: Branch Review `passed` enters the active Publication owner directly;
-that owner authors, reviews, records, checks, and projects the exact PR payload
-without creating `pr-body.md` or `finish-summary-index.json`. Tests must prove
-Finalizer receives byte-identical title/body through the ready 4.0 projection
-and cannot regenerate or reinterpret them. The ready projection has Finalizer
-as its only side-effect consumer: workflow and package tests reject caller-owned
-push or PR creation before Finalizer, and Finalizer preflight detects an
-unexpected existing Open PR or disallowed remote head before any new mutation.
-
-Metadata-only corrections require a reread/rescan and complete fresh review
-inside the Skill. Any durable implementation drift returns to task work and
-must repeat implementation, Phase 2, task commit, Branch Review, and
-publication review. A current-scope defect cannot be downgraded to an
-observation or follow-up.
-
-For the two ordinary Publication profiles, exit-quality tests exercise their
-complete semantic union in both schema and
-runtime: `ready` rejects any non-passed conclusion, `return_to_task_work`
-requires open task-work evidence bound to a finding dimension, and `blocked`
-requires blocked dimension/conclusion plus matching open external-blocker
-evidence. Normal AI-authored contradictory combinations must fail before the
-recorder writes and must remain invalid to the checker and public wrapper.
-
-Package/runtime/eval tests cover all three profiles and both modes, with four
-exits in the complete Interface. The read-only `archived_publication_review`
-uses its independent union and only `archived_ready|blocked`: content or
-metadata findings remain truthful findings and stop, not ordinary revision or
-task-work routes; no PR payload mutation occurs. The two ordinary profiles
-retain their three original exits and cover stale
-re-entry, metadata correction to fresh pass, metadata correction that reveals
-durable drift, non-current readiness rejection, and the shared side-effect-free
-Finalizer preflight before `ready`. Finalization tests prove the ready DTO
-(`exit_id/task_ref/branch_review_commit/pr_title/pr_body`) plus live facts is sufficient;
-the Finalizer stale DTO preserves that same commit anchor through the
-unique Publication projection, and a combined regression proves content drift
-returns `finding_refs` with `resume_target=phase-2`;
-the Publication wrapper retires its checkpoint after valid output, old 3.0
-Publication/Finalizer shapes fail closed, and Finalizer
-never augments, parses, or deletes that checkpoint. Finalizer terminal tests
-prove it retires its transaction, gate, and request only after the
-`ready_for_merge` DTO validates. The closeout transaction must preserve unowned
-legacy files unchanged and must not invoke, read, archive, or retain extension
-verification state.
-Recovery tests build a real commit topology where an existing PR/remote HEAD is
-a strict ancestor of the current publication HEAD. They prove exact
-fast-forward push, metadata convergence, Ready preservation, Draft-to-Ready,
-archive/three-way HEAD completion and idempotent resume without duplicate push,
-edit, PR creation, archive, or Ready mutation. Negative coverage includes
-multiple/fork/closed identity, repo/head/base mismatch, unknown or non-ancestor
-HEAD, force-push drift, scope/payload/Publication drift, archive conflict and
-unknown transaction state. Ordinary first publication continues to reject any
-Open PR without an explicitly previewed recovery binding.
-
-Unbound equal-HEAD recovery coverage additionally starts from an exact current
-`ordinary_publication/push_content` transaction with no `pr` or `adopted_pr`, an
-already-pushed Publication HEAD, and the unique Open PR at that same remote HEAD.
-Preview must report equal ancestry, no push, original Draft/Ready, exact PR and
-per-field title/body byte comparison; a trailing-LF-only body difference must
-require one metadata edit. Execute must persist exactly one ordinary-to-recovery
-conversion, including the original metadata comparison and convergence decision,
-before external mutation, then reuse existing archive/Ready replay. Tests keep
-fresh equal-HEAD rejection, preserve legacy strict-ancestor transaction validity,
-require the persisted decision for equal-HEAD `bind_pr`, prove original metadata
-and already-converged exact Publication metadata both resume, prove the latter
-and metadata-equal paths perform zero edit, preserve Ready and Draft paths plus
-same-plan retry zero duplicate mutation, and fail before mutation on missing/inconsistent decision or
-PR/HEAD/Draft/metadata/scope/plan/stage/binding/archive drift.
-
-Provenance-tail transaction rebind coverage starts from a predecessor unbound
-`ordinary_publication/push_content` transaction whose Publication HEAD equals
-the remote and unique PR, then creates exactly one valid manifest-only
-direct-child tail as the current reviewed/publication HEAD. Ready/Draft and
-metadata-equal/convergence variants prove the current-plan recovery transaction
-is written before the first external mutation, the new Publication HEAD is
-pushed once, PR create remains zero, and terminal retry repeats no completed
-mutation. Negative cases cover business or extra-path tails, invalid manifest
-changes, predecessor/current identity or scope drift, remote/PR/head/ancestry
-drift, multiple/terminal/fork PRs, stale plan/gate/Publication, archive state,
-binding conflicts and unknown transaction stages. Existing equal-HEAD tests
-must continue to prove exact equality and `push_required=false` without using
-the rebind path.
-
-Composed base-evolution/provenance-tail coverage uses a real Git topology with
-the predecessor Publication, multiple new base commits or a merge, and one
-final direct-child manifest-only tail. Tests independently prove the tail
-validator accepts the final commit, the pure base-evolution comparison rejects
-the unstripped endpoint, and the composed classifier accepts only the validated
-tail parent. The supported normal path may carry a fresh Publication title/body
-different from the predecessor transaction payload; tests must assert the
-per-field metadata comparison and at most one convergence edit. Compatibility
-cases keep the direct-tail and pure-base-evolution routes passing with exact
-Publication payload. Negative cases cover pure base evolution plus Publication
-drift, an extra changed path, invalid manifest transition, merge or chained
-tail, post-base business delta, and existing identity/scope/PR/transaction
-drift. Execution retains one current Publication push, zero PR creation,
-transaction-before-mutation ordering, and zero duplicate mutation on same-plan
-retry.
-
-Fresh-reviewed descendant coverage adds a tail-free real Git topology:
-predecessor Publication, a newer existing PR/remote head, selected-base
-evolution, and a current active-task commit bound identically by Branch Review
-and Publication. Tests prove strict-ancestor recovery uses the exact newer
-pre-push remote HEAD, writes the unchanged schema 3.0 transaction before
-mutation, pushes once, creates no PR, converges metadata at most once, preserves
-Ready or transitions Draft once, and repeats no completed mutation. Negative
-coverage must reject reviewed/Publication mismatch, missing base evolution,
-invalid predecessor/base/remote ancestry, unreviewed drift, malformed or chained
-tails, and PR/remote/identity/scope/transaction drift while the direct-tail,
-pure-base, base-plus-tail, reprepare and equal-HEAD suites remain passing.
-
-Same-base fresh-reviewed reprepare coverage uses a real topology with a
-predecessor reviewed commit, its valid manifest-only Publication tail, and two
-later finding-fix commits while the selected base remains unchanged. The
-current Branch Review, Publication and live HEAD must be identical; the base
-must already be in the predecessor Publication lineage; the existing unbound
-`ordinary_publication/push_content` transaction remains the only recovery
-owner; and no Open PR may exist. Tests prove historical terminal PRs are not
-queried as current candidates, both transaction-owned remote endpoints are
-accepted, an intermediate reviewed commit is rejected, and the replacement
-transaction binds the current plan plus the actually observed remote before
-mutation. Negative coverage rejects Open PR, archive, identity/mode/stage,
-review/Publication/HEAD, ancestry, predecessor-tail and remote drift. The route
-remains `reprepare_required/provenance_metadata_tail`; no schema, public DTO,
-manual selector, force push, second ledger or stricter branch/session/path
-binding is introduced.
-
-Finish-family integration additionally proves current finish-summary schema 2
-is derived once from the reviewed payload and live facts, historical schema 1
-remains discoverable, and the current runtime/inventories contain no retired
-body/index reader, writer, CLI flag, fixture, or managed asset. Message-only
-commit deviations do not force a downstream revision when reviewed content is
-unchanged; real descendant content drift still returns to task work.
-Shared, Codex, Claude, and Cursor consume byte-identical
-canonical corpus bytes; every semantic case executes the real public wrapper,
-and actual exit selects the schema before grader comparison.
-
-Source/installed/platform/representative local clean checks assert 38 active Skills,
-187 package exits, and 114 commands, exactly one selected `production-current-v5`
-four-Skill/15-exit current manifest, and business workflow markers of 36 invokes
-and 180 exits. Workflow/stop targets are derived from the current registry and
-Interface graph, not predecessor fixed counts. Full multi-platform Release matrix
-belongs to the dedicated gate; remote marketplace installation is unused.
-
 ## Extension Installation Verification Quality
 
 `guru-verify-extension-installation` quality coverage exercises the single
@@ -1708,97 +1533,6 @@ canonical corpus and package bytes. Actual exit chooses the output schema before
 `expected_exit` comparison; native requests do not receive expected exit or
 private verification state. Remote-ref acceptance and production eval remain
 independent evidence surfaces.
-
-## Retired Task Finalization Quality (historical only)
-
-The following Finalizer, Publication, legacy Merge and archive-before-merge
-fixtures describe the pre-#434 graph. They are not mandatory current
-Delivery/Completion/Finish gates; old "current" labels and inventory counts
-are historical snapshots, not live authority.
-
-Archive identity regressions must exercise the normal task/mapping producer
-and Finalizer archive or exact committed recovery path. Verify the same task's
-source and target locator projections, an already-converged retry, unchanged
-workspace/branch identity, and explicit mismatch rejection. Boundary validators
-remain read-only; a test must not repair its setup by editing live mapping files.
-
-Merge error propagation needs production-wrapper coverage, not only a direct
-Python exception assertion. Known missing-input, malformed-input, identity and
-provider failures preserve code/field/remediation without raw payload leakage;
-unexpected programming exceptions remain generic. Checkpoint retirement is a
-normal Branch Review behavior and cannot create a new Merge prerequisite.
-Fresh-review tests use the original producer/checker/public output, distinguish
-the actual failing owner, and must not claim an archived end-to-end recovery
-passed when an original owner still blocks it. Diagnostic success is not
-Publication, Finalizer or Merge success.
-
-`guru-finalize-task` quality coverage exercises five current public input
-profiles and six unchanged outputs. The four ordinary profiles retain semantic
-Gate/confirmation ordering and the owner-private recovery loop; the additional
-read-only `archived_review_refresh` validates the completed archive and returns
-the original `ready_for_merge` without entering the mutation transaction loop.
-The complete target-owned `skill_input_authoring_seed` handoff inventory is
-declared by `public_contracts.consumer_inputs` in each active registry package's
-`interface.json`, including the archived-review edges.
-
-Current gate 5.0 and transaction 3.0 regressions prove Publication input, exact
-pre-push authority, Draft/Ready identity, archive recovery, and terminal cleanup.
-Current interfaces, manifests, runtime preparation and archives use only the
-owner-private finalization transaction and do not select or retain a verifier
-result. Archive projection contains exactly five durable core files.
-
-Focused recovery coverage includes a business reviewed HEAD that differs from
-the external extension source commit, a bound Draft or Ready PR at each
-post-bind transition, and terminal consumption after transaction cleanup. It
-proves post-bind recovery precedes pre-PR provenance inference and that
-PR/remote/payload/external-work-item-effect/transaction/HEAD drift remains fail
-closed.
-
-Focused provenance reprepare coverage contains both closed source modes. The
-self-hosted fixture proves distinct source/target paths while both identities
-bind the reviewed commit. The installed fixture deliberately omits the
-canonical preset source tree from the business target and proves canonical
-origin, exact-OID fetch, detached/clean source, source-provided apply entry,
-target-only `--repo` mutation, mode-aware manifest postimage, one direct-parent
-tail, and unchanged source state. Negative fixtures cover missing/malformed
-repo/ref/commit, short OID, dirty/mutable identity, fetch or HEAD mismatch,
-dirty source, missing apply entry, source repo drift, business HEAD overwrite,
-extra target path/field, managed-byte drift, and sidecars. Static and runtime
-assertions keep verifier package/wrapper/command/artifact call count at zero.
-
-Finalizer and Publication owning tests additionally share one closed manifest
-action table. A positive postimage contains both `skill_packages.files` and
-`overlays.files` and changes each ordered entry only from `installed` to
-`unchanged`. Negative rows cover another action transition, non-action field
-drift, entry addition/removal, and reordering, and retain the stable
-`provenance_tail_manifest_fields_outside_allowlist` result. Passing this table
-does not replace the existing source-binding, manifest-only changed-path,
-reviewed-content parent, publication-lineage, managed-byte, or sidecar tests.
-The installed preview fixture also starts with no plan, remote branch, or PR and
-proves `publication_ready` returns
-`reprepare_required/provenance_metadata_tail` while push, PR creation, archive,
-Ready, and Issue mutation call counts stay zero. A paired existing-PR fixture
-proves fresh adoption and post-bind recovery still precede provenance inference.
-
-Representative business fixtures cover docs, code, config, `.trellis/**`,
-platform copies, and an installed extension manifest. Their complete
-Publication -> Finalizer -> Merge trace asserts zero verifier wrapper calls,
-zero verifier commands, and zero verifier artifacts even when verifier network
-or API access is unavailable. Publication `return_to_task_work` remains covered
-for real descendant content drift.
-
-Finalizer and Merge cardinality regressions retain empty, one-Issue, and
-multi-Issue cases, expected-head merge, close-keyword validation, and post-merge
-closure verification. The installed #174 replay executes Branch Review,
-Publication, Finalizer, and Merge public wrappers in one shared owner repository;
-actual stdout and declared projections bind every edge. It explicitly excludes a
-verifier hop and scans terminal task/runtime state for verifier residue.
-
-The historical #174 pinned-old replay compared canonical, installed shared,
-Codex, Claude, and Cursor package/corpus bytes and script modes after its
-install/update/reapply. Its predecessor graph had 32 active Skills, 142 exits,
-102 commands and 22 invokes/98 exits; those numbers are not current acceptance.
-Upstream Finish assets remain unchanged.
 
 Canonical package tests must execute in the source repository, where the
 canonical `trellis/**` package tree is available. A clean installed business
@@ -1975,30 +1709,6 @@ the full capability suite, marketplace matrix, official Trellis update, complete
 platform throwaway matrix, and business-repository upgrade smoke remain separate
 cumulative release evidence.
 
-## Retired Closeout Original-Entry Validation (historical only)
-
-The old four-stage Publication/Finalizer/PR Merge command budget below is
-historical. Current acceptance uses each #434 owner's public invocation and
-the Delivery cycles plus post-Completion chain specified above.
-
-Run each original public command's Happy Path and compatibility argument branch
-against the same sanitized fixture and compare typed exit, public DTO, semantic
-input, objective blocker, mutation count/order, recovery behavior, and
-temporary-state lifecycle. The Happy Path must not invoke the compatibility
-branch or a second wrapper/command. Across the four stages it must reduce
-command invocations by at least 50% and repeated complete authority reads by at
-least 70%, with `terminal.post_exit_operation=0`. These are hard structural
-acceptance checks.
-
-The fixture matrix includes Commit hook/drift/active-operation/stdout-loss,
-Publication ready/metadata/content routes, Finalizer same-plan
-reprepare/recovery and changed-plan reconfirmation, and Merge pending/success/
-failure/head drift/default/non-default/refs-only closure plus mutation-output
-loss. It must also prove one expected-head-bound watcher and reject stacked
-`gh run watch` plus Agent polling. Wall-clock medians are reported by Agent,
-deterministic command, GitHub API, and external CI wait; a slow external sample
-does not independently fail a task whose correctness and operation budgets pass.
-
 ## Task Lifecycle Substrate Focused Gate (#454 C2)
 
 C2 acceptance is a focused substrate gate, not package activation or a Release
@@ -2033,32 +1743,9 @@ later owners; absence of those runs is not a C2 defect.
 
 Root qualification validates diagnosis/mitigation/fix/protection separately, using paired factual cases, counterfactual/sample observations, actual native semantic execution, wrapper routes, normal stale/reentry, zero qualification residue and installed/platform/update/reapply checks. Native context receives facts and contracts without expected classifications. Stage reuse and material-change reentry are AI behavior checks, not digest caches. Full release installer matrices remain with their dedicated owner.
 
-## #250 targeted Intake validation
+## Historical Retired Validation Gates
 
-Prove all six Clarify profiles and four context returns through actual public
-wrappers, including repeated returns and ordinary stale/source changes. Execute
-both original qualifier record/check/invoke chains and project their actual
-scope_confirmation_required stdout to distinct confirmation profiles and exact
-original consumers. Source-selection relay must reach current Planning while
-final design disposition remains there. Native prompts, brainstorm method
-selection/reuse, zero/one/partial convergence and real resume remain Agent
-evidence; fixture/schema/string checks do not prove them. One representative
-clean and existing update/reapply target supplies focused distribution proof.
-Full multi-platform Release compatibility remains with its dedicated owner.
-
-
-## Manual archive resume (#577)
-
-Archive-resume validation exercises a matching public pair, preserved raw archive/source, original owner attribution and exact retirement/restore, returned active identity, real active ambiguity, same-operation retry/output loss/rollback and later-work protection. One representative old-installation topology must execute target-native continuation and the next actual Guru semantic owner. Report formal source-lock adoption, real business adoption and full Release matrix separately; none follows from local_candidate or fixture results.
-
-## Draft Migration Validation (#636 / #794)
-
-Exercise the current pre-review Commit producer, exact clean reentry and same
-commit output-loss recovery, then the actual single Review/readiness chain.
-Current runtime rejects retired early publish/content-review inputs. Test fixed
-old complete provider recovery for already-executed Commit/Draft actions separately;
-current remote recovery reports completed facts and returns pending actions to
-current review/readiness without remote mutation. Preserve same Task/key/commit/PR.
-No old Check or Draft result becomes current pass. Fixture ports, real GitHub,
-matching installation and full Release evidence are distinct layers. Retain the
-ordinary Issue's bounded validation scope.
+See [quality-guidelines-historical.md](quality-guidelines-historical.md) for
+historical retired validation fixtures (#389 Workspace, Publication Review,
+Task Finalization, Closeout budget, and #250/#577/#636 migration notes); they
+do not define current runtime behavior.

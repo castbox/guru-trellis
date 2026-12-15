@@ -71,3 +71,10 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 承接 [R976-01](../../requirements/current/behavior-validation-method.md#r976-01--beh976-failure-attribution验收失败三类职责归口与因果驱动验证)，适用起点 `origin/main@cec9945db1194a4453a6c8d672c972aced066658`，由原 RDT owner 完成 `final_integration` 并回读（状态 `integrated_pending_review`，待提交后独立 `guru-review-branch` 审核）。
 
 三类验收失败职责归口与无新信息不重复空跑/先日志归因/不草率向产品代码注入诊断改动条款直接单写于 `trellis/presets/guru-team/spec/workflow/quality-guidelines.md#failure-attribution-and-infrastructure-limits`，复用既有 `Test And Validation Value` 与 `#945` 样本前检/批次规则，不另建文件、重跑预算、轮询阶梯、并发锁或具体技术栈预检兜底。受管 dogfood 副本与 4 默认平台投影通过 `guru-upgrade-tools`（`install` + `local_candidate`）同步；独立 Architecture `candidate_assessment` 与 `final_plan` 均判定 `no_architecture_impact`，不改 Architecture Baseline。对应 [T976](../../test/current/behavior-validation-method.md#t976验收失败归口与分发验证) 与 [#976 关系](../../requirements-design-test-contributions/976-acceptance-evidence-subagent/traceability.md)。
+
+## D986-02 / CON986-CLEAN-POLICY-AND-WRITING：受管正负向规范分发、历史夹具剥离与写作规范单语收敛
+
+承接 [R986-02](../../requirements/current/behavior-validation-method.md)，适用前驱 `main@b87c24257461109d611225a2159049a0890bf759`，由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
+
+- 新增 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`（31 行）与 `quality-guidelines-historical.md`，在 `apply_guru_team_trellis_preset.py` 的 `MANAGED_SPEC_PATHS` 中追加于 `[0]`（`clear-technical-writing.md`）之后纳入受管哈希与漂移校验；`review-sufficiency.md` 在共同加载点引用该规范与有界 `Test And Validation Value` 小节。
+- `quality-guidelines.md`（2064 → 1751 行）声明 `## Test And Validation Value` 有界读取边界并剥离退役历史夹具，保留单处内存 `compile(` 代码块与 Codex 执行根术语；`clear-technical-writing.md`（212 → 67 行）收敛为紧凑中文主正文 + ASD-STE100 Issue 9 来源表 + `GTW-001`–`GTW-012` 规则表。架构关联见 `docs/architecture/contributions/986-design-iron-laws.md`，测试见 [T986-02](../../test/current/behavior-validation-method.md)。

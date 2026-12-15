@@ -28,7 +28,11 @@ class WorkflowLifecycleProseTest(unittest.TestCase):
         active = [row for row in registry["skills"] if row["state"] == "active"]
         cls.active_count = len(active)
         cls.exit_count = sum(len(json.loads((PACKAGES.parent / row["interface"]).read_text())["external_exits"]) for row in active)
-        cls.command_count = sum(len(json.loads((PACKAGES.parent / row["package"] / "commands.json").read_text())["commands"]) for row in active)
+        cls.command_count = sum(
+            len(json.loads((PACKAGES.parent / row["package"] / "commands.json").read_text())["commands"])
+            for row in active
+            if (PACKAGES.parent / row["package"] / "commands.json").exists()
+        )
         cls.invoke_count = cls.workflow.count("<!-- guru-skill-invoke:")
         cls.workflow_exit_count = cls.workflow.count("<!-- guru-skill-exit:")
 
@@ -163,7 +167,7 @@ class WorkflowLifecycleProseTest(unittest.TestCase):
     def test_quality_guide_selects_current_graph_and_pins_old_counts(self) -> None:
         guide = (SPEC / "quality-guidelines.md").read_text(encoding="utf-8")
         current = guide.split("## Required Checks\n", 1)[1].split(
-            "### Retired #389 Task Workspace Fixture (historical only)", 1
+            "### Current Delivery Publish And Closeout Checks", 1
         )[0]
         self.assertIn(f"{self.active_count} active Skills, {self.exit_count} external exits, and {self.command_count} commands", current)
         self.assertIn(f"{self.invoke_count} invokes and {self.workflow_exit_count} exits", current)
@@ -182,7 +186,7 @@ class WorkflowLifecycleProseTest(unittest.TestCase):
         self.assertIn("The retired `prepare-task.sh` is not installed", intake)
         self.assertNotIn("compatibility-only `.trellis/guru-team/scripts/bash/prepare-task.sh", intake)
         python_gate = guide.split("## Managed Python Runtime Gate", 1)[1].split(
-            "## Retired Closeout", 1
+            "## Task Lifecycle Substrate Focused Gate (#454 C2)", 1
         )[0]
         self.assertIn("Retired `finish-work.sh` and `prepare-task.sh` must be absent", python_gate)
         self.assertNotIn("including installed `finish-work.sh`", python_gate)
@@ -207,7 +211,9 @@ class WorkflowLifecycleProseTest(unittest.TestCase):
         self.assertIn("Completion's Interface 1.7", installer)
 
     def test_retired_workspace_fixture_is_history_not_current_instructions(self) -> None:
-        guide = (SPEC / "quality-guidelines.md").read_text(encoding="utf-8")
+        active_guide = (SPEC / "quality-guidelines.md").read_text(encoding="utf-8")
+        self.assertNotIn("### Retired #389 Task Workspace Fixture (historical only)", active_guide)
+        guide = (SPEC / "quality-guidelines-historical.md").read_text(encoding="utf-8")
         historical = section(guide, "### Retired #389 Task Workspace Fixture (historical only)")
         normalized = " ".join(historical.split())
         self.assertIn("complete pinned-old graph", normalized)

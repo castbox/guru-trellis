@@ -102,3 +102,10 @@ f16bb562e4ea844939786cebd5c6c20e686914b2。它增加以下必要验证，保 TST
 
 必要证据充分后停止追加实验。设施未触达业务断言不记产品通过/失败，原失败保实际截止。
 实施、安装、实际Agent/远端和完整矩阵/生产边界分别陈述，未执行不预填通过。
+
+## T986-03..04 / SC986-ATTENTION-LAYOUT：热区铁律、Qualifier 收敛与受管采用验证
+
+承接 `R986-03..04` 与 `D986-03..04`（前驱 `main@b87c24257461109d611225a2159049a0890bf759`，状态 `integrated_pending_review`）。
+
+- `T986-03`：`guru-author-task-plan`（22/22 `OK`）、`guru-approve-task-plan`（33/34 `OK`，1 项为未触碰的 `workflow.md` 存量断言）、`guru-maintain-architecture-baseline`（57/57 `OK`）、`guru-execute-task-free-change`（11/11 `OK`）、`guru-review-change`（16/16 `OK`）与 `test_planning_body_distribution.py`（91.691s `OK`）全部通过。
+- `T986-04`：基于锁定 `castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9` 的隔离构建执行 `guru-upgrade-tools` 返回 `tools_upgraded`（`0.7.0-guru.14`），`runtime.validate`（`source` 41 包/122 命令；`installed` 9,909 受管文件零冲突/零 sidecar）、`check-dogfood-overlay-drift.sh`、`verify_dogfood_platform_selection.py`、`verify_dogfood_upstream_projection.py`（204 文件）与 `test_delivery_contract_graph.py` 全部通过；18 个常规必读文件由 7,219 行收敛至 5,887 行（-1,332 行 / -18.5%）。完整观察与未验证边界见 [#986 测试记录](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。

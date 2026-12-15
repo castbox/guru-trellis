@@ -6,107 +6,87 @@ description: Execute one bounded task-free change through AI-owned checkout suit
 # Guru Execute Task-Free Change
 
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full and apply it within this entry's existing scope. Until that read succeeds,
-use only short progress messages or concrete missing-dependency diagnostics.
-State the current action or missing item; make no unverified claim. If the file
-cannot be read, pause substantive output, then read it and resume the same
-request when available. No additional approval is needed for that recovery.
+in full (using only brief progress or missing-path diagnostics until loaded) and
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` before any
+confirmation, choice, or clarification, and load
+[references/contract.md](references/contract.md) before location selection or
+editing.
+
+## Core Bounded Execution Loop & Cross-Stack Design Iron Laws
+
+`judgment_mode=semantic`. Invoke only after `guru-select-workflow-mode:task_free`.
+The AI owns the complete semantic loop—read local checkout/task/dirty facts
+(never querying branch protection), judge pre-write suitability, perform only the
+bounded edit in a suitable linked non-base worktree, run risk-matched targeted
+checks, and complete post-write scope/risk review—while scripts only validate
+the AI-authored result and emit one typed exit.
+
+Because `task_free` skips Phase 1 formal planning, enforce
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` strictly at
+**both pre-write suitability and post-write risk review**:
+
+- **6 Positive Requirements**: single responsibility & clean entry/domain/utility
+  decoupling (separating business identity, persisted literals, and display copy);
+  shortest direct completion path (Pure Read queries, batch I/O); complete
+  supported branch/boundary & structured error coverage; subtraction-first clean
+  deletion/evolution without hack fallbacks; environment/client-version
+  decoupling; behavior-driven targeted tests observing consumer outputs.
+- **9 Negative Signals (forbid introducing in bounded edits or targeted tests
+  unless explicitly confirmed as the core business deliverable itself)**:
+  (1) feature enable/pause switches or business-code config-approval gates;
+  (2) test assertions on config keys/values or private locks/order;
+  (3) concurrency locks/leases/CAS/single-writer assumptions or TOCTOU
+  re-reads/snapshots; (4) custom idempotency keys/operation/receipt tables,
+  dynamic-list freezing, write side effects in pure reads, or cache-as-authority;
+  (5) non-accounting ledgers or internal business versions; (6) token/quota/call/rate/retry
+  budgets; (7) multi-level fallbacks, permanent dual-read/write, or speculative
+  `extensions/metadata` hooks; (8) **non-security-framework custom encryption,
+  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
+  tamper-proof digest chains** on cursors, parameters, state, callbacks, or
+  ordinary authenticated endpoints; (9) env/client-version business branching,
+  N+1 loop I/O, or error-string matching. Preserve genuine auth, server-side
+  permission filtering, secret redaction, and password hashing.
 
 ## Qualification Applicability
 
-At this Skill's candidate boundary, first read the original owners' short
+Before pre-write suitability (`task_free_pre_write`) and whenever execution
+discovers a new behavior, scope, test, or risk candidate (stopping further
+target writes immediately and using `task_free_evolution`), first read the short
 [normal](../guru-qualify-normal-scenario/references/applicability.md),
 [solution](../guru-qualify-solution-mechanism/references/applicability.md), and
 [root](../guru-qualify-root-cause/references/applicability.md) conditions before
-loading any qualifier in full. This owner judges each condition independently
-from current authority, actual candidates and material changes; it does not
-copy a qualifier's complete verdict. Adopt a still-applicable conclusion. Only
-when an owner's conditions require a current invocation, explicitly load that
-stable Skill and invoke it with its real applicable nonempty set and the
-profile below. If it does not trigger, load no qualifier body, assemble no
-input and emit no empty, classified or skipped result for it. The complete
-current-stage judgment and all applicable non-passing routes remain required.
+loading any qualifier body. Judge each independently, adopt still-applicable
+conclusions, and explicitly load/invoke only triggered owners with real nonempty
+refs (root consumes current scenario/authority judgments and only actually
+triggered upstream outcomes; untriggered owners emit no input or skipped result).
+Rejected normal candidates never become questions, tests, edits, or expansion
+routes; `mechanism_revision_required` removes/replaces only that mechanism and
+re-enters; `scope_confirmation_required` routes to `guru-clarify-requirements`;
+root `diagnosis_required` pauses unsupported repair for bounded investigation;
+`blocked` stops.
 
-Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
-any confirmation, choice or clarification. This Skill retains its own action
-plan, confirmation boundary and execution/recovery contract.
+## Checkout Suitability, Plumbing & Typed Exits
 
-Invoke this Skill only after `guru-select-workflow-mode:task_free`. The caller
-authors the current request summary, bounded target paths, continuation identity,
-and whether selection was automatic or explicit. The selector contributes only
-its existing `exit_id`; checkout facts never enter the selector DTO.
+AI-generated worktree paths consume primary `worktree_root` via
+`guru-select-workflow-mode/scripts/check-env.sh` before ordinary `git worktree add`
+(explicit user locations and suitable existing linked non-base checkouts retain
+their rules; read-only turns create no resources; preserve unrelated dirty/untracked
+work). Neither mode selection nor any exit authorizes commit, push, PR, merge,
+release, cleanup, Issue closure, or Task creation/binding. See
+`.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for
+receipts; only `invoke.sh` emits one formal exit:
 
-The AI owns the complete semantic loop: read local checkout/task/dirty facts,
-judge write suitability, perform only the bounded edit, run risk-matched targeted
-checks, and review scope/risk again after writing. Scripts only validate the
-AI-authored result and serialize one typed exit. Never query branch protection.
+- `completed`: requires `pre_write_review`, actual edited paths, passed targeted checks, `post_write_review`, and unverified boundaries.
+- `reselect_mode` / `explicit_choice_required`: require partial-edit `evolution_evidence` with `stop_after_detection=true` and remaining writes unperformed.
+- `location_required` / `resume_active_task` / `scope_change` / `blocked`: route per `references/contract.md`.
 
-Before the pre-write suitability decision, apply Qualification Applicability.
-If normal requires a current invocation, form only its actual candidate refs
-and live locators, then invoke `guru-qualify-normal-scenario` with
-`task_free_pre_write`. If execution discovers a new behavior, scope, test, or
-risk candidate, stop further target writes and apply the conditions again;
-invoke it with `task_free_evolution` when required before deciding expansion
-significance or route. Consume only an actual current result when invoked: classified candidates return to this owner,
-scope-confirmation candidates go to requirements clarification, mechanism
-revision returns here for remove/replace and fresh qualification, and blocked
-stops. Rejected candidates never become a user question, test, implementation,
-or risk-expansion route. Qualification decisions remain invocation-local.
+## Pre-Invoke Semantic Self-Check
 
-At each of those candidate boundaries, apply solution's own conditions.
-When they require a current invocation, explicitly load and invoke
-`guru-qualify-solution-mechanism` with the same profile before accepting a
-proposed mechanism as part of the task-free edit or evolution decision. Its
-`mechanism_revision_required` exit removes or replaces only the proposed
-mechanism and returns here for fresh qualification; it never enters scope
-confirmation.
-
-`completed` requires current evidence for both the pre-write suitability review
-and the post-write scope/risk review, plus the actual edited paths and targeted
-checks. Its workflow output reports edited paths, concise validation results,
-and unverified boundaries.
-
-`reselect_mode` and `explicit_choice_required` require evidence of the actual
-partial edit, the discovered scope/risk expansion, immediate write stop,
-remaining target writes not performed, and applicable targeted checks. Neither
-mode selection nor an exit authorizes commit, push, PR, merge, release, installation, cleanup, Issue
-closure, or Task creation/activation/binding. Worktree/branch acquisition is this
-owner's pre-write location action with its own exact authorization, never a
-Task lifecycle operation.
-
-New AI-generated locations consume the primary project's configured
-`worktree_root` through the public environment precheck before ordinary Git
-creation. Genuine explicit locations and suitable existing checkouts keep
-their own location rules; the generated root is not an allowlist.
-
-Read [references/contract.md](references/contract.md) before location selection
-or editing, including first-write isolation, continuation and partial-edit
-carryover boundaries. A read-only turn creates no resources.
-
-Return exactly one of `completed`, `resume_active_task`, `scope_change`,
-`location_required`, `reselect_mode`, `explicit_choice_required`, or `blocked`.
-`location_required` and `explicit_choice_required` re-enter this Skill after the
-dialogue-local choice. Preserve unrelated dirty and untracked work.
-
-
-At this candidate boundary, apply the original
-[root conditions](../guru-qualify-root-cause/references/applicability.md).
-When they require a current invocation, explicitly load `guru-qualify-root-cause`
-with `task_free_pre_write` / `task_free_evolution` and supply only actual eligible refs. This caller uses its
-current scenario and authority-placement judgments and consumes actual normal
-or solution outcomes when those owners triggered. It never requires an outcome
-from an owner that correctly did not trigger. Adopt a still-applicable
-same-mechanism conclusion and independently review this stage's current
-work/evidence; stage or caller change alone does not repeat qualification.
-Material changes refresh only affected judgments; a lost necessary conclusion
-returns to its original owner for recovery or fresh judgment. Root `classified`
-continues this stage, retaining diagnosis or mitigation disposition without
-claiming repair. `mechanism_revision_required` removes/replaces that mechanism
-and reenters; `diagnosis_required` pauses only the unsupported repair and
-continues bounded investigation of the returned gaps through this owner, then
-resubmits. A concrete `blocked` stops. Do not turn symptom suppression into
-unrelated scope confirmation, cache qualifications, or use qualification as
-completion. Actual scope changes use existing routes.
-
-Read `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for receipts and `result` projection.
-Only the declared public invocation emits a formal exit; follow its consumer and positive-exit conditions.
+Before calling `record` / `invoke.sh`, verify:
+1. Edits stay strictly within bounded targets on a suitable linked non-base
+   worktree, roles remain decoupled, and zero unrequested defensive branches,
+   config switches, config key/value assertions, or pseudo-security crypto/signing
+   mechanisms were introduced.
+2. Targeted checks verify observable behavior, unverified boundaries are stated
+   honestly, and no user authorization state is persisted.

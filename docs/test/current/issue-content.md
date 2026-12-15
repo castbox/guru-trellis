@@ -136,3 +136,7 @@ Task context validation 通过（13 implement / 11 check）；404 个 Guru Pytho
 ## T887-03 / SC887-ADOPTION
 
 运行源码与安装合同校验、平台投影、sidecar 和 drift 检查。记录完整工具更新的实际结论。普通任务验证范围以本轮入口为准。对应 D887-01/02。
+
+## T986-01 / SC986-CLEAN-ISSUE：Issue 热区铁律与 22 平台分发回归
+
+R986-01 → D986-01（前驱 `main@b87c24257461109d611225a2159049a0890bf759`，状态 `integrated_pending_review`）。在隔离工作树经 `guru-upgrade-tools`（`install` + `local_candidate`）同步后，`guru-create-issue`（18/18 `OK`）、`guru-clarify-requirements`（39/39 `OK`）、`guru-review-change-request`（27/27 `OK`）、`test_stage0_fixtures.py`（10/10 `OK`）与 `test_issue_content_distribution.py`（22 声明平台真实 writer/reapply，89.900s `OK`）全部通过。完整观察与未验证边界见 [#986 测试记录](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。

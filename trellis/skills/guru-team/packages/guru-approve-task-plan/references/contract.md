@@ -110,9 +110,11 @@ dimensions:
 7. provenance;
 8. supported unusual scenarios.
 
-Within these dimensions, check that the actual plan consumes Adopted-mechanism
-review in
-`.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md`
+Within these dimensions, check that the actual plan applies
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`, the
+standalone
+[Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
+(installed at `.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`),
 and the shared current-knowledge contract where applicable. Design adequacy and
 provenance include reused mechanisms, the original Protection proposer's basis
 and cost, and a corrected decision's affected existing implementations. Implementation, acceptance
@@ -132,9 +134,11 @@ Keep legal non-default configuration distinct from defaults/recommendations
 and authority-defined hard invariants; diagnostic gaps do not invent business
 rejection. Out-of-plan scope or authority changes use the existing routes.
 
-For implementation planning and acceptance verifiability, apply
-`.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` to the
-proposed tests and gates. Judge whether the planned entry, observed behavior
+For implementation planning and acceptance verifiability, read only the bounded
+`.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` section
+(through `## Validation Scope Ownership`) and apply it to the proposed tests and
+gates. Reject any test/CI assertion on configuration keys/values or private
+locks/internal call ordering. Judge whether the planned entry, observed behavior
 and defect detection prove the accepted scope at the stated layer. Revise
 ineffective validation through the existing task-local revision loop before
 approval; use existing clarification or blocked routes for actual authority
@@ -262,63 +266,25 @@ Mapped re-entry is automatic. Unknown, multiple, stale, ambiguous, or unmapped
 exits fail closed without creating a routine user prompt.
 
 
-## #292 author boundary
+## Source-Design Matrix & Delivery 2.0 Input Boundary
 
-Author owns business writing and original-source design dispositions. This
-owner reviews the sole design.md matrix commitment by commitment, actual
-retain landing points, change/reject rationale/impact and required upstream
-handling; no provenance flag substitutes. Check implement's unique Delivery
-Policy and Docs SSOT Plan with their actual remaining-work/Completion and RDT
-reconciliation consumers. Only a current `final_plan` Architecture output (from adjacent `final_plan` or
-objectively unchanged on a revision profile via `guru-task-plan-ready-router`)
-is eligible; candidate_assessment never substitutes. Revision returns actual
-revision_actions through the workflow router to Author approval_revision, then
-routes `plan_ready` through `guru-task-plan-ready-router` to either refreshed
-`final_plan` or direct `delivery_revision_reentry`. The old Approval
-self-writing edge and private 3.0 checkpoint are retired; the Delivery checkpoint and
-revision_actions handoff are the current selectors. Approved output and #468 semantics remain.
+Author owns business writing and original-source design dispositions. Approval
+reviews the sole `design.md` §3 matrix commitment by commitment (concrete
+locators, original promises, `retain` landing points, `change/reject` rationale,
+and upstream handling), plus `implement.md`'s unique Delivery Policy and Docs
+SSOT Plan. Resolve all three documents through the installed public
+`planning_root` (Task-root `prd.md` remains whole-Task `accepted_scope`);
+Approval never calls public `record_gate` (`guru-activate-delivery` alone writes
+`planning_accepted_result_id` after consuming `planning_result_id`).
 
-## Delivery Planning boundary (schema 2.0 installation)
-
-The public input carries an explicit opaque DeliveryKey, including D1. Resolve
-all three documents through the installed public planning_root; Task-root
-prd.md remains whole-task accepted scope and is not this Delivery's plan.
-The same key covers active replanning and partial scope revision. Full withdrawal
-returns through Clarify and the original current stage's legal stop owner.
-Author responsibilities remain with the existing unique Author; #292's delivered
-unique Author remains the sole business writer; Delivery identity is a thin projection.
-Approval never calls public record_gate. Only adjacent Activation consumes the
-Guru planning_result_id; the independent public planning_accepted_result_id is
-written by guru-activate-delivery. The checkpoint is keyed by Delivery and
-retired by this same owner on output, never read by another owner.
-The prior Task planning/activation inputs require the pinned complete old
-installation. No activity fallback or Task status mutation exists in this graph.
-
-## Adjacent final-plan input 2.0
-
-Each current Delivery profile uses its independent 2.0 input. The actual
-Architecture `final_plan` stdout (either from the adjacent upstream invocation or
-projected unchanged by `guru-task-plan-ready-router` on a revision profile when
-`design.md` and applicable contribution bytes remain unchanged) supplies
-`architecture_assessment` via one thin projection: `planning_purpose` routes only
-`final_plan`; `freshness_identity` binds the current selected `design.md` raw
-bytes; `baseline_identity` and `constitution_identity`/`status` are the
-authorities this semantic owner rereads; `impact_kind` selects the applicable
-contribution judgment; `promotion_state` is this owner's current eligibility
-prerequisite. Do not hand-author this assessment from files or use
-`candidate_assessment` as final proof. No Architecture private result crosses.
-The deterministic scripts objectively check and report exact mismatched
-`stale_identity` fields (exit `3`): `check.py` checks `task_ref`,
-`delivery_key`, `planning_paths`, `reviewed_content_sha256`, and `typed_exit`
-independently; `invoke.py` checks `owner_result`, `architecture_assessment`,
-`planning_paths`, and `reviewed_content_sha256` independently. Scripts never
-decide which semantic conclusions are affected and never persist per-file hashes.
-Semantic Approval always rereads the current planning files, baseline,
-constitution, and change contract to judge full planning scope and affected
-conclusions.
-The older Delivery1.0 input without that actual final producer is retained as
-a validation asset and fails closed at current invocation. Lost output refreshes
-final Architecture after Author, not an inferred approval from public phase.
+Each current Delivery profile uses its 2.0 input consuming actual Architecture
+`final_plan` stdout (from the adjacent upstream invocation or projected unchanged
+by `guru-task-plan-ready-router` on a revision profile when `design.md` and
+applicable contribution bytes remain unchanged). Deterministic scripts report
+exact mismatched `stale_identity` fields (exit `3`) without deciding which
+semantic conclusions are affected; Approval always rereads current planning
+files, baseline, design-constitution, and change-contract. Historical migration
+notes live in [historical-migrations.md](historical-migrations.md).
 
 ## Applicable authority and fixed candidate
 

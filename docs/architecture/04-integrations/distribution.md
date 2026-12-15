@@ -343,3 +343,10 @@ legacy finalize 的精确 REVIEW envelope由原 package公开；原 observe rece
 公共 JSON 参数在原 public entry 边界解析，已解析对象薄传原 schema、plan 和执行流程。Publication 不复用私有 Task/transaction 文件读取来解释 CLI JSON，也不为选择 profile 重复消费 stdin。原 private file reader、语义 Gate、确认边界、事务、输出及恢复保持。六个 legacy intermediate 的声明载体由既有公共 reader 承接；Publish/Merge/Finish 恢复固定 B 的 inline/file/stdin 承诺，Approval/Check/Branch Review 明确本次 additive 表示收敛，保留原文件优先、相对路径、symlink 文件和 stdin 成功域。其它 owner-private plan/recovery 读取不随之扩大。
 
 Discovery 执行 AI 先核 Sync transition 与公开 Git 事实，原 record/check observer 随后重读并派生其私有观察，不增加独立 observer API。无 Issue 的本地文本 draft 可以按公开正向例自行捕获来源；其它合法 capture 与实际 producer identity 保持，不建立唯一新摘要算法。这些当前说明和载体适配沿 MIGRATION-713 成套采用，不把模型额外提示、临时文件或测试专属答案变成生产入口。
+
+## #986 受管正负向规范与按需短参考分发一致性（关联 `ARCH-INT-039` / `ARCH-INT-054` / `ARCH-INT-058` / `ARCH-INT-059`）
+
+本节由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)）：
+
+- `clean-design-and-anti-defensive-policy.md` 与 `quality-guidelines-historical.md` 在 `apply_guru_team_trellis_preset.py` 的 `MANAGED_SPEC_PATHS` 中追加于 `[0]`（`clear-technical-writing.md`）之后，纳入受管资产哈希、reapply、用户本地修改保护与漂移校验。
+- Skill 包内新增的独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md` 及各包按需历史参考 `references/historical-migrations.md` 经 `skill_file_projection.py` 递归分发至 `.trellis/guru-team/skills/packages/` 与所选平台发现根，跨包相对链接与稳定锚点（`#qualification-applicability`、`#adopted-mechanism-review`、`#test-and-validation-value`）在 canonical、dogfood 与声明平台投影中一致可达；本轮定向 22 平台 writer/reapply 与本工作树 `guru-upgrade-tools`（`local_candidate`）观察及未验证边界唯一见 [#986 Test](../../requirements-design-test-contributions/986-design-iron-laws/test.md)。
