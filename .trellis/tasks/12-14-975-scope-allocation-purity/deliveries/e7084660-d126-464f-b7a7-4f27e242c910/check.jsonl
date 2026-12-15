@@ -1,0 +1,4 @@
+{"file": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md", "reason": "核查 P3-1 去重后单 SSOT 引用与 clarify_scope 边界"}
+{"file": "trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md", "reason": "核查唯一 SSOT 未被改动"}
+{"file": "docs/requirements/current/task-delivery-lifecycle.md", "reason": "核查 R975 整合且保留 R976 第 1 代更新"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "核查定向测试与验证价值边界"}

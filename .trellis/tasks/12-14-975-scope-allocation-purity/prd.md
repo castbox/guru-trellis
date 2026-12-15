@@ -86,3 +86,38 @@
 ## 8. 实际未决项
 
 无。所有需求、非目标、接口边界与验收要求均已由 live Issue `#975` 及其复审评论 `IC_kwDOTMYmk88AAAAByv_Zww` 明确确定；无未决产品选择或外部依赖阻塞。
+
+---
+
+## 9. 第 1 代续作范围（`lifecycle_generation=1`，#734 验收复审 P3 修复）
+
+第 0 代（Delivery `25024d80-194f-4963-8a34-f261ac8d9f5e`，PR `#979` merge commit `620b5b0b7b0bc8375ded7412788013474950d919`，簿记归档 PR `#981`）已完成 `REQ-01..REQ-04` 与 `AC-01..AC-02` 的首轮交付，源 Issue `#975` 已以 `CLOSED / COMPLETED` 闭环（本代保持关闭，不重开；PR 仅使用 `Refs #975`）。
+
+在 `#734` 整体验收复审后，基于最新基线 `origin/main@f8f5a415fe53c4e73208bebe6b35902ce6addbe9`（已含 `#976` 第 1 代合入），本 Task 激活第 1 代承接两项 P3 收敛需求与受管同步验证：
+
+### 第 1 代来源补充
+
+| 标识 | 可解析 locator | 章节 / 条款 | 来源角色 | 第 1 代用途 |
+| --- | --- | --- | --- | --- |
+| SRC-07 | `https://github.com/castbox/guru-trellis/issues/975`（及第 0 代交付 PR `#979`） | `#734` 验收复审后第 1 代续作要求（P3-1、P3-2） | 要求（当前续作范围） | 明确消除 `authoring.md` 与 `guru-create-delivery/references/contract.md` 的重复切片纯度规则，并补齐 `#778`/`#975` 持久规则的 RDT Current Unit 承接 |
+| SRC-08 | `docs/{requirements,design,test}/current/task-delivery-lifecycle.md` | 现行 Current 单元（含 `#976` 第 1 代更新） | 现状基准 | P3-2 通过原 RDT owner 整合的目标共享单元；必须完整保留 `#976` 第 1 代 `.trellis/.runtime/guru-team/evidence/<task-id>/` 更新，不回退任何既有条目 |
+
+### 第 1 代行为要求
+
+- **REQ-05（P3-1 切片纯度单 SSOT 收敛，Owner：`guru-author-task-plan` / `guru-create-delivery`）**：
+  - 将 `trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md`（约 L219–229）中重复复述的 3 条切片纯度判定规则收敛为对 `[Delivery Creation](../../guru-create-delivery/references/contract.md)` 的简洁引用。
+  - 仅保留 `guru-author-task-plan` 自身职责边界：same-slice scope rework 时触发切片纯度复核；若职责混杂需重订范围，沿既有 `clarify_scope` 退回原 Clarify，不新增 profile、exit、schema 或台账。
+  - 保持 `trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md` 作为切片纯度准绳的唯一 SSOT（不修改或削弱其内容）。
+- **REQ-06（P3-2 补齐 `#778` / `#975` 持久规则的 RDT Current Unit 承接，Owner：`guru-maintain-requirements-design-test-ssot`）**：
+  - 通过原 owner `guru-maintain-requirements-design-test-ssot` 新建第 1 代隔离贡献目录 `docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/`（包含 `requirements.md`、`design.md`、`test.md`、`traceability.md`），保持全部历史贡献与 `docs/architecture/` 不可变。
+  - 在 `final_integration` 阶段将 `#778` / `#975` 确立的持久需求、设计与验证规则（新增责任归属边界与不设默认、带旧缺口切片上的独立交付建议与既有缺口处置、切片纯度单 SSOT、独立 QA Delivery 边界与 Clarify / Delivery Creation / Authoring 分工）整合至 `docs/{requirements,design,test}/current/task-delivery-lifecycle.md` 并完整回读，严格保留 `#976` 第 1 代刚合入的 `.trellis/.runtime/guru-team/evidence/<task-id>/` 更新及全部既有章节。
+- **REQ-07（受管 dogfood 与四平台投影同步，Owner：`guru-upgrade-tools`）**：
+  - canonical 改动完成后，通过 `guru-upgrade-tools`（使用基于锁定上游 `castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9` 的隔离构建 `local_candidate`）同步 `.trellis/guru-team/`、`.agents/`、`.claude/`、`.cursor/` 与 `.trellis/guru-team/extension.json`，确保零无关 Hook 漂移、零 `.new`/`.bak` sidecar、`.codex/skills/` 不含已退役 `guru-*` 投影。
+  - 保持严格非防御性设计，不新增 profile/exit/schema/台账/锁/预算/兜底；Issue `#975` 保持 `CLOSED / COMPLETED` 不重开；PR 正文仅使用 `Refs #975`。
+
+### 第 1 代可观察验收与验证方式
+
+| AC ID | 对应要求 | 验证入口与输入 | 预期可观察结果 | 适用证据边界 |
+| --- | --- | --- | --- | --- |
+| AC-03 | REQ-05、REQ-06 | 审阅 `authoring.md` diff、`guru-create-delivery/references/contract.md` 未改状态、`docs/requirements-design-test-contributions/975-scope-allocation-purity-gen1/` 及 `docs/{requirements,design,test}/current/task-delivery-lifecycle.md` 整合后内容，经原 RDT `task_impact_sync`/`promotion` 与独立 Branch Review 核验 | `authoring.md` 消除 3 条重复切片纯度陈述并保留简洁引用与 `clarify_scope` 边界；`guru-create-delivery/references/contract.md` 保持唯一 SSOT；`R975`/`D975`/`T975` 完整整合至三份 Current 单元且保留 `#976` 第 1 代更新，`docs/architecture/` 与公共 API/schema/runtime 零变更 | 静态合同与 RDT 整合审核证明文档与追踪闭环，不替代真实多轮在线 Agent 实验 |
+| AC-04 | REQ-07 | 使用基于 `castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9` 的隔离构建执行 `guru-upgrade-tools`（`local_candidate`），随后运行受影响三包单元测试（`guru-create-delivery`、`guru-author-task-plan`、`guru-clarify-requirements`）、`check-skill-packages.sh --mode source/installed`、`check-dogfood-overlay-drift.sh`、`check-upstream-ownership.sh`、5 处逐字节 `cmp` 与 0-sidecar 扫描，并核验 `git diff` 零无关 Hook 漂移及两共享主仓干净 | `guru-upgrade-tools` 返回 `tools_upgraded` 且零无关 Hook 改动；三包测试全部通过；source/installed/drift/ownership 全过；`authoring.md` 5 处路径逐字节一致；`.codex/skills/` 洁净；0 个 `.new`/`.bak`；主仓 `guru-trellis` 与 `Trellis` 保持干净 | `local_candidate` 明确保留 `unverified=[formal_fork_source_lock]`；完整多平台 throwaway 升级/Release 矩阵按 `AGENTS.md` §6 属专门矩阵 Issue 范围 |
