@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T08:03:00Z",
+  "generated_at": "2026-12-15T15:38:33Z",
   "generator": "guru-team.finalize-task",
   "task": {
     "slug": "12-15-986-design-iron-laws",
@@ -11,7 +11,7 @@
   },
   "git": {
     "base_branch": "main",
-    "branch": "feat/986-design-iron-laws",
+    "branch": "feat/986-design-iron-laws-gen1",
     "commits": [],
     "changed_paths": []
   },
@@ -47,7 +47,7 @@
       ],
       "pr_refs": [],
       "branches": [
-        "feat/986-design-iron-laws"
+        "feat/986-design-iron-laws-gen1"
       ],
       "paths": [
         ".trellis/tasks/archive/2026-12/12-15-986-design-iron-laws",
