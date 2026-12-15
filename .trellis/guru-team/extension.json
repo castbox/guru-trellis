@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-15T03:58:50Z",
+  "installed_at": "2026-12-15T05:10:34Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "b87c24257461109d611225a2159049a0890bf759",
-    "commit": "b87c24257461109d611225a2159049a0890bf759",
+    "ref": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
+    "commit": "f8f5a415fe53c4e73208bebe6b35902ce6addbe9",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1368,7 +1368,7 @@
       {
         "id": "guru-author-task-plan",
         "interface_sha256": "16231a06009d382b5da57a5d585ef4c645728b3f02db1c5c6f23847301db698c",
-        "tree_sha256": "ac79360742b161108f087cecd1677e90ecfb5801b61c6c051b81282dfca5e599"
+        "tree_sha256": "18e955230aff0651b7c3547e5de5f24c2257eb9dbea10a1f24f36371f04faa49"
       },
       {
         "id": "guru-bind-task-session",
@@ -4428,7 +4428,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
+        "sha256": "f21bdd52a49596b66d927b6cd341d04f7edfecb98731ba8f324eae211c0fb315",
         "executable": false,
         "action": "installed"
       },
@@ -25302,7 +25302,7 @@
       {
         "path": ".agents/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
+        "sha256": "f21bdd52a49596b66d927b6cd341d04f7edfecb98731ba8f324eae211c0fb315",
         "executable": false,
         "action": "installed"
       },
@@ -25904,7 +25904,7 @@
       {
         "path": ".claude/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
+        "sha256": "f21bdd52a49596b66d927b6cd341d04f7edfecb98731ba8f324eae211c0fb315",
         "executable": false,
         "action": "installed"
       },
@@ -26506,7 +26506,7 @@
       {
         "path": ".cursor/skills/guru-author-task-plan/references/authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
-        "sha256": "6eb4c6d241820bd7fbfeaeb3d5bbd51ff52407704f84f43d35cc0e3015652d31",
+        "sha256": "f21bdd52a49596b66d927b6cd341d04f7edfecb98731ba8f324eae211c0fb315",
         "executable": false,
         "action": "installed"
       },
