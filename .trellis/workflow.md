@@ -550,7 +550,7 @@ mode/profile. Neither a stopped slice nor the projection decides Completion.
 Load `.trellis/spec/workflow/workflow-contract.md#phase-2--implementation-and-check`
 for delegated execution, single-responsibility and independent-context subagent
 collaboration (across native subagents and `trellis channel`), runtime raw
-evidence separation (`.trellis/.runtime/guru-team/<task-id>/evidence/`), and
+evidence separation (`.trellis/.runtime/guru-team/evidence/<task-id>/`), and
 result consumption before dispatching or continuing delegated work. Keep
 implementation, read-only investigation and independent review decoupled, hold
 writes and exclusive external resources sequentially under one active executor,

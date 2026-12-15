@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-14T18:01:14Z",
+  "installed_at": "2026-12-15T03:58:50Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
-    "commit": "fe7abe5087ae30fde04fdcef4ecfb0b58ed44f1e",
+    "ref": "b87c24257461109d611225a2159049a0890bf759",
+    "commit": "b87c24257461109d611225a2159049a0890bf759",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1283,11 +1283,11 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "a1512be7c4d13ae02ee547069b9a908d530089588eb687df59aaf7b168c9745a",
+      ".trellis/spec/workflow/workflow-contract.md": "4054aad1e68f217dd59c54e332390377804deb4f891bf7ae2962b753713ff0cb",
       ".trellis/spec/workflow/skill-package-contract.md": "140965499e19a25a9b3253f1a850513322f77ccca324962c20da1773b12d2ccd",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
-      ".trellis/spec/workflow/quality-guidelines.md": "788a18e56dcdf513074b09ccd3ea4f95296732e6776b59bee1773246ac4f8ee7",
+      ".trellis/spec/workflow/quality-guidelines.md": "186ea0068fc6f1eb446a4100edb06ffdaa10c384260d0685e7e5f22e93a9e812",
       ".trellis/guru-team/MIGRATION-900.md": "e286c81326af78adb99c756b0a7cbbc0c24407efdd815682671363a6d0eb74d9",
       ".trellis/guru-team/MIGRATION-850.md": "56fd584605ac6f36184a743edeeb5ed89666246f639d4637678b31d0e31ec6a4",
       ".trellis/guru-team/trellis-source.json": "de41c5f552aab5cc8515dcc409703be7ca788b810991e8f2616bde36dadb6d9f",

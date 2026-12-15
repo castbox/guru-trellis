@@ -577,9 +577,8 @@ ephemeral engineering evidence for the committed `guru-review-branch` owner. Do 
 create an implementation handoff artifact.
 
 Write long command outputs, raw logs, screenshots and temporary capture
-artifacts to the gitignored `.trellis/.runtime/guru-team/<task-id>/evidence/`
-directory, using the Task's single safe `<task-id>` segment without colliding
-with existing runtime control subdirectories. Keep `prd.md`, `design.md` and
+artifacts to the gitignored `.trellis/.runtime/guru-team/evidence/<task-id>/`
+directory, using the Task's single safe `<task-id>` path segment. Keep `prd.md`, `design.md` and
 `implement.md` limited to normative requirements, design contracts, necessary
 conclusions and evidence locators. Do not embed large raw logs in planning
 prose, and do not treat a locator index as durable acceptance evidence or a
@@ -933,7 +932,7 @@ installed `guru-*` packages. Platform discovery copies are generated only under
 Guru namespaces. The canonical overlay inventory contains one descriptor-bound
 `guru-finish-work` entry for each of the 22 pinned upstream platforms. A target
 installs only its exact manifest-selected entries; the guru-trellis dogfood set
-is Claude, Codex, and Cursor, while OpenCode remains explicitly selectable.
+is Antigravity, Claude, Codex, and Cursor, while OpenCode remains explicitly selectable.
 Every installed entry loads live context, reads this workflow, invokes the
 active owners, and contains no step-local logic.
 
@@ -951,7 +950,7 @@ trellis/presets/guru-team/scripts/bash/check-dogfood-overlay-drift.sh
 Combined acceptance also covers clean marketplace init, existing-project
 preview/switch, preset initial apply/reapply, official `trellis update`, version
 upgrade, the complete descriptor inventory and canonical projections, exact
-manifest-selected discovery roots, three-platform dogfood drift, managed hashes,
+manifest-selected discovery roots, four-platform dogfood drift, managed hashes,
 `.new`/`.bak`, current ownership/installed-manifest validation, executable
 modes, README commands, and a recursive zero-sidecar scan.
 

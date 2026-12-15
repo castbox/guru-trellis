@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Clear Technical Writing contract"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning body contract"}
+{"file": "trellis/presets/guru-team/spec/workflow/workflow-contract.md", "reason": "Canonical workflow contract (runtime evidence path and 4-platform dogfood wording)"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Canonical workflow (Phase 2.1 evidence path reference)"}
+{"file": "trellis/presets/guru-team/spec/workflow/quality-guidelines.md", "reason": "Canonical quality guidelines (#734 R3 clauses and 4-platform dogfood wording)"}

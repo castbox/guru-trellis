@@ -85,7 +85,7 @@ merge/workflow-run/post-merge paths, number/base/head/expected-SHA binding, and
 the unchanged `git fetch|push|ls-remote` boundary. Distribution validation also
 covers source/installed checks, preset initial/reapply, overlay drift and
 sidecars, clean marketplace init/preview/switch, official update/upgrade, and
-Codex/Claude/Cursor equality.
+Antigravity/Claude/Codex/Cursor equality.
 
 Task Commit hook regressions use executable hooks in real temporary Git
 repositories, not mocked subprocess assertions. The matrix proves all four
@@ -566,6 +566,12 @@ rerun the same failing case. Inspect existing logs and observations first to
 locate the cause, and do not hastily inject diagnostic edits into product code
 after a single environment glitch or timeout. Do not add fixed rerun budgets,
 polling delay ladders or stack-specific infrastructure pre-check fallbacks.
+
+If an acceptance failure still cannot be classified after inspecting existing
+logs and observations, treat it as a possible product defect, return it to its
+original owner for bounded diagnosis, and state the expected effort. Real fixes
+to test-infrastructure mechanisms themselves retain their applicable
+correctness and root-cause judgment rather than being exempt by file path.
 
 ### Declared test boundary and formal path
 
@@ -1855,7 +1861,7 @@ are diagnostic and cannot fabricate current authority.
 
 Distribution acceptance covers canonical and installed specs, package/runtime
 inventory, complete descriptor-bound canonical projections, exact
-manifest-selected discovery bytes and executable modes, three-platform dogfood
+manifest-selected discovery bytes and executable modes, four-platform dogfood
 drift, clean marketplace init, preview/switch, preset apply/reapply, official
 Trellis update and supported version upgrade, managed-hash replacement,
 unknown-edit `.new`, known-upgrade `.bak`, legacy cleanup, recursive zero
