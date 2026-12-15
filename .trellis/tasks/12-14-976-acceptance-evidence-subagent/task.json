@@ -3,7 +3,7 @@
   "artifact_origin": ".trellis/tasks/12-14-976-acceptance-evidence-subagent",
   "id": "976-acceptance-evidence-subagent",
   "name": "976-acceptance-evidence-subagent",
-  "lifecycle_generation": 0,
+  "lifecycle_generation": 1,
   "source": {
     "kind": "issue",
     "repo_ref": "castbox/guru-trellis",
@@ -26,7 +26,7 @@
   "meta": {},
   "accepted_scope": {
     "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
-    "revision": "sha256:5166e99396f8bdb4a6a889be34bbf752991b61ee5410ed1181764129a11da274"
+    "revision": "sha256:1cb5259142eb9f93a424e73eafa7592f05a7e0ecca05d4187e09c74b88ff3e1a"
   },
   "deliveries": [
     {
@@ -632,6 +632,85 @@
         "merge_commit": "cec3a54dba33965256d3bae07655d347e5aa3df3",
         "target_ref": "main"
       },
+      "stop_result": null
+    },
+    {
+      "id": "57cbb058-8693-4f66-8d39-5466803de79d",
+      "lifecycle_generation": 1,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+          "revision": "sha256:1cb5259142eb9f93a424e73eafa7592f05a7e0ecca05d4187e09c74b88ff3e1a"
+        },
+        "anchors": [
+          "REQ-06",
+          "REQ-07",
+          "REQ-08",
+          "REQ-05",
+          "AC-05",
+          "AC-06",
+          "AC-07",
+          "AC-04"
+        ]
+      },
+      "planning_root": "deliveries/57cbb058-8693-4f66-8d39-5466803de79d",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/57cbb058-8693-4f66-8d39-5466803de79d/design.md",
+        "revision": "sha256:b8cba88ac8590aabe9eaecbe879aa71e9f87e5381feb0e5b07eb01e552e0df73"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:8056c9ce-f903-4300-8339-b5e65f9f20ec",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/prd.md",
+              "revision": "sha256:1cb5259142eb9f93a424e73eafa7592f05a7e0ecca05d4187e09c74b88ff3e1a"
+            },
+            "anchors": [
+              "REQ-06",
+              "REQ-07",
+              "REQ-08",
+              "REQ-05",
+              "AC-05",
+              "AC-06",
+              "AC-07",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/57cbb058-8693-4f66-8d39-5466803de79d/design.md",
+            "revision": "sha256:b8cba88ac8590aabe9eaecbe879aa71e9f87e5381feb0e5b07eb01e552e0df73"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/57cbb058-8693-4f66-8d39-5466803de79d/prd.md",
+              "revision": "sha256:0d07e3850af7154ad7b6965a43c837d8f594245256a73963204555ac48d55564"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/57cbb058-8693-4f66-8d39-5466803de79d/design.md",
+              "revision": "sha256:b8cba88ac8590aabe9eaecbe879aa71e9f87e5381feb0e5b07eb01e552e0df73"
+            },
+            {
+              "locator": ".trellis/tasks/12-14-976-acceptance-evidence-subagent/deliveries/57cbb058-8693-4f66-8d39-5466803de79d/implement.md",
+              "revision": "sha256:2254cf73af8804029fb5c24d9f006b8f2c23a4c866b373912a47aa74c224cccf"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
       "stop_result": null
     }
   ],
