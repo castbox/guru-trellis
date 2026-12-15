@@ -112,3 +112,10 @@ DES-812-03的output保持仅由本节窄替代两类scope_confirmation_required�
 wrapper、continuation store和inventory推断会复制职责，故不采用。
 Authority/consumer/source或合法恢复边界实质变化回原owner。Architecture关系为ARCH-DOM-QUALIFIER-APPLICABILITY、
 ARCH-CONTEXT-001及ADR-QUALIFICATION-CONTEXT-CONTINUATION；验证见TST-811。
+
+## 注意力机制布局、Qualifier 单段收敛与独立短参考（D986-03..04）
+
+承接 [R986-03..04](../../requirements/current/qualifier-applicability.md)，适用前驱 `main@b87c24257461109d611225a2159049a0890bf759`，由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
+
+- `D986-03 / CON986-PLANNING-ARCH-TASKFREE`：在 `guru-author-task-plan`（`SKILL.md`、`planning-body.md`、`authoring.md`、`templates/delivery-design.md` §4/§6/§7）、`guru-maintain-architecture-baseline`（`SKILL.md`、`contract.md` 含架构基线置顶/置底约束）、`guru-approve-task-plan` 与 `guru-execute-task-free-change` 的首尾注意力热区锚定 `clean-design-and-anti-defensive-policy.md`。
+- `D986-04 / CON986-QUALIFIER-AND-ADOPTED-REF`：将命中 Skill 内重复的三段 `Qualification Applicability` 合并为单段 `## Qualification Applicability`（锚点与三份 `references/applicability.md` 触发合同不变）；将 `Adopted-mechanism review` 拆出 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`（88 行，保留 `#adopted-mechanism-review` 锚点）并同步 `approve` 与 `review-change` 跨包引用；将历史 `MIGRATION / Retired / pinned-old` 说明移至各包 `references/historical-migrations.md`。无新增脚本分类器或公共 API 变更；测试见 [T986-03..04](../../test/current/qualifier-applicability.md)。

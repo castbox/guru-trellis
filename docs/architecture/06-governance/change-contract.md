@@ -26,7 +26,7 @@ shared-current integration 自身绑定写前 live expected-current；错配只�
 
 ## Constitution applicability consumption
 
-在原 Architecture、Planning 与独立完整 Review 职责内，按唯一 current constitution 的完整五原则及其架构准入与基线纠错要求，判断本次采用的机制及直接影响，包含没有实现 diff 的复用；不单独提高其中一条的地位。具体必要性、作用范围、代价、替代与证据方法只读取原 `guru-maintain-architecture-baseline/references/contract.md`；同一方法用于判断所沿用基线决定及 reviewer 提出的修复，不以设计、代码、测试和基线相符代替合理性判断。保护提出方责任沿原 `guru-qualify-root-cause` 的 Protection 合同消费，完整知识与存量处置沿原 `guru-maintain-requirements-design-test-ssot/references/current-knowledge.md` 消费，不在项目另写第二套方法。
+在原 Architecture、Planning 与独立完整 Review 职责内，按唯一 current constitution 的完整五原则及其架构准入与基线纠错要求，判断本次采用的机制及直接影响，包含没有实现 diff 的复用；不单独提高其中一条的地位。具体必要性、作用范围、代价、替代与证据方法读取原 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`（由 `references/contract.md` 链接）；同一方法用于判断所沿用基线决定及 reviewer 提出的修复，不以设计、代码、测试和基线相符代替合理性判断。保护提出方责任沿原 `guru-qualify-root-cause` 的 Protection 合同消费，完整知识与存量处置沿原 `guru-maintain-requirements-design-test-ssot/references/current-knowledge.md` 消费，不在项目另写第二套方法。
 
 项目原九 concerns 和 project-check 使用既有 reason、evidence、before/after 与真实贡献承接这些判断。改变本项目 Architecture 规范性投影时，由原 Architecture owner 准备隔离完整 proposed 定义，并沿提交前 final_integration/readback、TaskCommit、committed after 绑定和一次独立完整质量链实际写入；RDT owner 只写自身三层 authority。当前 Task 的存量义务仍归原 Planning/Completion，不因基线晋升或拆 Delivery消失；新决策生效、新需求交付、旧实现迁完及环境切换分别表达。无 Architecture 影响保持原轻量路径，不创建空贡献、ADR、逐能力字段、原则评分或永久台账。
 
@@ -88,6 +88,8 @@ RDT 与 Architecture 的原维护方分别维护自身正文；新增、修改�
 [迁移合同](../../../trellis/presets/guru-team/MIGRATION-711.md)区分安装匹配规则与项目文档切换。未达完整性、关系和适用验证条件时保原 authority，候选保持 proposed，并明确未迁移范围；达条件后新任务停止旧共享索引写入。旧 Task 仍可读其阶段版本，但 final integration 命中已迁移单元时由原 owner 重读真实目标并写当前完整定义，不继续旧索引双写。切换前失败保原入口；切换后通过原 repair 或受审 successor 修正，历史快照和原始证据不改。
 
 [技术基线选择](../00-foundation/stack-selection.md)定位本项目选定的公共技术栈源、准确版本、项目约束和差异。Architecture owner 在本项目范围维护投影，源维护方在公共源范围维护完整定义。源或引用缺失、范围冲突、迁移未完成时，明确受影响结论并进入原 repair/澄清，保留原 authority。源版本推进不自动替换已选版本或要求旧 Task 重写。当前组织候选的迁移与普通读取退出由 [MIGRATION-331](../../../trellis/presets/guru-team/MIGRATION-331.md)定位，最终状态由原 owner 晋升和真实 Test/EVIDENCE 决定。
+
+为符合 LLM 首尾注意力机制（#986 `final_integration` 整合并读回，状态 `integrated_pending_review`；隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md)），架构基线与领域权威文档必须保持**通用架构原则、核心不变量与绝对职责边界永远置顶**，历史批次演进说明、已退役兼容边界与具名过渡/例外限定一律置底或置于独立历史/索引文件，严禁在文档首部逐轮堆叠历史补丁稀释首部核心约束注意力。
 
 ## 审查前远端路径退出与原事务恢复（ADR-033 的窄替代）
 

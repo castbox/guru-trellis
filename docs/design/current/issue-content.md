@@ -107,3 +107,10 @@ MIGRATION-850单写前代path/id保留、后继版本及当前consumer映射，�
 ## D887-02 / CON887-INDEPENDENT-REVIEW
 
 Clarify 和 Readiness 各自决定审核和补查。共用的客观检查使用实际 Issue 快照核对当前正文和讨论，完成后以 issue_reviewed 交用户回复节点。复审依据留在当前对话。用户要求开工、编辑或评论时，继续使用相应正式流程。对应 R887-02、R887-03、T887-01、T887-02。本节窄替代 D868-02、D880-03 的入口条件。完整共用内容规则继续适用。
+
+## D986-01 / CON986-CLEAN-ISSUE：Issue 内容规范重组与三入口首尾注意力锚定
+
+承接 [R986-01](../../requirements/current/issue-content.md)，适用前驱 `main@b87c24257461109d611225a2159049a0890bf759`，由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
+
+- `issue-content.md`（100 → 65 行）在 §1 加载 `clean-design-and-anti-defensive-policy.md`、§2 将无依据防御性/伪安全机制与业务目标分离并当轮剔除、§3 约束验收只观察业务边界与完整分支且禁止配置键值断言、§4 植入出稿/过审前正负向铁律终检。
+- `guru-create-issue/SKILL.md`（142 → 106 行）、`guru-clarify-requirements/SKILL.md`（354 → 152 行）与 `guru-review-change-request/SKILL.md`（187 → 121 行）采用“首部核心语义判断 + 中部 profile/机械接口 + 尾部 `Pre-Exit Design & Scope Gate`”布局，剥离历史 `MIGRATION` 墓碑至按需 `references/historical-migrations.md`，完整保留相对链接、`semantic-retrieval.md` 归属边界与全部公共 I/O。对应 [T986-01](../../test/current/issue-content.md) 与 [#986 追踪](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md)。

@@ -64,6 +64,14 @@ class ReviewSufficiencyDistributionTest(unittest.TestCase):
                 manifest["install"]["managed_asset_hashes"][method_relative.as_posix()],
                 hashlib.sha256(method_canonical).hexdigest(),
             )
+            for extra_name in ("clean-design-and-anti-defensive-policy.md", "quality-guidelines-historical.md"):
+                extra_rel = Path(".trellis/spec/workflow") / extra_name
+                extra_src = (fixture.guru_root / "trellis/presets/guru-team/spec/workflow" / extra_name).read_bytes()
+                self.assertEqual((repo / extra_rel).read_bytes(), extra_src)
+                self.assertEqual(
+                    manifest["install"]["managed_asset_hashes"][extra_rel.as_posix()],
+                    hashlib.sha256(extra_src).hexdigest(),
+                )
             roots = [
                 fixture.install_dst / "skills/packages",
                 *(repo / root for root in selected_skill_roots(platforms)),

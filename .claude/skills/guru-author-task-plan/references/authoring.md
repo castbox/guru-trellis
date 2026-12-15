@@ -11,12 +11,9 @@ never reset a branch, infer source selection from metadata, or create another
 Task. Source selection retains locator/section/authority_kind. Normative design
 is a constraint; advisory design remains advisory.
 
-Current aggregate 3.0 has nine independent profiles and five exits. The old
-Task-root development profiles and outputs remain validation assets for fixed
-old installations; they are not current runtime fallbacks. Migration must
-apply the complete matching workflow, consumers and package set after public
-and private migration. A missing old gate re-enters its original semantic owner;
-mechanically adding a DeliveryKey does not create a current pass.
+Current aggregate 3.0 has nine independent profiles and five exits (historical
+Task-root planning validation notes live in
+[historical-migrations.md](historical-migrations.md)).
 
 ## Profile-specific body loading
 
@@ -130,11 +127,21 @@ solution and acceptance, refreshing only dependent judgments.
 
 Converge PRD without lowering accepted scope to fit current Architecture.
 Identify interfaces, mechanisms, ordering, compatibility and semantic owners.
-Derive the direct feasible path to the supported caller's promised result before
-selecting additional coordination. For asynchronous choices, follow completion
-through the usable result; an earlier acceptance response is not completion.
-Use Adopted-mechanism review in
-`.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md`
+Enforce `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` when
+forming candidates and solutions: keep single responsibility and clean
+entry/domain/utility decoupling (separating business identity, persisted
+literals, and display copy), derive the shortest direct feasible path to the
+supported caller's promised result (Pure Read queries, batch I/O), and reject
+in-round any unrequested feature switches/config gates, config key/value test
+assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipts,
+non-accounting ledgers/internal business versions, token/call/rate budgets,
+multi-level fallbacks/speculative hooks, or non-security-framework custom
+encryption, HMAC/JWT signing, `KeyRing` rotation, TTL, replay nonces, and
+tamper-proof digest chains. For asynchronous choices, follow completion through
+the usable result; an earlier acceptance response is not completion.
+Read the standalone
+[Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
+(installed at `.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`)
 when forming and comparing the candidate, including reuse without an original
 implementation diff. New or strengthened protection consumes the original
 Protection qualification with its proposer evidence burden. Necessary adaptation
@@ -145,11 +152,12 @@ qualification or independent Architecture assessment below.
 Apply Contract continuity through consumers in
 `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`
 to the actual candidate and solution. Make the producer-to-consumer and reused
-parameter prerequisites concrete in the existing design; use
-`.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value`
-for the planned test boundary, fixtures and formal-path conditions. Carry
-remaining evidence and adoption obligations in the existing Policy and Docs
-Plan; a successful producer or public source change does not discharge them.
+parameter prerequisites concrete in the existing design; read only the bounded
+`.trellis/spec/workflow/quality-guidelines.md#test-and-validation-value` section
+(through `## Validation Scope Ownership`) for the planned test boundary,
+fixtures and formal-path conditions. Carry remaining evidence and adoption
+obligations in the existing Policy and Docs Plan; a successful producer or
+public source change does not discharge them.
 
 When findings share a mechanism, revisit the choice behind them before
 patching individual symptoms. Trace the affected reads, writes, direct callers

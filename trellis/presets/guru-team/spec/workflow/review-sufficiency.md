@@ -89,14 +89,16 @@ not claim proof that all unknown defects are absent.
 
 Read applicable complete authority and its conditions under the original read
 order. Use [Semantic Retrieval](semantic-retrieval.md) for retrieval sufficiency,
+[Clean Design & Anti-Defensive Policy](clean-design-and-anti-defensive-policy.md)
+for cross-stack positive design requirements and inadmissible defensive/pseudo-security signals,
 [Specialist Review Standards](quality-guidelines.md#specialist-review-standards)
-for selecting professional methods, and
+for selecting professional methods, and the bounded
 [Test And Validation Value](quality-guidelines.md#test-and-validation-value)
-for test effectiveness, responsibility boundaries, minimal evidence and each
-round's proposed acceptance or verification obligations. Read that section and
-apply its boundary, deduplication and reuse method before forming review output;
-this common loading point covers later reviews within their original scope.
-Apply
+section (through `## Validation Scope Ownership`) for test effectiveness,
+responsibility boundaries, minimal evidence and each round's proposed acceptance
+or verification obligations. Read that bounded section and apply its boundary,
+deduplication and reuse method before forming review output; this common loading
+point covers later reviews within their original scope. Apply
 [Causal Completion Semantics](causal-completion-semantics.md) when judging causal
 claims. These sources retain their topic rules; this file does not copy them.
 

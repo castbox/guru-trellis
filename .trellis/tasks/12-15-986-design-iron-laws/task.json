@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "986-design-iron-laws",
+  "name": "986-design-iron-laws",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 986,
+    "disposition": "exact_source"
+  },
+  "title": "强化需求与规划链路跨技术栈正负向设计铁律，并按 LLM 注意力机制重构瘦身相关 Skill 与规范",
+  "description": "提炼跨技术栈通用的 6 项正向设计要求与 9 类负向反模式信号为受管规范，植入 4 个需求与规划高注意力热区，并对 7 个目标 Skill 及高频共享规范按 Transformer 注意力机制重构瘦身并同步全平台投影。",
+  "dev_type": null,
+  "scope": "新增跨栈通用架构与反防御设计受管规范；植入 4 个热区近距锚点与模板反诱导改造；重构瘦身 7 个目标 Skill 与 quality-guidelines / clear-technical-writing；同步 canonical、dogfood 与 4 个默认平台投影并通过校验。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-15",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-15-986-design-iron-laws/prd.md",
+    "revision": "sha256:3375ed34fc6e575922a20fb2d9df4887c52e352fe7d54dfdb0f6a278301683ef"
+  },
+  "deliveries": [
+    {
+      "id": "ef1540a9-9912-4fb6-85b7-65e0e8f978d0",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-15-986-design-iron-laws/prd.md",
+          "revision": "sha256:3375ed34fc6e575922a20fb2d9df4887c52e352fe7d54dfdb0f6a278301683ef"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0/design.md",
+        "revision": "sha256:6b9913833e88f2a33442d11d2b3997059804a3f9a265104035f4bca09add9bc0"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:97f606f1-bc3a-40c9-969f-546af61c92b0",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/prd.md",
+              "revision": "sha256:3375ed34fc6e575922a20fb2d9df4887c52e352fe7d54dfdb0f6a278301683ef"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0/design.md",
+            "revision": "sha256:6b9913833e88f2a33442d11d2b3997059804a3f9a265104035f4bca09add9bc0"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0/prd.md",
+              "revision": "sha256:cea7dda46e7ca5d8edff97e2e55c09134a2f3cbbaf2883025552078d3b8f92b7"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0/design.md",
+              "revision": "sha256:6b9913833e88f2a33442d11d2b3997059804a3f9a265104035f4bca09add9bc0"
+            },
+            {
+              "locator": ".trellis/tasks/12-15-986-design-iron-laws/deliveries/ef1540a9-9912-4fb6-85b7-65e0e8f978d0/implement.md",
+              "revision": "sha256:66ee3ed7c229bc50af707e52ab937a8f1f12603fc9137663bfb07f57052ec16f"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

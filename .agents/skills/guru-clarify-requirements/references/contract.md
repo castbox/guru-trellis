@@ -412,64 +412,18 @@ authority action merely to satisfy the contract.
 
 ## Historical Active-Task Scope Change — private 4.0 / scope_ready 1.0
 
-This section preserves the pinned-old contract for validation and migration
-evidence. Current schema2 installations must use the independent whole-scope
-writer and publication migration below; do not invoke this Task-status route.
-
-Pause implementation/check/commit/review progression. Reread the same live
-TaskId/generation, Direct Source or legal no_issue relation and current scope.
-Classify new input as current task scope, related, followup, new task or
-out-of-scope. Current inclusion requires the same delivery unit and the actual
-scope choice where required. Clarify judges scope before planning is written;
-it never requires complete updated planning or writes planning itself.
-
-Current active calls use `requirements-clarification-active-task-4.0.schema.json`.
-The private result retains current context/authority, terminal proposals, the
-compact owner-result `decision_trail`, source selection and AI-selected
-`revision_refs`. Active evidence contains only task_locator,
-github_authority_facts_sha256 and nullable decision_trail. The trail contains
-final classification decisions plus the remote authority locator and content
-checksum; no authorization, planning hashes or reentry_owners are recorded.
-Mechanism dispositions require optional_mechanism_origin=true and remain outside
-the classification trail. Legal no_issue and no-classification cases may have
-null trail; an external authority classification uses the actual remote facts.
-
-`scope_ready` requires current context, zero open questions, a passed AI Gate,
-a nonempty terminal proposal set containing accepted_current and nonempty
-revision_refs chosen by this AI from the actual revised sources. The seven
-terminal decisions retain their meanings: accepted_current, related, followup,
-new_task, out_of_scope, mechanism_removed and mechanism_replaced. Do not derive
-revision_refs from every selected source or let a script choose the scope.
-`scope_ready` means scope is ready for Author; it is not planning approval,
-activation, task mutation or permission to resume execution.
-
-The new public output contains exactly exit_id, mode, task_ref,
-source_selection and revision_refs. Its one consumer is the existing
-`guru-requirements-clear-router`, whose new independent 1.0 input receives the
-output directly. That router drops exit_id, adds fixed
-profile=active_task_scope_change and passes the other four fields unchanged to
-`guru-author-task-plan`. No transition, digest, planning identity, private
-result, caller-selected route or resume_target crosses this boundary.
-
-Active `clear` remains for terminal non-current/mechanism-only decisions and
-returns to the exact interrupted consumer; it cannot contain accepted_current.
-Active `new_task` requires an actual terminal new_task proposal and reviewed
-side-effect-free draft; original intake still owns new resource creation.
-Neither route requires planning hashes or an active_task_scope_update action.
-
-A GitHub comment/body/reopen mutation still returns refresh_context before
-current scope can proceed. The AI rereads authority kind/URL/content and update
-time directly, then fresh Sync/Discovery returns current context to this same
-profile. Missing context returns needs_context and the original caller-aware
-Discovery return. Runtime validates supplied schema/digest/context/task bindings;
-it does not perform the AI's live GitHub read or task-local write.
-
-Historical private 3.0, public clear 3.0 and workflow clear consumer 2.0 retain
-original bytes. Other profiles keep 3.0. A historical successful active 3.0
-result fails with fresh original-producer re-entry; it is never converted into
-scope_ready or a new pass. Historical blocked is preserved as evidence, not
-replayed as progress. Existing activate/resume_execution owners retain lifecycle
-status; an in_progress replan does not rerun initial activation.
+Current schema2 installations use the Delivery/whole-scope profiles below and do
+not invoke legacy `active_task_scope_change`; see
+[historical-migrations.md](historical-migrations.md) for full `MIGRATION-250` /
+`MIGRATION-811` / `private 4.0 / scope_ready 1.0` history. In pinned-old active
+4.0 validation fixtures (`requirements-clarification-active-task-4.0.schema.json`),
+private results retain the compact owner-result `decision_trail` (final
+decisions plus remote authority locator and content checksum, with no
+authorization), terminal decisions include `mechanism_removed` and
+`mechanism_replaced`, GitHub mutations reread authority kind/URL/content and
+update time directly before `refresh_context`, and missing context uses
+`needs_context` with the original caller-aware Discovery return. Historical
+results never convert into a current pass.
 
 ## Recorder, Checker, And Exits
 
@@ -861,11 +815,9 @@ again. A changed PRD still requires fresh review and its new factual binding;
 do not update a digest to prolong an old judgment. Existing successful calls,
 same-authority retries and stale-content rejection retain their semantics.
 
-Legacy active_task_scope_change and missing-key gate results are pinned-old
-validation only; current migrated installations fresh re-enter the proper
-scope/Delivery owner. Do not convert an old pass by appending a key. History
-and committed clean content remain facts. This complete installation migration
-is the only switch; no old status writer or reader fallback is added.
+Legacy `active_task_scope_change` and missing-key gate results remain historical
+validation assets only (see [historical-migrations.md](historical-migrations.md));
+current installations re-enter the proper scope/Delivery owner afresh.
 
 ## Direct independent Issue requirements review
 

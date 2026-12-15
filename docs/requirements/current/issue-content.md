@@ -141,3 +141,10 @@ Issue 结果、证据、责任层与场景集合规则由 `issue-content.md` 单
 如果仅查重过期，刷新查询并核对待写内容。已审内容及依据仍适用时继续使用原判断。实质变化刷新受影响判断。工具失败定位具体步骤和正确重试入口。写入效果未知时恢复同一尝试。对应 D887-01、D887-02、T887-02。
 
 来源为 [#887](https://github.com/castbox/guru-trellis/issues/887)。本次窄替代 R868-02 的入口顺序，保留其完整内容和首次写入责任。
+
+## R986-01 / BEH986-CLEAN-ISSUE：Issue 创建与审核热区跨技术栈正负向铁律锚定
+
+来源为 [Issue #986](https://github.com/castbox/guru-trellis/issues/986) 及其[审核评论](https://github.com/castbox/guru-trellis/issues/986#issuecomment-7723301971)，适用前驱 `main@b87c24257461109d611225a2159049a0890bf759`；由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`，待 `TaskCommit` 与独立 `guru-review-branch` 审核）。
+
+- 唯一 Issue 内容规范与 `guru-create-issue`、`guru-clarify-requirements`、`guru-review-change-request` 在创建、澄清与就绪审核热区统一应用跨技术栈受管规范 `clean-design-and-anti-defensive-policy.md`。正文只表达业务行为、职责归属、完整分支条件与边界外沿可观察结果（验收不对配置键值作测试断言）。
+- 除该项本身即为当前需求明确的核心业务交付目标外，无依据并发锁、幂等表、账本、调用预算、基础设施失败兜底、特性启停开关与业务代码配置审批门禁，以及非核心业务安全的自研加密/签名/`KeyRing`/参数 TTL/重放随机数/摘要防篡改链，均须在当轮草稿或审核中直接剔除或退回，不转化为待确认产品选项、风险提示或强制后续跟进；真实身份认证、权限校验、敏感信息脱敏与密码哈希完整保留。对应 [D986-01](../../design/current/issue-content.md)、[T986-01](../../test/current/issue-content.md) 与 [#986 追踪](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md)。
