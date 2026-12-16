@@ -147,6 +147,21 @@ must be persisted, and the required call order. Equal types, parameter names or
 a prior review do not establish those prerequisites. Return a real discrepancy
 to the earliest affected original owner under the existing routes.
 
+When a backend or service Task introduces or modifies external APIs consumed by
+downstream repositories/clients, or implements an approved prerequisite
+architecture design / upstream semantic API delta, Author and Approval default
+to a contract-first Delivery slice (`staged` or `partial` D1, unless an explicit
+repository ADR or authority authorizes single-delivery) that lands the formal
+machine-readable contract (such as `.proto`, OpenAPI, or IDL schema), generated
+artifacts, and consumer API guide (`docs/api-guides/` or the repository's
+contract authority) first, and notifies verified downstream consumer/controller
+Issues with the pinned merged commit SHA so consumers can validate and adapt
+before full runtime business implementation (D2) finishes. Even under an
+authorized `full` single-delivery slice, `implement.md` must sequence formal
+contract definition, generated-artifact verification, and repository API-policy
+checks ahead of business implementation, and carry the pinned-commit downstream
+consumer notification obligation into Publication/Merge.
+
 Compare test evidence with the affected formal path using
 [Test And Validation Value](quality-guidelines.md#test-and-validation-value).
 When an entry, default path or enablement scope expands, identify newly reachable

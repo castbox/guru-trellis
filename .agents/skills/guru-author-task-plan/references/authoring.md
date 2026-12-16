@@ -217,6 +217,17 @@ owner; other technical constraints require their real upstream disposition.
 Implement owns one Delivery Policy: full by default; partial requires an
 independent slice, remaining work and whole Completion conditions; staged
 requires ordered/current stage, entry/exit, remaining stages and final conditions.
+When a backend or service Task introduces or modifies external APIs consumed by
+other repositories/clients (or consumes an approved prerequisite design or
+upstream semantic API delta), prefer a contract-first `staged`/`partial` D1
+slice—unless an explicit repository ADR/authority specifies single-delivery—to
+deliver the formal machine-readable contract (`.proto`/OpenAPI/schema),
+generated artifacts, and consumer API guide (`docs/api-guides/` or repository
+contract authority) first, with a pinned-commit notification to verified
+downstream consumer/controller Issues upon merge before D2 runtime completion
+(and even in an authorized `full` Delivery, sequence formal contract + generated
+artifacts + repository API-policy checks as Step 1 and retain post-merge
+pinned-commit consumer notification).
 Full describes the selected current coverage; it does not automatically assign
 every future Task requirement to the current Delivery. Consume original
 Clarify's [scope allocation judgment](../../guru-clarify-requirements/references/contract.md#delivery-scope-revision)

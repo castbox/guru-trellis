@@ -26,7 +26,7 @@
 
 ## 5. Delivery Policy（唯一）
 
-按 [原 Policy 合同](../references/authoring.md#solution-writing-and-complete-positive-capability) 选择 full/partial/staged，不发明新字段协议。full 写本批整体覆盖与完成条件；partial 写独立切片、剩余责任及整体 Completion 条件；staged 写有序阶段、当前阶段、进入/退出、剩余阶段及最终条件。没有延期责任不等于已完成验收，Delivery 合并不等于 Task Completion。
+按 [原 Policy 合同](../references/authoring.md#solution-writing-and-complete-positive-capability) 选择 full/partial/staged，不发明新字段协议。full 写本批整体覆盖与完成条件；partial 写独立切片、剩余责任及整体 Completion 条件；staged 写有序阶段、当前阶段、进入/退出、剩余阶段及最终条件。涉及跨仓／客户端消费的新增或变更对外 API（或承接获审前置架构设计／上游语义差额）时，除专项 ADR 限定单次交付外，优先按合同先行 `staged`/`partial` D1 先行交付正式接口合同（`.proto`/OpenAPI）、生成物与消费指南并明确合入后的固定 commit 消费者通知义务（单次 `full` 交付亦须将正式合同与生成物校验置为步骤 1 并保留合入后通知）。没有延期责任不等于已完成验收，Delivery 合并不等于 Task Completion。
 
 本批存在真实临时限制时，在 Policy 中写明对象、原因、解除条件、当前阶段边界和后继责任；限定到实际能力和适用环境。
 
