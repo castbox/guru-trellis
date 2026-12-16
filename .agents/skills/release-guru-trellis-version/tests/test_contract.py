@@ -208,7 +208,13 @@ class SkillContractTest(unittest.TestCase):
         self.assertIn("invocation-local evidence, not a seventh release input", contract)
         self.assertIn("verify-throwaway-install.sh --mode focused --platform codex", contract)
         self.assertIn('TRELLIS_PREDECESSOR_COMMIT="${predecessor_fork_commit}"', contract)
-        self.assertIn("for root in .agent/skills .claude/skills .agents/skills .cursor/skills", contract)
+        loop = re.search(r"for root in ([^;]+); do .*?--platform-root ", contract)
+        self.assertIsNotNone(loop)
+        manifest = json.loads((REPO / "trellis/guru-team-extension.json").read_text())
+        platforms = manifest["public_api"]["platform_capabilities"]
+        roots = {item["cli_flag"]: item["skill_root"] for item in platforms["projection_descriptors"]}
+        expected = {roots[flag] for flag in platforms["default_platforms"]}
+        self.assertCountEqual(loop.group(1).split(), expected)
         self.assertIn("verify-throwaway-install.sh --mode existing --platform codex", contract)
         self.assertNotIn("GURU_TEAM_THROWAWAY_SINGLE_REPO_COMPATIBILITY", contract)
         honest_path = (

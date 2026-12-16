@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "id": "1000-release-v070-guru15",
+  "name": "1000-release-v070-guru15",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1000,
+    "disposition": "reference_only"
+  },
+  "title": "准备 Guru Trellis v0.7.0-guru.15 发版",
+  "description": "交付可分发源码并从已合入来源更新本仓实际安装。",
+  "dev_type": null,
+  "scope": "扩展版本、发布说明与仓库受管安装",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-16",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/prd.md",
+    "revision": "sha256:5ad3586191ec25354345bc20008017c7ca28760fcd4b501e8e8cbdec937f12ea"
+  },
+  "deliveries": [
+    {
+      "id": "c8a370cd-a6bb-45b7-b110-83a7672a9f15",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/prd.md",
+          "revision": "sha256:5ad3586191ec25354345bc20008017c7ca28760fcd4b501e8e8cbdec937f12ea"
+        },
+        "anchors": [
+          "AC01"
+        ]
+      },
+      "planning_root": "deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15/design.md",
+        "revision": "sha256:c32b36a490e9741670e3473c70deee60782fd21cbec11874cc81f91545bd8a30"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:bdefce04-b1b6-4913-8599-a382de7570c0",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/prd.md",
+              "revision": "sha256:5ad3586191ec25354345bc20008017c7ca28760fcd4b501e8e8cbdec937f12ea"
+            },
+            "anchors": [
+              "AC01"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15/design.md",
+            "revision": "sha256:c32b36a490e9741670e3473c70deee60782fd21cbec11874cc81f91545bd8a30"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15/prd.md",
+              "revision": "sha256:d7053fe3b1ef5840bf4f3ed6025deb22a00f75275bf04ff3ffc3963846db46f6"
+            },
+            {
+              "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15/design.md",
+              "revision": "sha256:c32b36a490e9741670e3473c70deee60782fd21cbec11874cc81f91545bd8a30"
+            },
+            {
+              "locator": ".trellis/tasks/12-16-1000-release-v070-guru15/deliveries/c8a370cd-a6bb-45b7-b110-83a7672a9f15/implement.md",
+              "revision": "sha256:5bdec976fa03b0d7e74b5cecba6a708e5bd76530dd11748a274181a9f003927e"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
