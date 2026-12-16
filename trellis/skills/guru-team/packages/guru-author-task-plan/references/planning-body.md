@@ -51,7 +51,7 @@
 
 存在规范性来源设计时，由当前 Delivery design 第3节维护唯一处置矩阵：来源、原承诺、retain/change/reject、具体设计落点、理由、影响、上游处置。逐项核对，不用“R1–R7 已保留”代替实际落点。PRD 和 implement 只引用该矩阵。无规范性来源设计时说明已读来源及判断依据，不建空矩阵；实际方案仍须展开。偏离必须回真实上游 owner，不得通过模板静默改变承诺。
 
-implement 保留唯一 Delivery Policy 和唯一 Docs SSOT Plan，具体策略含义沿 [authoring.md](authoring.md#solution-writing-and-complete-positive-capability)。三份 Delivery 文档各保留命中的 requirement/behavior、design、test、Architecture canonical 引用及本轮差额。模板填充只生成所选规划；不直接写共享 README/index/manifest、Architecture Baseline 或 spec projection，不预建空 contribution/ledger。原 Author 的真实 task-owned Architecture contribution/必要 ADR 候选与原 RDT/Architecture 晋升职责保持。
+implement 保留唯一 Delivery Policy 和唯一 Docs SSOT Plan，具体策略含义沿 [authoring.md](authoring.md#solution-writing-and-complete-positive-capability)。当服务／后端任务包含面向跨仓或客户端消费方的新增／变更对外接口（或承接获审前置架构设计与上游语义级接口差额）时，除非所属仓专项 ADR／权威明确限定一次整体交付，默认采用合同先行（`staged` 或 `partial` D1）：在实施第一时间先行交付正式机器可读接口合同（如 `.proto`／OpenAPI）、生成物与接口消费指南（如 `docs/api-guides/`），合入后立即以固定 commit SHA 通知下游消费方／总控 Issue，不把正式合同拖到全量业务代码（D2）收尾才产出；即使经权威核定为 `full` 单次交付，`implement.md` 首步也须先落定正式合同、生成物与本仓 API 治理规范核验，并在发布合并后履行固定版本消费者通知。三份 Delivery 文档各保留命中的 requirement/behavior、design、test、Architecture canonical 引用及本轮差额。模板填充只生成所选规划；不直接写共享 README/index/manifest、Architecture Baseline 或 spec projection，不预建空 contribution/ledger。原 Author 的真实 task-owned Architecture contribution/必要 ADR 候选与原 RDT/Architecture 晋升职责保持。
 
 本批存在真实临时限制时，在现有 Policy、步骤和 Docs Plan 内说明限制的能力／对象、原因、解除条件、当前阶段边界和直接后继责任。后继 Delivery 实际读取前序结果，核对解除条件；条件满足后，实施 owner 更新行为和适用断言，原 RDT／Architecture owner 在自己的合法边界维护当前规范、指南及派生说明。历史正文保留原观察。局部限制不等于整个 Task 冻结，局部实现也不等于整体完成。没有真实限制或变化时，不增加空文档、状态字段或验证义务。
 

@@ -152,6 +152,15 @@ The planning result also records one closed Delivery policy as semantic
 evidence: the complete task scope, current Delivery slice, explicit remaining
 work, observable conditions that make the slice independently deliverable,
 the slice validation boundary, and the owner that retains the remaining work.
+For backend/service Tasks that introduce or change external APIs for downstream
+repositories/clients (or consume an approved prerequisite design or upstream
+semantic API delta), verify that the Delivery policy and `implement.md` either
+deliver a contract-first D1 slice (formal `.proto`/OpenAPI contract, generated
+artifacts, consumer API guide, and post-merge pinned-commit downstream
+notification before full D2 runtime closure) or cite the explicit repository
+ADR/authority for single-delivery while still placing formal contract +
+generated-artifact + API-policy verification first and retaining post-merge
+consumer notification.
 An empty or ambiguous slice, hidden remaining work, or a condition that depends
 on the remaining work already being complete cannot produce `approved`.
 
