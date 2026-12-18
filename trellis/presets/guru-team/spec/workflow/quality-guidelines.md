@@ -202,13 +202,14 @@ assertion and coverage counts alone do not establish sufficiency.
    which entry its result is observed, and what actual error would fail the
    test. If deleting or breaking the tested functionality would leave the
    test passing, inspect self-proof, excessive mocking or the wrong entry.
-   In Branch Review, apply this check to **each core behavior branch in the
-   diff**, including validation, failure stops, permissions and boundary
-   rejections. Identify which test through the actual declared entry would
-   fail if that production branch were removed or reverted and why. Treat
-   coverage that reaches it only by bypassing that entry through an internal
-   helper, or leaves all tests green after removal, as a test effectiveness
-   defect. This AI judgment requires no mandatory mutation run.
+   During implementation, engineering self-check and independent review
+   (including Branch Review), apply this check to **each core behavior branch
+   in the diff** within scope, including validation, failure stops, permissions
+   and boundary rejections. Identify which test through the actual declared
+   entry would fail if that production branch were removed or reverted and why.
+   Treat coverage that reaches it only by bypassing that entry through an
+   internal helper, or leaves all tests green after removal, as a test
+   effectiveness defect. This AI judgment requires no mandatory mutation run.
 6. **Prove configuration usability by running the appropriate chain.**
    Integration/E2E in an appropriate environment proves that configuration
    supports infrastructure and business operation. CI/CD may run those checks

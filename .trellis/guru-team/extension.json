@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-18T06:47:06Z",
+  "installed_at": "2026-12-18T08:22:26Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
-    "commit": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+    "ref": "f79ba33239989502a56779009f3f4d015c49f8f1",
+    "commit": "f79ba33239989502a56779009f3f4d015c49f8f1",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1287,10 +1287,10 @@
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
       ".trellis/spec/workflow/workflow-contract.md": "ebc02230fda48e1bdeb645e1fe7ab64716f89ea9f912c6b6fe4ab9ff51883f07",
-      ".trellis/spec/workflow/skill-package-contract.md": "140965499e19a25a9b3253f1a850513322f77ccca324962c20da1773b12d2ccd",
+      ".trellis/spec/workflow/skill-package-contract.md": "8b619da0134d3d4703e2c1261a69c4351e610938f8bb73631507c64e472c082d",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
-      ".trellis/spec/workflow/quality-guidelines.md": "85685f4cccc064f2d93f2343092094e307df84040d9b337114ee191e5086da81",
+      ".trellis/spec/workflow/quality-guidelines.md": "d2c32da5febd7134906a327015d3337e6d812bc35c45400a5bf3cb36182d8a06",
       ".trellis/spec/workflow/quality-guidelines-historical.md": "61b7ed80cbccf7ebab268864e7a910dcbd57a9be3c6c5fcb5a22d6e397cce40d",
       ".trellis/guru-team/MIGRATION-900.md": "e286c81326af78adb99c756b0a7cbbc0c24407efdd815682671363a6d0eb74d9",
       ".trellis/guru-team/MIGRATION-850.md": "56fd584605ac6f36184a743edeeb5ed89666246f639d4637678b31d0e31ec6a4",
