@@ -1,0 +1,686 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-18-1004-review",
+  "id": "1004-review",
+  "name": "1004-review",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1004,
+    "disposition": "exact_source"
+  },
+  "title": "正式分支审核采用两波三视角",
+  "description": "贯通实现期与正式审核的三项检出动作",
+  "dev_type": null,
+  "scope": "workflow",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-18",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+    "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+  },
+  "deliveries": [
+    {
+      "id": "cd558b53-8278-4d74-8943-cdee09a7ce39",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+          "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03",
+          "AC04",
+          "AC05",
+          "AC06",
+          "AC07"
+        ]
+      },
+      "planning_root": "deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+        "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+      },
+      "candidate": {
+        "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+        "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+        "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-review-branch/SKILL.md",
+          ".agents/skills/guru-review-branch/references/contract.md",
+          ".agents/skills/guru-review-change/SKILL.md",
+          ".agents/skills/guru-review-change/references/contract.md",
+          ".agents/skills/guru-review-change/references/review-method.md",
+          ".claude/skills/guru-review-branch/SKILL.md",
+          ".claude/skills/guru-review-branch/references/contract.md",
+          ".claude/skills/guru-review-change/SKILL.md",
+          ".claude/skills/guru-review-change/references/contract.md",
+          ".claude/skills/guru-review-change/references/review-method.md",
+          ".cursor/skills/guru-review-branch/SKILL.md",
+          ".cursor/skills/guru-review-branch/references/contract.md",
+          ".cursor/skills/guru-review-change/SKILL.md",
+          ".cursor/skills/guru-review-change/references/contract.md",
+          ".cursor/skills/guru-review-change/references/review-method.md",
+          ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+          ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+          ".trellis/spec/workflow/quality-guidelines.md",
+          ".trellis/workflow.md",
+          "docs/architecture/03-domains/review-sufficiency.md",
+          "docs/architecture/04-integrations/review-execution.md",
+          "docs/architecture/adr/postcommit-independent-review.md",
+          "docs/architecture/contributions/1004-review.md",
+          "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+          "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+          "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+          "docs/design/current/behavior-validation-method.md",
+          "docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1004-review/design.md",
+          "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+          "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1004-review/requirements.md",
+          "docs/requirements-design-test-contributions/1004-review/test.md",
+          "docs/requirements-design-test-contributions/1004-review/traceability.md",
+          "docs/requirements/current/behavior-validation-method.md",
+          "docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/test/current/behavior-validation-method.md",
+          "docs/test/current/task-delivery-lifecycle.md",
+          "trellis/presets/guru-team/README.md",
+          "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+          "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+          "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+          "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+          "trellis/workflows/guru-team/README.md",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:8d0211d6-560c-46fb-b7f0-cb44e11eb2f6",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+              "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03",
+              "AC04",
+              "AC05",
+              "AC06",
+              "AC07"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+            "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/prd.md",
+              "revision": "sha256:ad1f3bfa4c6b74ab30247c816d697a4f052710f8a8dac3102f906a573fee6099"
+            },
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+              "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+            },
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/implement.md",
+              "revision": "sha256:dfadb40630149724ace59e409f4a434cfa8e495d97d368471b102a3d92524bcf"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:166674765c9d7611369166f6688f90d9e0198ab49670a73f70ac2f03601ff83c",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+              "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03",
+              "AC04",
+              "AC05",
+              "AC06",
+              "AC07"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+            "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+          },
+          "candidate": {
+            "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+            "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+            "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".agents/skills/guru-review-change/SKILL.md",
+              ".agents/skills/guru-review-change/references/contract.md",
+              ".agents/skills/guru-review-change/references/review-method.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-review-change/SKILL.md",
+              ".claude/skills/guru-review-change/references/contract.md",
+              ".claude/skills/guru-review-change/references/review-method.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-review-change/SKILL.md",
+              ".cursor/skills/guru-review-change/references/contract.md",
+              ".cursor/skills/guru-review-change/references/review-method.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+              ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/workflow.md",
+              "docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/adr/postcommit-independent-review.md",
+              "docs/architecture/contributions/1004-review.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/design.md",
+              "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/requirements.md",
+              "docs/requirements-design-test-contributions/1004-review/test.md",
+              "docs/requirements-design-test-contributions/1004-review/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+              "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:8d0211d6-560c-46fb-b7f0-cb44e11eb2f6",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/implement.md",
+              "revision": "sha256:dfadb40630149724ace59e409f4a434cfa8e495d97d368471b102a3d92524bcf"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:166674765c9d7611369166f6688f90d9e0198ab49670a73f70ac2f03601ff83c",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+              "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03",
+              "AC04",
+              "AC05",
+              "AC06",
+              "AC07"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+            "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+          },
+          "candidate": {
+            "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+            "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+            "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".agents/skills/guru-review-change/SKILL.md",
+              ".agents/skills/guru-review-change/references/contract.md",
+              ".agents/skills/guru-review-change/references/review-method.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-review-change/SKILL.md",
+              ".claude/skills/guru-review-change/references/contract.md",
+              ".claude/skills/guru-review-change/references/review-method.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-review-change/SKILL.md",
+              ".cursor/skills/guru-review-change/references/contract.md",
+              ".cursor/skills/guru-review-change/references/review-method.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+              ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/workflow.md",
+              "docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/adr/postcommit-independent-review.md",
+              "docs/architecture/contributions/1004-review.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/design.md",
+              "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/requirements.md",
+              "docs/requirements-design-test-contributions/1004-review/test.md",
+              "docs/requirements-design-test-contributions/1004-review/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+              "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "check:166674765c9d7611369166f6688f90d9e0198ab49670a73f70ac2f03601ff83c",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/implement.md",
+              "revision": "sha256:dfadb40630149724ace59e409f4a434cfa8e495d97d368471b102a3d92524bcf"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:8363cc5fa0fcdcc9573526789066584e95652e27d7e966c372e6f53f7fa59652",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+              "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03",
+              "AC04",
+              "AC05",
+              "AC06",
+              "AC07"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/design.md",
+            "revision": "sha256:4068310ea77f7c89fd73b5f68632aee079cb71669f9ee3d90a8a495533846fec"
+          },
+          "candidate": {
+            "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+            "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+            "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".agents/skills/guru-review-change/SKILL.md",
+              ".agents/skills/guru-review-change/references/contract.md",
+              ".agents/skills/guru-review-change/references/review-method.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-review-change/SKILL.md",
+              ".claude/skills/guru-review-change/references/contract.md",
+              ".claude/skills/guru-review-change/references/review-method.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-review-change/SKILL.md",
+              ".cursor/skills/guru-review-change/references/contract.md",
+              ".cursor/skills/guru-review-change/references/review-method.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+              ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/workflow.md",
+              "docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/adr/postcommit-independent-review.md",
+              "docs/architecture/contributions/1004-review.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+              "docs/design/current/behavior-validation-method.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/design.md",
+              "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+              "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1004-review/requirements.md",
+              "docs/requirements-design-test-contributions/1004-review/test.md",
+              "docs/requirements-design-test-contributions/1004-review/traceability.md",
+              "docs/requirements/current/behavior-validation-method.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/behavior-validation-method.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+              "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:166674765c9d7611369166f6688f90d9e0198ab49670a73f70ac2f03601ff83c",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-18-1004-review/deliveries/cd558b53-8278-4d74-8943-cdee09a7ce39/implement.md",
+              "revision": "sha256:dfadb40630149724ace59e409f4a434cfa8e495d97d368471b102a3d92524bcf"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:8eaa49c84b19341ec227eee6ef412af562a13b3619325518625da79f920d5de1",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1005",
+            "revision": "sha256:c069a2dd67e8b7f94a0e3f6622a99fd3e9cd2400526a00bc901912bc6b9a6c1a"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+          "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+          "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-review-branch/SKILL.md",
+            ".agents/skills/guru-review-branch/references/contract.md",
+            ".agents/skills/guru-review-change/SKILL.md",
+            ".agents/skills/guru-review-change/references/contract.md",
+            ".agents/skills/guru-review-change/references/review-method.md",
+            ".claude/skills/guru-review-branch/SKILL.md",
+            ".claude/skills/guru-review-branch/references/contract.md",
+            ".claude/skills/guru-review-change/SKILL.md",
+            ".claude/skills/guru-review-change/references/contract.md",
+            ".claude/skills/guru-review-change/references/review-method.md",
+            ".cursor/skills/guru-review-branch/SKILL.md",
+            ".cursor/skills/guru-review-branch/references/contract.md",
+            ".cursor/skills/guru-review-change/SKILL.md",
+            ".cursor/skills/guru-review-change/references/contract.md",
+            ".cursor/skills/guru-review-change/references/review-method.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+            ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/workflow.md",
+            "docs/architecture/03-domains/review-sufficiency.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/adr/postcommit-independent-review.md",
+            "docs/architecture/contributions/1004-review.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+            "docs/design/current/behavior-validation-method.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/design.md",
+            "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/requirements.md",
+            "docs/requirements-design-test-contributions/1004-review/test.md",
+            "docs/requirements-design-test-contributions/1004-review/traceability.md",
+            "docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/behavior-validation-method.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+            "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+            "trellis/workflows/guru-team/README.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1005,
+        "reviewed_head": "96a557aea528be6abc93d044046ea0e32ea22218",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1005",
+          "revision": "sha256:c069a2dd67e8b7f94a0e3f6622a99fd3e9cd2400526a00bc901912bc6b9a6c1a"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:0c7d3756ff9467653e2d539cfa194f2b06023bbd",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1005",
+            "revision": "0c7d3756ff9467653e2d539cfa194f2b06023bbd"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+          "content_ref": "sha256:3b99dd5a4e2551b887b33bd14a56365e60ace573aeba7ebabc94cb99aedee626",
+          "head_ref": "96a557aea528be6abc93d044046ea0e32ea22218",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-review-branch/SKILL.md",
+            ".agents/skills/guru-review-branch/references/contract.md",
+            ".agents/skills/guru-review-change/SKILL.md",
+            ".agents/skills/guru-review-change/references/contract.md",
+            ".agents/skills/guru-review-change/references/review-method.md",
+            ".claude/skills/guru-review-branch/SKILL.md",
+            ".claude/skills/guru-review-branch/references/contract.md",
+            ".claude/skills/guru-review-change/SKILL.md",
+            ".claude/skills/guru-review-change/references/contract.md",
+            ".claude/skills/guru-review-change/references/review-method.md",
+            ".cursor/skills/guru-review-branch/SKILL.md",
+            ".cursor/skills/guru-review-branch/references/contract.md",
+            ".cursor/skills/guru-review-change/SKILL.md",
+            ".cursor/skills/guru-review-change/references/contract.md",
+            ".cursor/skills/guru-review-change/references/review-method.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
+            ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/workflow.md",
+            "docs/architecture/03-domains/review-sufficiency.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/adr/postcommit-independent-review.md",
+            "docs/architecture/contributions/1004-review.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/03-domains/review-sufficiency.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/contributions/1004-review/proposed/docs/architecture/adr/postcommit-independent-review.md",
+            "docs/design/current/behavior-validation-method.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/design.md",
+            "docs/requirements-design-test-contributions/1004-review/manifest.yaml",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/behavior-validation-method.md",
+            "docs/requirements-design-test-contributions/1004-review/proposed/docs/test/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1004-review/requirements.md",
+            "docs/requirements-design-test-contributions/1004-review/test.md",
+            "docs/requirements-design-test-contributions/1004-review/traceability.md",
+            "docs/requirements/current/behavior-validation-method.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/behavior-validation-method.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/scripts/python/test_review_sufficiency_distribution.py",
+            "trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
+            "trellis/workflows/guru-team/README.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1005,
+        "reviewed_head": "96a557aea528be6abc93d044046ea0e32ea22218",
+        "merge_commit": "0c7d3756ff9467653e2d539cfa194f2b06023bbd",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:1004-0c7d3756ff9467653e2d539cfa194f2b06023bbd",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1005",
+          "revision": "0c7d3756ff9467653e2d539cfa194f2b06023bbd"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/50247488554",
+          "revision": "96a557aea528be6abc93d044046ea0e32ea22218"
+        },
+        {
+          "locator": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+          "revision": "full-review:166674765c9d7611369166f6688f90d9e0198ab49670a73f70ac2f03601ff83c"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-18-1004-review/prd.md",
+        "revision": "sha256:586f2eb18e216962231a9dc10ce0b5e1eb09cc9094260b07a5b82d32c76e9a66"
+      },
+      "delivery_result_ids": [
+        "delivery:0c7d3756ff9467653e2d539cfa194f2b06023bbd"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:7e99e57fcae04e743cdf6664",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1004",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-18-1004-review/closeout/closure/Y2xvc3VyZTo3ZTk5ZTU3ZmNhZTA0ZTc0M2NkZjY2NjQ.json",
+          "revision": "sha256:6a187f4b67e2c85eedeb142e334ebd1f092432b6f5420eabb13fb2944f4aa3be"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:1004-0c7d3756ff9467653e2d539cfa194f2b06023bbd",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1004",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
