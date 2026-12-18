@@ -94,3 +94,9 @@ Author 在所属 PRD 和设计正文区分实际存在的局部确认、后台�
 
 - 受管工作流规范 `clean-design-and-anti-defensive-policy.md` 单写跨技术栈 6 项正向设计要求、9 类负向信号与四层适用边界（无依据防御当轮剔除；用户显式确认的核心业务交付目标按真实必要性设计且不泛化为技术理由豁免；真实认证、服务端权限/归属过滤、敏感信息脱敏与标准密码哈希保留；传输协议固有 `timeout/cancel` 与既有有界 LLM 调用重试按原合同保留），不耦合特定语言或技术栈。
 - `quality-guidelines.md#test-and-validation-value` 及全部跨包消费方统一明确有界读取边界（一律读至 `## Validation Scope Ownership` **前停止**，不将 Guru 仓库内部编排与矩阵检查规则混入普通业务规划），仅将已退役 `#454/#389` 历史夹具迁入独立 `quality-guidelines-historical.md`（完整保留 `#250`、`#577` 与 `#636/#794` 现行验证规则及实时注册表计数）；`clear-technical-writing.md` 压缩为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界，100% 保留 `GTW-001`–`GTW-012` 全部语义、义务强度、开放式脱敏占位示例及副作用/权限原 owner 边界。对应 [D986-02](../../design/current/behavior-validation-method.md)、[T986-02](../../test/current/behavior-validation-method.md)、[#986 追踪（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md) 与 [#986 追踪（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/traceability.md)。
+
+## R1004-01 / BEH1004-DETECTION
+
+实现、工程自检和正式审核直接应用清洁设计规范。对每个核心改动，核查实际入口的测试反证。对同一输入，核对校验与消费的一致性。三个视角各自追溯新增机制的业务依据。各项判断沿用 [D1004-01](../../design/current/behavior-validation-method.md) 定位的唯一来源。提交前，实现协调者在会话中回答这三项问题，逐一说明保护分支、抽象和开关的依据。保留 R735 的证据选择原则，不增加强制变异测试、正式 Check 或台账。
+
+来源为 [#1004 R2、R4](https://github.com/castbox/guru-trellis/issues/1004)。验证见 [T1004-01](../../test/current/behavior-validation-method.md)。

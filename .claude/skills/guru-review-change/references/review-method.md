@@ -4,8 +4,11 @@ This file composes the engineering review sources for independent change
 review, formal Check and formal Branch Review. Each original owner retains its
 entry, exact object, independence, qualification, result and actions. Reading
 this composition invokes no other Skill and supplies no formal stage pass.
-The independent Skill's contract owns its required subagent perspectives and
-dispatch; formal Check and Branch Review retain their own worker policies.
+Independent change review and formal Delivery Branch Review share two waves.
+Complete the isolated Architecture and clean-design judgment first. Then
+examine business implementation and test effectiveness independently.
+Each caller owns its dispatch conditions and final synthesis. This method
+does not add dispatch duties to Check.
 
 ## Resolve One Complete Provider
 
@@ -108,6 +111,13 @@ independent-continuation rules. A narrative-exposed reviewer cannot
 retroactively supply the first independent read. Formal stages still obtain
 their own actual current Architecture result from the original owner.
 
+## Validation and consumption
+
+Trace each shared input from validation to actual use. Validators and consumers
+must follow one rule for normalization, parsing, defaults and sentinel values.
+Compare the accepted input and resulting behavior at both boundaries. Treat
+divergent interpretations of the same input as an implementation defect.
+
 ## Judge Actual Business Implementation Coverage
 
 After the independent Architecture judgment, read the current source and
@@ -118,7 +128,8 @@ status. Apply the selected specialist Skills and their same-source standards
 under `quality-guidelines.md#specialist-review-standards`; missing specialist
 evidence limits only its dependent conclusion.
 
-For implementation-completeness review, apply Review Sufficiency's coverage
+Apply [Validation and consumption](review-method.md#validation-and-consumption) at the
+affected boundaries. For implementation-completeness review, apply Review Sufficiency's coverage
 formation to the requested obligation set. Trace its necessary supported
 scenarios and end-to-end paths through design responsibilities, implemented
 entries and consumers, test plans, effective tests and remaining work. Judge

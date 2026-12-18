@@ -41,8 +41,8 @@ This Skill produces no formal Check, Branch Review, readiness or Completion.
 Execute the contract's [required independent perspectives](references/contract.md#required-independent-perspectives)
 with different subagents. One Agent claiming several roles is insufficient.
 The final semantic owner must be independent of implementation and personally
-integrates the evidence before its Gate. This dispatch requirement belongs only
-to this independent Skill; formal Check and Branch Review keep their own policy.
+integrates the evidence before its Gate. Formal Branch Review applies the shared
+perspectives under its own contract. Neither Skill invokes the other.
 
 Resolve package-local `references/`, `scripts/`, schemas and examples from
 `trellis/skills/guru-team/packages/guru-review-change` in that source, or

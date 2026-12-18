@@ -620,6 +620,18 @@ own independent first-read order; do not preload its reviewer with PRD or
 acceptance narrative. Official agents, hooks, seeds and generators remain
 upstream-owned.
 
+Include these files and their actual purposes in both `implement.jsonl` and
+`check.jsonl` for the selected Delivery and in each implementation/check
+dispatch. Implementers and checkers directly read and apply them in scope.
+
+- `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full.
+- `.trellis/spec/workflow/quality-guidelines.md`, Test And Validation Value
+  item 5 for each core behavior branch.
+- `.trellis/guru-team/skills/packages/guru-review-change/references/review-method.md`,
+  Validation and consumption.
+- `.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`,
+  §2 with the clean-design policy for each added mechanism.
+
 Before selecting validation, read
 `.trellis/spec/workflow/quality-guidelines.md` and apply its `Test And Validation
 Value` method and `Validation Scope Ownership` contract. Dispatchers and workers
@@ -678,6 +690,14 @@ The implementation coordinator judges applicability of the approved engineering
 checks and adopts still-valid execution facts. Missing or invalidated coverage
 returns to implementation; this step produces no independent semantic pass.
 
+Before committing, the implementation coordinator answers these questions
+in the current conversation using the sources in 2.1. This adds no formal
+Check, gate or artifact.
+
+- Which test through the declared entry would fail if each core change were removed?
+- Do validation and consumption use the same input rule?
+- Which confirmed business need supports each guard, abstraction and switch?
+
 Explicitly invoke `guru-maintain-requirements-design-test-ssot` for the approved
 Docs strategy and `guru-maintain-architecture-baseline` for necessary precommit
 integration. Their matching current profiles own exact inputs, expected-current,
@@ -717,7 +737,8 @@ second commit is created merely to recover stdout or lifecycle metadata.
 Explicitly load and invoke `guru-review-branch:delivery_branch_review` on the fixed
 complete B..H candidate. That original owner carries the Check and Branch Review
 semantic responsibilities once, including the original Architecture owner
-assessment under the same new independent reviewer. Its step-local contract owns
+assessment under the same new independent lead. Follow its two-wave,
+three-perspective contract for dispatch, exceptions and fix review. It owns
 authority-first reading, engineering applicability, nine dimensions, findings,
 rework, recovery and the two real upstream result projections. The workflow does
 not invoke a separate candidate, final or postcommit Check.

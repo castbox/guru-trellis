@@ -67,6 +67,12 @@ Architecture 候选评估先于 Author 实质 solution；Author完成当前方�
 
 同key/B/H/完整候选的record中断或stdout丢失，由原Review核实际public结果与仍可用语义，只补缺步或恢复同一结果；必要语义覆盖丢失时实际补审。旧结果不得换owner/version变新pass。MIGRATION-794持有public版本、原provider和各在途处置，原single-writer/expected-current/readback/partial recovery及终态保持；无新Taskphase、第二quality状态或账本。
 
+## D1004-02 / CON1004-REVIEW
+
+[正式审核合同](../../../trellis/skills/guru-team/packages/guru-review-branch/references/contract.md#two-waves-and-three-perspectives) 在固定 B..H 上执行 [R1004-02](../../requirements/current/task-delivery-lifecycle.md)。主审亲自执行 Architecture 的 `branch_review`。R929 禁止转派同一职责，第二波仅分派不同的证据收集职责。工作者按 [D1004-01](behavior-validation-method.md) 审核各自范围，计划外观察只交回原合同的候选信息。两种审核共用方法，入口各自独立，不互相调用。
+
+主审补审文档、部署运维、代码与文档减法以及发布影响。只有主审执行 AI Review Gate、`review-branch`、`check-review-gate` 与 `invoke`。保留 D794 两槽及其前驱、D637 覆盖复用与 `fresh_final_review` 语义。业务或测试视角发现的问题由相应独立工作者参与修复复核。验证见 [T1004-02](../../test/current/task-delivery-lifecycle.md)。
+
 ## 候选适用性职责与正式结果
 
 `D637-01..04 / CON637-01..04`：唯一共享规则位于 canonical workflow-contract 的 Candidate Applicability And Coverage。Architecture、TaskCommit、合并完整 Branch Review、Publication、Merge 在原 step-local 职责中读取并执行；workflow/continuation/平台入口只路由，不复制判断。公共 Skill/profile/exit、GateResult、Task schema 和确定性 runtime 保持，不增加覆盖 DTO、reviewer 状态、第二 reader 或长期 cache。

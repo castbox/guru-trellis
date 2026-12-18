@@ -48,7 +48,9 @@ the chosen host; never default to the entire `.git` or unrestricted access.
 A successful session-directory probe alone is not a complete Review journey.
 
 An assigned generic/CLI reviewer executes its review directly; do not dispatch
-another worker for the same responsibility. The launcher diagnoses missing
+another worker for the same responsibility. This prohibition preserves the
+lead's own Architecture and Gate duties. It does not prohibit the distinct
+Wave 2 duties below. The launcher diagnoses missing
 feedback from this invocation's actual handle, stage events and returned
 blocker/result. Process liveness, absent stdout or an elapsed wait is not a
 quality conclusion. With no new progress, do not loop waits or open replacement
@@ -85,6 +87,9 @@ refresh affected judgments. Original document owners integrate and read back
 before commit. Pending integration is not reviewed promotion. Committed review
 covers actual before/after and all integration files. Do not modify frozen H
 while reviewing it.
+
+Apply [Two waves and three perspectives](#two-waves-and-three-perspectives)
+within this invocation.
 
 Committed clean checks honor `preserved_worktree_paths` from
 `.trellis/guru-team/config.yml` (omitted or `[]` means no exemptions).
@@ -269,6 +274,58 @@ Then read the selected Delivery plans, root accepted scope, current source
 authority, acceptance and contributions, and complete Branch Review in the
 same independent invocation.
 
+### Two waves and three perspectives
+
+For `delivery_branch_review`, use the same provider's
+[shared method](../../guru-review-change/references/review-method.md).
+Before review, read `clean-design-and-anti-defensive-policy.md` in full.
+Neither the lead nor any worker may have authored or implemented the candidate.
+
+1. **Wave 1.** The new independent lead personally performs
+   `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=branch_review)`
+   in the fixed baseline order above. Finish the isolated Architecture and
+   clean-design judgment before Task narratives or other reports. Check all
+   six requirements and nine negative signals, including responsibility
+   boundaries, role separation, clarity, subtraction and bypasses. Do not
+   dispatch a second Architecture reviewer.
+2. **Wave 2.** Only after Wave 1, read the selected Task and Delivery material
+   and dispatch two distinct independent read-only subagents on this B..H.
+   The business reviewer traces implementation completeness, supported
+   branches and boundaries through consumers and applies
+   [Validation and consumption](../../guru-review-change/references/review-method.md#validation-and-consumption).
+   The test reviewer examines actual declared entries and applies
+   `quality-guidelines.md#test-and-validation-value` item 5 to every core
+   branch in the diff.
+
+Each worker reads the complete shared method, required same-provider sources
+and actual candidate and consumer evidence for its perspective. All three
+reviewers trace every new mechanism in their scope under
+[Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
+§2 and the clean-design policy, applying its exceptions and requiring removal
+of unsupported defenses this round. Workers return only transient evidence,
+locations, coverage and gaps. For observations outside the plan, stop and
+return only the four candidate fields under the worker rule below. Workers
+never repair, record results or invoke a formal gate.
+
+Cross-layer changes, multi-module assembly, refactoring and new business
+paths always require dispatch. Otherwise, only pure documentation wording or
+a tiny isolated change may qualify for the lead to cover both Wave 2 duties
+personally. Judge actual impact without file or line thresholds. In that
+case show all three perspectives' conclusions in the existing
+`adequacy_review` dimension summaries and `delivery_review`.
+
+For concurrency or nesting limits, unfinished work or insufficient independence,
+use the existing scheduling and recovery rules to obtain eligible workers
+in batches or sequentially. If required independent work remains unavailable,
+report the actual limitation, coverage and gaps and return `blocked`.
+Never claim complete coverage or use the exception to bypass a dispatch limit.
+
+The lead personally checks original evidence from each perspective, resolves
+conflicts, fills gaps and judges all nine dimensions. Personally cover all
+remaining duties including Docs SSOT, operations, code and Docs subtraction
+and publication impact. Only the lead performs the AI Review Gate and the
+existing recorder, checker and public invocation for both results.
+
 ### Ordinary Entry
 
 Use delivery_branch_review2.0 with the exact committed candidate, fixed base and initial/fresh-final intent. TaskCommit supplies identity; live Git and public Candidate establish content applicability.
@@ -295,7 +352,7 @@ evidence.
 
 Apply the Architecture contract's first independent assessment or lawful
 independent continuation entry for this committed candidate. The same compliant
-reviewer may perform Architecture first and this complete current review
+lead must perform Architecture first and this complete current review
 afterwards. Do not retroactively turn a narrative-preloaded worker into the
 first independent Architecture reviewer. Actual results and exact committed
 identities remain separate.
@@ -468,6 +525,14 @@ original `introduced_head`, bind the fixing `fix_head`, bind a later
 judgment. The current final result records `review_commit`. These commit
 anchors intentionally differ across a normal fix and closure sequence;
 ancestry, not equality, proves finding continuity.
+
+No fixed round count applies. A complete initial review without findings
+can pass. For `fresh_final_review` after fixes, the lead and the perspectives
+that detected each class of issue review the entire fix delta and affected
+consumers together. Re-engage the corresponding independent business
+or test reviewer for findings from that perspective. Retain applicable
+earlier coverage. If impact cannot be bounded, repeat
+the complete three-perspective review under the independent continuation rules.
 
 Closure has no public exit, recorder call, or artifact. The compliant
 independent reviewer may continue from closure to the current final judgment.

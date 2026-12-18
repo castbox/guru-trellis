@@ -1,12 +1,12 @@
 # 跨技术栈清洁设计与反防御规范（Clean Design & Anti-Defensive Policy）
 
-本受管规范面向所有技术栈（后端、前端 Web/App、CLI/SDK 与 Agent 工作流），由 Issue 创建/澄清/就绪审核、Phase 1 规划/架构评估/规划审批及 Task-free 执行各既有语义 owner 在原职责范围内直接执行。源码位置为 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`，安装位置为 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`。
+本受管规范面向所有技术栈（后端、前端 Web/App、CLI/SDK 与 Agent 工作流），由 Issue 创建/澄清/就绪审核、Phase 1 规划/架构评估/规划审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review 及 Task-free 执行各既有语义 owner 在原职责范围内直接执行。源码位置为 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`，安装位置为 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`。
 
 代码与文档减法兼容对话及 3000 行拆分触发仍由 `subtraction-first-compatibility.md` 定义；测试层级、替身边界与证据去重复用仍由 `quality-guidelines.md#test-and-validation-value` 定义。本规范不新增 Skill、机械关键词扫描脚本、评分器或额外审批阶段。
 
 ## 1. 适用总边界与业务目标例外
 
-- **一票否决与当轮剔除**：在诚实协作运行假设下，**除非经用户显式确认的当前业务需求本身将某项机制作为核心业务交付目标**（例如核心账务系统的账本、明确要求的对外幂等契约、底层安全框架本身的密码学原语、或配置/安装器本身即交付目标的受管行为；严禁将该例外扩大为泛化的“有技术理由即可引入”），否则在创建/修订/审核 Issue、Phase 1 规划/架构评估/审批及 Task-free 变更中出现第 3 节任一负向信号，均判定为无依据防御性或过度设计，**必须在当轮直接剔除或退回原 owner 修订**，严禁转为待确认问题、后续 follow-up 或放行条件。
+- **一票否决与当轮剔除**：在诚实协作运行假设下，**除非经用户显式确认的当前业务需求本身将某项机制作为核心业务交付目标**（例如核心账务系统的账本、明确要求的对外幂等契约、底层安全框架本身的密码学原语、或配置/安装器本身即交付目标的受管行为；严禁将该例外扩大为泛化的“有技术理由即可引入”），否则在创建/修订/审核 Issue、Phase 1 规划/架构评估/审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review 及 Task-free 变更中出现第 3 节任一负向信号，均判定为无依据防御性或过度设计，**必须在当轮直接剔除或退回原 owner 修订**，严禁转为待确认问题、后续 follow-up 或放行条件。
 - **必要真实安全与协议有界机制保留**：真实身份认证、服务端权限与数据归属过滤、敏感凭据脱敏保护（不入日志/错误/产物）及标准密码哈希存储属于正常业务安全职责，必须完整保留；外部传输协议固有的 `timeout/cancel` 及对不确定性 LLM API 的既有有界调用重试按原合同保留（但不得扩写为预算、配额或降级系统）。
 
 ## 2. 六项跨技术栈正向设计要求

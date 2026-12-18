@@ -78,3 +78,13 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 
 - 新增 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`（31 行，单写四层适用边界、6 项正向要求与 9 类负向信号）与 `quality-guidelines-historical.md`（82 行，仅保留已退役 `#454/#389` 历史夹具）；将纯声明式受管资产清单提取至 `trellis/presets/guru-team/scripts/python/preset_managed_inventory.py`（295 行），使 `apply_guru_team_trellis_preset.py` 由 3,032 行收敛至 2,777 行（满足 `<= 3000` 行上限，保留 `MANAGED_SPEC_PATHS[0] = clear-technical-writing.md` 与主文件 `MANAGED_ASSET_PATHS` AST 字面量）；`review-sufficiency.md` 在共同加载点引用该规范与有界 `Test And Validation Value` 小节。
 - `quality-guidelines.md`（1,787 行）与全部跨包引用统一声明 `## Test And Validation Value` 有界读取在 `## Validation Scope Ownership` **前停止**，恢复 `#250`/`#577`/`#636 & #794` 三节现行验证规则，将 `quality-guidelines.md` 与 `workflow-contract.md` 对齐为实时注册表 `41 active Skills / 227 exits / 122 commands`（工作流路由 `33 invokes / 191 exits`），保留单处三文件内存 `compile(` 代码块与 Codex 执行根术语；`clear-technical-writing.md`（212 → 67 行）收敛为紧凑中文主正文 + ASD-STE100 Issue 9 来源表 + `GTW-001`–`GTW-012` 规则表（含 `GTW-008` `例如` 开放式脱敏示例与第 5 节副作用/权限原 owner 规则）。架构关联见 `docs/architecture/contributions/986-design-iron-laws.md` 与 `docs/architecture/contributions/986-design-iron-laws-gen1.md`，测试见 [T986-02](../../test/current/behavior-validation-method.md)。
+
+## D1004-01 / CON1004-DETECTION
+
+[工作流](../../../trellis/workflows/guru-team/workflow.md) 2.1 将下列来源和用途带入所选 Delivery 的 `implement.jsonl`、`check.jsonl` 及对应派发。2.2 由实现协调者据此自答。正式审核入口和合同直接要求先完整读取[清洁设计规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md)。
+
+- 实现者、检查者和正式审核的测试视角逐项应用 [Test And Validation Value 第 5 条](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines.md#test-and-validation-value)。
+- 业务视角与实现、自检共用 [Validation and consumption](../../../trellis/skills/guru-team/packages/guru-review-change/references/review-method.md#validation-and-consumption)。
+- 实现、自检和三个审核视角按[采用机制审核第 2 节](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)与清洁设计规范处理新增机制。
+
+承接 [R1004-01](../../requirements/current/behavior-validation-method.md)，验证见 [T1004-01](../../test/current/behavior-validation-method.md)。已有安装由 `guru-upgrade-tools` 成套同步，保留原有本地修改和冲突处理。

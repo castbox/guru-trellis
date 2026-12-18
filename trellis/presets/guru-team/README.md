@@ -2,7 +2,7 @@
 
 独立审查先检查实际上下文和职责所需的最小读写能力，再完整读取适用 authority。
 linked worktree 的工作区写权限不包含主仓 Git common-dir；正式元数据范围必须实测，
-不能用预检成功代替完整 Review。当前执行者直接审查，同候选恢复优先采用有效工作、只补缺步。
+不能用预检成功代替完整 Review。审查者亲自完成所领职责。同候选恢复优先采用有效工作、只补缺步。
 完整职责、只读 `final_plan` 例外、错误诊断及成套采用见
 [独立审查执行条件迁移](MIGRATION-929.md)。已有业务仓的知识组织由其原 owner 采用，
 源码改动不代表该业务仓已经迁移或故障已修复。
@@ -84,7 +84,10 @@ Issue 内容、需求本身和动议本身的审核不进入 `guru-review-change
 原 owner 仍须实际形成架构基线吻合度、基线规则适用性和需求实现覆盖结论。原 Architecture 独立读序、适用性与重审规则继续生效；无 Task
 独立审核不调用或伪造正式 Task/Delivery 架构结果。
 独立审核的不同角度由多个独立 subagent 实际执行，最终 owner 核对证据并汇总判断。
-原正式阶段的 worker 政策保持在各自 owner 内。
+正式 `guru-review-branch:delivery_branch_review` 采用同一三视角方法，派发条件由正式合同规定。
+主审先隔离完成架构与清洁设计审核，再默认派发两名独立只读工作者分查业务实现和测试。
+主审核对原始证据，亲自完成九维判断和两项结果。实施与工程自检按 workflow 2.1 和 2.2
+直接应用同源检出方法。已有项目可通过 `guru-upgrade-tools` 成套更新 workflow、规范与审核包。
 
 已有安装需要更新匹配的 marketplace workflow 并完整 reapply preset，才能采用
 本次共同规范、十二个审核消费者与工程方法迁移。专项 Skills 在其

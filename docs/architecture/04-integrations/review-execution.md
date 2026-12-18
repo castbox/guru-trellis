@@ -1,10 +1,16 @@
 # 独立审查的执行条件与正式结果
 
-Identity：`guru-review-execution-boundary`。状态：`integrated_pending_review`。Owner：原 Architecture 维护方；公共执行方法由原 Architecture／Review／Bind packages 拥有。本文记录提交前整合定义，当前 `#994` 排版修订的独立 committed Review 尚未完成。
+Identity：`guru-review-execution-boundary`。状态：`integrated_pending_review`。Owner：原 Architecture 维护方；公共执行方法由原 Architecture／Review／Bind packages 拥有。本文记录提交前整合定义。
 
 ## 责任与顺序
 
 独立 review 的实际执行者先在最小工程规则下核 actual prelude、对象定位与职责所需读写能力，再按原 authority-first 顺序作语义判断。Task／Delivery 和实际 design_facts 是待审对象，不是实施者先前 pass；不预载本 Task PRD、验收、实现总结、先前通过或 scope defense。其他 Task 历史 authority 只保其原范围，不替代当前判断，也不一律表示污染。
+
+### 正式审核的执行分工
+
+[正式审核合同](../../../trellis/skills/guru-team/packages/guru-review-branch/references/contract.md#two-waves-and-three-perspectives) 在同一固定 B..H 内区分主审和只读工作者。三者均须独立于候选创作和实现。主审先亲自完成架构与清洁设计审核，之后才读取 Task 叙述并默认派发两名不同的独立工作者。业务工作者核对实现与边界，测试工作者核对实际入口和测试有效性。两者只读并返回证据，计划外只报候选。主审核实原始证据、解决矛盾、补充缺口，独占正式判断与两槽写入。
+
+禁止重复转派主审自身职责，第二波工作者只承担不同的证据职责。跨层、多模块装配、重构与新增业务链路必须派发。其余仅纯措辞或极小单点可按实际影响由主审亲自覆盖并在原结果中说明三个视角。必要派发受限、未完成或缺独立性时，分批或顺序安排。仍不能完成则说明实际限制和覆盖缺口，返回 `blocked`。
 
 ### 跨仓通用子代理 Hook `actual prelude` 不变量
 
@@ -56,6 +62,8 @@ generic／CLI 已承担审查职责则直接完成，不递归派发同职责。
 
 本单元第 1 代内容修订来自 [Issue #734](https://github.com/castbox/guru-trellis/issues/734)（Task `734-adopt-upstream-hooks-traceability/g1`、Delivery `4a3f544d-c413-4aed-b33b-2becfa18d4c2`）及上游 [castbox/Trellis#75](https://github.com/castbox/Trellis/issues/75)（PR `#77` @ `d58304c6`、PR `#78` @ `313ff7a0f3a3f900d30e417d13d6675225c72c14`），以及[第 1 代隔离贡献](../contributions/734-generic-subagent-prelude-invariant.md)和其[完整 proposed leaf](../contributions/734-generic-subagent-prelude-invariant/proposed/docs/architecture/04-integrations/review-execution.md)（固定 before authority 为 Git `01585d86b3b0a11fecee96f7f13e857b40bebbcd`）。
 
-本轮首部注意力重排来自 [Issue #994](https://github.com/castbox/guru-trellis/issues/994)（Task `994-historical-drift-review-execution-primacy/g0`、Delivery `eb8342be-f2da-4a9d-8873-f9efd1e47abe`）以及[本批隔离贡献](../contributions/994-historical-drift-review-execution-primacy.md)和其[完整 proposed leaf](../contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md)。本轮固定 before authority 为 Git `36d88b0afa304240de2d0008063cf309ccdde72d` 下的 Architecture Baseline、design constitution 和 change contract。根 authority identity 保持 `guru-trellis-architecture`。
+#994 整合时独立审核尚未完成。该次首部注意力重排来自 [Issue #994](https://github.com/castbox/guru-trellis/issues/994)（Task `994-historical-drift-review-execution-primacy/g0`、Delivery `eb8342be-f2da-4a9d-8873-f9efd1e47abe`）以及[本批隔离贡献](../contributions/994-historical-drift-review-execution-primacy.md)和其[完整 proposed leaf](../contributions/994-historical-drift-review-execution-primacy/proposed/docs/architecture/04-integrations/review-execution.md)。该次固定 before authority 为 Git `36d88b0afa304240de2d0008063cf309ccdde72d` 下的 Architecture Baseline、design constitution 和 change contract。根 authority identity 保持 `guru-trellis-architecture`。
 
-原 Architecture maintenance owner 在 `final_integration` 消费实际实现、工程结果和完整 proposal，写入本单元并读回。该整合不产生独立质量 pass、发布资格或整体完成结论。TaskCommit 应纳入真实 after，随后由独立 committed reviewer 判断固定 B..H 的 before/after。原贡献保留其当时的候选状态和观察截止，不成为第二份 current 定义。本次沿用 ADR-POSTCOMMIT-INDEPENDENT-REVIEW、ADR-KNOWLEDGE-NAVIGATION-ISOLATION 和 ADR-EXPLICIT-REVIEW-OBJECT，不新增 ADR 或共享登记。
+原 Architecture maintenance owner 在 `final_integration` 消费实际实现、工程结果和完整 proposal，写入本单元并读回。该整合不产生独立质量 pass、发布资格或整体完成结论。TaskCommit 应纳入真实 after，随后由独立 committed reviewer 判断固定 B..H 的 before/after。原贡献保留其当时的候选状态和观察截止，不成为第二份 current 定义。该次沿用 ADR-POSTCOMMIT-INDEPENDENT-REVIEW、ADR-KNOWLEDGE-NAVIGATION-ISOLATION 和 ADR-EXPLICIT-REVIEW-OBJECT，不新增 ADR 或共享登记。
+
+本次职责调整见 [#1004 架构贡献](../contributions/1004-review.md)。原架构维护方在提交前整合并读回，状态为 `integrated_pending_review`。
