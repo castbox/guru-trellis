@@ -1,6 +1,6 @@
 # DOMAIN Ownership
 
-**核心职责单写与反防御归属原则（置顶不变量）**：每个领域语义判断由唯一既有 Skill owner 在其原门禁内独立承担，跨技术栈清洁设计与反防御四层边界由 canonical `clean-design-and-anti-defensive-policy.md` 单写并由需求/规划/架构/审批/Task-free 各原 owner 在首尾热区与阶段限定终检内直接执行（不新增机械关键词扫描器、评分器、资格台账或额外审批链）；确定性脚本与静态清单模块只承担执行、结构校验与资产列举。
+**核心职责单写与反防御归属原则（置顶不变量）**：每个领域语义判断由唯一既有 Skill owner 在其原门禁内独立承担，跨技术栈清洁设计与反防御四层边界由 canonical `clean-design-and-anti-defensive-policy.md` 单写并由需求、规划、架构评估、规划审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review 和 Task-free 各原 owner 在首尾热区与阶段限定终检内直接执行（不新增机械关键词扫描器、评分器、资格台账或额外审批链）；确定性脚本与静态清单模块只承担执行、结构校验与资产列举。
 
 | Identity | Domain | Authority |
 | --- | --- | --- |

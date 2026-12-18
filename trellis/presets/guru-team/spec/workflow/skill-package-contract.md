@@ -74,10 +74,12 @@ actually assesses Architecture applicability and requirement implementation;
 it does not replace those methods with a dimension list. Original Architecture
 stage protocols and results remain with that owner, including the bounded
 explicit-object `final_plan` entry.
-Its local contract requires actual subagents for the independent review's
-different perspectives and an independent semantic owner to integrate their
-original evidence. These local dispatch duties do not change formal Check or
-Branch Review's worker policy.
+For independent change review, `guru-review-change` requires actual subagents
+for distinct perspectives and an independent owner to integrate their evidence.
+Its dispatch rules do not change formal Check. The formal
+`guru-review-branch:delivery_branch_review` profile also uses two waves and
+three perspectives under its own contract, which governs dispatch and
+exceptions. Each Skill retains its own entry, independence rules and results.
 
 `guru-upgrade-installation` is a standalone-only semantic boundary for explicit
 old-installation upgrade, loaded with the complete reviewed target source and
