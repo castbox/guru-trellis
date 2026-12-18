@@ -83,6 +83,13 @@ class ReviewSufficiencyDistributionTest(unittest.TestCase):
                         # Compare canonical and installed bytes; this does not
                         # prove that an Agent loads the semantic rules.
                         self.assertEqual(entry.read_bytes(), (source_packages / consumer / "SKILL.md").read_bytes())
+                for reference in (
+                    "guru-review-branch/references/contract.md",
+                    "guru-review-change/references/contract.md",
+                    "guru-maintain-architecture-baseline/references/adopted-mechanism-review.md",
+                ):
+                    with self.subTest(projection=root, reference=reference):
+                        self.assertEqual((root / reference).read_bytes(), (source_packages / reference).read_bytes())
                 review_relative = Path("guru-review-change/references/review-method.md")
                 method = root / review_relative
                 self.assertEqual(method.read_bytes(), (source_packages / review_relative).read_bytes())

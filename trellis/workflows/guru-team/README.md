@@ -2,7 +2,7 @@
 
 独立审查先检查实际上下文和职责所需的最小读写能力，再完整读取适用 authority。
 linked worktree 的工作区写权限不包含主仓 Git common-dir；正式元数据范围必须实测，
-不能用预检成功代替完整 Review。当前执行者直接审查，同候选恢复优先采用有效工作、只补缺步。
+不能用预检成功代替完整 Review。审查者亲自完成所领职责。同候选恢复优先采用有效工作、只补缺步。
 完整职责、只读 `final_plan` 例外、错误诊断及成套采用见
 [独立审查执行条件迁移](../../presets/guru-team/MIGRATION-929.md)。已有业务仓的知识组织由其原 owner 采用，
 源码改动不代表该业务仓已经迁移或故障已修复。
@@ -130,7 +130,11 @@ workflow 只负责显式调用和消费终端出口。`reviewed`、`blocked` 分
 该组合读取 Architecture、current-knowledge 和专题 SSOT，不读取 Check/Branch 的私有阶段方法。独立审核实际执行架构基线及其技术规则适用性判断、业务需求实现覆盖判断，
 报告依据和缺口。正式阶段的独立评估、重审适用性及公共结果仍遵守各自原合同。
 独立 owner 还必须按其本地合同使用不同 subagent 完成不同角度的审核，并核对
-原始证据作最终判断。正式完整 Review 不继承该独立只读 owner 的本地调度要求。
+原始证据作最终判断。
+
+正式 `guru-review-branch:delivery_branch_review` 按[正式合同](../../skills/guru-team/packages/guru-review-branch/references/contract.md#two-waves-and-three-perspectives)
+在一次审核内执行两波三视角。主审先隔离完成架构与清洁设计审核，再默认派发两名独立只读工作者分查业务实现和测试。
+主审核对原始证据并作最终判断。实施与工程自检按 workflow 2.1 和 2.2 直接应用同源检出方法。
 
 Guru Team 拥有流程、完整范围和正式结论；`guru-ai-guides` 的专项 Skills 与同源
 标准包提供项目实际采用的需求/设计/Go-Guru 实现/集成测试计划方法。通用流程

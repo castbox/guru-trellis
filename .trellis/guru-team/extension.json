@@ -1188,12 +1188,12 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-16T06:42:18Z",
+  "installed_at": "2026-12-18T06:47:06Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "e37e6d3c1c87a40c80b219aa8816d8302ba6aa14",
-    "commit": "e37e6d3c1c87a40c80b219aa8816d8302ba6aa14",
-    "tree_state": "clean",
+    "ref": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+    "commit": "9a209649bb9eb08808a4a3eca4c7330662f38010",
+    "tree_state": "dirty",
     "is_mutable_ref": false
   },
   "install": {
@@ -1276,7 +1276,7 @@
     ],
     "managed_asset_hashes": {
       ".trellis/spec/workflow/clear-technical-writing.md": "6947d55b201e78051520b3322f799013e97fd93d39fc8f01001981924b7e0891",
-      ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md": "9d3132e999fc1443018607c68f6ed250fbf3cc6e627870e1516f0dd98bfc9337",
+      ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md": "293e02342450b2044f3da44939a73ab546e5d7bebc5da1413382eb81e45ed309",
       ".trellis/spec/workflow/review-sufficiency.md": "52581d40f12c6b171bcfdaead3683f2f3b88958d3bc1929b93132a8e54e37e7b",
       ".trellis/spec/workflow/issue-orchestration.md": "e5fbd40e61d15b963e6933d7d42ac817081d8ff01ead9bc4e43a4e47cb14851d",
       ".trellis/spec/workflow/bootstrap-repository-ssot.md": "1986906accbd3fb6bee7a025d4ae5e7a875d97c7d0f1be24b1493d94d1391653",
@@ -1290,7 +1290,7 @@
       ".trellis/spec/workflow/skill-package-contract.md": "140965499e19a25a9b3253f1a850513322f77ccca324962c20da1773b12d2ccd",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
-      ".trellis/spec/workflow/quality-guidelines.md": "7d5397b35a0b4a23238e8e3395a5d1a5d2c306923b2098ac0ce2658706af535b",
+      ".trellis/spec/workflow/quality-guidelines.md": "85685f4cccc064f2d93f2343092094e307df84040d9b337114ee191e5086da81",
       ".trellis/spec/workflow/quality-guidelines-historical.md": "61b7ed80cbccf7ebab268864e7a910dcbd57a9be3c6c5fcb5a22d6e397cce40d",
       ".trellis/guru-team/MIGRATION-900.md": "e286c81326af78adb99c756b0a7cbbc0c24407efdd815682671363a6d0eb74d9",
       ".trellis/guru-team/MIGRATION-850.md": "56fd584605ac6f36184a743edeeb5ed89666246f639d4637678b31d0e31ec6a4",
@@ -1522,12 +1522,12 @@
       {
         "id": "guru-review-branch",
         "interface_sha256": "fc6a79384578b527716593552a52a6b6cb0fbf60b8bfcef386298a1aee8f649a",
-        "tree_sha256": "9d285adf26fa757a52d00edd6b4e488b576a052fcd3c94b88b56c26876bc0abf"
+        "tree_sha256": "e4cd039a400a033d9119079ecb4bdad76aea41f6a24072c4e6d01bcc5bf2bd67"
       },
       {
         "id": "guru-review-change",
         "interface_sha256": "8f88bbd68c3b63947e2327781041c7fa4f9d617fe7fd73f08872ae160d214139",
-        "tree_sha256": "b9ff8982186f06625de7ecc0f9cdb9fb28fc756c4dffda3b159c87bf48bc790b"
+        "tree_sha256": "a42bb90524da0e53e530e861ddaeb743aa6b37bcec6dfa337ecf6d42a5f6f200"
       },
       {
         "id": "guru-review-change-request",
@@ -18159,7 +18159,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
-        "sha256": "3f07119c1cafd982e44ed44af0446393b4ae9148382337193251b0a953cc4123",
+        "sha256": "d3f9d356791b43fef2b63d13677d8d45f4bd70aac8153c3bba5a4e3a1057ea8e",
         "executable": false,
         "action": "installed"
       },
@@ -18782,7 +18782,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "ba1ab67b20bfda0992a6b84060b6133dea283be3d779d3ceb3e2be973bab9b45",
+        "sha256": "f1022011c2133cb2e9af701d773f25c0048eb2ec8d34768de40ffc9e8d3dd253",
         "executable": false,
         "action": "installed"
       },
@@ -19433,7 +19433,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-change/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
-        "sha256": "90e21248596faab29eac594f71ae177ef839a2b76b15fe5f98afef1d32ccc891",
+        "sha256": "80827e88b02f3996791e96e76548d9c98408cd418ae2e7ffecb95bc3a48b0d03",
         "executable": false,
         "action": "installed"
       },
@@ -19517,14 +19517,14 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-change/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
-        "sha256": "159158fe6746f65172ed17c8f0a79b9fc8763b835dead6ca8a285cef92de7654",
+        "sha256": "2f381a41ea92a0543cbaaca153433c5032c8bb9001215aca3dd45b245f6a50f0",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "0e355cfa5a112b82e74306a9dd0c43f5459b9abb45b211f9ee081f0fe5c06ed8",
+        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
         "executable": false,
         "action": "installed"
       },
@@ -60684,7 +60684,7 @@
       {
         "path": ".agents/skills/guru-review-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
-        "sha256": "3f07119c1cafd982e44ed44af0446393b4ae9148382337193251b0a953cc4123",
+        "sha256": "d3f9d356791b43fef2b63d13677d8d45f4bd70aac8153c3bba5a4e3a1057ea8e",
         "executable": false,
         "action": "installed"
       },
@@ -61188,7 +61188,7 @@
       {
         "path": ".agents/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "ba1ab67b20bfda0992a6b84060b6133dea283be3d779d3ceb3e2be973bab9b45",
+        "sha256": "f1022011c2133cb2e9af701d773f25c0048eb2ec8d34768de40ffc9e8d3dd253",
         "executable": false,
         "action": "installed"
       },
@@ -61706,7 +61706,7 @@
       {
         "path": ".claude/skills/guru-review-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
-        "sha256": "3f07119c1cafd982e44ed44af0446393b4ae9148382337193251b0a953cc4123",
+        "sha256": "d3f9d356791b43fef2b63d13677d8d45f4bd70aac8153c3bba5a4e3a1057ea8e",
         "executable": false,
         "action": "installed"
       },
@@ -62210,7 +62210,7 @@
       {
         "path": ".claude/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "ba1ab67b20bfda0992a6b84060b6133dea283be3d779d3ceb3e2be973bab9b45",
+        "sha256": "f1022011c2133cb2e9af701d773f25c0048eb2ec8d34768de40ffc9e8d3dd253",
         "executable": false,
         "action": "installed"
       },
@@ -62728,7 +62728,7 @@
       {
         "path": ".cursor/skills/guru-review-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
-        "sha256": "3f07119c1cafd982e44ed44af0446393b4ae9148382337193251b0a953cc4123",
+        "sha256": "d3f9d356791b43fef2b63d13677d8d45f4bd70aac8153c3bba5a4e3a1057ea8e",
         "executable": false,
         "action": "installed"
       },
@@ -63232,7 +63232,7 @@
       {
         "path": ".cursor/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "ba1ab67b20bfda0992a6b84060b6133dea283be3d779d3ceb3e2be973bab9b45",
+        "sha256": "f1022011c2133cb2e9af701d773f25c0048eb2ec8d34768de40ffc9e8d3dd253",
         "executable": false,
         "action": "installed"
       },
@@ -63750,7 +63750,7 @@
       {
         "path": ".agents/skills/guru-review-change/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
-        "sha256": "90e21248596faab29eac594f71ae177ef839a2b76b15fe5f98afef1d32ccc891",
+        "sha256": "80827e88b02f3996791e96e76548d9c98408cd418ae2e7ffecb95bc3a48b0d03",
         "executable": false,
         "action": "installed"
       },
@@ -63813,14 +63813,14 @@
       {
         "path": ".agents/skills/guru-review-change/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
-        "sha256": "159158fe6746f65172ed17c8f0a79b9fc8763b835dead6ca8a285cef92de7654",
+        "sha256": "2f381a41ea92a0543cbaaca153433c5032c8bb9001215aca3dd45b245f6a50f0",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "0e355cfa5a112b82e74306a9dd0c43f5459b9abb45b211f9ee081f0fe5c06ed8",
+        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
         "executable": false,
         "action": "installed"
       },
@@ -63918,7 +63918,7 @@
       {
         "path": ".claude/skills/guru-review-change/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
-        "sha256": "90e21248596faab29eac594f71ae177ef839a2b76b15fe5f98afef1d32ccc891",
+        "sha256": "80827e88b02f3996791e96e76548d9c98408cd418ae2e7ffecb95bc3a48b0d03",
         "executable": false,
         "action": "installed"
       },
@@ -63981,14 +63981,14 @@
       {
         "path": ".claude/skills/guru-review-change/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
-        "sha256": "159158fe6746f65172ed17c8f0a79b9fc8763b835dead6ca8a285cef92de7654",
+        "sha256": "2f381a41ea92a0543cbaaca153433c5032c8bb9001215aca3dd45b245f6a50f0",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "0e355cfa5a112b82e74306a9dd0c43f5459b9abb45b211f9ee081f0fe5c06ed8",
+        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
         "executable": false,
         "action": "installed"
       },
@@ -64086,7 +64086,7 @@
       {
         "path": ".cursor/skills/guru-review-change/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/SKILL.md",
-        "sha256": "90e21248596faab29eac594f71ae177ef839a2b76b15fe5f98afef1d32ccc891",
+        "sha256": "80827e88b02f3996791e96e76548d9c98408cd418ae2e7ffecb95bc3a48b0d03",
         "executable": false,
         "action": "installed"
       },
@@ -64149,14 +64149,14 @@
       {
         "path": ".cursor/skills/guru-review-change/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/contract.md",
-        "sha256": "159158fe6746f65172ed17c8f0a79b9fc8763b835dead6ca8a285cef92de7654",
+        "sha256": "2f381a41ea92a0543cbaaca153433c5032c8bb9001215aca3dd45b245f6a50f0",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "0e355cfa5a112b82e74306a9dd0c43f5459b9abb45b211f9ee081f0fe5c06ed8",
+        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
         "executable": false,
         "action": "installed"
       },

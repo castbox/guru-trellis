@@ -80,6 +80,12 @@ T636-01..07稳定身份和#636原专项结果保留，当前受#794窄替代的�
 
 历史实际结果唯一在 [#636 Test](../../requirements-design-test-contributions/636-early-draft-pr/test.md)，当前差额结果在 [#794 Test](../../requirements-design-test-contributions/794-postcommit-review/test.md)；两者不互相回填。
 
+## T1004-02 / SC1004-REVIEW
+
+按 [R1004-02](../../requirements/current/task-delivery-lifecycle.md) 和 [D1004-02](../../design/current/task-delivery-lifecycle.md)，在真实多模块已提交范围从 `delivery_branch_review` 启动独立主审。事先固定范围与观察标准，核对实际工具顺序、工作者身份和原始证据。主审须在 Task 叙述前完成架构与清洁设计判断，随后由两名不同的独立只读工作者分查业务与测试。核实主审对原证据的判断和九维覆盖。通过时核对两槽写入次序和原出口，不按发现数评分。
+
+对照正式合同核查轻量豁免的三视角摘要、调度后仍缺证时的阻塞说明，以及修复后相应视角对增量和未改消费者的复核。影响不明时检查完整重审。区分合同核查与实际发生的分支。`test_postcommit_review.py` 和 `test_contract.py` 验证公共接口、结果与恢复，无法代替真实 Agent 执行。
+
 ## 候选适用性与覆盖完整场景
 
 | Test identity | 正常起点与实际入口 | 必须观察与证据边界 |

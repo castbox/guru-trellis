@@ -10,8 +10,8 @@ This section owns specialist applicability. Read
 The generic method composes Architecture, current-knowledge and topic SSOTs
 from the same complete provider; it does not read Check or Branch Review's
 private stage methods. Formal owners retain their stage-specific results and
-entry conditions. The independent owner's subagent perspectives remain in its
-local contract; formal Check and Branch Review keep their own worker policies.
+entry conditions. Independent change review and formal Branch Review share the three
+perspectives. Each owner retains its own dispatch rules.
 
 Within the selected scope and original read order, read the project's adopted
 technology stack and applicable requirements, design, implementation and test
@@ -202,7 +202,13 @@ assertion and coverage counts alone do not establish sufficiency.
    which entry its result is observed, and what actual error would fail the
    test. If deleting or breaking the tested functionality would leave the
    test passing, inspect self-proof, excessive mocking or the wrong entry.
-   This is an AI review method, not a mandatory mutation-testing gate.
+   In Branch Review, apply this check to **each core behavior branch in the
+   diff**, including validation, failure stops, permissions and boundary
+   rejections. Identify which test through the actual declared entry would
+   fail if that production branch were removed or reverted and why. Treat
+   coverage that reaches it only by bypassing that entry through an internal
+   helper, or leaves all tests green after removal, as a test effectiveness
+   defect. This AI judgment requires no mandatory mutation run.
 6. **Prove configuration usability by running the appropriate chain.**
    Integration/E2E in an appropriate environment proves that configuration
    supports infrastructure and business operation. CI/CD may run those checks
@@ -1113,7 +1119,7 @@ host-staged semantic passes alone are not.
 
 For precommit knowledge integration, follow the original Architecture/RDT owners.
 Observe complete proposed targets, actual writes/readback and integrated_pending_review,
-then the exact committed candidate. The single independent reviewer performs actual
+then the exact committed candidate. The independent lead reviewer performs actual
 before/after Architecture and complete Check/full_review duties. Only this successful
 committed assessment establishes reviewed_promoted. Cover normal expected-current
 mismatch, recoverable partial/output loss, no-change, finding-fix impact and applicable

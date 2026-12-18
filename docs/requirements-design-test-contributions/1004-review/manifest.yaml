@@ -1,0 +1,5 @@
+schema_version: "1.0"
+authority: guru-trellis-rdt
+status: integrated_pending_review
+source: https://github.com/castbox/guru-trellis/issues/1004
+base_ref: 9a209649bb9eb08808a4a3eca4c7330662f38010

@@ -14,7 +14,7 @@ read only `companion-scripts.md#reading-required-contracts-in-full` in that root
 Reuse that section when its complete current text is already available.
 
 Before reviewing this owner's object, read the same provider's
-`review-sufficiency.md` in full. Resolve target-project authority separately.
+`review-sufficiency.md` and `clean-design-and-anti-defensive-policy.md` in full. Resolve target-project authority separately.
 The target need not install Trellis to receive review from another provider.
 Apply the common rules within this owner's original scope, order and stage conditions.
 
@@ -92,6 +92,17 @@ Architecture remains separate. Material later changes refresh affected judgments
 Original document owners integrate/read back before commit; pending integration
 is not reviewed promotion. Committed review covers actual before/after and all
 integration files. Do not modify frozen H while reviewing it.
+
+Apply [Two waves and three perspectives](references/contract.md#two-waves-and-three-perspectives).
+As lead, personally complete isolated Architecture and clean design before
+Task narratives. Then dispatch distinct independent read-only business and
+test reviewers by default. Only documentation wording edits or a tiny
+isolated change may qualify for personal coverage under the contract.
+Cross-layer changes, multi-module assembly, refactoring and new business
+paths require dispatch. If required independent coverage remains unavailable
+after scheduling recovery, return `blocked`. Personally verify the original evidence
+and judge both roles. After fixes, review the delta and affected consumers
+with the corresponding perspectives. Resume all three if impact is unclear.
 
 Read Author's references/planning-body.md, applicable Delivery PRD/design/implement
 templates and all necessary source references with their associated conditions.

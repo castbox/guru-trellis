@@ -207,10 +207,9 @@ engineering-fact applicability rules. Changed Architecture facts return to an
 eligible Architecture carrier under its original continuation contract. Necessary
 current conclusions from all three perspectives still require actual coverage.
 
-This multiple-subagent requirement belongs only to `guru-review-change`.
-Formal Check and Branch Review consume the shared semantic method under their
-own worker policy, independence, qualification, Architecture results and exits;
-they do not inherit this Skill's perspective count or dispatch protocol.
+Formal Branch Review shares these perspectives under its own dispatch
+conditions. Each owner retains its entry, independence, qualification,
+Architecture results and exits. No formal exception applies to this entry.
 
 Inspect the commands and their effects before executing verification. Run only
 checks already authorized by the request and compatible with read-only review.
