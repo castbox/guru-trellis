@@ -242,6 +242,73 @@ class WorkflowModeContractTest(unittest.TestCase):
         self.assertNotIn("skip-flow", text)
         self.assertNotIn("legacy", text.lower())
 
+    def test_selector_scoped_to_lane5_and_free_of_issue_creation_conflict(self) -> None:
+        skill = " ".join((PACKAGE / "SKILL.md").read_text(encoding="utf-8").split())
+        contract = " ".join((PACKAGE / "references/contract.md").read_text(encoding="utf-8").split())
+        workflow = (ROOT / "trellis/workflows/guru-team/workflow.md").read_text(encoding="utf-8")
+        wf_contract = " ".join(
+            (ROOT / "trellis/presets/guru-team/spec/workflow/workflow-contract.md")
+            .read_text(encoding="utf-8")
+            .split()
+        )
+        # Pre-#887 conflict forcing Issue creation through standard_intake is removed.
+        self.assertNotIn("A request whose outcome is creating a GitHub Issue requires", skill)
+        self.assertNotIn("Select `standard_intake` for that requested publication scope", skill)
+        # Exclusive Lane 5 scoping and explicit exclusion of Lanes 1-4 across all three surfaces.
+        for surface_name, surface, required_phrases in (
+            (
+                "SKILL.md",
+                skill,
+                (
+                    "Run this Skill **only** for Guru Team Gate Lane 5 requests",
+                    "Do **not** invoke this Skill for:",
+                    "**Lane 1 (Exploration, research, diagnosis, and general inquiry)**",
+                    "**Lane 2 (Independent read-only review)**",
+                    "**Lane 3 (Independent external operations and non-code ops)**",
+                    "**Lane 4 (Issue creation and revision)**",
+                    "issue_creation_direct",
+                ),
+            ),
+            (
+                "references/contract.md",
+                contract,
+                (
+                    "Entry applies **only** to Guru Team Gate Lane 5",
+                    "Lanes 1–4 remain strictly outside this entry:",
+                    "(Lane 1)",
+                    "(Lane 2)",
+                    "(Lane 3)",
+                    ", Lane 4)",
+                ),
+            ),
+            (
+                "workflow-contract.md",
+                wf_contract,
+                (
+                    "Route Lane 1",
+                    "without invoking `guru-select-workflow-mode`",
+                    "Route Lane 2 (independent read-only reviews)",
+                    "Route Lane 3 (independent external operations and non-code ops, plus Manual Git/GitHub Operations)",
+                    "without mode selection",
+                    "Route Lane 4",
+                    "without routing through `guru-select-workflow-mode` -> `standard_intake`",
+                    "Only Lane 5",
+                    "invokes `guru-select-workflow-mode` outside an active-task route",
+                    "Every Lane 5 repository-change request not already routed through an active task invokes the selector",
+                ),
+            ),
+        ):
+            for phrase in required_phrases:
+                with self.subTest(surface=surface_name, phrase=phrase):
+                    self.assertIn(phrase, surface)
+        self.assertNotIn("Every change-intent request not already routed through an active task invokes", wf_contract)
+        self.assertIn("### Independent External Operations And Non-Code Ops", workflow)
+        self.assertIn("### Manual Git/GitHub Operations", workflow)
+        self.assertLess(
+            workflow.index("### Independent External Operations And Non-Code Ops"),
+            workflow.index("### Manual Git/GitHub Operations"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,14 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Delivery D1 check verification target"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/presets/guru-team/spec/workflow/workflow-contract.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py", "reason": "Delivery D1 check verification target"}
+{"file": "AGENTS.md", "reason": "Delivery D1 check verification target"}
+{"file": "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py", "reason": "Delivery D1 regression test"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py", "reason": "Delivery D1 regression test"}
+{"file": "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py", "reason": "Delivery D1 regression test"}
+{"file": "trellis/presets/guru-team/scripts/python/test_clear_technical_writing.py", "reason": "Delivery D1 regression test"}
+{"file": "trellis/skills/guru-team/tests/test_active_task_continuation_integration.py", "reason": "Delivery D1 regression test"}

@@ -16,27 +16,41 @@ Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
 any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
-Run this Skill for every change-intent request that has not already entered an
-active-task route. Requirements clarification, proposed-feature design, and
-change planning remain change intent when the user defers file writes or
-resource creation. Complete this selection before the selected Guru owner
-conducts the discussion; loading brainstorm does not replace this entry.
-Issue presence, current branch, and task-free wording do not
-control entry. The AI owns the semantic decision; scripts only validate a
-completed selection and serialize the one typed exit.
+Run this Skill **only** for Guru Team Gate Lane 5 requests — committed
+repository change delivery (modifying tracked repository files or starting
+formal delivery planning for a decided change or Issue, including committed
+delivery planning where file writes or resource creation are deferred) that has
+not already entered an active-task route. Do **not** invoke this Skill for:
+
+- **Lane 1 (Exploration, research, diagnosis, and general inquiry)**: incident
+  troubleshooting, root-cause diagnosis, whole-repository thematic read-only
+  scans, technical feasibility/option comparisons, answering "why / how to fix /
+  whether to do it", or general Q&A (including a brief directional reply after
+  option comparison when the user has not yet selected a landing action);
+- **Lane 2 (Independent read-only review)**: `guru-review-change`, standalone
+  Issue review, or document specialist review;
+- **Lane 3 (Independent external operations and non-code ops)**: cloud/AWS,
+  K8s/container/image, database/remote-config ops, local tooling, or Manual
+  Git/GitHub Operations;
+- **Lane 4 (Issue creation and revision)**: Issue-only creation enters
+  `guru-create-issue` (`issue_creation_direct`) directly, and existing Issue
+  body revisions follow `guru-clarify-requirements` (create-and-start enters
+  Lane 5 only after formal Issue and comment readback).
+
+For qualifying Lane 5 requests, complete this selection before the selected
+Guru owner conducts the formal Intake/planning or task-free execution; loading
+`trellis-brainstorm` does not replace this entry. Issue presence, current
+branch, and task-free wording do not control entry. The AI owns the semantic
+decision; scripts only validate a completed selection and serialize the one
+typed exit.
 
 Use `task_free` immediately when the user explicitly requests that semantic;
 the shortest public expression is `这次走 task-free`. Recognize equivalent
 multilingual wording semantically rather than through a keyword table. Neither
 `帮我改一下` nor `不要开 Issue` is explicit task-free intent.
 
-A request whose outcome is creating a GitHub Issue requires the existing
-standard Intake draft/readiness review before `guru-create-issue` can mutate.
-Select `standard_intake` for that requested publication scope; a short draft
-or “只创建 Issue” does not make it a task-free file edit. Preserve Issue-only
-scope and do not infer permission to create a Task or execution resources.
-A request only to edit a local draft remains subject to the ordinary scope
-and risk decision below.
+A request only to edit a local tracked draft file remains subject to the
+ordinary Lane 5 scope and risk decision below.
 
 Without explicit intent, read only the limited live repository and Issue facts
 needed for the decision:
