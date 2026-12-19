@@ -1,0 +1,462 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-19-issue-1010-gate-five-lanes",
+  "id": "issue-1010-gate-five-lanes",
+  "name": "issue-1010-gate-five-lanes",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1010,
+    "disposition": "exact_source"
+  },
+  "title": "重构 Guru Team 入口五路径分流并收窄写作规范首读范围 (#1010)",
+  "description": "完成 #1010：重构 Guru Team Gate 为五路径互斥入口、路径 ③ 两层解耦、探索跃迁防抢跑、删除模式选择器建单冲突、收窄 clear-technical-writing.md 首读范围并同步受管投影与行为验证。",
+  "dev_type": null,
+  "scope": "castbox/guru-trellis#1010 全部 5 项行为要求与 5 项定向验证",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-19",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+    "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+  },
+  "deliveries": [
+    {
+      "id": "ab2f4602-d3ea-43d6-979d-a676f81f29cf",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+          "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+        },
+        "anchors": [
+          "AC-01",
+          "AC-02",
+          "AC-03",
+          "AC-04",
+          "AC-05"
+        ]
+      },
+      "planning_root": "deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+        "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+      },
+      "candidate": {
+        "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+        "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+        "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-select-workflow-mode/SKILL.md",
+          ".agents/skills/guru-select-workflow-mode/references/contract.md",
+          ".claude/skills/guru-select-workflow-mode/SKILL.md",
+          ".claude/skills/guru-select-workflow-mode/references/contract.md",
+          ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+          ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+          ".trellis/.template-hashes.json",
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+          ".trellis/spec/workflow/clear-technical-writing.md",
+          ".trellis/spec/workflow/workflow-contract.md",
+          ".trellis/workflow.md",
+          "AGENTS.md",
+          "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+          "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+          "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+          "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+          "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:4737f3b8-5936-4c6f-8ac1-437600e91e8c",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+              "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+            },
+            "anchors": [
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04",
+              "AC-05"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+            "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/prd.md",
+              "revision": "sha256:c09c1845c6f1ebfe5349c88946765c9e6e623fb17442a7baa38f938051a608d5"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+              "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/implement.md",
+              "revision": "sha256:36d7bb4b45851a164ef9f167a636b81d001d1b6bcdee2083e1613cf765009b3c"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:d876a72fa5697f6a7ba836533fa0d10e1687f84bab6d721c25f3e8a6922e9bed",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+              "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+            },
+            "anchors": [
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04",
+              "AC-05"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+            "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+          },
+          "candidate": {
+            "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+            "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+            "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-select-workflow-mode/SKILL.md",
+              ".agents/skills/guru-select-workflow-mode/references/contract.md",
+              ".claude/skills/guru-select-workflow-mode/SKILL.md",
+              ".claude/skills/guru-select-workflow-mode/references/contract.md",
+              ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+              ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+              ".trellis/spec/workflow/clear-technical-writing.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "AGENTS.md",
+              "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+              "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+              "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+              "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:4737f3b8-5936-4c6f-8ac1-437600e91e8c",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/implement.md",
+              "revision": "sha256:36d7bb4b45851a164ef9f167a636b81d001d1b6bcdee2083e1613cf765009b3c"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:d876a72fa5697f6a7ba836533fa0d10e1687f84bab6d721c25f3e8a6922e9bed",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+              "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+            },
+            "anchors": [
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04",
+              "AC-05"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+            "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+          },
+          "candidate": {
+            "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+            "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+            "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-select-workflow-mode/SKILL.md",
+              ".agents/skills/guru-select-workflow-mode/references/contract.md",
+              ".claude/skills/guru-select-workflow-mode/SKILL.md",
+              ".claude/skills/guru-select-workflow-mode/references/contract.md",
+              ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+              ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+              ".trellis/spec/workflow/clear-technical-writing.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "AGENTS.md",
+              "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+              "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+              "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+              "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "check:d876a72fa5697f6a7ba836533fa0d10e1687f84bab6d721c25f3e8a6922e9bed",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/implement.md",
+              "revision": "sha256:36d7bb4b45851a164ef9f167a636b81d001d1b6bcdee2083e1613cf765009b3c"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:e65e90302f68724adda107e1c48a5d8ec62cb8e33120b2a9d9cefc1a315432b7",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+              "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+            },
+            "anchors": [
+              "AC-01",
+              "AC-02",
+              "AC-03",
+              "AC-04",
+              "AC-05"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
+            "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
+          },
+          "candidate": {
+            "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+            "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+            "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-select-workflow-mode/SKILL.md",
+              ".agents/skills/guru-select-workflow-mode/references/contract.md",
+              ".claude/skills/guru-select-workflow-mode/SKILL.md",
+              ".claude/skills/guru-select-workflow-mode/references/contract.md",
+              ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+              ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+              ".trellis/.template-hashes.json",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+              ".trellis/spec/workflow/clear-technical-writing.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "AGENTS.md",
+              "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+              "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+              "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+              "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:d876a72fa5697f6a7ba836533fa0d10e1687f84bab6d721c25f3e8a6922e9bed",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/implement.md",
+              "revision": "sha256:36d7bb4b45851a164ef9f167a636b81d001d1b6bcdee2083e1613cf765009b3c"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:513a425b5771d0cd14535df94c5a1520fa6841e63c419e380131446ed04d7728",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1011",
+            "revision": "sha256:4692afb3f7e67e4e729037be0b80058ae451be63bfb9a55325ad839d06b216ca"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+          "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+          "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-select-workflow-mode/SKILL.md",
+            ".agents/skills/guru-select-workflow-mode/references/contract.md",
+            ".claude/skills/guru-select-workflow-mode/SKILL.md",
+            ".claude/skills/guru-select-workflow-mode/references/contract.md",
+            ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+            ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+            ".trellis/.template-hashes.json",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+            ".trellis/spec/workflow/clear-technical-writing.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "AGENTS.md",
+            "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+            "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+            "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+            "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1011,
+        "reviewed_head": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1011",
+          "revision": "sha256:4692afb3f7e67e4e729037be0b80058ae451be63bfb9a55325ad839d06b216ca"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:0e850d2fb0a5bedb2212c6290465ff8785088817",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1011",
+            "revision": "0e850d2fb0a5bedb2212c6290465ff8785088817"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+          "content_ref": "sha256:22b0661606cdea3a9f75a723a294c94a30334bbdae399e1a3c31ef0522ff5849",
+          "head_ref": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-select-workflow-mode/SKILL.md",
+            ".agents/skills/guru-select-workflow-mode/references/contract.md",
+            ".claude/skills/guru-select-workflow-mode/SKILL.md",
+            ".claude/skills/guru-select-workflow-mode/references/contract.md",
+            ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+            ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+            ".trellis/.template-hashes.json",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+            ".trellis/spec/workflow/clear-technical-writing.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "AGENTS.md",
+            "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+            "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+            "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py",
+            "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1011,
+        "reviewed_head": "66f57610287919b2917e4e05a9bf8c8b451f1e9a",
+        "merge_commit": "0e850d2fb0a5bedb2212c6290465ff8785088817",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:0e850d2fb0a5bedb2212c6290465ff8785088817",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1011",
+          "revision": "0e850d2fb0a5bedb2212c6290465ff8785088817"
+        },
+        {
+          "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/implement.md",
+          "revision": "sha256:36d7bb4b45851a164ef9f167a636b81d001d1b6bcdee2083e1613cf765009b3c"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/prd.md",
+        "revision": "sha256:17402c776dec41c369a56f7f72786863dde7cd33f8766c9cbd804f2173815b78"
+      },
+      "delivery_result_ids": [
+        "delivery:0e850d2fb0a5bedb2212c6290465ff8785088817"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:1521ac5694a5d7c6610e274c",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1010",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/closeout/closure/Y2xvc3VyZToxNTIxYWM1Njk0YTVkN2M2NjEwZTI3NGM.json",
+          "revision": "sha256:fd3b8cf464e0efbf085d1ee21a59607a0b89d7e44512d82b00c0fe5f566ecb89"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:0e850d2fb0a5bedb2212c6290465ff8785088817",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1010",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
