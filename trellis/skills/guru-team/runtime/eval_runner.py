@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .installed import RUNTIME_EXCLUDED_PACKAGE_ROOTS
 from .io import CommandError, read_json_file
 from .validate import validate as validate_skill_source
 
@@ -598,7 +599,7 @@ def tree_sha256(root: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         relative = path.relative_to(root)
-        if relative.parts[0] in {"tests", "evals"} or "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
+        if RUNTIME_EXCLUDED_PACKAGE_ROOTS.intersection(relative.parts) or "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
             continue
         digest.update(relative.as_posix().encode("utf-8"))
         digest.update(b"\0")

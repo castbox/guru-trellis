@@ -58,6 +58,7 @@ except ModuleNotFoundError:
         reviewed_content_identity as canonical_reviewed_content_identity,
     )
 
+from runtime.installed import filter_installed_package_files
 from runtime.temporary_lifecycle import temporary_directory
 from runtime.io import CommandError
 from runtime.schema import validate_json
@@ -1187,7 +1188,7 @@ def extension_verification_installed_asset_facts(
         / "trellis/skills/guru-team/packages/"
         "guru-verify-extension-installation"
     )
-    package_sources = sorted(
+    raw_package_sources = sorted(
         path
         for path in package_source_root.rglob("*")
         if path.is_file()
@@ -1195,6 +1196,10 @@ def extension_verification_installed_asset_facts(
         and "__pycache__" not in path.parts
         and path.suffix not in {".pyc", ".pyo"}
     ) if package_source_root.is_dir() and not package_source_root.is_symlink() else []
+    package_sources = filter_installed_package_files(
+        package_source_root,
+        raw_package_sources,
+    )
     if not package_sources:
         relation_errors.append("skill:missing_canonical_set")
     canonical_destination = (

@@ -206,9 +206,8 @@ def stage_archived_owner_execution(request: dict, fixture: Path, target: Path, r
     if request["skill_id"] != skill or template.get("profile") != profile or request.get("native_execution_mode", "post_owner") != "post_owner":
         raise ValueError("Archived fixture recipe requires its exact Skill/profile in post_owner mode")
     package = packages / skill
-    for name in ("interface.json", "evals/evals.json"):
-        if hashlib.sha256((package / name).read_bytes()).digest() != hashlib.sha256((request_package / name).read_bytes()).digest():
-            raise ValueError("Archived staging package differs from the evaluated contract")
+    if hashlib.sha256((package / "interface.json").read_bytes()).digest() != hashlib.sha256((request_package / "interface.json").read_bytes()).digest():
+        raise ValueError("Archived staging package differs from the evaluated contract")
     public, pr, environment = build_archive(fixture, target)
     public["mode"] = template["mode"]
     runtime = fixture / ".trellis/.runtime/guru-team/evals"

@@ -182,13 +182,12 @@ def filter_platform_public_files(
     files: list[Path],
 ) -> list[Path]:
     """Return the minimal platform-discoverable Skill files via explicit allowlist."""
-    wrapper = str(
-        interface.get("public_contracts", {})
-        .get("invocation", {})
-        .get("wrapper", "")
-    )
+    public_contracts = interface.get("public_contracts")
+    invocation = public_contracts.get("invocation") if isinstance(public_contracts, dict) else None
+    raw_wrapper = invocation.get("wrapper") if isinstance(invocation, dict) else None
+    wrapper = raw_wrapper if isinstance(raw_wrapper, str) else ""
     result: list[Path] = []
-    for path in files:
+    for path in filter_installed_package_files(package, files):
         inner = path.relative_to(package)
         if inner == Path("SKILL.md"):
             result.append(path)
@@ -201,8 +200,14 @@ def filter_platform_public_files(
     return result
 
 
-def public_files(package: Path, interface: dict[str, Any], files: list[Path]) -> list[Path]:
-    return filter_platform_public_files(package, interface, files)
+def expected_platform_public_dirs(public_inner: set[str]) -> set[str]:
+    """Return exact parent directories required by allowlisted public Skill files."""
+    return {
+        parent.as_posix()
+        for item in public_inner
+        for parent in Path(item).parents
+        if parent != Path(".")
+    }
 
 
 def read_workflow_routing(workflow: Path, extension_root: Path) -> tuple[Path, str]:
@@ -383,8 +388,8 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
                 ):
                     errors.append(f"installed shared schemas contain source-only eval schema: {path.name}")
                 expect(path, path.relative_to(skills_root), path)
-    if os.path.lexists(skills_root / "adapters/eval"):
-        errors.append("installed skills contain source-only adapters/eval")
+    if os.path.lexists(skills_root / "adapters"):
+        errors.append("installed skills contain source-only adapters")
     kernel_root = skills_root.parent / "runtime"
     package_runtime_required = any(
         (skills_root / entry["package_rel"] / "commands.json").is_file()
@@ -500,8 +505,9 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
         interface = skills_root / entry["interface_rel"]
         expected_packages[skill_id] = {"id":skill_id,"interface_sha256":sha256(interface) if interface.is_file() else "","tree_sha256":tree_hash.hexdigest()}
         supported = set(entry.get("supported_platforms", []))
-        public = public_files(package, entry["interface_data"], files)
+        public = filter_platform_public_files(package, entry["interface_data"], files)
         public_inner = {path.relative_to(package).as_posix() for path in public}
+        expected_public_dirs = expected_platform_public_dirs(public_inner)
         for relative_root, root_platforms in selected_roots.items():
             if not root_platforms.intersection(supported):
                 continue
@@ -511,6 +517,16 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
             actual = collect_files(root, target_root, f"{projection_label} public projection for {skill_id}", errors)
             actual_inner = {path.relative_to(target_root).as_posix() for path in actual}
             if actual_inner != public_inner: errors.append(f"{projection_label} public projection inventory for {skill_id} does not match allowlist")
+            if target_root.is_dir() and not target_root.is_symlink():
+                for directory in sorted(target_root.rglob("*")):
+                    if directory.is_dir() and not directory.is_symlink():
+                        rel = directory.relative_to(target_root)
+                        if {"__pycache__", ".pytest_cache"}.intersection(rel.parts):
+                            continue
+                        if rel.as_posix() not in expected_public_dirs:
+                            errors.append(
+                                f"{projection_label} public projection for {skill_id} contains unexpected directory: {rel.as_posix()}"
+                            )
             for source in public:
                 inner=source.relative_to(package); target=target_root/inner; expect(target,entry["package_rel"]/inner,source)
                 target_stat=lstat_path(root,target,f"{projection_label} public file for {skill_id}",errors,kind="file")

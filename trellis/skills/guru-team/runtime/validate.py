@@ -11,6 +11,7 @@ from typing import Any
 from .io import CommandError, fail, read_json_file, write_json
 from .installed import (
     SOURCE_ONLY_KERNEL_FILES,
+    expected_platform_public_dirs,
     filter_platform_public_files,
     platform_projection_maps,
     validate_skill_installed,
@@ -387,14 +388,20 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                     path.relative_to(package).as_posix()
                     for path in filter_platform_public_files(package, interface, source_files)
                 }
-                actual_inner = {
-                    path.relative_to(projection).as_posix()
-                    for path in projection.rglob("*")
-                    if path.is_file()
-                    and not path.is_symlink()
-                    and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(projection).parts)
-                    and path.suffix not in {".pyc", ".pyo"}
-                }
+                expected_dirs = expected_platform_public_dirs(expected_inner)
+                actual_inner: set[str] = set()
+                for path in projection.rglob("*"):
+                    rel = path.relative_to(projection)
+                    if {"__pycache__", ".pytest_cache"}.intersection(rel.parts):
+                        continue
+                    if path.is_symlink():
+                        raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
+                    if path.is_dir():
+                        if rel.as_posix() not in expected_dirs:
+                            raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
+                        continue
+                    if path.is_file() and path.suffix not in {".pyc", ".pyo"}:
+                        actual_inner.add(rel.as_posix())
                 if actual_inner != expected_inner:
                     raise CommandError("projection_invalid", str(projection), "Install only the declared public package projection.")
                 public_only += 1

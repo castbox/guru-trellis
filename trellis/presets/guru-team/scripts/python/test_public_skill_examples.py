@@ -83,6 +83,8 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
             files = (
                 "SKILL.md",
                 "references/contract.md",
+                "references/tests/nested_test.md",
+                "references/evals/nested_eval.md",
                 "templates/plan.md",
                 "agents/openai.yaml",
                 "scripts/invoke.sh",
@@ -115,6 +117,21 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                     "scripts/invoke.sh",
                 },
             )
+            # instruction_only package with wrapper=None must not turn None into "None"
+            null_wrapper_interface = {
+                "id": "instruction-skill",
+                "public_contracts": {"invocation": {"wrapper": None}},
+            }
+            (package / "interface.json").write_text(json.dumps(null_wrapper_interface), encoding="utf-8")
+            (package / "None").write_text("should-not-match\n", encoding="utf-8")
+            null_projected = {
+                path.relative_to(package).as_posix()
+                for path in preset.skill_platform_public_files(package)
+            }
+            self.assertNotIn("None", null_projected)
+            self.assertNotIn("scripts/invoke.sh", null_projected)
+            (package / "None").unlink()
+            (package / "interface.json").write_text(json.dumps(interface), encoding="utf-8")
             installed_set = {
                 path.relative_to(package).as_posix()
                 for path in preset.skill_package_installed_files(package)
@@ -244,7 +261,11 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
             ),
             (
                 ".trellis/guru-team/skills/adapters/eval/shared.sh",
-                "source-only adapters/eval",
+                "source-only adapters",
+            ),
+            (
+                ".trellis/guru-team/skills/adapters/stray.txt",
+                "source-only adapters",
             ),
             (
                 ".trellis/guru-team/skills/schemas/skill-eval-manifest.schema.json",
@@ -272,7 +293,7 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                     )
                 finally:
                     target.unlink(missing_ok=True)
-                    if target.parent.name in {"evals", "eval"}:
+                    if target.parent.name in {"evals", "eval", "adapters"}:
                         target.parent.rmdir()
                         if target.parent.parent.name == "adapters":
                             target.parent.parent.rmdir()
@@ -338,6 +359,83 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
         finally:
             non_whitelist.unlink(missing_ok=True)
             non_whitelist.parent.rmdir()
+
+        # Empty forbidden/unexpected directories in platform_root must fail BOTH
+        # runtime.validate.validate(..., platform_root=...) AND installed.py validator.
+        for empty_rel in (
+            ".agents/skills/guru-sync-base/schemas",
+            ".agents/skills/guru-sync-base/references/stray",
+            ".agents/skills/guru-orchestrate-issue-dag/scripts",
+        ):
+            with self.subTest(empty_dir=empty_rel):
+                empty_dir = fixture.repo / empty_rel
+                empty_dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    with self.assertRaises(CommandError) as ctx:
+                        runtime_validate.validate(
+                            fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                        )
+                    self.assertEqual(ctx.exception.code, "projection_invalid")
+                    checked_empty_platform = preset.run_skill_package_validator(
+                        fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+                    )
+                    self.assertNotEqual(checked_empty_platform["returncode"], 0)
+                    self.assertEqual(checked_empty_platform["status"], "failed")
+                    self.assertTrue(
+                        any("contains unexpected directory" in err for err in checked_empty_platform["errors"]),
+                        checked_empty_platform["errors"],
+                    )
+                finally:
+                    empty_dir.rmdir()
+
+        # Symlink replacing an expected file (not masked by set difference if symlink check is missing)
+        # and a dangling symlink inside platform_root must both be rejected.
+        expected_ref = fixture.repo / ".agents/skills/guru-sync-base/references/contract.md"
+        original_ref_bytes = expected_ref.read_bytes()
+        canonical_ref = fixture.repo / ".trellis/guru-team/skills/packages/guru-sync-base/references/contract.md"
+        expected_ref.unlink()
+        expected_ref.symlink_to(canonical_ref)
+        try:
+            with self.assertRaises(CommandError) as ctx:
+                runtime_validate.validate(
+                    fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                )
+            self.assertEqual(ctx.exception.code, "projection_invalid")
+        finally:
+            expected_ref.unlink(missing_ok=True)
+            expected_ref.write_bytes(original_ref_bytes)
+
+        dangling_link = fixture.repo / ".agents/skills/guru-sync-base/references/dangling.md"
+        dangling_link.symlink_to(fixture.repo / ".agents/skills/guru-sync-base/references/missing-target.md")
+        try:
+            with self.assertRaises(CommandError) as ctx:
+                runtime_validate.validate(
+                    fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                )
+            self.assertEqual(ctx.exception.code, "projection_invalid")
+        finally:
+            dangling_link.unlink(missing_ok=True)
+
+        # run_stage_result_chain.py must also reject --mode installed.
+        chain_script = fixture.guru_root / "trellis/skills/guru-team/adapters/eval/run_stage_result_chain.py"
+        chain_rejected = subprocess.run(
+            [
+                sys.executable,
+                str(chain_script),
+                "--root",
+                str(fixture.repo),
+                "--run-root",
+                "/tmp/unused-chain-run",
+                "--model",
+                "test-model",
+                "--mode",
+                "installed",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(chain_rejected.returncode, 0)
+        self.assertIn("invalid choice: 'installed'", chain_rejected.stderr)
 
         # Both source-only eval bash wrappers must reject --mode installed.
         for script_name, extra_args in (

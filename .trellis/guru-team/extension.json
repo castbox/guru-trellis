@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-19T16:40:27Z",
+  "installed_at": "2026-12-19T18:22:19Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "f7c807e35ce69382525854aba9a965060a66c324",
-    "commit": "f7c807e35ce69382525854aba9a965060a66c324",
+    "ref": "2878bec066f611820048e45529a27257c090261c",
+    "commit": "2878bec066f611820048e45529a27257c090261c",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1563,7 +1563,7 @@
       {
         "id": "guru-verify-extension-installation",
         "interface_sha256": "66937732aa20e169d4187d1edb740eae1f1203d7d6dffeec5e5682c685e6520d",
-        "tree_sha256": "2ac1f0396498c647c2ad0a229e5789445bff08998e68232ae345d10e346684bb"
+        "tree_sha256": "b4fb840ab54e8d00d528bb418b81974bae9c6dfdc42578f3f02bd7895e89fc58"
       }
     ],
     "files": [
@@ -19903,7 +19903,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-verify-extension-installation/runtime/owner.py",
         "source": "trellis/skills/guru-team/packages/guru-verify-extension-installation/runtime/owner.py",
-        "sha256": "82c1978ce1c9f3f0d215d4dc800f1cc08f45fa84d0780cd40fffb5a4b403a15a",
+        "sha256": "9927f5a5946759ab19b31fb18bd1d808337588150cbc611a8ca7975609d06593",
         "executable": false,
         "action": "installed"
       },
@@ -20190,7 +20190,7 @@
       {
         "path": ".trellis/guru-team/runtime/installed.py",
         "source": "trellis/skills/guru-team/runtime/installed.py",
-        "sha256": "45ad81c65034d16b7862e3ac48e368cd75c7356f18d12dce89ee3057c76bb687",
+        "sha256": "93d5e720a745ab0b84024653b68f11a9bd9c75ba1866734ae9fe2c19c841e895",
         "executable": false,
         "action": "installed"
       },
@@ -20323,7 +20323,7 @@
       {
         "path": ".trellis/guru-team/runtime/validate.py",
         "source": "trellis/skills/guru-team/runtime/validate.py",
-        "sha256": "b6b2ea4ec581a63f8793acf90a22b0c515201128cd5b8d9c0bcd1e6b81ec5f65",
+        "sha256": "11d0dcca0641971feb3385d82023f35b8007d0b86476e49cea05819ed0ed2732",
         "executable": false,
         "action": "installed"
       },

@@ -3,7 +3,7 @@
   "artifact_origin": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist",
   "id": "issue-1009-skill-projection-whitelist",
   "name": "1009-tighten-skill-projection-whitelist",
-  "lifecycle_generation": 0,
+  "lifecycle_generation": 1,
   "source": {
     "kind": "issue",
     "repo_ref": "castbox/guru-trellis",
@@ -42063,6 +42063,108 @@
         "merge_commit": "8571e85473da62af9f50eaa8696b1eb2cf742993",
         "target_ref": "main"
       },
+      "stop_result": null
+    },
+    {
+      "id": "ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5",
+      "lifecycle_generation": 1,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+          "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+        },
+        "anchors": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-4",
+          "AC-4"
+        ]
+      },
+      "planning_root": "deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5/design.md",
+        "revision": "sha256:8a2edecd296ccdd5110b93a624b929fa3c652737a8a1a5a0377403cd0245e1c0"
+      },
+      "candidate": {
+        "base_ref": "2222c7cca43432f819ed2842f916dbe4b4a860ca",
+        "content_ref": "sha256:0936d9b622a14824b87c68a159dc114c6c94f7a1bd7fb30034df33ecdd01da0d",
+        "head_ref": "cfd7bd4f6740310d373dbeac06b9acd62ddac916",
+        "kind": "git",
+        "paths": [
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/runtime/installed.py",
+          ".trellis/guru-team/runtime/validate.py",
+          ".trellis/guru-team/skills/packages/guru-verify-extension-installation/runtime/owner.py",
+          "trellis/presets/guru-team/scripts/python/test_preset_transaction_installer.py",
+          "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+          "trellis/presets/guru-team/scripts/python/test_verify_trellis_upgrade_contract.py",
+          "trellis/skills/guru-team/adapters/eval/archived_fixtures.py",
+          "trellis/skills/guru-team/adapters/eval/branch_authoring.py",
+          "trellis/skills/guru-team/adapters/eval/check_legacy_fixture.py",
+          "trellis/skills/guru-team/adapters/eval/claude.sh",
+          "trellis/skills/guru-team/adapters/eval/codex.sh",
+          "trellis/skills/guru-team/adapters/eval/cursor.sh",
+          "trellis/skills/guru-team/adapters/eval/delivery_production.py",
+          "trellis/skills/guru-team/adapters/eval/eval_support.py",
+          "trellis/skills/guru-team/adapters/eval/production_fixtures.py",
+          "trellis/skills/guru-team/adapters/eval/run_stage_result_chain.py",
+          "trellis/skills/guru-team/adapters/eval/shared.sh",
+          "trellis/skills/guru-team/packages/guru-verify-extension-installation/runtime/owner.py",
+          "trellis/skills/guru-team/packages/guru-verify-extension-installation/tests/test_contract.py",
+          "trellis/skills/guru-team/runtime/eval_runner.py",
+          "trellis/skills/guru-team/runtime/installed.py",
+          "trellis/skills/guru-team/runtime/tests/test_eval_adapter_diagnostics.py",
+          "trellis/skills/guru-team/runtime/validate.py"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:85a24093-3830-4a58-95e6-4c4c2379c390",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+              "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+            },
+            "anchors": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-4",
+              "AC-4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5/design.md",
+            "revision": "sha256:8a2edecd296ccdd5110b93a624b929fa3c652737a8a1a5a0377403cd0245e1c0"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5/prd.md",
+              "revision": "sha256:5081ca3b3bba89ca6897ef6942c11f603cbd70c76542f7135a697a4114896217"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5/design.md",
+              "revision": "sha256:8a2edecd296ccdd5110b93a624b929fa3c652737a8a1a5a0377403cd0245e1c0"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/ffcdbe10-d8c3-43a1-a25e-9b7dce8022a5/implement.md",
+              "revision": "sha256:147247c0ba870f3c53df725c9fd9ca54fc689ac1d689aff5c709c822b95b173e"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
       "stop_result": null
     }
   ],

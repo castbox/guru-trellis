@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--run-root',required=True)
     parser.add_argument('--model',required=True)
     parser.add_argument('--resume-protocol')
-    parser.add_argument('--mode', choices=('source', 'installed'), default='source')
+    parser.add_argument('--mode', choices=('source',), default='source')
     parser.add_argument('--public-entry-case', choices=('N1', 'N2', 'N3'))
     parser.add_argument('--installed-template')
     parser.add_argument('--prepare-only', action='store_true')
@@ -38,7 +38,7 @@ def main():
     relative='case/input.json';path=work/relative;path.parent.mkdir()
     path.write_text(json.dumps({'profile':'delivery_completion','mode':'workflow',
         'task_ref':'.trellis/tasks/current','task_key':{'task_id':'current','lifecycle_generation':0}}))
-    skills=root/('trellis/skills/guru-team' if args.mode == 'source' else '.trellis/guru-team/skills')
+    skills=root/'trellis/skills/guru-team'
     package=skills/'packages/guru-review-task-completion'
     interface=json.loads((package/'interface.json').read_text())
     request={'schema_version':'1.0','skill_id':package.name,'case_id':'native-stage-continuous',
@@ -51,8 +51,7 @@ def main():
     request_path=work.parent/'request.json';request_path.write_text(json.dumps(request))
     command=[sys.executable,'-m','adapters.eval.native_adapter','--adapter','codex',
         '--native-command','codex','--request',str(request_path)]
-    runtime_root = skills if args.mode == 'source' else skills.parent
-    environment={**os.environ,'PYTHONPATH':os.pathsep.join([str(skills), str(runtime_root)]),
+    environment={**os.environ,'PYTHONPATH':str(skills),
         'GURU_TEAM_QUALIFICATION_SOURCE_WORKTREE':str(root),
         'GURU_UPSTREAM_DELIVERY_SCRIPTS':str(root/'.trellis/scripts')}
     if args.resume_protocol:

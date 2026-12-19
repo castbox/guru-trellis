@@ -329,6 +329,11 @@ class ExtensionVerificationContractTests(unittest.TestCase):
             (package / "runtime").mkdir(parents=True)
             (package / "SKILL.md").write_text("public\n", encoding="utf-8")
             (package / "runtime/owner.py").write_text("private\n", encoding="utf-8")
+            (package / "evals/files").mkdir(parents=True)
+            (package / "evals/evals.json").write_text('{"evals":[]}\n', encoding="utf-8")
+            (package / "evals/files/sample.json").write_text('{}\n', encoding="utf-8")
+            (package / "tests").mkdir(parents=True)
+            (package / "tests/test_dummy.py").write_text("pass\n", encoding="utf-8")
             workflow = source / "trellis/workflows/guru-team"
             (workflow / "scripts/bash").mkdir(parents=True)
             (workflow / "workflow.md").write_text("workflow\n", encoding="utf-8")
@@ -365,10 +370,26 @@ class ExtensionVerificationContractTests(unittest.TestCase):
                 "install": {"managed_assets": [], "selected_platforms": []},
                 "skill_packages": {"files": files},
             }), encoding="utf-8")
-            expectations, _, _ = runtime.extension_verification_installed_asset_facts(source, installed)
+            expectations, _, summary = runtime.extension_verification_installed_asset_facts(source, installed)
         paths = {item["path"] for item in expectations}
         self.assertIn(".agents/skills/guru-verify-extension-installation/SKILL.md", paths)
         self.assertNotIn(".agents/skills/guru-verify-extension-installation/runtime/owner.py", paths)
+        self.assertNotIn(
+            ".trellis/guru-team/skills/packages/guru-verify-extension-installation/evals/evals.json",
+            paths,
+        )
+        self.assertNotIn(
+            ".trellis/guru-team/skills/packages/guru-verify-extension-installation/evals/files/sample.json",
+            paths,
+        )
+        self.assertNotIn(
+            ".trellis/guru-team/skills/packages/guru-verify-extension-installation/tests/test_dummy.py",
+            paths,
+        )
+        skill_category = next(item for item in summary["categories"] if item["id"] == "skill")
+        self.assertTrue(skill_category["complete"])
+        self.assertEqual(skill_category["matched_count"], skill_category["expected_count"])
+        self.assertFalse(any("evals/" in p or "tests/" in p for p in summary["missing_paths"]))
 
     def test_version_projection_is_package_owned_and_manifest_compatible(self) -> None:
         command = next(

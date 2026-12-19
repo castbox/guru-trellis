@@ -13,7 +13,8 @@ from adapters.eval.eval_support import package_tree_sha256
 
 def stage(request: dict[str, Any], fixture: Path) -> tuple[Path, Path, dict[str, str]]:
     package = fixture / ".trellis/guru-team/skills/packages/guru-check-task"
-    if package_tree_sha256(package) != package_tree_sha256(Path(request["package_root"])):
+    source_package = Path(request["package_root"])
+    if package_tree_sha256(package) != package_tree_sha256(source_package):
         raise ValueError("legacy reader installed package differs from source")
     task_ref = ".trellis/tasks/example-task"
     key = {"task_id": "example-task", "lifecycle_generation": 0}
@@ -25,7 +26,7 @@ def stage(request: dict[str, Any], fixture: Path) -> tuple[Path, Path, dict[str,
     control_ref = ".trellis/.runtime/guru-team/owner-checkpoints/example-task/phase2-check.json"
     control = fixture / control_ref
     control.parent.mkdir(parents=True, exist_ok=True)
-    control.write_bytes((package / "evals/files/legacy-control-retirement-source-gate.json").read_bytes())
+    control.write_bytes((source_package / "evals/files/legacy-control-retirement-source-gate.json").read_bytes())
     control.chmod(0o640)
 
     def helper(public: dict[str, Any]) -> dict[str, Any]:
