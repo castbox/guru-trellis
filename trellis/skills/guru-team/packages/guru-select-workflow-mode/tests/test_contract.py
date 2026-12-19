@@ -254,16 +254,23 @@ class WorkflowModeContractTest(unittest.TestCase):
         # Pre-#887 conflict forcing Issue creation through standard_intake is removed.
         self.assertNotIn("A request whose outcome is creating a GitHub Issue requires", skill)
         self.assertNotIn("Select `standard_intake` for that requested publication scope", skill)
-        # Exclusive fresh Lane 5 scoping and explicit exclusion of Lanes 1-4 and
-        # established workflow exits across all surfaces (including P2-01 scenarios A & B).
+        # Initial no-Task Gate classification is strictly separated from declared
+        # typed-exit consumption across all four canonical surfaces:
+        # - fresh initial Lane 5 enters the selector;
+        # - guru-execute-task-free-change:reselect_mode legally re-enters the selector;
+        # - guru-create-issue:created routes directly to guru-sync-base -> existing_issue_intake;
+        # - unbounded Issue-only creation escalates directly without invoking the selector;
+        # - guru-execute-task-free-change:explicit_choice_required stays in the execution Skill.
         workflow_norm = " ".join(workflow.split())
         for surface_name, surface, required_phrases in (
             (
                 "SKILL.md",
                 skill,
                 (
-                    "Run this Skill **only** for **fresh** Guru Team Gate Lane 5 requests",
-                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
+                    "Run this Skill **only** for two declared entries: (1) **fresh initial** Guru Team Gate Lane 5 requests",
+                    "that have no active Task and no still-current mode selection",
+                    "(2) `guru-execute-task-free-change:reselect_mode` as its sole declared consumer when automatic task-free execution discovers expanded scope or risk",
+                    "already-emitted typed exits always route directly to their sole declared consumer",
                     "Do **not** invoke this Skill for:",
                     "**Lane 1 (Exploration, research, diagnosis, and general inquiry)**",
                     "**Lane 2 (Independent read-only review)**",
@@ -272,21 +279,26 @@ class WorkflowModeContractTest(unittest.TestCase):
                     "issue_creation_direct",
                     "`guru-create-issue` escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue` without invoking this Skill",
                     "`guru-create-issue:created` continues directly to `guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake` without re-entering this Skill",
+                    "`guru-execute-task-free-change:explicit_choice_required` -> `guru-execute-task-free-change` interaction re-entry",
+                    "The execution Skill re-enters this selector only for automatic scope/risk expansion.",
                 ),
             ),
             (
                 "references/contract.md",
                 contract,
                 (
-                    "Entry applies **only** to **fresh** Guru Team Gate Lane 5 requests",
-                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
-                    "Lanes 1–4 and established workflow exits remain strictly outside this entry:",
+                    "Entry applies **only** to two declared paths: (1) **fresh initial** Guru Team Gate Lane 5 requests",
+                    "with no active Task and no still-current mode selection",
+                    "(2) `guru-execute-task-free-change:reselect_mode` as its sole declared consumer after automatic task-free scope or risk expansion",
+                    "Initial no-Task request classification (Gate) and declared typed-exit consumption are strictly separated: already-emitted typed exits always continue directly to their sole declared consumer.",
+                    "Lanes 1–4 and typed exits whose declared consumer is not this Skill remain strictly outside this entry:",
                     "(Lane 1)",
                     "(Lane 2)",
                     "(Lane 3)",
                     "unbounded creation escalation directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
                     "create-and-start `guru-create-issue:created -> guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
                     ", Lane 4)",
+                    "`guru-execute-task-free-change:explicit_choice_required` (which stays in `guru-execute-task-free-change` interaction re-entry)",
                 ),
             ),
             (
@@ -302,9 +314,12 @@ class WorkflowModeContractTest(unittest.TestCase):
                     "unbounded creation coverage escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
                     "create-and-start continues from `guru-create-issue:created` directly to `guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
                     "without routing through `guru-select-workflow-mode` -> `standard_intake`",
-                    "Only fresh Lane 5",
-                    "with no active Task, no established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes `guru-select-workflow-mode`",
-                    "Every fresh Lane 5 repository-change request with no active task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes the selector",
+                    "For initial no-Task requests, only fresh Lane 5",
+                    "with no active Task and no still-current mode selection invokes `guru-select-workflow-mode`",
+                    "Already-emitted typed exits always route directly to their sole declared consumer:",
+                    "`guru-execute-task-free-change:reselect_mode` re-enters `guru-select-workflow-mode`",
+                    "`guru-execute-task-free-change:explicit_choice_required` stays in `guru-execute-task-free-change`",
+                    "Every fresh initial Lane 5 repository-change request with no active task and no still-current mode selection invokes the selector",
                 ),
             ),
             (
@@ -313,6 +328,9 @@ class WorkflowModeContractTest(unittest.TestCase):
                 (
                     "For create-and-start, after `guru-create-issue:created` and review comment readback, continue directly through `created`'s declared consumer (`guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake`) without re-entering `guru-select-workflow-mode`.",
                     "`guru-create-issue` escalates directly to the existing full investigation chain (`guru-sync-base -> guru-discover-change-context -> guru-clarify-requirements -> proposed_draft Readiness -> guru-create-issue`) without invoking `guru-select-workflow-mode`.",
+                    "Already-emitted typed exits always continue directly to their sole declared consumer rather than re-entering Gate classification:",
+                    "`guru-execute-task-free-change:reselect_mode` (automatic task-free scope/risk expansion) re-enters `guru-select-workflow-mode`",
+                    "`guru-execute-task-free-change:explicit_choice_required` stays in `guru-execute-task-free-change` interaction re-entry",
                     "Initial fresh Lane 5 requests selecting these full Intake profiles first complete the mandatory selector → Sync → Discovery graph",
                     "an Issue-only creation request escalated from `guru-create-issue` because local coverage cannot be bounded enters Sync → Discovery → Clarify directly without invoking `guru-select-workflow-mode`",
                 ),
@@ -321,6 +339,29 @@ class WorkflowModeContractTest(unittest.TestCase):
             for phrase in required_phrases:
                 with self.subTest(surface=surface_name, phrase=phrase):
                     self.assertIn(phrase, surface)
+            for forbidden in (
+                "no already-established workflow exit",
+                "no established workflow exit",
+                "Lanes 1–4 and established workflow exits remain strictly outside this entry",
+            ):
+                with self.subTest(surface=surface_name, forbidden=forbidden):
+                    self.assertNotIn(forbidden, surface)
+        # Cross-check that execution Skill's declared reselect_mode consumer matches this selector.
+        exec_interface = json.loads(
+            (ROOT / "trellis/skills/guru-team/packages/guru-execute-task-free-change/interface.json").read_text(encoding="utf-8")
+        )
+        reselect_exit = next(
+            item for item in exec_interface["external_exits"] if item["id"] == "reselect_mode"
+        )
+        self.assertEqual(
+            reselect_exit["consumer"],
+            {"kind": "skill", "id": "guru-select-workflow-mode"},
+        )
+        routing_text = (ROOT / "trellis/workflows/guru-team/references/routing.md").read_text(encoding="utf-8")
+        self.assertIn(
+            '<!-- guru-skill-exit: {"skill":"guru-execute-task-free-change","exit":"reselect_mode","consumer":{"kind":"skill","id":"guru-select-workflow-mode"}} -->',
+            routing_text,
+        )
         self.assertNotIn("Every change-intent request not already routed through an active task invokes", wf_contract)
         self.assertNotIn("create-and-start enters Lane 5 from the formal Issue after readback", workflow_norm)
         self.assertNotIn("create-and-start enters Lane 5 only after formal Issue and comment readback", skill)

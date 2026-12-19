@@ -460,12 +460,18 @@ Readiness -> guru-create-issue`; create-and-start continues from
 `guru-create-issue:created` directly to `guru-sync-base ->
 guru-issue-intake-base-router -> existing_issue_intake`; existing Issue body
 revision to `guru-clarify-requirements`) without routing through
-`guru-select-workflow-mode` -> `standard_intake`. Only fresh Lane 5 (committed
-repository change delivery: modifying tracked repository files or starting
-formal delivery planning for a decided change/Issue, including committed
-planning with deferred writes/resources) with no active Task, no established
-workflow exit (such as `guru-create-issue:created`), and no still-current mode
-selection invokes `guru-select-workflow-mode`. Method loading does not replace the actual
+`guru-select-workflow-mode` -> `standard_intake`. For initial no-Task requests,
+only fresh Lane 5 (committed repository change delivery: modifying tracked
+repository files or starting formal delivery planning for a decided
+change/Issue, including committed planning with deferred writes/resources) with
+no active Task and no still-current mode selection invokes
+`guru-select-workflow-mode`. Already-emitted typed exits always route directly
+to their sole declared consumer: `guru-create-issue:created` continues to
+`guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`,
+`guru-execute-task-free-change:reselect_mode` re-enters
+`guru-select-workflow-mode`, and
+`guru-execute-task-free-change:explicit_choice_required` stays in
+`guru-execute-task-free-change`. Method loading does not replace the actual
 selection or Clarify entry from current Discovery for qualifying fresh Lane 5 work.
 The selector's `standard_intake` exit enters `guru-sync-base`, then the explicit
 object-specific router. Existing Issues enter Readiness's current-applicability
@@ -532,12 +538,16 @@ only when live task, branch, PR and lifecycle facts bind it to the current
 identity. Old in-flight Finalizer residue is a legacy stop, not a current task
 route. None of these relevance checks permits mutation or cleanup.
 
-Every fresh Lane 5 repository-change request with no active task, no
-already-established workflow exit (such as `guru-create-issue:created`), and no
+Every fresh initial Lane 5 repository-change request with no active task and no
 still-current mode selection invokes the selector, including requests without an
-Issue or task-free wording. Existing `guru-create-issue:created` continuations
-for create-and-start proceed directly to `guru-sync-base ->
-guru-issue-intake-base-router -> existing_issue_intake`, and unbounded Issue-only
+Issue or task-free wording. Already-emitted typed exits always continue directly
+to their sole declared consumer rather than re-entering Gate classification:
+`guru-create-issue:created` for create-and-start proceeds directly to
+`guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`,
+`guru-execute-task-free-change:reselect_mode` (automatic task-free expansion)
+re-enters `guru-select-workflow-mode`, and
+`guru-execute-task-free-change:explicit_choice_required` (explicit task-free
+expansion) stays in `guru-execute-task-free-change`; unbounded Issue-only
 creation escalates directly from `guru-create-issue` to `Sync -> Discovery ->
 Clarify` without invoking the selector.
 Explicit task-free intent selects that route without another confirmation.

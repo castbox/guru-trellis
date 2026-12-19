@@ -16,13 +16,16 @@ Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
 any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
-Run this Skill **only** for **fresh** Guru Team Gate Lane 5 requests — committed
-repository change delivery (modifying tracked repository files or starting
-formal delivery planning for a decided change or Issue, including committed
-delivery planning where file writes or resource creation are deferred) that has
-no active Task, no already-established workflow exit (such as
-`guru-create-issue:created`), and no still-current mode selection. Do **not**
-invoke this Skill for:
+Run this Skill **only** for two declared entries: (1) **fresh initial** Guru Team
+Gate Lane 5 requests — committed repository change delivery (modifying tracked
+repository files or starting formal delivery planning for a decided change or
+Issue, including committed delivery planning where file writes or resource
+creation are deferred) that have no active Task and no still-current mode
+selection; or (2) `guru-execute-task-free-change:reselect_mode` as its sole
+declared consumer when automatic task-free execution discovers expanded scope or
+risk. Initial no-Task request classification (Gate) and declared typed-exit
+consumption are separated: already-emitted typed exits always route directly to
+their sole declared consumer. Do **not** invoke this Skill for:
 
 - **Lane 1 (Exploration, research, diagnosis, and general inquiry)**: incident
   troubleshooting, root-cause diagnosis, whole-repository thematic read-only
@@ -42,7 +45,12 @@ invoke this Skill for:
   `guru-create-issue:created` continues directly to `guru-sync-base ->
   guru-issue-intake-base-router ->
   guru-review-change-request:existing_issue_intake` without re-entering this
-  Skill; and existing Issue body revisions follow `guru-clarify-requirements`.
+  Skill; and existing Issue body revisions follow `guru-clarify-requirements`;
+- **Non-selector typed exits and active Tasks**: typed exits whose declared
+  consumer is not this Skill (such as `guru-create-issue:created` ->
+  `guru-sync-base` or `guru-execute-task-free-change:explicit_choice_required` ->
+  `guru-execute-task-free-change` interaction re-entry) and existing relevant
+  active Tasks follow their sole declared consumer or original lifecycle.
 
 For qualifying Lane 5 requests, complete this selection before the selected
 Guru owner conducts the formal Intake/planning or task-free execution; loading
