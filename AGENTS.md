@@ -267,7 +267,7 @@ PR 发布前必须由 AI 审查 PR readiness，至少确认：
 - **交互只服务真实选择和副作用**：只有真实选择、scope/authority 变化或 Git/GitHub 副作用才询问；mapped exit、stale/re-entry/reprepare/recovery 自动承接。
 - **语义门禁与持久化解耦**：AI 语义门禁仍然必需；recorder/checker 不得替代判断，也不得为留下证明制造 tracked dirty。
 - **必需正文读取方法**：首次读取必需长文前，先读取 `.trellis/spec/workflow/companion-scripts.md#reading-required-contracts-in-full` 小节；不先读整本文件。当前上下文已有完整且适用的小节时复用。
-- **清晰技术写作**：首次生成实质文本前，完整读取 `.trellis/spec/workflow/clear-technical-writing.md` 并在原职责范围内执行。适用于无 Task、正式 Task、task-free、独立操作、恢复会话和子 Agent。读取成功前只输出短句进度或具体缺失诊断，说明当前动作或缺失项，不作未经验证的结论。文件缺失或读取失败时暂停实质文本；恢复后完整读取并继续原请求，不新增审批。子 Agent 不假设继承；完整且未截断的原生注入可直接使用，否则自行完整读取同一文件。
+- **清晰技术写作**：首次生成工程类实质文本（工程说明、需求/设计/测试文档、代码改动解释与注释、审查报告、Issue、PR、任务产物与技术方案等）前，完整读取 `.trellis/spec/workflow/clear-technical-writing.md` 并在原职责范围内执行；纯事务性短问答、简单事实查询与非研发通用短回复免除首轮强制读盘。适用于产生上述工程类输出的无 Task、正式 Task、task-free、独立外部/Git/GitHub 操作、恢复会话和子 Agent；同会话内已有完整未截断正文时直接复用。读取成功前只输出短句进度或具体缺失诊断，说明当前动作或缺失项，不作未经验证的结论。文件缺失或读取失败时暂停受影响正文；恢复后完整读取并继续原请求，不新增审批。子 Agent 不假设继承；完整且未截断的原生注入可直接使用，否则自行完整读取同一文件。
 <!-- guru-team-ai-first-principles:end -->
 
 <!-- TRELLIS:START -->

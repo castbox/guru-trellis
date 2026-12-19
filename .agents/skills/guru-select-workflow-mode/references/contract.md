@@ -4,27 +4,33 @@ This is a semantic Skill with a minimal public handoff. The public input only
 identifies the invocation mode and caller continuation. The AI must not infer
 the selection from a script, keyword list, or recorder result.
 
-Entry includes proposed-change requirements discussion, feature design, and
-planning even when this turn defers file writes or resource creation. A direct
-information-only answer about existing facts remains outside this entry.
-For no-task change intent, loading an upstream method does not replace the
-actual public selection or the selected Guru owner. Respect deferred side
-effects while following the workflow's mandatory graph.
+Entry applies **only** to Guru Team Gate Lane 5 (committed repository change
+delivery: modifying tracked repository files or starting formal delivery
+planning for a decided change or Issue, including committed planning that defers
+file writes or resource creation). Lanes 1–4 remain strictly outside this entry:
+exploration/research/incident diagnosis/whole-repository thematic scans/general
+Q&A (Lane 1), independent read-only review (Lane 2), independent external
+operations and non-code ops including Manual Git/GitHub Operations (Lane 3),
+and Issue creation/revision (`guru-create-issue` direct entry or Clarify
+existing-Issue revision, Lane 4). For qualifying no-task Lane 5 delivery intent,
+loading an upstream method does not replace the actual public selection or the
+selected Guru owner. Respect deferred side effects while following the
+workflow's mandatory graph.
 
 The owner-private result is transient and contains the semantic selection,
 confirmation disposition, and current continuation identity. The public DTO
 contains only `exit_id`; the consumer is selected by the typed exit. Missing,
 stale, duplicate, unknown, or unmapped results fail closed.
 
-The selection has three AI-owned outcomes when there is no explicit task-free
-intent: high-confidence bounded low-risk work selects `task_free`; likely but
-insufficient evidence opens one mode question; clearly complex or high-risk
-work, requirements clarification, or full change planning selects
-`standard_intake`. The AI judges that need from the current request and facts;
-deferred writes alone neither select task-free nor introduce a mode question.
-An already bounded local edit retains the ordinary task-free selection rules,
-including explicit intent and the one real mode choice when needed.
-Issue presence, file count, paths, and keywords
+The selection has three AI-owned outcomes for qualifying Lane 5 requests when
+there is no explicit task-free intent: high-confidence bounded low-risk work
+selects `task_free`; likely but insufficient evidence opens one mode question;
+clearly complex or high-risk work, committed delivery requirements clarification,
+or full change planning selects `standard_intake`. The AI judges that need from
+the current request and facts; deferred writes alone neither select task-free
+nor introduce a mode question. An already bounded local edit retains the
+ordinary task-free selection rules, including explicit intent and the one real
+mode choice when needed. Issue presence, file count, paths, and keywords
 cannot independently decide the outcome.
 
 For a local fix, trace the actual changed behavior and its unchanged consumers

@@ -1,7 +1,8 @@
-"""No-task guidance delivered by the real platform hooks (#948).
+"""No-task guidance delivered by the real platform hooks (#948, #1010).
 
-Claude and Codex deliver the per-turn breadcrumb. Claude and Cursor deliver
-the Phase Index at SessionStart. The assertions observe the injected guidance.
+Claude, Codex, and Antigravity deliver the per-turn breadcrumb. Claude, Cursor,
+and Antigravity deliver the Phase Index at SessionStart. The assertions observe
+the injected guidance.
 """
 from __future__ import annotations
 
@@ -20,8 +21,9 @@ DOGFOOD = REPO / ".trellis/workflow.md"
 HOOKS = {
     "claude": REPO / ".claude/hooks/inject-workflow-state.py",
     "codex": REPO / ".codex/hooks/inject-workflow-state.py",
+    "agents": REPO / ".agents/hooks/inject-workflow-state.py",
 }
-SESSION_START_PLATFORMS = ("claude", "cursor")
+SESSION_START_PLATFORMS = ("claude", "cursor", "agents")
 HOST_HOOK_ENV = {
     "CLAUDE_ENV_FILE",
     "CLAUDE_SESSION_ID",
@@ -30,6 +32,12 @@ HOST_HOOK_ENV = {
     "TRELLIS_DISABLE_HOOKS",
     "TRELLIS_HOOKS",
 }
+
+
+def extract_context(output: dict) -> str:
+    if "injectSteps" in output:
+        return output["injectSteps"][0]["systemMessage"]["systemMessage"]
+    return output["hookSpecificOutput"]["additionalContext"]
 
 
 def no_task_body(additional_context: str) -> str:
@@ -74,38 +82,48 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
 
     def injected_body(self, platform: str) -> str:
         output = json.loads(self.run_hook(f".{platform}/hooks/inject-workflow-state.py"))
-        return no_task_body(output["hookSpecificOutput"]["additionalContext"])
+        return no_task_body(extract_context(output))
 
-    def test_hooks_lead_with_conditional_mode_selection(self) -> None:
+    def test_hooks_lead_with_five_lane_routing_and_lane5_only_mode_selection(self) -> None:
         workflow = CANONICAL.read_text(encoding="utf-8")
         expected = workflow.split("[workflow-state:no_task]\n", 1)[1].split("[/workflow-state:no_task]", 1)[0].strip()
         for platform in HOOKS:
             with self.subTest(platform=platform):
                 self.assertEqual(self.injected_body(platform), expected)
-        gate_instruction, selector_instruction, _ = " ".join(expected.split()).split(". ", 2)
-        self.assertEqual(gate_instruction, "Load the Guru Team Gate in `.trellis/workflow.md`")
-        self.assertIn("If the Gate routes a new change to mode selection", selector_instruction)
-        self.assertIn("`guru-select-workflow-mode`", selector_instruction)
-        self.assertIn("before clarifying requirements, planning, or editing files", selector_instruction)
+        normalized = " ".join(expected.split())
+        self.assertTrue(normalized.startswith("Load the Guru Team Gate in `.trellis/workflow.md`"))
+        self.assertIn("supersedes any generic `<task-status>` prompt to ask about creating a Trellis task", normalized)
+        self.assertIn("Proceed directly without `guru-select-workflow-mode` for Lane 1", normalized)
+        self.assertIn("Lane 2 (independent read-only review)", normalized)
+        self.assertIn("Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations)", normalized)
+        self.assertIn("Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify)", normalized)
+        self.assertIn("Invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery", normalized)
+        self.assertIn("before clarifying requirements, planning, or editing files", normalized)
+        self.assertIn("never auto-launch `standard_intake` on a brief directional reply after exploration", normalized)
 
-    def test_hooks_keep_task_consent_and_existing_routes(self) -> None:
+    def test_hooks_keep_task_consent_and_continuation_routes(self) -> None:
         body = " ".join(self.injected_body("claude").split())
         self.assertIn("Use the sole continuation to resume an existing Task or recover incomplete closeout", body)
         self.assertIn("Reuse a still-current task-free selection when resuming work in the same scope", body)
         self.assertIn("No current Task is not task-creation consent", body)
-        self.assertIn("Follow the existing routes for read-only, independent Git/GitHub, and Issue-only requests", body)
 
-    def test_session_start_separates_new_changes_from_closeout(self) -> None:
+    def test_session_start_separates_five_lanes_and_narrows_writing_preread(self) -> None:
         for platform in SESSION_START_PLATFORMS:
             with self.subTest(platform=platform):
                 result = json.loads(self.run_hook(f".{platform}/hooks/session-start.py"))
-                lines = result["hookSpecificOutput"]["additionalContext"].splitlines()
+                context = extract_context(result)
+                lines = context.splitlines()
                 no_task_rows = [line for line in lines if line.startswith("| No current Task |")]
                 closeout_rows = [line for line in lines if line.startswith("| ") and "incomplete closeout |" in line]
                 self.assertEqual(len(no_task_rows), 1)
-                self.assertIn("For a new change that needs mode selection", no_task_rows[0])
-                self.assertIn("`guru-select-workflow-mode` before clarifying requirements, planning, or editing files", no_task_rows[0])
+                self.assertIn("five-lane routing", no_task_rows[0])
+                self.assertIn("superseding any generic `<task-status>` prompt", no_task_rows[0])
+                self.assertIn("proceed directly without `guru-select-workflow-mode` for Lane 1", no_task_rows[0])
+                self.assertIn("invoke `guru-select-workflow-mode` only for Lane 5", no_task_rows[0])
+                self.assertIn("before clarifying requirements, planning, or editing files", no_task_rows[0])
                 self.assertEqual(closeout_rows, ["| Existing Task to resume or incomplete closeout | Use the sole continuation. |"])
+                self.assertIn("Before substantive engineering output", context)
+                self.assertIn("Purely transactional short Q&A", context)
 
     def test_dogfood_workflow_matches_canonical(self) -> None:
         self.assertEqual(DOGFOOD.read_bytes(), CANONICAL.read_bytes())

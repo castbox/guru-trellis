@@ -242,6 +242,31 @@ class WorkflowModeContractTest(unittest.TestCase):
         self.assertNotIn("skip-flow", text)
         self.assertNotIn("legacy", text.lower())
 
+    def test_selector_scoped_to_lane5_and_free_of_issue_creation_conflict(self) -> None:
+        skill = " ".join((PACKAGE / "SKILL.md").read_text(encoding="utf-8").split())
+        contract = " ".join((PACKAGE / "references/contract.md").read_text(encoding="utf-8").split())
+        workflow = (ROOT / "trellis/workflows/guru-team/workflow.md").read_text(encoding="utf-8")
+        wf_contract = " ".join(
+            (ROOT / "trellis/presets/guru-team/spec/workflow/workflow-contract.md")
+            .read_text(encoding="utf-8")
+            .split()
+        )
+        # Pre-#887 conflict forcing Issue creation through standard_intake is removed.
+        self.assertNotIn("A request whose outcome is creating a GitHub Issue requires", skill)
+        self.assertNotIn("Select `standard_intake` for that requested publication scope", skill)
+        for surface in (skill, contract, wf_contract):
+            self.assertIn("Lane 5", surface)
+            self.assertIn("Lane 1", surface)
+            self.assertIn("Lane 3", surface)
+            self.assertIn("Lane 4", surface)
+        self.assertIn("issue_creation_direct", skill)
+        self.assertIn("### Independent External Operations And Non-Code Ops", workflow)
+        self.assertIn("### Manual Git/GitHub Operations", workflow)
+        self.assertLess(
+            workflow.index("### Independent External Operations And Non-Code Ops"),
+            workflow.index("### Manual Git/GitHub Operations"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,12 +39,15 @@ discovery is optional convenience; it never replaces a mandatory marker.
 
 ## Guru Team Gate
 
-An explicit tools-only request loads `guru-upgrade-tools` from the complete
-matching reviewed source. A selected legacy conversion, archive resume or
-historical-retention request loads `guru-maintain-legacy-task`; an old-installation
-upgrade request loads `guru-upgrade-installation`. Load their exact entry
-contracts and `.trellis/guru-team/references/legacy.md` only for that selected
-maintenance condition. Ordinary Task readers remain current-only.
+Explicit maintenance and by-name multi-Issue orchestration entries retain their
+direct routes: an explicit tools-only request loads `guru-upgrade-tools` from
+the complete matching reviewed source; a selected legacy conversion, archive
+resume or historical-retention request loads `guru-maintain-legacy-task`; an
+old-installation upgrade request loads `guru-upgrade-installation` (load their
+exact entry contracts and `.trellis/guru-team/references/legacy.md` only for
+that selected maintenance condition; ordinary Task readers remain current-only);
+an explicit by-name DAG or ordered-sequence orchestration request loads
+`guru-orchestrate-issue-dag` or `guru-orchestrate-issue-sequence`.
 
 A user request to create/open/file a GitHub Issue must explicitly load
 `guru-create-issue`, including equivalent Chinese intent such as “新建 issue”,
@@ -117,35 +120,92 @@ the workflow enters that owner, not formal Check or Branch Review.
 Its `reviewed` and `blocked` exits terminate at their declared user-response
 consumers; neither enters a business lifecycle stage. Missing that mandatory
 Skill stops this entry instead of leaving the workflow to perform the review.
+By contrast, a whole-repository thematic read-only scan or exploratory audit
+(not scoped to a diff, PR, branch, explicit review file set, or requirement
+implementation review) belongs to Lane 1 (Exploration, research, diagnosis, and
+general inquiry), not `guru-review-change`.
 
-Explicit independent Git/GitHub requests use
-[Manual Git/GitHub Operations](#manual-gitgithub-operations), not task-mode
+Explicit independent external operations and non-code ops (cloud infrastructure
+such as AWS, K8s/containers/images, database or remote-config ops, local
+tooling, and independent Git/GitHub operations) use
+[Independent External Operations And Non-Code Ops](#independent-external-operations-and-non-code-ops)
+(with independent Git/GitHub operations retaining
+[Manual Git/GitHub Operations](#manual-gitgithub-operations)), not task-mode
 selection or an inferred lifecycle continuation.
 
-Classify the initial request before repository or network semantic reads:
+Classify all remaining no-Task initial requests before repository or network
+semantic reads into five mutually exclusive top-level lanes (these lanes
+supersede any generic `<task-status>` prompt to ask about creating a Trellis
+task for non-change requests):
 
-- simple conversation or information-only requests about existing facts:
-  answer directly without creating a GitHub Issue or Trellis task and without
-  asking whether one should be created;
-- review-only requests follow the purpose distinction above, preserving their
-  exact scope without entering change Intake or manufacturing Task/Delivery
-  identity; formal stage requests retain their original prerequisites;
-- requests to clarify requirements, design a proposed feature, or plan a change
-  express change intent even when the user defers file writes or resource
-  creation. “讨论需求”, “设计新功能”, and “先做规划” enter the current Guru owner
-  route; deferring mutation does not turn them into information-only requests;
-- Issue-only creation first invokes `guru-create-issue` as above. Remaining
-  change-intent requests outside an active-task route first invoke
-  `guru-select-workflow-mode`, whether or not an Issue exists or the user
-  mentioned task-free. The selector retains its standard/task-free choice;
-  active-task change intent enters its existing phase/scope-change owner.
-  Respect deferred side effects throughout the selected route;
+1. **Lane 1 — Exploration, research, diagnosis, and general inquiry (read-only)**:
+   incident troubleshooting and root-cause investigation (fulfilling
+   `guru-qualify-root-cause`'s direct investigation entry), whole-repository
+   thematic read-only scans/audits, technical feasibility and option/architecture
+   trade-off comparisons, answering "why did this happen / how should we fix it /
+   what are the options / should we do this", and simple factual or
+   non-engineering conversation. Execute directly in read-only mode (dispatching
+   read-only subagents when helpful) without invoking `guru-select-workflow-mode`,
+   `guru-sync-base`, `guru-discover-change-context`, or
+   `guru-clarify-requirements`, without creating a GitHub Issue or Trellis task,
+   and without asking whether one should be created. Unrelated dirty working
+   trees or non-change branches do not block Lane 1. Zero repository file writes
+   and zero external write side effects are permitted.
+2. **Lane 2 — Independent read-only review**:
+   code/PR/branch/uncommitted/explicit-file/implementation-coverage review
+   (`guru-review-change`), Issue requirements or wording review
+   (`guru-clarify-requirements:standalone_*`), Issue readiness review
+   (`guru-review-change-request:standalone_issue_readiness`), and explicit
+   document specialist reviews. Follow the object/purpose distinctions above,
+   preserving exact review-only scope without entering change Intake or
+   manufacturing Task/Delivery identity; formal stage requests retain their
+   original prerequisites. Whole-repository thematic scans remain in Lane 1.
+3. **Lane 3 — Independent external operations and non-code ops**:
+   operations not aimed at modifying tracked repository files — cloud
+   infrastructure (e.g., AWS), K8s/containers/images, database or remote-config
+   ops, local tooling, and independent Git/GitHub operations. Route directly to
+   [Independent External Operations And Non-Code Ops](#independent-external-operations-and-non-code-ops)
+   (and [Manual Git/GitHub Operations](#manual-gitgithub-operations) for
+   independent Git/GitHub operations), without invoking
+   `guru-select-workflow-mode`.
+4. **Lane 4 — Issue creation and revision**:
+   Issue-only creation invokes `guru-create-issue` (`issue_creation_direct`)
+   directly and ends at `created` after Issue and review comment readback;
+   create-and-start enters Lane 5 from the formal Issue after readback; existing
+   Issue body revisions retain their `guru-clarify-requirements` revision
+   contract. Never route Issue creation or revision through
+   `guru-select-workflow-mode` -> `standard_intake`.
+5. **Lane 5 — Repository change delivery**:
+   requests committed to modifying tracked repository files (code, config, docs,
+   or tests) or starting formal delivery planning for a decided change or Issue
+   (including committed delivery planning where file writes or resource creation
+   are deferred). This is the **only** no-Task lane that invokes
+   `guru-select-workflow-mode`, after active-Task, incomplete-closeout, and
+   Reactivate checks; active-task change intent enters its existing
+   phase/scope-change owner. Respect deferred writes and resource creation
+   throughout the selected route.
+
+**Exploration-to-delivery transition and anti-jump-the-gun rule**:
+- Questions still resolving "why / current state / options / how to fix /
+  whether to change" stay in Lane 1.
+- After Lane 1 presents options or a recommendation, if the user replies with
+  only a brief directional preference (such as "方案 A" or "按这个思路") without
+  specifying a delivery vehicle, do **not** automatically launch
+  `standard_intake` (`Sync -> Discovery -> Clarify`); ask one concise sentence
+  to confirm the landing action (create an Issue / bounded `task-free` edit /
+  formal `standard_intake` Task / external ops / keep conclusions only).
+- Once the user explicitly commits to editing tracked repository files or
+  launching formal delivery planning (even with deferred file writes), enter
+  Lane 5 immediately; never use Lane 1 to write repository files or bypass
+  formal planning, worktree, or review gates.
+
+Lane 5 routing and mode-selection summary:
 - `standard_intake` enters guru-sync-base and the existing mapped graph, while
   `task_free` invokes `guru-execute-task-free-change`;
 - new Task intake enters whole-scope Author only through guru-create-task:created;
   existing active Tasks use the bound Task/Delivery continuation and actual owner.
   a created Issue returns to fresh Intake when the user also requests work;
-- `guru-select-workflow-mode` owns the semantic choice. The shortest explicit
+- `guru-select-workflow-mode` owns the semantic choice for Lane 5 only. The shortest explicit
   request is `这次走 task-free` and routes directly. Without explicit intent,
   high-confidence bounded, reversible, low-risk work routes automatically to
   task-free; evidence that is probably suitable but insufficient opens one
@@ -272,11 +332,13 @@ Discovery context_request to that same Clarify; Clarify completes only the reque
 remaining dependency after every return. Necessary full Intake retains actual
 Sync -> Discovery -> Clarify -> current_issue Readiness.
 
-For discussion, draft-only work or a creation request that needs full Intake,
-use Sync -> Discovery -> Clarify. Discussion and draft-only work end at the
-requested result. Full Intake for creation continues through proposed_draft
-Readiness -> original Create Issue. A request to start work uses the formal
-Issue and actual live comment at Sync -> existing-Issue Readiness.
+For committed full-Intake draft authoring or a creation request whose unbounded
+coverage requires full Intake, use Sync -> Discovery -> Clarify (ordinary
+exploration, diagnosis, and technical option comparison remain in Gate Lane 1).
+Full-Intake draft-only work ends at the requested draft. Full Intake for
+creation continues through proposed_draft Readiness -> original Create Issue. A
+request to start work uses the formal Issue and actual live comment at Sync ->
+existing-Issue Readiness.
 The legal standalone_request/no_issue full chain still enters original Create Task.
 
 Only original `guru-create-task:created` establishes the Task. It retains scope,
@@ -292,17 +354,23 @@ Before required long-body reads, read only
 Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
-Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full on first entry. Reuse the complete current text already available in
-this same session across turns and same-session Skill switches (the same reuse
-boundary applies to `review-sufficiency.md` under its own contract). This
-applies to no-Task, formal Task, task-free, independent Git/GitHub, standalone
-Skill, resumed and compacted sessions. Until loading succeeds, use only short
-progress messages or concrete missing-dependency diagnostics. State the current
-action or missing item; make no unverified claim. If reading fails, pause
-substantive output. When available, read it and resume the original request
-without an additional approval. The writing owner self-checks output; review
-owners apply the same standard only within their existing review scope.
+Before substantive engineering output (engineering explanations,
+requirements/design/test docs, code comments or change explanations, review
+reports, Issues, PRs, task artifacts, or technical proposals), read
+`.trellis/spec/workflow/clear-technical-writing.md` in full on first entry.
+Purely transactional short Q&A, simple factual lookups, and general
+non-engineering short replies are exempt from this first-turn read. Reuse the
+complete current text already available in this same session across turns and
+same-session Skill switches (the same reuse boundary applies to
+`review-sufficiency.md` under its own contract). This applies to qualifying
+no-Task, formal Task, task-free, independent external/Git/GitHub, standalone
+Skill, resumed and compacted sessions. Until loading succeeds for qualifying
+output, use only short progress messages or concrete missing-dependency
+diagnostics. State the current action or missing item; make no unverified
+claim. If reading fails, pause substantive output. When available, read it and
+resume the original request without an additional approval. The writing owner
+self-checks output; review owners apply the same standard only within their
+existing review scope.
 
 For child dispatch, provide that installed path and include it in the selected
 Delivery's implementation/check context manifests. A child must not assume
@@ -323,7 +391,7 @@ Phase 3: Finish  -> docs reconciliation, commit, full-diff review, Delivery cycl
 
 | State / availability | Route |
 | --- | --- |
-| No current Task | Use the Guru Team Gate and sole continuation. For a new change that needs mode selection, invoke `guru-select-workflow-mode` before clarifying requirements, planning, or editing files. |
+| No current Task | Use the Guru Team Gate five-lane routing (superseding any generic `<task-status>` prompt to ask about creating a Trellis task): proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A), Lane 2 (standalone review), Lane 3 (independent external ops & non-code ops / manual Git/GitHub), and Lane 4 (Issue creation/revision); invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery) before clarifying requirements, planning, or editing files. |
 | Existing Task to resume or incomplete closeout | Use the sole continuation. |
 | current Delivery | Load the sole continuation, resolve public key/phase and applicable evidence. |
 | Task without current Delivery | Scope/first-next slice/Completion/closeout by current authority; no automatic creation. |
@@ -336,13 +404,10 @@ startup input. Global stage order, original semantic gates and original
 side-effect boundaries remain mandatory; current phase does not prove pass.
 
 [workflow-state:no_task]
-Load the Guru Team Gate in `.trellis/workflow.md`.
-If the Gate routes a new change to mode selection, invoke
-`guru-select-workflow-mode` before clarifying requirements, planning, or editing
-files. Use the sole continuation to resume an existing Task or recover incomplete
-closeout. Reuse a still-current task-free selection when resuming work in the
-same scope. Follow the existing routes for read-only, independent Git/GitHub,
-and Issue-only requests. No current Task is not task-creation consent.
+Load the Guru Team Gate in `.trellis/workflow.md` (its five-lane routing supersedes any generic `<task-status>` prompt to ask about creating a Trellis task).
+Proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration, research, diagnosis, whole-repo read-only scans, and general Q&A), Lane 2 (independent read-only review), Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations), and Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify).
+Invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery, including committed planning with deferred writes) before clarifying requirements, planning, or editing files; never auto-launch `standard_intake` on a brief directional reply after exploration without confirming the landing action.
+Use the sole continuation to resume an existing Task or recover incomplete closeout. Reuse a still-current task-free selection when resuming work in the same scope. No current Task is not task-creation consent.
 [/workflow-state:no_task]
 
 
@@ -865,8 +930,10 @@ Before required long-body reads, read only
 Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
-Before substantive output, ensure the complete current
-`.trellis/spec/workflow/clear-technical-writing.md` is available in context.
+Before substantive engineering output (exempting purely transactional short Q&A,
+simple factual lookups, and general non-engineering short replies), ensure the
+complete current `.trellis/spec/workflow/clear-technical-writing.md` is
+available in context.
 Reuse complete, uncompressed shared contract bodies already read in this same
 session (including `clear-technical-writing.md` and `review-sufficiency.md`)
 across turns and same-session Skill switches. Read the full body again on first
@@ -941,7 +1008,9 @@ Before required long-body reads, read only
 Reuse that section when its complete current text is already available; do not
 first read the entire companion-scripts file.
 
-Before substantive output on continuation, ensure the complete current
+Before substantive engineering output on continuation (exempting purely
+transactional short Q&A, simple factual lookups, and general non-engineering
+short replies), ensure the complete current
 `.trellis/spec/workflow/clear-technical-writing.md` is available under the Phase
 Index loading contract. Reuse complete, uncompressed shared contract bodies
 already read in this same session across turns and same-session Skill switches;
@@ -965,9 +1034,12 @@ When upstream `trellis-continue` actually returns `no_current_task`, its stop
 ends that upstream step only. This Guru workflow caller consumes the return by
 freshly checking the absence of a relevant formal binding and reading current
 request, live topology and complete candidate diff. Follow the existing
-`[workflow-state:no_task]` route: a still-current same-scope task-free selection
-re-enters `guru-execute-task-free-change`; a fresh bounded request invokes
-`guru-select-workflow-mode` first. Preserve dialogue-local selection origin;
+`[workflow-state:no_task]` five-lane route: Lanes 1–4 (exploration/diagnosis/Q&A,
+independent review, independent external ops / non-code ops, and Issue
+creation/revision) proceed directly without `guru-select-workflow-mode`; for
+Lane 5 repository change delivery, a still-current same-scope task-free selection
+re-enters `guru-execute-task-free-change`, and a fresh repository-change request
+invokes `guru-select-workflow-mode` first. Preserve dialogue-local selection origin;
 new-chat context must establish the scope and candidate from explicit request
 and live facts, not a Task-free identity record. Missing location or scope
 returns to its existing interaction/stop, not forced Task creation. Only an
@@ -1159,26 +1231,41 @@ When a unique, complete, current side-effect plan is already displayed, `确认�
 
 For actual upstream `trellis-continue:no_current_task`, consume the Guru caller
 continuation above before taking this route; it is not a Task-creation gate.
-For Issue creation intent (新建 / 创建 / 新增 Issue, including contextual
-confirmation), explicitly load `guru-create-issue` and follow its entry contract;
-do not bypass it as a manual GitHub operation.
-For independent Issue reviews, use the Guru Team Gate entry above.
-Follow the selected Skill's entry contract and preserve review-only scope.
-A status lookup remains an information query.
-For 审核 / 审查 / 评审 / 复审 / review, first use the Guru Team Gate's object
-and purpose distinctions above. Issue content, requirements themselves and
-initiative/proposal review retain their upstream owners. Independent code/PR
-or implementation-coverage review explicitly invokes
-`guru-review-change` in standalone mode even when a Task/Delivery exists;
-its declared exits terminate at the user response. Only workflow invocation
-or a request for a formal stage result enters its original
-Check/Branch Review/Completion owner with all prerequisites. Explicit document
-reviews use applicable specialist methods. Do not enter change Intake solely
-for independent review or substitute a formal pass for its report.
-For an explicit independent Git/GitHub request, read Manual Git/GitHub Operations
-in this workflow; missing context is not proof of no task.
-For a request involving Task work, first resolve task identity for the
-current workspace and requested Issue. Unrelated active tasks in the repository
+Follow the Guru Team Gate five-lane routing and explicit maintenance/orchestration
+direct entries:
+- Lane 1 (exploration, research, incident diagnosis, whole-repository thematic
+  read-only scans, and general Q&A) executes directly in read-only mode without
+  invoking `guru-select-workflow-mode` or Task creation; brief directional
+  replies after option comparison ask one concise landing-action question rather
+  than auto-launching `standard_intake`.
+- Lane 4 (Issue creation intent: 新建 / 创建 / 新增 Issue, including contextual
+  confirmation) explicitly loads `guru-create-issue` (`issue_creation_direct`)
+  and follows its entry contract; do not bypass it as a manual GitHub operation
+  and do not route it through `guru-select-workflow-mode` -> `standard_intake`.
+  Existing Issue body revisions follow `guru-clarify-requirements`.
+- Lane 2 (independent reviews) follows the Guru Team Gate entries above.
+  Follow the selected Skill's entry contract and preserve review-only scope.
+  A status lookup remains an information query (Lane 1).
+  For 审核 / 审查 / 评审 / 复审 / review, first use the Guru Team Gate's object
+  and purpose distinctions above. Issue content, requirements themselves and
+  initiative/proposal review retain their upstream owners. Independent code/PR
+  or implementation-coverage review explicitly invokes
+  `guru-review-change` in standalone mode even when a Task/Delivery exists;
+  its declared exits terminate at the user response. Only workflow invocation
+  or a request for a formal stage result enters its original
+  Check/Branch Review/Completion owner with all prerequisites. Explicit document
+  reviews use applicable specialist methods. Whole-repository thematic scans
+  stay in Lane 1. Do not enter change Intake solely for independent review or
+  substitute a formal pass for its report.
+- Lane 3 (explicit independent external operations and non-code ops, including
+  independent Git/GitHub requests) reads
+  [Independent External Operations And Non-Code Ops](#independent-external-operations-and-non-code-ops)
+  and, for Git/GitHub operations,
+  [Manual Git/GitHub Operations](#manual-gitgithub-operations) in this workflow;
+  missing context is not proof of no task.
+- Lane 5 (committed repository change delivery, including committed delivery
+  planning with deferred file writes) first resolves task identity for the
+  current workspace and requested Issue before mode selection: Unrelated active tasks in the repository
 inventory are not current-task conflicts, even for the same user; do not ask
 the user to select one or switch to task-free because they exist. A checkout
 path alone does not bind its task identity to that checkout.
@@ -1201,10 +1288,10 @@ or conflicting identity stops at `invalid-task-state`, not new task creation.
 Legacy archives discovered by Issue are only candidates until this check.
 For an actual legacy residue, enter the original maintenance owner through
 `.trellis/guru-team/references/legacy.md`; do not infer normal completion.
-Only when no relevant active task, archived incomplete-closeout identity, or
-normally finished original-task Reactivate candidate exists does the request
-invoke `guru-select-workflow-mode`, including requests without an Issue or
-task-free wording.
+Only when a Lane 5 repository-change request has no relevant active task,
+archived incomplete-closeout identity, or normally finished original-task
+Reactivate candidate does it invoke `guru-select-workflow-mode`, including
+requests without an Issue or task-free wording.
 `这次走 task-free` is direct.
 Otherwise: high-confidence bounded low-risk -> `task_free`; insufficient
 evidence -> one question; complex/high-risk -> `standard_intake`. Mapped exits
@@ -1215,6 +1302,39 @@ its execution owner consumes location_required and the exact acquisition
 action. No Task identity is introduced. Publication remains independent.
 
 ## Global Integration Boundaries
+
+### Independent External Operations And Non-Code Ops
+
+This top-level boundary owns Lane 3 requests whose goal is operating external
+systems, cloud infrastructure (such as AWS), Kubernetes/containers/images,
+databases, remote configuration, or local tooling rather than modifying tracked
+repository files. These requests do **not** invoke `guru-select-workflow-mode`,
+`guru-sync-base`, `guru-discover-change-context`, or `guru-clarify-requirements`,
+and do not create a Trellis Task or worktree.
+
+Execution rules for general non-code external operations:
+
+1. **Repository-specific Skill first**: if the target repository provides a
+   matching dedicated operational Skill for the requested system, invoke that
+   Skill and follow its own contract.
+2. **Unified four-step safety boundary** (when no dedicated Skill applies):
+   - **Read-only inspection**: verify live target state, identities, and
+     prerequisites before proposing any mutation;
+   - **Exact preview**: display the exact target environment/resources,
+     commands or payloads, expected effect, and operational risks;
+   - **Dialogue-local confirmation**: obtain explicit confirmation for that
+     exact write side effect in the current dialogue before executing (never
+     persist authorization state in files, DTOs, checkpoints, or logs);
+   - **Execution and live readback**: run only the confirmed operation and
+     verify the resulting live state.
+3. **Security and non-lifecycle boundaries**: redact secrets/credentials in all
+   outputs; never implicitly chain subsequent write operations; and never claim
+   or write any Guru development lifecycle gate pass (Planning, Check, Branch
+   Review, Publication, Completion, Closure, or Finish).
+
+Independent Git/GitHub operations and automatic workflow-chain failure fallback
+are governed by the dedicated sub-contract
+[Manual Git/GitHub Operations](#manual-gitgithub-operations) immediately below.
 
 ### Manual Git/GitHub Operations
 

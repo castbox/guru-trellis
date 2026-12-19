@@ -443,21 +443,32 @@ or adds baseline prose solely to record final Review/HEAD.
 
 ### Workflow mode selection and Phase 0 — Issue-backed intake
 
-Classify the user request before repository/network semantic reads. Route an
-Issue-only creation request directly to Create Issue. Route independent Issue
-requirements and readiness reviews to their selected semantic owners. Those
-owners decide whether current evidence needs more context. A remaining
-change-intent request outside an active-task route invokes
-`guru-select-workflow-mode`, including proposed-change requirements discussion,
-feature design and planning with deferred writes/resources. Method loading
-does not replace the actual selection or Clarify entry from current Discovery. An Issue-backed or task-like request that only asks
-for information, such as checking an Issue's current status, remains a
-information-only direct answer. The selector's `standard_intake` exit enters
-`guru-sync-base`, then the explicit object-specific router. Existing Issues
-enter Readiness's current-applicability profile; its declared local/full/refresh/
-blocked exits preserve original owner responsibility. Other objects retain the
-complete applicable chain and the `guru-task-intake-router`. Its `task_free` exit enters only the
-bounded task-free edit owner, which determines linked non-base execution before the first write.
+Classify the user request before repository/network semantic reads under the
+Guru Team Gate five-lane routing (preserving explicit maintenance and by-name
+multi-Issue orchestration direct entries). Route Lane 1 (exploration, research,
+incident diagnosis, whole-repository thematic read-only scans, option
+comparisons, and general Q&A) directly in read-only mode without invoking
+`guru-select-workflow-mode`; after option comparison, a brief directional reply
+without a landing action asks one concise landing question rather than
+auto-launching `standard_intake`. Route Lane 2 (independent read-only reviews)
+to their selected semantic owners. Route Lane 3 (independent external operations
+and non-code ops, plus Manual Git/GitHub Operations) directly to the global
+external-ops / manual-operations boundaries without mode selection. Route Lane 4
+(Issue-only creation directly to `guru-create-issue`; existing Issue body
+revision to `guru-clarify-requirements`) without routing through
+`guru-select-workflow-mode` -> `standard_intake`. Only Lane 5 (committed
+repository change delivery: modifying tracked repository files or starting
+formal delivery planning for a decided change/Issue, including committed
+planning with deferred writes/resources) invokes `guru-select-workflow-mode`
+outside an active-task route. Method loading does not replace the actual
+selection or Clarify entry from current Discovery for qualifying Lane 5 work.
+The selector's `standard_intake` exit enters `guru-sync-base`, then the explicit
+object-specific router. Existing Issues enter Readiness's current-applicability
+profile; its declared local/full/refresh/blocked exits preserve original owner
+responsibility. Other objects retain the complete applicable chain and the
+`guru-task-intake-router`. Its `task_free` exit enters only the bounded
+task-free edit owner, which determines linked non-base execution before the
+first write.
 
 `guru-sync-base` public invocation is the only authoritative synchronization
 entry. The workflow, platform launchers, prompts, and Skill Markdown do not
@@ -1115,10 +1126,15 @@ resolution, rereads selected sources, and owns final design dispositions. Lost
 selection returns to original Clarify/context. Upstream brainstorm remains a
 discoverable method constrained by the Guru owner, never a second workflow.
 
-The global initial classifier distinguishes information-only questions about
-existing facts from proposed-change requirements/design/planning intent. Deferred
-file writes or resource creation preserve that intent and its current Guru route.
-See the marketplace workflow Guru Team Gate for the single routing definition.
+The global initial classifier separates exploration, research, incident
+diagnosis, whole-repository scans, option comparisons, general Q&A (Lane 1),
+independent reviews (Lane 2), independent external/non-code ops (Lane 3), and
+Issue creation/revision (Lane 4) from committed repository change delivery
+(Lane 5). Deferred file writes or resource creation preserve Lane 5 intent when
+the user has committed to delivering a repository change or starting formal
+delivery planning, without pulling exploratory or diagnostic discussions into
+mode selection. See the marketplace workflow Guru Team Gate for the single
+routing definition.
 
 ## Current scope judgment, writing and acceptance (#657)
 
