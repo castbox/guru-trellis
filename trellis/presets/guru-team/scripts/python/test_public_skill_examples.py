@@ -360,20 +360,41 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
             non_whitelist.unlink(missing_ok=True)
             non_whitelist.parent.rmdir()
 
-        # Empty forbidden directory and symlink inside platform_root must also be rejected.
-        empty_forbidden_dir = fixture.repo / ".agents/skills/guru-sync-base/schemas"
-        empty_forbidden_dir.mkdir(parents=True, exist_ok=True)
-        try:
-            with self.assertRaises(CommandError) as ctx:
-                runtime_validate.validate(
-                    fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
-                )
-            self.assertEqual(ctx.exception.code, "projection_invalid")
-        finally:
-            empty_forbidden_dir.rmdir()
+        # Empty forbidden/unexpected directories in platform_root must fail BOTH
+        # runtime.validate.validate(..., platform_root=...) AND installed.py validator.
+        for empty_rel in (
+            ".agents/skills/guru-sync-base/schemas",
+            ".agents/skills/guru-sync-base/references/stray",
+            ".agents/skills/guru-orchestrate-issue-dag/scripts",
+        ):
+            with self.subTest(empty_dir=empty_rel):
+                empty_dir = fixture.repo / empty_rel
+                empty_dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    with self.assertRaises(CommandError) as ctx:
+                        runtime_validate.validate(
+                            fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                        )
+                    self.assertEqual(ctx.exception.code, "projection_invalid")
+                    checked_empty_platform = preset.run_skill_package_validator(
+                        fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+                    )
+                    self.assertNotEqual(checked_empty_platform["returncode"], 0)
+                    self.assertEqual(checked_empty_platform["status"], "failed")
+                    self.assertTrue(
+                        any("contains unexpected directory" in err for err in checked_empty_platform["errors"]),
+                        checked_empty_platform["errors"],
+                    )
+                finally:
+                    empty_dir.rmdir()
 
-        symlink_in_platform = fixture.repo / ".agents/skills/guru-sync-base/references/link.md"
-        symlink_in_platform.symlink_to(fixture.repo / ".agents/skills/guru-sync-base/SKILL.md")
+        # Symlink replacing an expected file (not masked by set difference if symlink check is missing)
+        # and a dangling symlink inside platform_root must both be rejected.
+        expected_ref = fixture.repo / ".agents/skills/guru-sync-base/references/contract.md"
+        original_ref_bytes = expected_ref.read_bytes()
+        canonical_ref = fixture.repo / ".trellis/guru-team/skills/packages/guru-sync-base/references/contract.md"
+        expected_ref.unlink()
+        expected_ref.symlink_to(canonical_ref)
         try:
             with self.assertRaises(CommandError) as ctx:
                 runtime_validate.validate(
@@ -381,7 +402,19 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                 )
             self.assertEqual(ctx.exception.code, "projection_invalid")
         finally:
-            symlink_in_platform.unlink(missing_ok=True)
+            expected_ref.unlink(missing_ok=True)
+            expected_ref.write_bytes(original_ref_bytes)
+
+        dangling_link = fixture.repo / ".agents/skills/guru-sync-base/references/dangling.md"
+        dangling_link.symlink_to(fixture.repo / ".agents/skills/guru-sync-base/references/missing-target.md")
+        try:
+            with self.assertRaises(CommandError) as ctx:
+                runtime_validate.validate(
+                    fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                )
+            self.assertEqual(ctx.exception.code, "projection_invalid")
+        finally:
+            dangling_link.unlink(missing_ok=True)
 
         # run_stage_result_chain.py must also reject --mode installed.
         chain_script = fixture.guru_root / "trellis/skills/guru-team/adapters/eval/run_stage_result_chain.py"

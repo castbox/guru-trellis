@@ -86,7 +86,7 @@ def package_tree_sha256(root: Path) -> str:
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         relative = path.relative_to(root)
         if (
-            relative.parts[0] in RUNTIME_EXCLUDED_PACKAGE_ROOTS
+            RUNTIME_EXCLUDED_PACKAGE_ROOTS.intersection(relative.parts)
             or (root.name == "runtime" and relative.as_posix() in SOURCE_ONLY_KERNEL_FILES)
             or "__pycache__" in relative.parts
             or path.suffix in {".pyc", ".pyo"}
