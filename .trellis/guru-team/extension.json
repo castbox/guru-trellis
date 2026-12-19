@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-19T14:21:52Z",
+  "installed_at": "2026-12-19T15:57:43Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "292b8fce3b7d96c2f11c11b638066c33d57df1ec",
-    "commit": "292b8fce3b7d96c2f11c11b638066c33d57df1ec",
+    "ref": "3c8340a07dfd98b16d9bd42253dc3b41d5b8cf35",
+    "commit": "3c8340a07dfd98b16d9bd42253dc3b41d5b8cf35",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1286,7 +1286,7 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "72dec9014f4e4490d513d7e66136bfd27bda8053a39147f14f88a5cf89453223",
+      ".trellis/spec/workflow/workflow-contract.md": "6b40cdf98ad8e92706d6dcc31990a30ba846a2dfb91fce4bde63ec4605538fb3",
       ".trellis/spec/workflow/skill-package-contract.md": "8b619da0134d3d4703e2c1261a69c4351e610938f8bb73631507c64e472c082d",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",
@@ -1542,7 +1542,7 @@
       {
         "id": "guru-select-workflow-mode",
         "interface_sha256": "60ff535df637724a72bf5061f872c2803df218b3589db37210cba8ce86b2f219",
-        "tree_sha256": "51d648a35679b4007842ff1afc1469a08b258cd8b6d5a8f46d576f3664ef7ad1"
+        "tree_sha256": "a22f3c46ddac2fe78f7791b2e6b65e2caf7fc20c6a123fbf24b3ebd5e9496e7c"
       },
       {
         "id": "guru-sync-base",
@@ -20882,7 +20882,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
-        "sha256": "ba8bfe47b276002b0a70bd56a49821d52bc012188e5bdb8b42e1ad160be29ab1",
+        "sha256": "13783ffb427a121eea1c182a88c66fa02664aec55ac8d06c0b966c31a60ce01e",
         "executable": false,
         "action": "installed"
       },
@@ -21071,7 +21071,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
-        "sha256": "2d493353ee475a6f273b125b18702372a6d624bfb0e1f76952a3744c4ad389ec",
+        "sha256": "3bdff38c9dd2c1fcad5de0da6011d9914cf2e2f985764b5a7f8e5e994d820b4e",
         "executable": false,
         "action": "installed"
       },
@@ -67257,7 +67257,7 @@
       {
         "path": ".agents/skills/guru-select-workflow-mode/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
-        "sha256": "ba8bfe47b276002b0a70bd56a49821d52bc012188e5bdb8b42e1ad160be29ab1",
+        "sha256": "13783ffb427a121eea1c182a88c66fa02664aec55ac8d06c0b966c31a60ce01e",
         "executable": false,
         "action": "installed"
       },
@@ -67439,7 +67439,7 @@
       {
         "path": ".agents/skills/guru-select-workflow-mode/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
-        "sha256": "2d493353ee475a6f273b125b18702372a6d624bfb0e1f76952a3744c4ad389ec",
+        "sha256": "3bdff38c9dd2c1fcad5de0da6011d9914cf2e2f985764b5a7f8e5e994d820b4e",
         "executable": false,
         "action": "installed"
       },
@@ -67502,7 +67502,7 @@
       {
         "path": ".claude/skills/guru-select-workflow-mode/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
-        "sha256": "ba8bfe47b276002b0a70bd56a49821d52bc012188e5bdb8b42e1ad160be29ab1",
+        "sha256": "13783ffb427a121eea1c182a88c66fa02664aec55ac8d06c0b966c31a60ce01e",
         "executable": false,
         "action": "installed"
       },
@@ -67684,7 +67684,7 @@
       {
         "path": ".claude/skills/guru-select-workflow-mode/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
-        "sha256": "2d493353ee475a6f273b125b18702372a6d624bfb0e1f76952a3744c4ad389ec",
+        "sha256": "3bdff38c9dd2c1fcad5de0da6011d9914cf2e2f985764b5a7f8e5e994d820b4e",
         "executable": false,
         "action": "installed"
       },
@@ -67747,7 +67747,7 @@
       {
         "path": ".cursor/skills/guru-select-workflow-mode/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
-        "sha256": "ba8bfe47b276002b0a70bd56a49821d52bc012188e5bdb8b42e1ad160be29ab1",
+        "sha256": "13783ffb427a121eea1c182a88c66fa02664aec55ac8d06c0b966c31a60ce01e",
         "executable": false,
         "action": "installed"
       },
@@ -67929,7 +67929,7 @@
       {
         "path": ".cursor/skills/guru-select-workflow-mode/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
-        "sha256": "2d493353ee475a6f273b125b18702372a6d624bfb0e1f76952a3744c4ad389ec",
+        "sha256": "3bdff38c9dd2c1fcad5de0da6011d9914cf2e2f985764b5a7f8e5e994d820b4e",
         "executable": false,
         "action": "installed"
       },
