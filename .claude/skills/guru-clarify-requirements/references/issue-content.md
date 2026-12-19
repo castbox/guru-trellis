@@ -62,4 +62,4 @@
 | `guru-review-change-request` | 按第 2–4 节在十维就绪门禁内核对权责边界、正负向四层边界、目标与结果、最小集成/环境验证必要性及证据去重；缺口经原出口返回对应 owner，不自行改写 |
 | `guru-create-issue` | 按第 2–4 节在创建语义门禁、首次 GitHub 写入前确认最终草稿无无依据负向设计、候选角色清晰且验收精简、前序结果仍适用；不合规沿原刷新出口退回修订，创建后回读核对实际标题、正文与审核评论 |
 
-各 owner 亲自读取当前正文与来源，不凭上游通过替代自身判断；脚本仅校验分发、引用、投影和客观机械条件。教学示例见[简略工程请求](../examples/issue-content/brief/process.md)、[详细缺陷来源](../examples/issue-content/detailed/process.md)、[分散来源与局部修订](../examples/issue-content/revision/process.md)和[验收边界与证据去重](../examples/issue-content/acceptance-boundary/process.md)（其中旧 Wording 步骤属退役历史，示例不充当当前需求或测试证据）。
+各 owner 亲自读取当前正文与来源，不凭上游通过替代自身判断；脚本仅校验分发、引用、投影和客观机械条件。教学示例见简略工程请求（`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/issue-content/brief/process.md`）、详细缺陷来源（`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/issue-content/detailed/process.md`）、分散来源与局部修订（`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/issue-content/revision/process.md`）和验收边界与证据去重（`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/issue-content/acceptance-boundary/process.md`）（其中旧 Wording 步骤属退役历史，示例不充当当前需求或测试证据）。

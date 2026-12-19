@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "id": "issue-1009-skill-projection-whitelist",
+  "name": "1009-tighten-skill-projection-whitelist",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1009,
+    "disposition": "exact_source"
+  },
+  "title": "收紧 preset 平台与运行时 Skill 投影白名单：停止向业务仓库分发平台冗余 JSON 与离线 evals",
+  "description": "完成 Issue #1009（Wave 0-A）：在 runtime/installed.py 确立单一权威平台白名单与运行时包过滤规则，将离线评测资产收归 source-only 并清理已安装死分支，统一修正 41 个 Skill 文档路径，更新校验器、测试、Spec 与本仓 dogfood 投影。",
+  "dev_type": null,
+  "scope": "Issue #1009 全部四个行为要求及验收标准",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-19",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+    "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+  },
+  "deliveries": [
+    {
+      "id": "d85b3c06-3a01-4b72-b4ae-68d1603257a1",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+          "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+        },
+        "anchors": [
+          "REQ-1",
+          "REQ-2",
+          "REQ-3",
+          "REQ-4",
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ]
+      },
+      "planning_root": "deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1/design.md",
+        "revision": "sha256:e15474c29c9efe28553bf9ffd7140877385eda46e4a02cb599427046822f101f"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:9678ce18-b061-4da4-b4d5-230d3f461607",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+              "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+            },
+            "anchors": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-3",
+              "REQ-4",
+              "AC-1",
+              "AC-2",
+              "AC-3",
+              "AC-4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1/design.md",
+            "revision": "sha256:e15474c29c9efe28553bf9ffd7140877385eda46e4a02cb599427046822f101f"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1/prd.md",
+              "revision": "sha256:e5978a612c57cd332a90152d6bc5e7e6b483d264268de65c6c1db64841211d6c"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1/design.md",
+              "revision": "sha256:e15474c29c9efe28553bf9ffd7140877385eda46e4a02cb599427046822f101f"
+            },
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/d85b3c06-3a01-4b72-b4ae-68d1603257a1/implement.md",
+              "revision": "sha256:bba6ab4b36b34b504553d18a1ef58d5164813674cf6479998748ce6a9914907c"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

@@ -648,84 +648,6 @@ class FinishSummaryPresetPolicyTest(unittest.TestCase):
         self.assertTrue(gitignore.read_bytes().startswith(before[1]))
 
 
-class AgentsAiFirstPrinciplesInstallerTest(unittest.TestCase):
-    def setUp(self) -> None:
-        self.tmp = tempfile.TemporaryDirectory()
-        self.repo = Path(self.tmp.name)
-        (self.repo / ".trellis").mkdir()
-
-    def tearDown(self) -> None:
-        self.tmp.cleanup()
-
-    def test_missing_agents_file_is_created(self) -> None:
-        payload = preset.ensure_agents_ai_first_principles(self.repo)
-
-        self.assertEqual(payload["action"], "installed")
-        self.assertEqual(payload["path"], "AGENTS.md")
-        text = (self.repo / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertEqual(text, preset.AGENTS_AI_FIRST_BLOCK)
-        for principle in (
-            "AI-first，不模拟人类审批流",
-            "只保留不可重新推导且有直接 consumer 的最小结果",
-            "任何阶段都不持久化用户授权信息或授权过程",
-            "Digest 不是 workflow authority",
-            "交互只服务真实选择和副作用",
-            "语义门禁与持久化解耦",
-        ):
-            self.assertIn(principle, text)
-
-    def test_existing_content_is_preserved_and_reapply_is_idempotent(self) -> None:
-        path = self.repo / "AGENTS.md"
-        original = b"# Local instructions\r\n\r\nKeep this byte-for-byte.\r\n"
-        path.write_bytes(original)
-
-        first = preset.ensure_agents_ai_first_principles(self.repo)
-        first_bytes = path.read_bytes()
-        second = preset.ensure_agents_ai_first_principles(self.repo)
-
-        self.assertEqual(first["action"], "updated")
-        self.assertEqual(second["action"], "unchanged")
-        self.assertTrue(first_bytes.startswith(original))
-        self.assertEqual(path.read_bytes(), first_bytes)
-        self.assertEqual(first_bytes.count(preset.AGENTS_AI_FIRST_START_MARKER.encode()), 1)
-        self.assertEqual(first_bytes.count(preset.AGENTS_AI_FIRST_END_MARKER.encode()), 1)
-
-    def test_single_old_block_is_refreshed_without_touching_surrounding_bytes(self) -> None:
-        path = self.repo / "AGENTS.md"
-        prefix = b"# Local prefix\r\n"
-        suffix = b"Local suffix remains.\r\n"
-        old_block = (
-            f"{preset.AGENTS_AI_FIRST_START_MARKER}\nold principles\n"
-            f"{preset.AGENTS_AI_FIRST_END_MARKER}\n"
-        ).encode("utf-8")
-        path.write_bytes(prefix + old_block + suffix)
-
-        payload = preset.ensure_agents_ai_first_principles(self.repo)
-
-        self.assertEqual(payload["action"], "updated")
-        self.assertEqual(path.read_bytes(), prefix + preset.AGENTS_AI_FIRST_BLOCK.encode("utf-8") + suffix)
-
-    def test_malformed_or_duplicate_markers_fail_closed(self) -> None:
-        path = self.repo / "AGENTS.md"
-        cases = (
-            f"{preset.AGENTS_AI_FIRST_START_MARKER}\nmissing end\n",
-            (
-                f"{preset.AGENTS_AI_FIRST_START_MARKER}\n"
-                f"{preset.AGENTS_AI_FIRST_START_MARKER}\n"
-                f"{preset.AGENTS_AI_FIRST_END_MARKER}\n"
-            ),
-            f"prefix {preset.AGENTS_AI_FIRST_START_MARKER}\n{preset.AGENTS_AI_FIRST_END_MARKER}\n",
-            f"{preset.AGENTS_AI_FIRST_END_MARKER}\n{preset.AGENTS_AI_FIRST_START_MARKER}\n",
-        )
-        for content in cases:
-            with self.subTest(content=content):
-                original = content.encode("utf-8")
-                path.write_bytes(original)
-                with self.assertRaises(SystemExit):
-                    preset.ensure_agents_ai_first_principles(self.repo)
-                self.assertEqual(path.read_bytes(), original)
-
-
 class LanguageGuidanceInstallerTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
@@ -1317,8 +1239,8 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         self.assertIn(Path("scripts/bash/check-task-checkout-boundary.sh"), preset.MANAGED_ASSET_PATHS)
         self.assertNotIn(Path("scripts/bash/start-task.sh"), preset.MANAGED_ASSET_PATHS)
         self.assertIn(Path("scripts/bash/discover-skill-contract.sh"), preset.MANAGED_ASSET_PATHS)
-        self.assertIn(Path("scripts/bash/discover-skill-evals.sh"), preset.MANAGED_ASSET_PATHS)
-        self.assertIn(Path("scripts/bash/run-skill-evals.sh"), preset.MANAGED_ASSET_PATHS)
+        self.assertNotIn(Path("scripts/bash/discover-skill-evals.sh"), preset.MANAGED_ASSET_PATHS)
+        self.assertNotIn(Path("scripts/bash/run-skill-evals.sh"), preset.MANAGED_ASSET_PATHS)
         self.assertIn(Path("scripts/bash/run-skill-command.sh"), preset.MANAGED_ASSET_PATHS)
         for retired in ("prepare-task.sh", "finish-work.sh", "preview-finalization.sh",
                         "record-task-workspace-plan.sh", "record-task-publication-review.sh",
@@ -1360,8 +1282,8 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         self.assertEqual(installed_manifest["skill_packages"]["conflicts"], [])
         self.assertTrue((self.repo / ".trellis/guru-team/scripts/bash/discover-skill-contract.sh").is_file())
         self.assertTrue(os.access(self.repo / ".trellis/guru-team/scripts/bash/discover-skill-contract.sh", os.X_OK))
-        self.assertTrue(os.access(self.repo / ".trellis/guru-team/scripts/bash/discover-skill-evals.sh", os.X_OK))
-        self.assertTrue(os.access(self.repo / ".trellis/guru-team/scripts/bash/run-skill-evals.sh", os.X_OK))
+        self.assertFalse((self.repo / ".trellis/guru-team/scripts/bash/discover-skill-evals.sh").exists())
+        self.assertFalse((self.repo / ".trellis/guru-team/scripts/bash/run-skill-evals.sh").exists())
         self.assertFalse((self.repo / ".trellis/guru-team/scripts/bash/record-task-publication-review.sh").exists())
         self.assertFalse((self.repo / ".trellis/guru-team/scripts/bash/check-task-publication-review.sh").exists())
         self.assertTrue((self.repo / ".trellis/guru-team/scripts/bash/run-skill-command.sh").is_file())
@@ -1652,7 +1574,7 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         self.assertFalse((self.repo / ".claude").exists())
         self.assertFalse((self.repo / ".cursor").exists())
 
-    def test_review_branch_current_gate_schema_closes_every_platform_interface_reference(self) -> None:
+    def test_review_branch_current_gate_schema_closes_installed_runtime_and_stays_out_of_platforms(self) -> None:
         payload = self.install({"claude", "codex", "cursor", "opencode"})
 
         self.assertEqual(payload["skill_packages"]["status"], "ok")
@@ -1662,44 +1584,33 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         )
         schema_relative = Path("schemas/review-gate-7.0.schema.json")
         canonical_bytes = (canonical_root / schema_relative).read_bytes()
-        package_roots = (
-            self.repo / ".trellis/guru-team/skills/packages/guru-review-branch",
+        installed_root = self.repo / ".trellis/guru-team/skills/packages/guru-review-branch"
+        interface = json.loads(
+            (installed_root / "interface.json").read_text(encoding="utf-8")
+        )
+        referenced = {
+            Path(str(item["path"]))
+            for item in interface["schemas"]
+            if str(item["id"]) == "review_gate_schema"
+        }
+        self.assertEqual(referenced, {schema_relative})
+        self.assertEqual(
+            (installed_root / schema_relative).read_bytes(), canonical_bytes
+        )
+        self.assertEqual(
+            (installed_root / schema_relative).stat().st_mode & 0o777,
+            0o644,
+        )
+        for platform_root in (
             self.repo / ".agents/skills/guru-review-branch",
             self.repo / ".claude/skills/guru-review-branch",
             self.repo / ".cursor/skills/guru-review-branch",
             self.repo / ".opencode/skills/guru-review-branch",
-        )
-        legacy_schema_paths = (
-            Path("schemas/review-gate.schema.json"),
-            Path("schemas/review-gate-4.0.schema.json"),
-            Path("schemas/review-gate-5.0.schema.json"),
-            Path("schemas/review-gate-6.0.schema.json"),
-        )
-        for package_root in package_roots:
-            with self.subTest(package_root=package_root):
-                interface = json.loads(
-                    (package_root / "interface.json").read_text(encoding="utf-8")
-                )
-                referenced = {
-                    Path(str(item["path"]))
-                    for item in interface["schemas"]
-                    if str(item["id"]) == "review_gate_schema"
-                }
-                self.assertEqual(referenced, {schema_relative})
-                self.assertEqual(
-                    (package_root / schema_relative).read_bytes(), canonical_bytes
-                )
-                self.assertEqual(
-                    (package_root / schema_relative).stat().st_mode & 0o777,
-                    0o644,
-                )
-                for legacy_relative in legacy_schema_paths:
-                    self.assertEqual(
-                        (package_root / legacy_relative).read_bytes(),
-                        (canonical_root / legacy_relative).read_bytes(),
-                    )
+        ):
+            self.assertFalse((platform_root / "interface.json").exists(), str(platform_root))
+            self.assertFalse((platform_root / "schemas").exists(), str(platform_root))
 
-    def test_completion_current_evidence_authoring_is_managed_and_loadable_in_every_projection(self) -> None:
+    def test_completion_current_evidence_authoring_is_managed_in_runtime_and_excluded_from_platforms(self) -> None:
         package_result = preset.install_skill_packages(
             self.repo, self.guru_root, self.install_dst,
             {"claude", "codex", "cursor"}, None,
@@ -1710,31 +1621,31 @@ sys.stdout.write(json.dumps(result["files"], ensure_ascii=False, separators=(","
         relative = Path("examples/authoring-delivery-evidence-pending-1.0.json")
         canonical_root = self.guru_root / "trellis/skills/guru-team/packages" / skill_id
         expected = json.loads((canonical_root / relative).read_text(encoding="utf-8"))
-        roots = (
-            self.repo / ".trellis/guru-team/skills/packages" / skill_id,
-            self.repo / ".agents/skills" / skill_id,
-            self.repo / ".claude/skills" / skill_id,
-            self.repo / ".cursor/skills" / skill_id,
-        )
         managed = {record["path"] for record in package_result["files"]}
         projections = preset.managed_source_projections(
             self.repo, self.install_dst, {"claude", "codex", "cursor"}
         )
-        for root in roots:
-            with self.subTest(root=root):
-                interface = json.loads((root / "interface.json").read_text(encoding="utf-8"))
-                consumer = next(
-                    item for item in interface["public_contracts"]["consumer_inputs"]
-                    if item["id"] == "evidence"
-                )
-                authoring = consumer["contract"]
-                self.assertEqual(authoring["profile_id"], "delivery_evidence_refresh")
-                self.assertEqual(authoring["authoring_example"]["path"], relative.as_posix())
-                projected = root / authoring["authoring_example"]["path"]
-                self.assertEqual(json.loads(projected.read_text(encoding="utf-8")), expected)
-                self.assertEqual(set(expected), set(authoring["authoring_fields"]))
-                self.assertIn(projected.relative_to(self.repo).as_posix(), managed)
-                self.assertEqual(projections[projected.relative_to(self.repo)], canonical_root / relative)
+        installed_root = self.repo / ".trellis/guru-team/skills/packages" / skill_id
+        interface = json.loads((installed_root / "interface.json").read_text(encoding="utf-8"))
+        consumer = next(
+            item for item in interface["public_contracts"]["consumer_inputs"]
+            if item["id"] == "evidence"
+        )
+        authoring = consumer["contract"]
+        self.assertEqual(authoring["profile_id"], "delivery_evidence_refresh")
+        self.assertEqual(authoring["authoring_example"]["path"], relative.as_posix())
+        projected = installed_root / authoring["authoring_example"]["path"]
+        self.assertEqual(json.loads(projected.read_text(encoding="utf-8")), expected)
+        self.assertEqual(set(expected), set(authoring["authoring_fields"]))
+        self.assertIn(projected.relative_to(self.repo).as_posix(), managed)
+        self.assertEqual(projections[projected.relative_to(self.repo)], canonical_root / relative)
+        for platform_root in (
+            self.repo / ".agents/skills" / skill_id,
+            self.repo / ".claude/skills" / skill_id,
+            self.repo / ".cursor/skills" / skill_id,
+        ):
+            self.assertFalse((platform_root / "interface.json").exists(), str(platform_root))
+            self.assertFalse((platform_root / "examples").exists(), str(platform_root))
 
     def test_merge_private_gate_generations_stay_out_of_every_platform_projection(self) -> None:
         payload = self.install({"claude", "codex", "cursor", "opencode"})
@@ -2243,8 +2154,10 @@ class ExtensionManifestInstallerTest(unittest.TestCase):
         self.assertIn("check-commit-messages", public_api["companion_scripts"])
         self.assertIn("create-task-commit", public_api["companion_scripts"])
         self.assertIn("discover-skill-contract", public_api["companion_scripts"])
-        self.assertIn("discover-skill-evals", public_api["companion_scripts"])
-        self.assertIn("run-skill-evals", public_api["companion_scripts"])
+        self.assertNotIn("discover-skill-evals", public_api["companion_scripts"])
+        self.assertNotIn("run-skill-evals", public_api["companion_scripts"])
+        self.assertEqual(public_api["source_only_companion_scripts"], ["discover-skill-evals", "run-skill-evals"])
+        self.assertEqual(public_api["skill_evals"]["availability"], "source_only")
         self.assertIn("run-skill-command", public_api["companion_scripts"])
         self.assertIn("record-planning-approval", public_api["companion_scripts"])
         self.assertIn("check-planning-approval", public_api["companion_scripts"])
@@ -2515,25 +2428,21 @@ class ExtensionManifestInstallerTest(unittest.TestCase):
             "contracts/production-current-3.0.json",
             "contracts/production-current-5.0.json",
             "schemas/production-contract-manifest-4.0.schema.json",
+        ):
+            self.assertTrue((self.repo / ".trellis/guru-team/skills" / relative).is_file(), relative)
+        for source_only_relative in (
             "schemas/skill-evals-2.0.schema.json",
             "schemas/skill-evals.schema.json",
             "schemas/skill-eval-adapter-request-3.0.schema.json",
-            "schemas/skill-eval-adapter-request-2.0.schema.json",
-            "schemas/skill-eval-adapter-request.schema.json",
-            "schemas/skill-eval-adapter-response-3.0.schema.json",
-            "schemas/skill-eval-adapter-response-2.0.schema.json",
-            "schemas/skill-eval-adapter-response.schema.json",
             "schemas/skill-eval-control-map-1.0.schema.json",
-            "schemas/skill-eval-native-trace.schema.json",
             "schemas/skill-eval-run-4.0.schema.json",
-            "schemas/skill-eval-run-3.0.schema.json",
-            "schemas/skill-eval-run.schema.json",
             "adapters/eval/shared.json",
             "adapters/eval/codex.json",
             "adapters/eval/claude.json",
             "adapters/eval/cursor.json",
         ):
-            self.assertTrue((self.repo / ".trellis/guru-team/skills" / relative).is_file(), relative)
+            self.assertFalse((self.repo / ".trellis/guru-team/skills" / source_only_relative).exists(), source_only_relative)
+        self.assertFalse((self.repo / ".trellis/guru-team/runtime/eval_runner.py").exists())
         installed_contracts = self.repo / ".trellis/guru-team/skills/contracts"
         selected_manifest = canonical["public_api"]["skill_contracts"]["contract_manifests"][0]
         installed_selected_manifest = self.repo / ".trellis/guru-team/skills" / selected_manifest["path"]

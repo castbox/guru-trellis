@@ -1707,13 +1707,15 @@ may therefore occur on a Codex post-owner adapter request. Corpus schema rules
 and pinned semantic-authoring/qualification models do not change. The request
 and actual native argv record the selected model; it is not semantic evidence.
 
-`public_api.skill_evals` publishes schema id `guru-team-skill-evals-1.0`, native
-trace schema id `guru-team-skill-eval-native-trace-1.0`, the four adapter ids,
-the closed run-status set, and the repo-relative canonical
-schema/adapter roots. `public_api.companion_scripts` publishes
-`discover-skill-evals` and `run-skill-evals`. These inventories are additive
-extension API; they do not add eval schema ids to production Skill public input,
-typed output, or private artifact inventories.
+`public_api.skill_evals` publishes `availability: "source_only"`, schema id
+`guru-team-skill-evals-1.0`, native trace schema id
+`guru-team-skill-eval-native-trace-1.0`, the four adapter ids, the closed
+run-status set, and the repo-relative canonical schema/adapter roots.
+`public_api.source_only_companion_scripts` publishes `discover-skill-evals` and
+`run-skill-evals` (neither is installed into target business repositories).
+These inventories are additive source-only extension API; they do not add eval
+schema ids to production Skill public input, typed output, or private artifact
+inventories.
 
 Each closed descriptor contains exact adapter/platform identity, one
 package-relative executable basename, one non-empty native command, and the

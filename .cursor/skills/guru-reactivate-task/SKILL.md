@@ -17,7 +17,7 @@ any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
 Reactivate owns one exact normally finished Task generation. Select one closed
-profile from `schemas/public-input-selected-2.0.schema.json`:
+profile from `.trellis/guru-team/skills/packages/guru-reactivate-task/schemas/public-input-selected-2.0.schema.json`:
 
 - `delivery_reactivate_shared_archive` retains the clean checkout at reviewed
   base HEAD contract and its original public/semantic schemas and transaction 2.0.
@@ -25,7 +25,7 @@ profile from `schemas/public-input-selected-2.0.schema.json`:
   and registered checkout containing the reviewed implementation and local
   differences. Its independent input includes `implementation_pr` (repository
   and original open Draft PR number). Its semantic schema is
-  `schemas/semantic-existing-implementation-1.0.schema.json`.
+  `.trellis/guru-team/skills/packages/guru-reactivate-task/schemas/semantic-existing-implementation-1.0.schema.json`.
 
 Read the original Task scope, exact archive Git history, public Task results and
 live bookkeeping PR. AI judges formal completion, legacy family eligibility,

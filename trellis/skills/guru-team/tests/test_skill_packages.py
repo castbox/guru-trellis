@@ -368,7 +368,10 @@ class SkillPackageIntegrationTests(unittest.TestCase):
                 target / ".claude/skills",
             ):
                 for path in projection.rglob("*"):
-                    self.assertNotIn(path.name, {"runtime", "tests", "errors"})
+                    self.assertNotIn(
+                        path.name,
+                        {"schemas", "examples", "evals", "consumers", "runtime", "tests", "errors", "interface.json", "commands.json"},
+                    )
 
     def test_installed_validator_rejects_package_private_tests(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -615,11 +618,15 @@ class SkillPackageIntegrationTests(unittest.TestCase):
                 python=sys.executable,
             )
             installed_root = target / ".trellis/guru-team/skills"
-            for relative in (
+            for eval_schema in (
                 "schemas/skill-eval-adapter-request-3.0.schema.json",
                 "schemas/skill-eval-adapter-response-3.0.schema.json",
                 "schemas/skill-eval-run-4.0.schema.json",
                 "schemas/skill-eval-control-map-1.0.schema.json",
+            ):
+                self.assertTrue((SKILLS / eval_schema).is_file(), eval_schema)
+                self.assertFalse((installed_root / eval_schema).exists(), eval_schema)
+            for relative in (
                 "schemas/production-contract-manifest-6.0.schema.json",
                 "contracts/production-current-6.0.json",
                 "contracts/production-current.json",
@@ -628,10 +635,15 @@ class SkillPackageIntegrationTests(unittest.TestCase):
             ):
                 self.assertTrue((installed_root / relative).is_file(), relative)
             for relative, schema_id in schema_ids.items():
-                installed_schema = json.loads(
-                    (installed_root / relative).read_text(encoding="utf-8")
-                )
-                self.assertEqual(installed_schema["$id"], schema_id)
+                if Path(relative).name.startswith("skill-eval"):
+                    source_schema = json.loads((SKILLS / relative).read_text(encoding="utf-8"))
+                    self.assertEqual(source_schema["$id"], schema_id)
+                    self.assertFalse((installed_root / relative).exists(), relative)
+                else:
+                    installed_schema = json.loads(
+                        (installed_root / relative).read_text(encoding="utf-8")
+                    )
+                    self.assertEqual(installed_schema["$id"], schema_id)
             self.assertEqual(
                 (installed_root / "contracts/production-current.json").read_bytes(),
                 (installed_root / "contracts/production-current-6.0.json").read_bytes(),
@@ -647,15 +659,18 @@ class SkillPackageIntegrationTests(unittest.TestCase):
                 )
             sync_interface = json.loads((SKILLS / "packages/guru-sync-base/interface.json").read_text())
             local_example = sync_interface["public_contracts"]["invocation"]["call_local"]["public_input"]["example"]["path"]
-            authoring = next(row["contract"] for row in sync_interface["public_contracts"]["consumer_inputs"] if row["id"] == "baseline_ready_pre_task_input")
-            example_paths = {local_example}
-            for profile in authoring["authoring_profiles"]:
-                example_paths.add(profile["authoring_example"]["path"])
-                example_paths.update(row["authoring_example"]["path"] for row in profile.get("alternate_authoring", []))
+            example_paths = {local_example} | {
+                path.relative_to(SKILLS / "packages/guru-sync-base").as_posix()
+                for path in (SKILLS / "packages/guru-sync-base/examples").glob("*.json")
+            }
+            for relative in sorted(example_paths):
+                self.assertEqual(
+                    (installed_root / "packages/guru-sync-base" / relative).read_bytes(),
+                    (SKILLS / "packages/guru-sync-base" / relative).read_bytes(),
+                )
             for skill_root in (".agents/skills", ".claude/skills", ".cursor/skills"):
-                for relative in example_paths:
-                    self.assertEqual((target / skill_root / "guru-sync-base" / relative).read_bytes(),
-                                     (SKILLS / "packages/guru-sync-base" / relative).read_bytes())
+                for relative in sorted(example_paths):
+                    self.assertFalse((target / skill_root / "guru-sync-base" / relative).exists())
 
     def test_installed_validator_rebuilds_global_command_ownership(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

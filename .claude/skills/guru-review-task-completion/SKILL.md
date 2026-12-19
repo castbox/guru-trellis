@@ -43,14 +43,14 @@ its actual preceding archive anchor. Reread current accepted scope and every
 actual Delivery result across generations. The semantic result binds those
 exact scope/fact identities, minimum current evidence and remaining work.
 
-Use `schemas/public-input-delivery-1.0.schema.json` to select the current input
+Use `.trellis/guru-team/skills/packages/guru-review-task-completion/schemas/public-input-delivery-1.0.schema.json` to select the current input
 profile. Its three profile schemas and normal examples are indexed by
 `interface.json.public_contracts.input.profiles`; command help prints the same
 paths. Author the matching current judgment under
-`schemas/semantic-delivery-result-1.0.schema.json`, using
-`examples/semantic-delivery-result-1.0.json` for its shape. This command has no
+`.trellis/guru-team/skills/packages/guru-review-task-completion/schemas/semantic-delivery-result-1.0.schema.json`, using
+`.trellis/guru-team/skills/packages/guru-review-task-completion/examples/semantic-delivery-result-1.0.json` for its shape. This command has no
 recorder: the semantic object is the current AI owner's own judgment, and the
-formal invocation returns the single typed exit. `schemas/semantic-result.schema.json`
+formal invocation returns the single typed exit. `.trellis/guru-team/skills/packages/guru-review-task-completion/schemas/semantic-result.schema.json`
 and unprefixed Completion examples are pinned-old contract/test assets; the
 current invocation rejects those profiles rather than migrating them.
 

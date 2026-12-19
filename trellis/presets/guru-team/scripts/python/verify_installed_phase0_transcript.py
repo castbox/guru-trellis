@@ -440,7 +440,10 @@ def stage_transcript_owner_repo(
 def installed_eval_runs(
     installed_repo: Path, work_root: Path, semantic_grading: Path
 ) -> tuple[dict[tuple[str, str], dict[str, Any]], list[dict[str, Any]]]:
-    runner = installed_repo / ".trellis/guru-team/scripts/bash/run-skill-evals.sh"
+    source_repo = Path(__file__).resolve().parents[5]
+    runner = source_repo / "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh"
+    dispatcher = installed_repo / ".trellis/guru-team/scripts/bash/run-skill-command.sh"
+    env = {**os.environ, "GURU_TEAM_DISPATCHER": str(dispatcher)}
     records: dict[tuple[str, str], dict[str, Any]] = {}
     rows: list[dict[str, Any]] = []
     for skill_id in SKILLS:
@@ -450,9 +453,9 @@ def installed_eval_runs(
                 [
                     runner,
                     "--root",
-                    installed_repo,
+                    source_repo,
                     "--mode",
-                    "installed",
+                    "source",
                     "--skill",
                     skill_id,
                     "--adapter",
@@ -463,7 +466,8 @@ def installed_eval_runs(
                     semantic_grading,
                     "--json",
                 ],
-                cwd=installed_repo,
+                cwd=source_repo,
+                env=env,
             ),
             f"installed eval {skill_id}",
         )

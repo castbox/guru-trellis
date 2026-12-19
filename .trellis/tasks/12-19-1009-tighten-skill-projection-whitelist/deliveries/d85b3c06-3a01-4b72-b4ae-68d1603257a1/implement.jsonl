@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Required writing standard before substantive output"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "Cross-stack clean design and anti-defensive rules"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test and validation value boundaries"}
+{"file": "trellis/skills/guru-team/runtime/installed.py", "reason": "SSOT whitelist projection and installed validation"}
+{"file": "trellis/presets/guru-team/scripts/python/skill_file_projection.py", "reason": "Preset installer projection reusing runtime/installed.py"}
+{"file": "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py", "reason": "Preset installer asset distribution and legacy cleanup"}
+{"file": "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py", "reason": "Shared schemas and legacy managed asset hashes"}
+{"file": "trellis/presets/guru-team/scripts/python/skill_runtime_inventory.py", "reason": "Installed runtime kernel inventory"}
+{"file": "trellis/skills/guru-team/runtime/validate.py", "reason": "Source/installed kernel and platform_root validation"}
+{"file": "trellis/skills/guru-team/runtime/eval_runner.py", "reason": "Source-only eval runner"}

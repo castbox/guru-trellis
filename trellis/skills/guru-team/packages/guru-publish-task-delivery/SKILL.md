@@ -39,7 +39,7 @@ Read the current Delivery integration contract in [references/contract.md](refer
    facts. Adopt any still-applicable independent evidence. Return to the
    original owner for any missing or stale prerequisite.
 3. Judge readiness in all ten original dimensions. Author the result using
-   `schemas/semantic-publication-readiness-1.0.schema.json`. Use actual Chinese
+   `.trellis/guru-team/skills/packages/guru-publish-task-delivery/schemas/semantic-publication-readiness-1.0.schema.json`. Use actual Chinese
    PR title/body, Refs for the exact source Issue, current slice summary,
    remaining responsibility and unverified boundaries. Apply the three
    original qualifier applicability conditions to any real candidates. Use

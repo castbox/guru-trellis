@@ -29,6 +29,9 @@ class DogfoodPlatformSelectionTests(unittest.TestCase):
         for entry in registry["skills"]:
             package = canonical / entry["package"]
             roots = ROOTS if entry["id"] == "guru-check-task" else (".agents/skills",)
+            canonical_interface = selected / entry["interface"]
+            canonical_interface.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(canonical / entry["interface"], canonical_interface)
             for source in preset.skill_platform_public_files(package):
                 inner = source.relative_to(package)
                 for target in [selected / entry["package"] / inner, *[self.repo / root / entry["id"] / inner for root in roots]]:

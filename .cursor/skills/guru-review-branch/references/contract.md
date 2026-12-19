@@ -110,7 +110,7 @@ Semantic authoring contains candidate_classifications, semantic_review,
 delivery_review, verification_evidence={evidence}, adequacy_review (each dimension
 has status/summary/evidence), gate_judgments (check and full_review each have the
 actual outcome/summary), and planning_revision (null except planning_stale).
-Use examples/authoring-delivery-passed-2.0.json for structure, never as a pass.
+Use `.trellis/guru-team/skills/packages/guru-review-branch/examples/authoring-delivery-passed-2.0.json` for structure, never as a pass.
 No reviewer transcript, metadata or authorization enters this result.
 The recorder supplies objective identity, scope/plan/Planning/candidate binding and original rollback binding only.
 The ordinary private schema is delivery-review-gate-2.0 (schema_version8.0);
