@@ -1,0 +1,13 @@
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/presets/guru-team/spec/workflow/workflow-contract.md", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py", "reason": "Issue #1016 D1 target contract or test"}
+{"file": "trellis/workflows/guru-team/references/routing.md", "reason": "Issue #1016 D1 target contract or test"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Author 规划正文与交付物结构合同（workflow.md L709-715）"}
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "清晰技术写作规范（GTW-001–GTW-012）"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "清洁设计与反防御规范全文（六项正向与九类负向信号）"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 第 5 项（核心分支行为验证）与验证归属边界"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "独立校验与消费方法（Validation and consumption）"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "§2 机制审核要求（配合清洁设计规范审查每个机制）"}
