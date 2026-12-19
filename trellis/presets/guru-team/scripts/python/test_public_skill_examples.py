@@ -238,12 +238,24 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
         self.assertEqual(first["skill_installed_validation"]["returncode"], 0)
 
         residual_cases = (
-            ".trellis/guru-team/skills/packages/guru-sync-base/evals/evals.json",
-            ".trellis/guru-team/skills/adapters/eval/shared.sh",
-            ".trellis/guru-team/skills/schemas/skill-eval-manifest.schema.json",
-            ".trellis/guru-team/runtime/eval_runner.py",
+            (
+                ".trellis/guru-team/skills/packages/guru-sync-base/evals/evals.json",
+                "contains source-only evals",
+            ),
+            (
+                ".trellis/guru-team/skills/adapters/eval/shared.sh",
+                "source-only adapters/eval",
+            ),
+            (
+                ".trellis/guru-team/skills/schemas/skill-eval-manifest.schema.json",
+                "source-only eval schema",
+            ),
+            (
+                ".trellis/guru-team/runtime/eval_runner.py",
+                "installed shared runtime contains source-only file: eval_runner.py",
+            ),
         )
-        for rel in residual_cases:
+        for rel, expected_error in residual_cases:
             with self.subTest(residual=rel):
                 target = fixture.repo / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -254,6 +266,10 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                     )
                     self.assertNotEqual(checked["returncode"], 0, f"expected fail-closed for {rel}")
                     self.assertEqual(checked["status"], "failed")
+                    self.assertTrue(
+                        any(expected_error in err for err in checked["errors"]),
+                        f"expected '{expected_error}' in {checked['errors']}",
+                    )
                 finally:
                     target.unlink(missing_ok=True)
                     if target.parent.name in {"evals", "eval"}:
@@ -261,24 +277,78 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                         if target.parent.parent.name == "adapters":
                             target.parent.parent.rmdir()
 
-        rejected = subprocess.run(
-            [
-                sys.executable,
-                "-B",
-                "-m",
-                "runtime.eval_runner",
-                "discover-skill-evals",
-                "--root",
-                str(fixture.repo),
-                "--mode",
-                "installed",
-            ],
-            env={**subprocess.os.environ, "PYTHONPATH": str(fixture.guru_root / "trellis/skills/guru-team")},
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(rejected.returncode, 0)
-        self.assertIn("invalid choice: 'installed'", rejected.stderr)
+        # Empty packages/<id>/evals directory must also fail closed explicitly.
+        empty_evals = fixture.repo / ".trellis/guru-team/skills/packages/guru-sync-base/evals"
+        empty_evals.mkdir(parents=True, exist_ok=True)
+        try:
+            checked_empty = preset.run_skill_package_validator(
+                fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+            )
+            self.assertEqual(checked_empty["status"], "failed")
+            self.assertTrue(
+                any("contains source-only evals directory" in err for err in checked_empty["errors"]),
+                checked_empty["errors"],
+            )
+        finally:
+            empty_evals.rmdir()
+
+        # Direct runtime.validate.validate(installed_repo, "installed") must pass on clean
+        # installed runtime (without eval_runner.py) and reject non-allowlisted platform files.
+        skills_parent = str(fixture.guru_root / "trellis/skills/guru-team")
+        if skills_parent not in sys.path:
+            sys.path.insert(0, skills_parent)
+        from runtime import validate as runtime_validate
+        from runtime.io import CommandError
+
+        validated = runtime_validate.validate(fixture.repo, "installed")
+        self.assertEqual(validated["status"], "passed")
+
+        extra_eval_runner = fixture.repo / ".trellis/guru-team/runtime/eval_runner.py"
+        extra_eval_runner.write_text("# unexpected\n", encoding="utf-8")
+        try:
+            with self.assertRaises(CommandError) as ctx:
+                runtime_validate.validate(fixture.repo, "installed")
+            self.assertEqual(ctx.exception.code, "kernel_branching")
+        finally:
+            extra_eval_runner.unlink(missing_ok=True)
+
+        non_whitelist = fixture.repo / ".agents/skills/guru-sync-base/examples/public-input.json"
+        non_whitelist.parent.mkdir(parents=True, exist_ok=True)
+        non_whitelist.write_text("{}\n", encoding="utf-8")
+        try:
+            with self.assertRaises(CommandError) as ctx:
+                runtime_validate.validate(
+                    fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                )
+            self.assertEqual(ctx.exception.code, "projection_invalid")
+        finally:
+            non_whitelist.unlink(missing_ok=True)
+            non_whitelist.parent.rmdir()
+
+        # Both source-only eval bash wrappers must reject --mode installed.
+        for script_name, extra_args in (
+            ("discover-skill-evals.sh", []),
+            ("run-skill-evals.sh", ["--adapter", "shared", "--run-root", "/tmp/unused-eval-run"]),
+        ):
+            with self.subTest(wrapper=script_name):
+                wrapper = fixture.guru_root / "trellis/workflows/guru-team/scripts/bash" / script_name
+                rejected = subprocess.run(
+                    [
+                        "bash",
+                        str(wrapper),
+                        "--root",
+                        str(fixture.repo),
+                        "--mode",
+                        "installed",
+                        "--skill",
+                        "guru-sync-base",
+                        *extra_args,
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("invalid choice: 'installed'", rejected.stderr)
 
 
 if __name__ == "__main__":

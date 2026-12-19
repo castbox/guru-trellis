@@ -1358,7 +1358,8 @@ semantic grading and separate human feedback to each comparison side. It never i
 generates semantic pass, and never turns static corpus shape into behavior
 success. Exact comparison package paths must be supplied as a pair; floating
 version/ref resolution belongs to the caller. The runner resolves one exact
-public runtime target from its selected source/installed extension context
+public runtime target from its selected source extension context (or explicit
+`GURU_TEAM_DISPATCHER` override)
 before iterating either comparison side and writes it only to the private
 adapter request. Current and repo-external comparison packages use the same
 target; adapters never derive runtime location from a compared package path.

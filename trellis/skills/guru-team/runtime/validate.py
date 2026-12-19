@@ -9,11 +9,15 @@ from pathlib import Path
 from typing import Any
 
 from .io import CommandError, fail, read_json_file, write_json
-from .installed import filter_platform_public_files, platform_projection_maps, validate_skill_installed
+from .installed import (
+    SOURCE_ONLY_KERNEL_FILES,
+    filter_platform_public_files,
+    platform_projection_maps,
+    validate_skill_installed,
+)
 from .schema import validate_json
 
 
-SOURCE_ONLY_KERNEL_FILES = frozenset({"eval_runner.py"})
 INSTALLED_KERNEL_FILES = {
     "__init__.py",
     "command.py",
@@ -506,9 +510,10 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
         path.name for path in kernel.iterdir()
         if path.is_file() and not path.is_symlink()
     }
-    if actual_kernel_files != APPROVED_KERNEL_FILES:
-        unexpected = sorted(actual_kernel_files - APPROVED_KERNEL_FILES)
-        missing = sorted(APPROVED_KERNEL_FILES - actual_kernel_files)
+    expected_kernel_files = APPROVED_KERNEL_FILES if mode == "source" else INSTALLED_KERNEL_FILES
+    if actual_kernel_files != expected_kernel_files:
+        unexpected = sorted(actual_kernel_files - expected_kernel_files)
+        missing = sorted(expected_kernel_files - actual_kernel_files)
         raise CommandError(
             "kernel_branching",
             str(kernel),

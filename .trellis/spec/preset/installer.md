@@ -738,26 +738,24 @@ wrappers; they are not shared-kernel commands. Source validation rejects a
 workflow compatibility wrapper that points to an undeclared package wrapper,
 and installer tests reject any extra kernel file.
 
-Every installed adapter descriptor names an executable in the same
-`adapters/eval/` directory. Apply and installed validation require that file to
-be regular and executable; the runner may not bypass the managed executable
-with a machine-local hidden environment override. The shared adapter runtime
-and all four thin wrappers are therefore part of fresh-install and
-update/reapply inventory, not documentation-only descriptors.
-`skill-eval-native-trace.schema.json`, the adapter response schema, and the
-shared native adapter runtime are one managed protocol version: canonical,
-fixture, installed, dogfood, and selected-platform checks must reject a partial
-update.
-That runtime stages a repo/package-external public-only package projection and
-keeps canonical adapter request, corpus locator, and private runtime outside
-native execution. Fresh-install and update/reapply tests prove the projection
-omits `evals/`/private runtime on all four adapters while exact Skill/wrapper
-bytes and the public invocation boundary still execute.
+Every canonical adapter descriptor names an executable in the same
+source-only `trellis/skills/guru-team/adapters/eval/` directory. Source
+validation requires that file to be regular and executable; the runner may not
+bypass the canonical executable with a machine-local hidden environment
+override. Because offline evals are source-only, `adapters/eval/`,
+`skill-eval*.schema.json`, `runtime/eval_runner.py`, and `packages/*/evals/`
+are excluded from business-repo fresh-install and update/reapply inventory.
+In `guru-trellis` source mode, `skill-eval-native-trace.schema.json`, the
+adapter response schema, and the shared native adapter runtime remain one
+coherent protocol version that stages a repo/package-external public-only
+package projection and keeps canonical adapter request, corpus locator, and
+private runtime outside native execution.
 
-Apply, installed validation, and throwaway update/reapply verify every managed
-eval file digest/mode and reject missing, unexpected, drifted, symlink-backed,
-or sidecar state. Normal install/update never moves eval corpus into workflow
-prompt context or ordinary Skill invocation payloads.
+Source validation checks canonical eval asset integrity, while installed
+validation rejects any residual `packages/*/evals/`, `adapters/eval/`,
+`schemas/skill-eval*.schema.json`, or `runtime/eval_runner.py` in target
+repositories. Normal install/update never distributes eval corpora into
+business repositories or workflow prompt context.
 
 ## Current Intake Package Activation
 
@@ -765,7 +763,7 @@ The preset installs the current Intake graph: Sync, Discovery, Clarification,
 Wording and Readiness route to the separate `guru-create-issue` and
 `guru-create-task` owners, then TaskId, checkout and branch-binding owners
 lead to Planning. Current public/consumer schemas, package wrappers, shared
-runtime, registry, extension manifest, eval corpora, and selected platform
+runtime, registry, extension manifest, and allowlisted selected platform
 copies form one validated package activation. Source staging validates the
 complete unit before target mutation; installed validation runs after apply.
 Failure preserves the prior complete graph and reports conflicts or sidecars.
@@ -784,8 +782,7 @@ or provenance field was added; staging validates both the selected current graph
 and retained legacy bytes. Reapply never rewrites a legacy path into the new
 shape, and no migration may synthesize missing current identity from live state.
 
-The transaction includes the executable shared native evaluator and preserves
-its mode. Interface 1.4 accepts explicit boolean scalar `required`; the staged
+Interface 1.4 accepts explicit boolean scalar `required`; the staged
 `guru-sync-base` package marks `repo_root`, `base_branch`, and `route` optional,
 and fresh/current-update probes execute explicit and omitted paths through the
 same resolver.
@@ -794,7 +791,7 @@ A fresh target or a complete current installed manifest is the only accepted
 input. A non-current installed manifest fails closed before staging. Reapply
 replaces the complete current package activation unit. Fresh install, current update,
 `trellis update`, and repeated preset apply all end with the same manifest,
-registry, extension, package, corpus, and selected-platform bytes and modes.
+registry, extension, runtime package, and allowlisted selected-platform bytes and modes.
 The verifier scans recursively for `.new` and `.bak` after each transition.
 Clean representative installation runs the current actual-stdout Intake transcript; an
 isolated package test or handwritten intermediate DTO does not prove activation.

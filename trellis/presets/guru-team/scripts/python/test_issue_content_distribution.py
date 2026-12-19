@@ -110,14 +110,12 @@ class IssueContentDistributionTest(unittest.TestCase):
                     expected = Path("guru-author-task-plan/references/planning-body.md")
                     self.assertEqual(target, (root / expected).resolve())
                     self.assertEqual(target.read_bytes(), (source / expected).read_bytes())
-                process_links = [
-                    link for link in links
-                    if link.split("#", 1)[0].endswith("process.md")
-                ]
-                self.assertEqual(len(process_links), 4)
-                for link in process_links:
-                    target_rel = link.split("#", 1)[0]
-                    self.assertTrue(target_rel.startswith(".trellis/guru-team/skills/packages/"))
+                process_paths = re.findall(
+                    r"`(\.trellis/guru-team/skills/packages/[^`]+process\.md)`",
+                    reader.read_text(encoding="utf-8"),
+                )
+                self.assertEqual(len(process_paths), 4)
+                for target_rel in process_paths:
                     self.assertTrue((repo / target_rel).is_file(), target_rel)
 
             writing = Path("spec/workflow/clear-technical-writing.md")

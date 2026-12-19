@@ -729,11 +729,8 @@ def descriptors(skills: Path) -> dict[str, dict[str, Any]]:
 
 
 def native_eval_constants():
-    """Read private test capabilities from this matching source/installed bundle."""
-    root = Path(__file__).resolve().parents[1]
-    if not (root / 'adapters/eval/eval_constants.py').is_file():
-        root = root / 'skills'
-    path = root / 'adapters/eval/eval_constants.py'
+    """Read private test capabilities from this canonical source bundle."""
+    path = Path(__file__).resolve().parents[1] / 'adapters/eval/eval_constants.py'
     spec = importlib.util.spec_from_file_location('guru_team_native_eval_constants', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

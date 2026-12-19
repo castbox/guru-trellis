@@ -242,7 +242,7 @@ about one item cannot accept the rest, and disagreement with a recommendation
 must change the owning requirement/design and applicable acceptance criteria.
 Preserve unresolved items and continue the next question without re-interviewing
 already decided same-scope behavior. The examples in
-[decision exploration](.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/decision-exploration.md) illustrate this method;
+decision exploration (`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/decision-exploration.md`) illustrate this method;
 they are teaching scenarios, not current user answers or behavior evidence.
 
 Record only clarification rounds and answers that actually occurred. Unknown,
@@ -551,10 +551,10 @@ target identity for the next Readiness consumer.
 
 For `standard_intake`, load the envelope referenced by
 `interface.json` at `public_contracts.invocation.call_local.envelope`.
-The [shared invocation-envelope schema](.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json)
+The shared invocation-envelope schema (`.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json`)
 is installed at
 `.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json`.
-The [standard intake input example](.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/public-standard-intake-input.json)
+The standard intake input example (`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/public-standard-intake-input.json`)
 describes only the profile's `public_input`. Place the current public input
 in the outer envelope's `public_input` field.
 For each nonactive full-chain profile using private owner 6.0, set `owner_context.change_request` to the actual captured
@@ -566,7 +566,7 @@ and the checked owner result unchanged. Use the shared schema for the complete
 envelope shape. This source binding also applies to reviewed_plan_intake and
 standalone_review; private confirmation 5.0 and active-task 4.0 retain their
 original contracts. The current complete source example is
-[clarification-source.json](.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/clarification-source.json).
+`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/clarification-source.json`.
 
 The original public profile families are `standard_intake`, `reviewed_plan_intake`,
 `active_task_scope_change`, `standalone_review`,

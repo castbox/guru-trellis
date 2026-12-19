@@ -51,7 +51,7 @@ For history preview, capture complete stdout bytes in call-local memory, check
 command success, then decode UTF-8 and parse the receipt's `result`. Show all
 returned candidates in compact batches and supplement missing fields by
 candidate ID and offset before your selection/exclusion judgments. Follow
-[examples/history-preview.md](.trellis/guru-team/skills/packages/guru-discover-change-context/examples/history-preview.md) for the executable
+`.trellis/guru-team/skills/packages/guru-discover-change-context/examples/history-preview.md` for the executable
 capture and reading path. If only the tool display is truncated, automatically
 read smaller batches from memory and continue this same Discovery. If memory
 is lost, recover with the same fixed baseline and query. Actual command or
