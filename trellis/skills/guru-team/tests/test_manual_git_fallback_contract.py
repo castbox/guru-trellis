@@ -137,6 +137,30 @@ class ManualGitFallbackContractTest(unittest.TestCase):
         self.assertEqual(self.workflow.count("<!-- guru-workflow-target:"), 74)
         self.assertEqual(self.workflow.count("<!-- guru-stop-target:"), 40)
 
+    def test_independent_external_ops_boundary_enforces_rules_and_delegates_git(self) -> None:
+        ext_heading = "### Independent External Operations And Non-Code Ops"
+        self.assertEqual(self.workflow.count(ext_heading), 1)
+        ext_section = self.workflow.split(ext_heading + "\n", 1)[1].split("\n### ", 1)[0]
+        normalized = " ".join(ext_section.split())
+        for phrase in (
+            "owns Lane 3 requests",
+            "do **not** invoke `guru-select-workflow-mode`, `guru-sync-base`, `guru-discover-change-context`, or `guru-clarify-requirements`",
+            "do not create a Trellis Task or worktree",
+            "**Repository-specific Skill first**",
+            "**Unified four-step safety boundary**",
+            "**Read-only inspection**",
+            "**Exact preview**",
+            "**Dialogue-local confirmation**",
+            "never persist authorization state in files, DTOs, checkpoints, or logs",
+            "**Execution and live readback**",
+            "redact secrets/credentials in all outputs",
+            "never implicitly chain subsequent write operations",
+            "never claim or write any Guru development lifecycle gate pass",
+            "[Manual Git/GitHub Operations](#manual-gitgithub-operations)",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, normalized)
+
 
 if __name__ == "__main__":
     unittest.main()

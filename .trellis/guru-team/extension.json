@@ -1188,11 +1188,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-19T11:56:35Z",
+  "installed_at": "2026-12-19T12:41:04Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "40364cae77c470395903129b056552034e6fbea6",
-    "commit": "40364cae77c470395903129b056552034e6fbea6",
+    "ref": "88651a32b2ae28fee3c59b5417e1fbeb372e6563",
+    "commit": "88651a32b2ae28fee3c59b5417e1fbeb372e6563",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1286,7 +1286,7 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "17c9b23186868d606e99458dd7ee5e394464fe1a78e99fa3feebf2151f86cf8d",
+      ".trellis/spec/workflow/workflow-contract.md": "8f6b586b27ff74a812f778fe651c303b5da9ee018b9326f286618e285a4bbe43",
       ".trellis/spec/workflow/skill-package-contract.md": "8b619da0134d3d4703e2c1261a69c4351e610938f8bb73631507c64e472c082d",
       ".trellis/spec/workflow/data-contracts.md": "a73e5ffd8c9612da087f3272082106645d39dc2c22272196976bfc772fd672d5",
       ".trellis/spec/workflow/companion-scripts.md": "8a2f696df272f5e73b0e460b6670bf07305a1f157eaedc7e4d0df8a9a957a13f",

@@ -527,7 +527,7 @@ only when live task, branch, PR and lifecycle facts bind it to the current
 identity. Old in-flight Finalizer residue is a legacy stop, not a current task
 route. None of these relevance checks permits mutation or cleanup.
 
-Every change-intent request not already routed through an active task invokes
+Every Lane 5 repository-change request not already routed through an active task invokes
 the selector, including requests without an Issue or task-free wording.
 Explicit task-free intent selects that route without another confirmation.
 Without explicit intent, high-confidence bounded, reversible, low-risk work

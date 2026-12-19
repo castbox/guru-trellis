@@ -51,7 +51,35 @@
         "locator": ".trellis/tasks/12-19-issue-1010-gate-five-lanes/deliveries/ab2f4602-d3ea-43d6-979d-a676f81f29cf/design.md",
         "revision": "sha256:cc643bec9f49a53ec1ee1cafcdbe80fbbef9f8c7e6d364825563d9872e314d25"
       },
-      "candidate": null,
+      "candidate": {
+        "base_ref": "40364cae77c470395903129b056552034e6fbea6",
+        "content_ref": "sha256:8d61ec9ccace05f370b33068d1febd53a6b334558668688ad8cd8bd60f2c638b",
+        "head_ref": "88651a32b2ae28fee3c59b5417e1fbeb372e6563",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-select-workflow-mode/SKILL.md",
+          ".agents/skills/guru-select-workflow-mode/references/contract.md",
+          ".claude/skills/guru-select-workflow-mode/SKILL.md",
+          ".claude/skills/guru-select-workflow-mode/references/contract.md",
+          ".cursor/skills/guru-select-workflow-mode/SKILL.md",
+          ".cursor/skills/guru-select-workflow-mode/references/contract.md",
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/packages/guru-select-workflow-mode/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-select-workflow-mode/references/contract.md",
+          ".trellis/spec/workflow/clear-technical-writing.md",
+          ".trellis/spec/workflow/workflow-contract.md",
+          ".trellis/workflow.md",
+          "AGENTS.md",
+          "trellis/presets/guru-team/scripts/python/preset_managed_inventory.py",
+          "trellis/presets/guru-team/spec/workflow/clear-technical-writing.md",
+          "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py",
+          "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
       "results": {
         "planning": {
           "result_id": "planning-accepted:4737f3b8-5936-4c6f-8ac1-437600e91e8c",

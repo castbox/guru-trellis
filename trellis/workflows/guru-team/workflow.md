@@ -367,7 +367,7 @@ no-Task, formal Task, task-free, independent external/Git/GitHub, standalone
 Skill, resumed and compacted sessions. Until loading succeeds for qualifying
 output, use only short progress messages or concrete missing-dependency
 diagnostics. State the current action or missing item; make no unverified
-claim. If reading fails, pause substantive output. When available, read it and
+claim. If reading fails, pause affected substantive engineering output. When available, read it and
 resume the original request without an additional approval. The writing owner
 self-checks output; review owners apply the same standard only within their
 existing review scope.
@@ -375,7 +375,7 @@ existing review scope.
 For child dispatch, provide that installed path and include it in the selected
 Delivery's implementation/check context manifests. A child must not assume
 inherited context. It may consume complete, untruncated native injection;
-otherwise it reads the full file itself before substantive output. On resume
+otherwise it reads the full file itself before substantive engineering output. On resume
 or context loss, read it again if its complete current text is unavailable.
 
 Use `.trellis/spec/workflow/companion-scripts.md#reading-required-contracts-in-full`

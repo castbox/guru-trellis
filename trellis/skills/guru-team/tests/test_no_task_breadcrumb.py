@@ -1,8 +1,8 @@
 """No-task guidance delivered by the real platform hooks (#948, #1010).
 
 Claude, Codex, and Antigravity deliver the per-turn breadcrumb. Claude, Cursor,
-and Antigravity deliver the Phase Index at SessionStart. The assertions observe
-the injected guidance.
+Codex, and Antigravity deliver the Phase Index at SessionStart. The assertions
+observe the injected guidance.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ HOOKS = {
     "codex": REPO / ".codex/hooks/inject-workflow-state.py",
     "agents": REPO / ".agents/hooks/inject-workflow-state.py",
 }
-SESSION_START_PLATFORMS = ("claude", "cursor", "agents")
+SESSION_START_PLATFORMS = ("claude", "cursor", "codex", "agents")
 HOST_HOOK_ENV = {
     "CLAUDE_ENV_FILE",
     "CLAUDE_SESSION_ID",
