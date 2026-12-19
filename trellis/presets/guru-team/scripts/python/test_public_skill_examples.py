@@ -240,7 +240,7 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
         residual_cases = (
             (
                 ".trellis/guru-team/skills/packages/guru-sync-base/evals/evals.json",
-                "contains source-only evals",
+                "contains source-only evals: evals/evals.json",
             ),
             (
                 ".trellis/guru-team/skills/adapters/eval/shared.sh",
@@ -302,6 +302,11 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
 
         validated = runtime_validate.validate(fixture.repo, "installed")
         self.assertEqual(validated["status"], "passed")
+        validated_platform = runtime_validate.validate(
+            fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+        )
+        self.assertEqual(validated_platform["status"], "passed")
+        self.assertGreater(validated_platform["public_projections"], 0)
 
         extra_eval_runner = fixture.repo / ".trellis/guru-team/runtime/eval_runner.py"
         extra_eval_runner.write_text("# unexpected\n", encoding="utf-8")
@@ -321,6 +326,15 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
                     fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
                 )
             self.assertEqual(ctx.exception.code, "projection_invalid")
+            checked_platform = preset.run_skill_package_validator(
+                fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+            )
+            self.assertNotEqual(checked_platform["returncode"], 0)
+            self.assertEqual(checked_platform["status"], "failed")
+            self.assertTrue(
+                any("does not match allowlist" in err for err in checked_platform["errors"]),
+                checked_platform["errors"],
+            )
         finally:
             non_whitelist.unlink(missing_ok=True)
             non_whitelist.parent.rmdir()

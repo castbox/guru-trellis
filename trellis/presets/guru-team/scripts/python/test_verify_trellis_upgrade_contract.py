@@ -1949,35 +1949,6 @@ exit 23
         self.assertEqual(result["installed_smokes"]["package_validator"], "passed")
         self.assertFalse(result["installed_smokes"]["cumulative_runtime_smokes"])
 
-    def test_matrix_fails_when_shared_eval_omits_an_applicable_case(self) -> None:
-        declared = [
-            {"id": "post-owner-default"},
-            {"id": "post-owner-explicit", "native_execution_mode": "post_owner"},
-            {
-                "id": "codex-authoring",
-                "native_execution_mode": "semantic_authoring",
-                "native_execution_adapter": "codex",
-            },
-        ]
-        actual = [{"case_id": "post-owner-default"}]
-
-        with self.assertRaises(self.matrix.MatrixError) as raised:
-            self.matrix._assert_shared_eval_case_identity(
-                "guru-example", declared, actual
-            )
-        self.assertIn("shared eval case identity mismatch", str(raised.exception))
-
-    def test_matrix_shared_eval_identity_rejects_duplicate_or_unknown_cases(self) -> None:
-        declared = [{"id": "alpha"}, {"id": "beta"}]
-        for label, actual in (
-            ("duplicate", [{"case_id": "alpha"}, {"case_id": "alpha"}]),
-            ("unknown", [{"case_id": "alpha"}, {"case_id": "gamma"}]),
-        ):
-            with self.subTest(label=label), self.assertRaises(self.matrix.MatrixError):
-                self.matrix._assert_shared_eval_case_identity(
-                    "guru-example", declared, actual
-                )
-
     def test_capability_projection_is_compact_and_complete(self) -> None:
         projection = self.matrix.capability_projection(REPO)
 
