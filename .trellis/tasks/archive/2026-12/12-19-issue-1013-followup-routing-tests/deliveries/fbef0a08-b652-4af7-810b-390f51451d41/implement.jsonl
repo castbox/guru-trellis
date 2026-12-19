@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Issue #1013 implementation target"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/workflows/guru-team/workflow.md", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/presets/guru-team/spec/workflow/workflow-contract.md", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/SKILL.md", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/references/contract.md", "reason": "Issue #1013 implementation target"}
+{"file": "docs/requirements/current/local-fix-intake.md", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/skills/guru-team/tests/test_no_task_breadcrumb.py", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/skills/guru-team/packages/guru-select-workflow-mode/tests/test_contract.py", "reason": "Issue #1013 implementation target"}
+{"file": "trellis/skills/guru-team/tests/test_manual_git_fallback_contract.py", "reason": "Issue #1013 implementation target"}

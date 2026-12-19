@@ -118,8 +118,12 @@ class ManualGitFallbackContractTest(unittest.TestCase):
         no_task = self.workflow.split("[workflow-state:no_task]", 1)[1].split(
             "[/workflow-state:no_task]", 1
         )[0]
+        no_task_entry = self.workflow.split("### No-Task entry\n", 1)[1].split(
+            "\n## ", 1
+        )[0]
         self.assertIn("Manual Git/GitHub Operations", no_task)
-        self.assertIn("missing context is not proof of no task", no_task)
+        self.assertIn("independent external operations and non-code ops", no_task)
+        self.assertIn("missing context is not proof of no task", " ".join(no_task_entry.split()))
 
     def test_current_delivery_public_inventory_is_complete(self) -> None:
         registry = json.loads((SKILLS / "registry.json").read_text(encoding="utf-8"))
@@ -136,6 +140,55 @@ class ManualGitFallbackContractTest(unittest.TestCase):
         self.assertEqual(self.workflow.count("<!-- guru-skill-exit:"), 180)
         self.assertEqual(self.workflow.count("<!-- guru-workflow-target:"), 74)
         self.assertEqual(self.workflow.count("<!-- guru-stop-target:"), 40)
+
+    def test_no_task_navigation_and_entry_rule_are_separated(self) -> None:
+        no_task = " ".join(
+            self.workflow.split("[workflow-state:no_task]", 1)[1]
+            .split("[/workflow-state:no_task]", 1)[0]
+            .split()
+        )
+        no_task_entry = " ".join(
+            self.workflow.split("### No-Task entry\n", 1)[1]
+            .split("\n## ", 1)[0]
+            .split()
+        )
+        self.assertIn("Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations)", no_task)
+        self.assertIn("[Independent External Operations And Non-Code Ops](#independent-external-operations-and-non-code-ops)", no_task_entry)
+        self.assertIn("[Manual Git/GitHub Operations](#manual-gitgithub-operations)", no_task_entry)
+        self.assertIn("missing context is not proof of no task", no_task_entry)
+
+    def test_independent_external_ops_boundary_enforces_rules_and_delegates_git(self) -> None:
+        ext_heading = "### Independent External Operations And Non-Code Ops"
+        self.assertEqual(self.workflow.count(ext_heading), 1)
+        ext_section = self.workflow.split(ext_heading + "\n", 1)[1].split("\n### ", 1)[0]
+        normalized = " ".join(ext_section.split())
+        for phrase in (
+            "owns Lane 3 requests",
+            "do **not** invoke `guru-select-workflow-mode`, `guru-sync-base`, `guru-discover-change-context`, or `guru-clarify-requirements`",
+            "do not create a Trellis Task or worktree",
+            "**Repository-specific Skill first**",
+            "**Unified four-step safety boundary**",
+            "redact secrets/credentials in all outputs",
+            "never implicitly chain subsequent write operations",
+            "never claim or write any Guru development lifecycle gate pass",
+            "[Manual Git/GitHub Operations](#manual-gitgithub-operations)",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, normalized)
+        ordered_steps = (
+            "**Read-only inspection**: verify live target state, identities, and prerequisites before proposing any mutation",
+            "**Exact preview**: display the exact target environment/resources, commands or payloads, expected effect, and operational risks",
+            "**Dialogue-local confirmation**: obtain explicit confirmation for that exact write side effect in the current dialogue before executing",
+            "never persist authorization state in files, DTOs, checkpoints, or logs",
+            "**Execution and live readback**: run only the confirmed operation and verify the resulting live state",
+        )
+        positions = []
+        for step in ordered_steps:
+            with self.subTest(ordered_step=step):
+                self.assertIn(step, normalized)
+                positions.append(normalized.index(step))
+        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(len(set(positions)), len(ordered_steps))
 
 
 if __name__ == "__main__":

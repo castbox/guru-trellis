@@ -242,6 +242,95 @@ class WorkflowModeContractTest(unittest.TestCase):
         self.assertNotIn("skip-flow", text)
         self.assertNotIn("legacy", text.lower())
 
+    def test_selector_scoped_to_lane5_and_free_of_issue_creation_conflict(self) -> None:
+        skill = " ".join((PACKAGE / "SKILL.md").read_text(encoding="utf-8").split())
+        contract = " ".join((PACKAGE / "references/contract.md").read_text(encoding="utf-8").split())
+        workflow = (ROOT / "trellis/workflows/guru-team/workflow.md").read_text(encoding="utf-8")
+        wf_contract = " ".join(
+            (ROOT / "trellis/presets/guru-team/spec/workflow/workflow-contract.md")
+            .read_text(encoding="utf-8")
+            .split()
+        )
+        # Pre-#887 conflict forcing Issue creation through standard_intake is removed.
+        self.assertNotIn("A request whose outcome is creating a GitHub Issue requires", skill)
+        self.assertNotIn("Select `standard_intake` for that requested publication scope", skill)
+        # Exclusive fresh Lane 5 scoping and explicit exclusion of Lanes 1-4 and
+        # established workflow exits across all surfaces (including P2-01 scenarios A & B).
+        workflow_norm = " ".join(workflow.split())
+        for surface_name, surface, required_phrases in (
+            (
+                "SKILL.md",
+                skill,
+                (
+                    "Run this Skill **only** for **fresh** Guru Team Gate Lane 5 requests",
+                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
+                    "Do **not** invoke this Skill for:",
+                    "**Lane 1 (Exploration, research, diagnosis, and general inquiry)**",
+                    "**Lane 2 (Independent read-only review)**",
+                    "**Lane 3 (Independent external operations and non-code ops)**",
+                    "**Lane 4 (Issue creation and revision)**",
+                    "issue_creation_direct",
+                    "`guru-create-issue` escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue` without invoking this Skill",
+                    "`guru-create-issue:created` continues directly to `guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake` without re-entering this Skill",
+                ),
+            ),
+            (
+                "references/contract.md",
+                contract,
+                (
+                    "Entry applies **only** to **fresh** Guru Team Gate Lane 5 requests",
+                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
+                    "Lanes 1–4 and established workflow exits remain strictly outside this entry:",
+                    "(Lane 1)",
+                    "(Lane 2)",
+                    "(Lane 3)",
+                    "unbounded creation escalation directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
+                    "create-and-start `guru-create-issue:created -> guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
+                    ", Lane 4)",
+                ),
+            ),
+            (
+                "workflow-contract.md",
+                wf_contract,
+                (
+                    "Route Lane 1",
+                    "without invoking `guru-select-workflow-mode`",
+                    "Route Lane 2 (independent read-only reviews)",
+                    "Route Lane 3 (independent external operations and non-code ops, plus Manual Git/GitHub Operations)",
+                    "without mode selection",
+                    "Route Lane 4",
+                    "unbounded creation coverage escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
+                    "create-and-start continues from `guru-create-issue:created` directly to `guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
+                    "without routing through `guru-select-workflow-mode` -> `standard_intake`",
+                    "Only fresh Lane 5",
+                    "with no active Task, no established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes `guru-select-workflow-mode`",
+                    "Every fresh Lane 5 repository-change request with no active task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes the selector",
+                ),
+            ),
+            (
+                "workflow.md",
+                workflow_norm,
+                (
+                    "For create-and-start, after `guru-create-issue:created` and review comment readback, continue directly through `created`'s declared consumer (`guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake`) without re-entering `guru-select-workflow-mode`.",
+                    "`guru-create-issue` escalates directly to the existing full investigation chain (`guru-sync-base -> guru-discover-change-context -> guru-clarify-requirements -> proposed_draft Readiness -> guru-create-issue`) without invoking `guru-select-workflow-mode`.",
+                    "Initial fresh Lane 5 requests selecting these full Intake profiles first complete the mandatory selector → Sync → Discovery graph",
+                    "an Issue-only creation request escalated from `guru-create-issue` because local coverage cannot be bounded enters Sync → Discovery → Clarify directly without invoking `guru-select-workflow-mode`",
+                ),
+            ),
+        ):
+            for phrase in required_phrases:
+                with self.subTest(surface=surface_name, phrase=phrase):
+                    self.assertIn(phrase, surface)
+        self.assertNotIn("Every change-intent request not already routed through an active task invokes", wf_contract)
+        self.assertNotIn("create-and-start enters Lane 5 from the formal Issue after readback", workflow_norm)
+        self.assertNotIn("create-and-start enters Lane 5 only after formal Issue and comment readback", skill)
+        self.assertIn("### Independent External Operations And Non-Code Ops", workflow)
+        self.assertIn("### Manual Git/GitHub Operations", workflow)
+        self.assertLess(
+            workflow.index("### Independent External Operations And Non-Code Ops"),
+            workflow.index("### Manual Git/GitHub Operations"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
