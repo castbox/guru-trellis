@@ -116,7 +116,7 @@ follow `references/issue-intake.md`.
 
 Before calling `record` / `invoke.sh`, verify by selected profile and exit:
 1. **Profile-specific closed schema**:
-   - `existing_issue_intake` & `issue_review_return` (`schemas/issue-review-owner-2.0.schema.json`):
+   - `existing_issue_intake` & `issue_review_return` (`.trellis/guru-team/skills/packages/guru-review-change-request/schemas/issue-review-owner-2.0.schema.json`):
      supply only `public_input`, `typed_exit`, `result_summary`, `source_refs`,
      `source_selection`, ten `dimensions` (`{id, conclusion}`), and
      `ai_review_gate` (`{status, summary}`), plus `gap` on supplement exits and

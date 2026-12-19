@@ -31,40 +31,51 @@ class IssueContentDistributionTest(unittest.TestCase):
         clarify = "guru-clarify-requirements"
         body = Path(clarify) / "references/issue-content.md"
         review_body = Path(clarify) / "references/issue-review-comment.md"
-        assets = [body, review_body]
-        for kind in ("brief", "detailed", "revision", "acceptance-boundary"):
-            assets.append(Path(clarify) / "examples/issue-content" / kind / "process.md")
+        platform_assets = [body, review_body]
+        example_assets = [
+            Path(clarify) / "examples/issue-content" / kind / "process.md"
+            for kind in ("brief", "detailed", "revision", "acceptance-boundary")
+        ]
         owners = (
             clarify,
-                    "guru-review-change-request",
+            "guru-review-change-request",
             "guru-create-issue",
         )
         for owner in owners:
-            assets.append(Path(owner) / "SKILL.md")
+            platform_assets.append(Path(owner) / "SKILL.md")
             contract = Path(owner) / "references/contract.md"
             if (source / contract).exists():
-                assets.append(contract)
+                platform_assets.append(contract)
 
         # Both the full runtime tree and every declared discovery tree must
         # resolve the same cross-package reference after real installation.
-        roots = [
-            self.fixture.install_dst / "skills/packages",
-            *(repo / root for root in selected_skill_roots(PLATFORM_FLAGS)),
-        ]
+        runtime_root = self.fixture.install_dst / "skills/packages"
+        platform_roots = [repo / root for root in selected_skill_roots(PLATFORM_FLAGS)]
+        roots = [runtime_root, *platform_roots]
         user_file = repo / "docs/local-project-notes.md"
         user_file.parent.mkdir(parents=True, exist_ok=True)
         user_bytes = b"# Project notes\r\nKeep the user's existing content.\r\n"
         user_file.write_bytes(user_bytes)
 
         def assert_readable_assets() -> None:
+            for relative in example_assets:
+                expected = (source / relative).read_bytes()
+                self.assertTrue(expected, f"empty example asset: {relative}")
+                self.assertEqual((runtime_root / relative).read_bytes(), expected)
+                for root in platform_roots:
+                    with self.subTest(projection=root, absent_example=relative):
+                        self.assertFalse((root / relative).exists())
+
             for root in roots:
-                for relative in assets:
+                for relative in platform_assets:
                     with self.subTest(projection=root, asset=relative):
                         expected = (source / relative).read_bytes()
                         self.assertTrue(expected, f"empty content asset: {relative}")
                         self.assertEqual((root / relative).read_bytes(), expected)
 
-                readers = [root / relative for relative in assets]
+                readers = [root / relative for relative in platform_assets]
+                if root == runtime_root:
+                    readers.extend(root / relative for relative in example_assets)
                 for reader in readers:
                     links = re.findall(r"\]\(([^)]+)\)", reader.read_text(encoding="utf-8"))
                     content_links = [
@@ -85,8 +96,8 @@ class IssueContentDistributionTest(unittest.TestCase):
                     for link in review_links:
                         self.assertEqual((reader.parent/link).resolve(),(root/review_body).resolve())
 
-                # The common body's source-preservation dependency must also
-                # resolve in each real projection, without another rule copy.
+                # The common body's source-preservation dependency and runtime
+                # example links must also resolve in each real projection.
                 reader = root / body
                 links = re.findall(r"\]\(([^)]+)\)", reader.read_text(encoding="utf-8"))
                 planning_links = [
@@ -99,6 +110,13 @@ class IssueContentDistributionTest(unittest.TestCase):
                     expected = Path("guru-author-task-plan/references/planning-body.md")
                     self.assertEqual(target, (root / expected).resolve())
                     self.assertEqual(target.read_bytes(), (source / expected).read_bytes())
+                process_paths = re.findall(
+                    r"`(\.trellis/guru-team/skills/packages/[^`]+process\.md)`",
+                    reader.read_text(encoding="utf-8"),
+                )
+                self.assertEqual(len(process_paths), 4)
+                for target_rel in process_paths:
+                    self.assertTrue((repo / target_rel).is_file(), target_rel)
 
             writing = Path("spec/workflow/clear-technical-writing.md")
             self.assertEqual(

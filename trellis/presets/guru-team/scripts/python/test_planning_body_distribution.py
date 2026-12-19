@@ -34,15 +34,15 @@ class PlanningBodyDistributionTest(unittest.TestCase):
             "templates/delivery-design.md",
             "templates/delivery-implement.md",
         ]
-        assets = [source / name for name in required]
+        platform_assets = [source / name for name in required]
+        example_assets = []
         for kind in ("detailed", "brief", "journey"):
             example = source / "examples/planning-body" / kind
             self.assertTrue(example.is_dir(), f"missing process example: {example}")
-            assets.extend(path for path in example.rglob("*") if path.is_file())
+            example_assets.extend(path for path in example.rglob("*") if path.is_file())
         clarify = self.fixture.guru_root / "trellis/skills/guru-team/packages/guru-clarify-requirements"
-        decision_assets = [clarify / name for name in (
-            "SKILL.md", "references/contract.md", "examples/decision-exploration.md",
-        )]
+        clarify_platform_assets = [clarify / name for name in ("SKILL.md", "references/contract.md")]
+        clarify_example_assets = [clarify / "examples/decision-exploration.md"]
 
         user_file = repo / "docs/local-project-notes.md"
         user_file.parent.mkdir(parents=True, exist_ok=True)
@@ -51,28 +51,39 @@ class PlanningBodyDistributionTest(unittest.TestCase):
         installed = self.fixture.install(set(PLATFORM_FLAGS))
         self.assertEqual(installed["skill_installed_validation"]["returncode"], 0,
                          installed["skill_installed_validation"])
-        roots = [
-            self.fixture.install_dst / "skills/packages" / package,
-            *(repo / root / package for root in selected_skill_roots(PLATFORM_FLAGS)),
-        ]
+        runtime_root = self.fixture.install_dst / "skills/packages" / package
+        platform_roots = [repo / root / package for root in selected_skill_roots(PLATFORM_FLAGS)]
+        all_roots = [runtime_root, *platform_roots]
 
         def assert_readable_assets() -> None:
-            for asset in assets:
+            for asset in platform_assets:
                 relative = asset.relative_to(source)
                 expected = asset.read_bytes()
                 self.assertTrue(expected, f"empty body asset: {relative}")
-                for root in roots:
+                for root in all_roots:
                     with self.subTest(projection=root, asset=relative):
                         self.assertEqual((root / relative).read_bytes(), expected)
-            for asset in decision_assets:
+            for asset in example_assets:
+                relative = asset.relative_to(source)
+                expected = asset.read_bytes()
+                self.assertTrue(expected, f"empty example asset: {relative}")
+                self.assertEqual((runtime_root / relative).read_bytes(), expected)
+                for root in platform_roots:
+                    with self.subTest(projection=root, absent_example=relative):
+                        self.assertFalse((root / relative).exists())
+            clarify_runtime = self.fixture.install_dst / "skills/packages/guru-clarify-requirements"
+            clarify_platforms = [repo / root / "guru-clarify-requirements" for root in selected_skill_roots(PLATFORM_FLAGS)]
+            for asset in clarify_platform_assets:
                 relative = asset.relative_to(clarify)
-                destinations = [
-                    self.fixture.install_dst / "skills/packages/guru-clarify-requirements",
-                    *(repo / root / "guru-clarify-requirements" for root in selected_skill_roots(PLATFORM_FLAGS)),
-                ]
-                for destination in destinations:
+                for destination in [clarify_runtime, *clarify_platforms]:
                     with self.subTest(projection=destination, asset=relative):
                         self.assertEqual((destination / relative).read_bytes(), asset.read_bytes())
+            for asset in clarify_example_assets:
+                relative = asset.relative_to(clarify)
+                self.assertEqual((clarify_runtime / relative).read_bytes(), asset.read_bytes())
+                for destination in clarify_platforms:
+                    with self.subTest(projection=destination, absent_example=relative):
+                        self.assertFalse((destination / relative).exists())
 
         assert_readable_assets()
         repeated = self.fixture.install(set(PLATFORM_FLAGS))

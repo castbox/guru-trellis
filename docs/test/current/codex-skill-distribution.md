@@ -7,7 +7,7 @@ Identity：RDT-TST-CODEX-DISCOVERY；关系：RDT-REQ-CODEX-DISCOVERY → RDT-DE
 
 | 验证 | 需求/设计 | 入口、输入和可观察结果 |
 | --- | --- | --- |
-| T724-01 / SC724-INSTALL | R724-01/02/06 → D724-01 | 一个代表性Codex clean安装；公共集合、内容、mode、专属包元数据正确，无旧受管根/私有资产。non-codex和含codex多平台用定向测试核适用性和去重。 |
+| T724-01 / SC724-INSTALL | R724-01/02/06 → D724-01 | 一个代表性Codex clean安装；平台公共白名单集合、内容、mode、专属包 `agents/openai.yaml` 正确，无旧受管根、无平台冗余 JSON 与业务仓离线 evals/tests。non-codex和含codex多平台用定向测试核适用性和去重。 |
 | T724-02 / SC724-UPGRADE | R724-03/04 → D724-02/03 | 合法旧source/provenance经正式维护入口；目标完整后才移除未修改旧文件，manifest及removals匹配磁盘。 |
 | T724-03 / SC724-CONFLICT | R724-04 → D724-02 | 旧/新两端用户修改及未知文件保留；目标冲突时旧副本仍在；原冲突处置和恢复后正常重试，不以双投影或未解决sidecar报成功。 |
 | T724-04 / SC724-SELECTION | R724-02/06 → D724-01/03 | 增加和移除codex的实际installer路径；专属包安装/退出，共享包、其它平台副本、用户文件及其它.codex职责保留，manifest/conflicts/removals一致。 |

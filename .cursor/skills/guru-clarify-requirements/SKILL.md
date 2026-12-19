@@ -141,8 +141,8 @@ bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke
 Use `--mode standalone` for standalone recording (`Minimal Recorder Authoring`
 in `references/contract.md` covers 3.0 / confirmation 5.0 / private 6.0
 `owner_context.change_request`; schema2 scope profiles pass `{public_input, owner_result}`
-matching `schemas/semantic-scope-continuation-2.0.schema.json` directly to
-`invoke.sh`, see `examples/task-scope-requirements-acceptance-invocation.json`).
+matching `.trellis/guru-team/skills/packages/guru-clarify-requirements/schemas/semantic-scope-continuation-2.0.schema.json` directly to
+`invoke.sh`, see `.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/task-scope-requirements-acceptance-invocation.json`).
 
 ## Pre-Invoke Semantic Self-Check
 

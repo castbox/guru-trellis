@@ -91,7 +91,7 @@ class RetiredScriptReapplyTests:
             path for path in preset.LEGACY_MANAGED_ASSET_HASHES
             if path.parts[:2] == ("scripts", "bash")
         ]
-        self.assertEqual(len(retired), 18)
+        self.assertEqual(len(retired), 22)
         for relative in retired:
             old = subprocess.run(
                 ["git", "show", f"{old_commit}:.trellis/guru-team/{relative.as_posix()}"],

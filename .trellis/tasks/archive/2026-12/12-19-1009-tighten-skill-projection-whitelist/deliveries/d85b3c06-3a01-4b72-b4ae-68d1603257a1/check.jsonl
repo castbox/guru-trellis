@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Required writing standard before substantive output"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "Cross-stack clean design and anti-defensive rules"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test and validation value boundaries"}
+{"file": ".trellis/spec/workflow/review-sufficiency.md", "reason": "Review sufficiency standard"}
+{"file": "docs/architecture/contributions/1009-skill-projection-whitelist.md", "reason": "Task-isolated Architecture contribution"}
+{"file": "docs/architecture/contributions/1009-skill-projection-whitelist-adr.md", "reason": "Candidate narrow ADR"}

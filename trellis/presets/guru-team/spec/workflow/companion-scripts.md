@@ -1329,8 +1329,11 @@ Delivery/Completion projection, or task-work route is permitted.
 
 ## Skill Eval Discovery And Runner
 
-`discover-skill-evals.sh` and `run-skill-evals.sh` are thin wrappers for the
-deterministic `discover-skill-evals` and `run-skill-evals` subcommands.
+`discover-skill-evals.sh` and `run-skill-evals.sh` are source-only thin wrappers
+in `trellis/workflows/guru-team/scripts/bash/` for the deterministic
+`discover-skill-evals` and `run-skill-evals` subcommands (`--mode source` only;
+neither wrapper nor `runtime/eval_runner.py` is installed into business
+repositories).
 
 `run-skill-evals --adapter codex --codex-model <model>` optionally selects the
 native model for cases without a corpus-pinned model. It passes the existing
@@ -1339,7 +1342,7 @@ default. Other adapters and blank values are rejected before staging.
 Corpus-pinned semantic-authoring and qualification models remain authoritative.
 This execution option changes no owner, prompt, grading, output validation or
 fresh/saved lifecycle and does not modify user/global Codex configuration.
-Discovery validates source/installed registry and the row-selected Interface
+Discovery validates the source registry and the row-selected Interface
 1.4, 1.5, or 1.6 state before it
 loads the fixed package-local corpus, then validates corpus identity, profile
 and exit references, fixtures, assertions, adapter inventory, and exact public
@@ -1355,7 +1358,8 @@ semantic grading and separate human feedback to each comparison side. It never i
 generates semantic pass, and never turns static corpus shape into behavior
 success. Exact comparison package paths must be supplied as a pair; floating
 version/ref resolution belongs to the caller. The runner resolves one exact
-public runtime target from its selected source/installed extension context
+public runtime target from its selected source extension context (or explicit
+`GURU_TEAM_DISPATCHER` override)
 before iterating either comparison side and writes it only to the private
 adapter request. Current and repo-external comparison packages use the same
 target; adapters never derive runtime location from a compared package path.
@@ -1380,8 +1384,8 @@ grading mismatch is `evaluation_failed`. Expected non-success typed exits are
 ordinary passing behavior when their declared contract succeeds.
 
 Each closed descriptor names one executable wrapper and one native command.
-`run-skill-evals` resolves the wrapper below the selected source/installed
-`adapters/eval/` root, requires a regular executable file, and invokes it with
+`run-skill-evals` resolves the wrapper below the source
+`trellis/skills/guru-team/adapters/eval/` root, requires a regular executable file, and invokes it with
 the closed request. It never selects an adapter through an undocumented
 environment variable. The shared adapter resolves its preset-managed
 `guru-team-shared-eval` executable beside the adapter; Codex, Claude, and Cursor

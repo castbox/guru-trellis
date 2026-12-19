@@ -35,7 +35,7 @@ current conversation before coding, compatibility tests, or self-fixing.
 ## Public Entry
 
 Each current Delivery profile uses its 2.0 route-and-freshness input DTO
-(`schemas/public-delivery-*-input-2.0.schema.json`), carrying only the owner
+(`.trellis/guru-team/skills/packages/guru-approve-task-plan/schemas/public-delivery-*-input-2.0.schema.json`), carrying only the owner
 entry identity and adjacent `final_plan` `architecture_assessment` projection
 needed for direct consumption:
 
@@ -231,11 +231,11 @@ scope, sufficiency, findings, revisions, authorization, semantic pass, or route.
 
 Keep cwd at the task repository root. The installed package is
 `.trellis/guru-team/skills/packages/guru-approve-task-plan`; its
-`examples/planning-approval-delivery.json` describes the complete recorded result, not
+`.trellis/guru-team/skills/packages/guru-approve-task-plan/examples/planning-approval-delivery.json` describes the complete recorded result, not
 the normal recorder input. Normal authoring contains exactly these eight
 top-level fields: `mode`, `authority_refs`, `delivery_policy`, `docs_ssot_plan`,
 `semantic_review`, `typed_exit`, `consumer`, and `reason`. Populate their semantic content using
-the corresponding definitions in `schemas/planning-approval-delivery.schema.json`.
+the corresponding definitions in `.trellis/guru-team/skills/packages/guru-approve-task-plan/schemas/planning-approval-delivery.schema.json`.
 Omit `schema_version`, `skill_id`, `task_ref`, `planning_paths`, and
 `reviewed_content_sha256`: the recorder supplies those from the exact task and
 current planning files. An object with `schema_version=delivery-1.0` is already a

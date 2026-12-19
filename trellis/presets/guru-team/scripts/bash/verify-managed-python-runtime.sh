@@ -49,6 +49,7 @@ fi
 cp -R "$GURU_ROOT/trellis" "$SOURCE/trellis"
 cp -R "$GURU_ROOT/.trellis/scripts" "$SOURCE/.trellis/scripts"
 cp "$GURU_ROOT/.trellis/.version" "$SOURCE/.trellis/.version"
+[[ -f "$GURU_ROOT/.trellis/delivery-contract.md" ]] && cp "$GURU_ROOT/.trellis/delivery-contract.md" "$SOURCE/.trellis/delivery-contract.md"
 cp "$SOURCE/trellis/workflows/guru-team/workflow.md" "$SOURCE/.trellis/workflow.md"
 git init -q -b main "$SOURCE"
 git -C "$SOURCE" config user.email "managed-runtime@example.invalid"
@@ -57,6 +58,7 @@ git -C "$SOURCE" add .
 git -C "$SOURCE" commit -q -m "stage focused source checkout"
 cp -R "$GURU_ROOT/.trellis/scripts" "$TARGET/.trellis/scripts"
 cp "$GURU_ROOT/.trellis/.version" "$TARGET/.trellis/.version"
+[[ -f "$GURU_ROOT/.trellis/delivery-contract.md" ]] && cp "$GURU_ROOT/.trellis/delivery-contract.md" "$TARGET/.trellis/delivery-contract.md"
 cp "$GURU_ROOT/trellis/workflows/guru-team/workflow.md" "$TARGET/.trellis/workflow.md"
 git init -q -b main "$TARGET"
 PATH="$PATH_BIN:/usr/bin:/bin:/usr/sbin:/sbin" \
@@ -157,9 +159,6 @@ PATH="$FOCUSED_PATH" \
   "$SOURCE/trellis/workflows/guru-team/scripts/bash/discover-skill-evals.sh" \
   --root "$SOURCE" --mode source --skill guru-clarify-requirements --json > "$TEMP_ROOT/source-eval-discovery.json"
 PATH="$FOCUSED_PATH" \
-  "$TARGET/.trellis/guru-team/scripts/bash/discover-skill-evals.sh" \
-  --root "$TARGET" --mode installed --skill guru-clarify-requirements --json > "$TEMP_ROOT/installed-eval-discovery.json"
-PATH="$FOCUSED_PATH" \
   "$SOURCE/trellis/workflows/guru-team/scripts/bash/run-skill-command.sh" \
   --package-root "$SOURCE/trellis/skills/guru-team/packages/guru-verify-extension-installation" \
   --validator extension_version_projection -- --root "$SOURCE" > "$TEMP_ROOT/source-compat.json"
@@ -199,13 +198,6 @@ PATH="$FOCUSED_PATH" \
   --run-root "$TEMP_ROOT/source-eval-run" \
   --semantic-grading "$SOURCE/trellis/presets/guru-team/tests/semantic-retrieval-grading.json" \
   --json > "$TEMP_ROOT/source-eval-run.json"
-PATH="$FOCUSED_PATH" \
-  "$TARGET/.trellis/guru-team/scripts/bash/run-skill-evals.sh" \
-  --root "$TARGET" --mode installed --skill guru-clarify-requirements --adapter shared \
-  --case clear-route \
-  --run-root "$TEMP_ROOT/installed-eval-run" \
-  --semantic-grading "$SOURCE/trellis/presets/guru-team/tests/semantic-retrieval-grading.json" \
-  --json > "$TEMP_ROOT/installed-eval-run.json"
 
 PATH="$FOCUSED_PATH" "$SCRIPT_DIR/apply.sh" --repo "$TARGET" --platform codex > "$TEMP_ROOT/reapply.json"
 
@@ -219,15 +211,6 @@ for adapter_id in shared codex claude cursor; do
     > "$TEMP_ROOT/source-$adapter_id-no-path-python.json"
 done
 mv "$TARGET_POINTER.saved" "$TARGET_POINTER"
-mv "$SOURCE_POINTER" "$SOURCE_POINTER.saved"
-for adapter_id in shared codex claude cursor; do
-  PATH="$NO_PYTHON_BIN" \
-    "$TARGET/.trellis/guru-team/skills/adapters/eval/$adapter_id.sh" \
-    --native-command unused \
-    --request "$TEMP_ROOT/invalid-adapter-request.json" \
-    > "$TEMP_ROOT/installed-$adapter_id-no-path-python.json"
-done
-mv "$SOURCE_POINTER.saved" "$SOURCE_POINTER"
 
 "$BOOTSTRAP_PYTHON" - "$TEMP_ROOT" "$SOURCE" "$TARGET" "$SOURCE_POINTER" "$TARGET_POINTER" <<'PY'
 import json
@@ -264,14 +247,11 @@ installed_validation = load("installed-validation.json")
 source_contract = load("source-contract.json")
 installed_contract = load("installed-contract.json")
 source_eval_discovery = load("source-eval-discovery.json")
-installed_eval_discovery = load("installed-eval-discovery.json")
 source_compat = load("source-compat.json")["result"]
 installed_compat = load("installed-compat.json")["result"]
 source_eval_run = load("source-eval-run.json")
-installed_eval_run = load("installed-eval-run.json")
 adapter_probes = {
-    f"{mode}-{adapter}": load(f"{mode}-{adapter}-no-path-python.json")
-    for mode in ("source", "installed")
+    f"source-{adapter}": load(f"source-{adapter}-no-path-python.json")
     for adapter in ("shared", "codex", "claude", "cursor")
 }
 source_active = json.loads(source_pointer.read_text())
@@ -291,17 +271,17 @@ for name in ("bootstrap.py", "resolve-python.sh", "manage-python.sh"):
         assert installed.stat().st_mode & 0o111, name
 assert source_validation["status"] == target_wrapper_source_validation["status"] == installed_validation["status"] == "passed"
 assert source_contract["skill_id"] == installed_contract["skill_id"] == "guru-sync-base"
-assert source_eval_discovery["status"] == installed_eval_discovery["status"] == "ok"
-assert source_eval_run["status"] == installed_eval_run["status"] == "passed", (
+assert source_eval_discovery["status"] == "ok"
+assert source_eval_run["status"] == "passed", (
     source_eval_run["status"],
-    installed_eval_run["status"],
     [case["status"] for case in source_eval_run["cases"]],
-    [case["status"] for case in installed_eval_run["cases"]],
     transcript_errors(source_eval_run),
-    transcript_errors(installed_eval_run),
     first_transcript(source_eval_run),
-    first_transcript(installed_eval_run),
 )
+assert not (repo / ".trellis/guru-team/scripts/bash/discover-skill-evals.sh").exists()
+assert not (repo / ".trellis/guru-team/scripts/bash/run-skill-evals.sh").exists()
+assert not (repo / ".trellis/guru-team/skills/adapters/eval").exists()
+assert not (repo / ".trellis/guru-team/runtime/eval_runner.py").exists()
 assert all(
     payload["capability_status"] == "execution_error"
     and payload["public_stderr"] == "adapter request/context invalid"
@@ -330,7 +310,6 @@ result = {
     "contract_discovery": source_contract["skill_id"],
     "eval_discovery": source_eval_discovery["skill_id"],
     "source_eval_execution": source_eval_run["status"],
-    "installed_eval_execution": installed_eval_run["status"],
     "adapter_no_path_python_probes": sorted(adapter_probes),
     "compat_extension_version": installed_compat["guru_team_extension"]["version"],
     "no_pointer_discovery": (root / "no-pointer.stdout").read_text().strip(),

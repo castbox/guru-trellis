@@ -13,25 +13,10 @@ PROJECTION_DESCRIPTOR_FIELDS = {
     "id", "cli_flag", "template_dir", "config_dir", "skill_root",
     "entry_path", "entry_kind", "actual_load",
 }
-PRIVATE_PROJECTION_ROOTS = {"runtime", "tests", "errors"}
-PLATFORM_PACKAGE_REQUIRED_SCHEMA_PATHS = {
-    "guru-review-branch": frozenset({Path("schemas/review-gate-7.0.schema.json")}),
-}
-PLATFORM_PACKAGE_REQUIRED_PUBLIC_PATHS = {
-    "guru-maintain-requirements-design-test-ssot": frozenset({
-        Path("examples/public-input-bootstrap.json"),
-        Path("examples/public-input-impact.json"),
-        Path("examples/public-input-promotion.json"),
-        Path("examples/public-input-repair.json"),
-    }),
-}
-PLATFORM_PACKAGE_PUBLIC_TEACHING_PATHS = {
-    "guru-create-task": frozenset({Path("examples/public-create-issue-input.json")}),
-    "guru-check-task": frozenset({
-        Path("examples/phase2-authoring.json"),
-        Path("examples/phase2-rejected-candidates.json"),
-    }),
-}
+RUNTIME_EXCLUDED_PACKAGE_ROOTS = frozenset({"tests", "evals"})
+PLATFORM_ALLOWED_TOP_LEVEL_DIRS = frozenset({"references", "templates", "agents"})
+SOURCE_ONLY_SHARED_SCHEMA_PREFIX = "skill-eval"
+SOURCE_ONLY_KERNEL_FILES = frozenset({"eval_runner.py"})
 SIDECAR_SUFFIXES = (".new", ".bak")
 MARKER_PATTERNS = {
     "invoke": re.compile(r"^\s*<!--\s*guru-skill-invoke:\s*(\{.*\})\s*-->\s*$"),
@@ -182,104 +167,42 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def public_files(package: Path, interface: dict[str, Any], files: list[Path]) -> list[Path]:
-    required_schema_paths = PLATFORM_PACKAGE_REQUIRED_SCHEMA_PATHS.get(
-        str(interface.get("id")), frozenset()
+def filter_installed_package_files(package: Path, files: list[Path]) -> list[Path]:
+    """Return package files permitted in the installed runtime projection."""
+    return [
+        path
+        for path in files
+        if not RUNTIME_EXCLUDED_PACKAGE_ROOTS.intersection(path.relative_to(package).parts)
+    ]
+
+
+def filter_platform_public_files(
+    package: Path,
+    interface: dict[str, Any],
+    files: list[Path],
+) -> list[Path]:
+    """Return the minimal platform-discoverable Skill files via explicit allowlist."""
+    wrapper = str(
+        interface.get("public_contracts", {})
+        .get("invocation", {})
+        .get("wrapper", "")
     )
-    required_public_paths = PLATFORM_PACKAGE_REQUIRED_PUBLIC_PATHS.get(
-        str(interface.get("id")), frozenset()
-    )
-    teaching_paths = PLATFORM_PACKAGE_PUBLIC_TEACHING_PATHS.get(str(interface.get("id")), frozenset())
-    declared_artifacts = {
-        Path(item["path"]) for item in interface.get("artifacts", [])
-        if isinstance(item, dict) and isinstance(item.get("path"), str)
-    }
-    if not teaching_paths.issubset(declared_artifacts) or any(
-        not (package / path).is_file() or (package / path).is_symlink() for path in teaching_paths
-    ):
-        return []
-    declared_schema_paths = {
-        Path(str(item["path"]))
-        for item in interface.get("schemas", [])
-        if isinstance(item, dict) and isinstance(item.get("path"), str)
-    }
-    if not required_schema_paths.issubset(declared_schema_paths):
-        return []
-    declared_public_examples = {
-        Path(str(item["example"]["path"]))
-        for item in interface.get("public_contracts", {}).get("input", {}).get("profiles", [])
-        if isinstance(item, dict)
-        and isinstance(item.get("example"), dict)
-        and isinstance(item["example"].get("path"), str)
-    }
-    if not required_public_paths.issubset(declared_public_examples):
-        return []
-    private_paths = {
-        str(item.get("schema", {}).get("path"))
-        for item in interface.get("public_contracts", {}).get("private_artifacts", [])
-        if isinstance(item, dict) and isinstance(item.get("schema"), dict)
-    }
-    for inventory_name in ("schemas", "artifacts"):
-        private_paths.update(
-            str(item.get("path"))
-            for item in interface.get(inventory_name, [])
-            if isinstance(item, dict)
-            and isinstance(item.get("id"), str)
-            and item["id"].startswith("legacy_private_gate_")
-            and isinstance(item.get("path"), str)
-        )
-    output_examples = {
-        str(item.get("example", {}).get("path"))
-        for item in interface.get("public_contracts", {}).get("outputs", [])
-        if isinstance(item, dict) and isinstance(item.get("example"), dict)
-    }
-    private_artifacts = {
-        str(item.get("path")) for item in interface.get("artifacts", [])
-        if isinstance(item, dict) and isinstance(item.get("path"), str) and str(item.get("path")) not in output_examples
-    }
-    invocation_examples = set(interface.get("public_contracts", {}).get("invocation", {}).get("example_argv", []))
-    error_example = interface.get("public_contracts", {}).get("invocation", {}).get("error_example", {}).get("path")
-    if isinstance(error_example, str):
-        invocation_examples.add(error_example)
-    public_example_paths = {path.as_posix() for path in declared_public_examples}
-    public_example_paths.update(
-        item["path"] for item in interface.get("artifacts", [])
-        if isinstance(item, dict) and isinstance(item.get("path"), str)
-        and item["path"] in invocation_examples
-    )
-    local_example = interface.get("public_contracts", {}).get("invocation", {}).get("call_local", {}).get("public_input", {}).get("example", {}).get("path")
-    if isinstance(local_example, str):
-        public_example_paths.add(local_example)
-    private_artifacts.difference_update(public_example_paths)
-    public_authoring_paths = {
-        str(variant["authoring_example"]["path"])
-        for item in interface.get("public_contracts", {}).get("consumer_inputs", [])
-        if isinstance(item, dict) and isinstance(item.get("contract"), dict)
-        for seed in (item["contract"], *item["contract"].get("authoring_profiles", []))
-        for variant in (seed, *seed.get("alternate_authoring", []))
-        if isinstance(variant, dict)
-        and isinstance(variant.get("authoring_example"), dict)
-        and isinstance(variant["authoring_example"].get("path"), str)
-    }
-    wrapper = str(interface.get("public_contracts", {}).get("invocation", {}).get("wrapper", ""))
-    result = []
+    result: list[Path] = []
     for path in files:
         inner = path.relative_to(package)
-        text = inner.as_posix()
-        if inner.parts[0] in PRIVATE_PROJECTION_ROOTS:
-            continue
-        if inner.parts[0] == "scripts" and text != wrapper:
-            continue
-        if inner in required_schema_paths or inner in required_public_paths or inner in teaching_paths:
+        if inner == Path("SKILL.md"):
             result.append(path)
             continue
-        if text in public_authoring_paths:
+        if inner.parts[0] in PLATFORM_ALLOWED_TOP_LEVEL_DIRS:
             result.append(path)
             continue
-        if text in private_paths or text in private_artifacts:
-            continue
-        result.append(path)
+        if wrapper and inner.as_posix() == wrapper:
+            result.append(path)
     return result
+
+
+def public_files(package: Path, interface: dict[str, Any], files: list[Path]) -> list[Path]:
+    return filter_platform_public_files(package, interface, files)
 
 
 def read_workflow_routing(workflow: Path, extension_root: Path) -> tuple[Path, str]:
@@ -449,10 +372,19 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
             required=False,
         ):
             expect(integration_test, Path("tests") / filename, integration_test)
-    for name in ("schemas","adapters","contracts","consumers"):
+    for name in ("schemas", "contracts", "consumers"):
         tree = skills_root / name
         if os.path.lexists(tree):
-            for path in collect_files(root, tree, f"installed {name} root", errors): expect(path, path.relative_to(skills_root), path)
+            for path in collect_files(root, tree, f"installed {name} root", errors):
+                if (
+                    name == "schemas"
+                    and path.name.startswith(SOURCE_ONLY_SHARED_SCHEMA_PREFIX)
+                    and path.name.endswith(".schema.json")
+                ):
+                    errors.append(f"installed shared schemas contain source-only eval schema: {path.name}")
+                expect(path, path.relative_to(skills_root), path)
+    if os.path.lexists(skills_root / "adapters/eval"):
+        errors.append("installed skills contain source-only adapters/eval")
     kernel_root = skills_root.parent / "runtime"
     package_runtime_required = any(
         (skills_root / entry["package_rel"] / "commands.json").is_file()
@@ -476,6 +408,8 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
                 errors.append("installed shared runtime root contains a symlink entry")
                 continue
             if stat.S_ISREG(mode) and path.suffix not in {".pyc", ".pyo"}:
+                if path.name in SOURCE_ONLY_KERNEL_FILES:
+                    errors.append(f"installed shared runtime contains source-only file: {path.name}")
                 expect(
                     path,
                     Path("runtime") / path.name,
@@ -543,20 +477,25 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
         files = collect_files(root, package, f"installed package {skill_id}", errors)
         tree_hash = hashlib.sha256()
         for directory in package.rglob("*"):
-            if (
-                directory.is_dir()
-                and not directory.is_symlink()
-                and "tests" in directory.relative_to(package).parts
-            ):
-                errors.append(
-                    f"installed package {skill_id} contains package-private tests directory: "
-                    f"{directory.relative_to(package).as_posix()}"
-                )
+            if directory.is_dir() and not directory.is_symlink():
+                parts = directory.relative_to(package).parts
+                if "tests" in parts:
+                    errors.append(
+                        f"installed package {skill_id} contains package-private tests directory: "
+                        f"{directory.relative_to(package).as_posix()}"
+                    )
+                if "evals" in parts:
+                    errors.append(
+                        f"installed package {skill_id} contains source-only evals directory: "
+                        f"{directory.relative_to(package).as_posix()}"
+                    )
         for path in files:
             inner = path.relative_to(package); expect(path, entry["package_rel"] / inner, path)
             if "tests" in inner.parts:
                 package_private_test_count += 1
                 errors.append(f"installed package {skill_id} contains package-private tests: {inner.as_posix()}")
+            if "evals" in inner.parts:
+                errors.append(f"installed package {skill_id} contains source-only evals: {inner.as_posix()}")
             tree_hash.update(inner.as_posix().encode()+b"\0"+path.read_bytes()+b"\0")
         interface = skills_root / entry["interface_rel"]
         expected_packages[skill_id] = {"id":skill_id,"interface_sha256":sha256(interface) if interface.is_file() else "","tree_sha256":tree_hash.hexdigest()}
@@ -572,7 +511,6 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
             actual = collect_files(root, target_root, f"{projection_label} public projection for {skill_id}", errors)
             actual_inner = {path.relative_to(target_root).as_posix() for path in actual}
             if actual_inner != public_inner: errors.append(f"{projection_label} public projection inventory for {skill_id} does not match allowlist")
-            if any(Path(inner).parts[0] in PRIVATE_PROJECTION_ROOTS for inner in actual_inner): errors.append(f"{projection_label} public projection exposes private runtime/tests/errors for {skill_id}")
             for source in public:
                 inner=source.relative_to(package); target=target_root/inner; expect(target,entry["package_rel"]/inner,source)
                 target_stat=lstat_path(root,target,f"{projection_label} public file for {skill_id}",errors,kind="file")

@@ -120,8 +120,6 @@ MANAGED_ASSET_PATHS = [
     Path("scripts/bash/read-continuation-context.sh"),
     Path("scripts/bash/check-skill-packages.sh"),
     Path("scripts/bash/discover-skill-contract.sh"),
-    Path("scripts/bash/discover-skill-evals.sh"),
-    Path("scripts/bash/run-skill-evals.sh"),
     Path("scripts/bash/run-skill-command.sh"),
     Path("scripts/bash/run-package-command.sh"),
     Path("scripts/bash/invoke-stage0-skill.sh"),
@@ -1136,7 +1134,7 @@ def install_skill_packages(
                 f"Canonical Skill integration test is missing or unsafe: {relative}"
             )
         source_files.append((integration_test, relative))
-    for shared_root_name in ("schemas", "adapters", "contracts"):
+    for shared_root_name in ("schemas", "contracts"):
         shared_root = canonical_root / shared_root_name
         if shared_root.is_dir():
             for source in skill_package_source_files(shared_root):
@@ -1879,7 +1877,7 @@ def managed_source_projections(
     installed_sources = [canonical_root / "registry.json"] + [
         canonical_root / relative for relative in SKILL_INTEGRATION_TEST_PATHS
     ]
-    for shared_root_name in ("schemas", "adapters", "contracts", "consumers"):
+    for shared_root_name in ("schemas", "contracts", "consumers"):
         shared_root = canonical_root / shared_root_name
         if not shared_root.is_dir():
             continue

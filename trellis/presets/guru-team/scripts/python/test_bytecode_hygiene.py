@@ -54,6 +54,9 @@ class BytecodeHygieneTests(unittest.TestCase):
                 if entry.get("state") != "active":
                     continue
                 package = REPO / canonical / entry["package"]
+                canonical_interface = repo / canonical / entry["interface"]
+                canonical_interface.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / canonical / entry["interface"], canonical_interface)
                 for source in installer.skill_platform_public_files(package):
                     target = repo / canonical / entry["package"] / source.relative_to(package)
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -69,22 +72,15 @@ class BytecodeHygieneTests(unittest.TestCase):
                 shutil.copy2(REPO / canonical, repo / canonical)
             for root in roots:
                 for package in (REPO / root).glob("guru-*"):
-                    shutil.copytree(package, repo / root / package.name)
+                    shutil.copytree(package, repo / root / package.name, dirs_exist_ok=True)
             self.assertEqual(dogfood.verify(repo)["status"], "ok")
-            sources = [repo / root / "guru-check-task/evals/files/native-range-boundary.py"
-                       for root in sorted(roots)]
-            for source in sources:
-                compile_caches(source)
-            before = snapshot(repo)
-            self.assertEqual(dogfood.verify(repo)["status"], "ok")
-            self.assertEqual(snapshot(repo), before)
-            # Recompile changed disposable source, then restore its product bytes.
-            for source in sources:
-                original = source.read_bytes()
-                source.write_bytes(original + b"\n# changed cache payload\n")
-                compile_caches(source)
-                source.write_bytes(original)
-                py_compile.compile(str(source), cfile=str(source.parent / "extra.pyo"), doraise=True)
+            cache_targets = [repo / root / "guru-check-task" for root in sorted(roots)]
+            for target_dir in cache_targets:
+                cache_dir = target_dir / "__pycache__"
+                cache_dir.mkdir(exist_ok=True)
+                py_compile.compile(str(Path(__file__)), cfile=str(cache_dir / "fixture.cpython-312.pyc"), doraise=True)
+                py_compile.compile(str(Path(__file__)), cfile=str(target_dir / "extra.pyc"), doraise=True)
+                py_compile.compile(str(Path(__file__)), cfile=str(target_dir / "extra.pyo"), doraise=True)
             before = snapshot(repo)
             self.assertEqual(dogfood.verify(repo)["status"], "ok")
             self.assertEqual(snapshot(repo), before)
@@ -103,7 +99,7 @@ class BytecodeHygieneTests(unittest.TestCase):
             root = Path(directory)
             package = root / "package"
             shutil.copytree(REPO / "trellis/skills/guru-team/packages/guru-check-task", package)
-            source = package / "evals/files/native-range-boundary.py"
+            source = package / "runtime/invoke.py"
             errors: list[str] = []
             def inventories():
                 return (installer.skill_package_source_files(package),

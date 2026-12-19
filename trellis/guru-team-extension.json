@@ -1004,6 +1004,7 @@
       "manifest_path": ".trellis/guru-team/extension.json"
     },
     "skill_evals": {
+      "availability": "source_only",
       "schema_id": "guru-team-skill-evals-1.0",
       "schema_version": "1.0",
       "schema_path": "schemas/skill-evals.schema.json",
@@ -1079,7 +1080,6 @@
       "create-task",
       "create-task-commit",
       "discover-skill-contract",
-      "discover-skill-evals",
       "discover-task-branch-binding-candidates",
       "discover-task-deliveries",
       "establish-task-branch-binding",
@@ -1177,11 +1177,14 @@
       "review-branch",
       "review-branch-content-identity",
       "run-skill-command",
-      "run-skill-evals",
       "show-extension-version",
       "sync-base",
       "verify-extension-content-identity",
       "version"
+    ],
+    "source_only_companion_scripts": [
+      "discover-skill-evals",
+      "run-skill-evals"
     ]
   },
   "release_notes": "README.md#guru-team-extension-version"

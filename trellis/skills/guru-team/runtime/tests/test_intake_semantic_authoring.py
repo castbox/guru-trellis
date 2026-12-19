@@ -74,16 +74,16 @@ class IntakeAuthoringTests(unittest.TestCase):
                 self.assertEqual(configured.stdout.strip(), expected)
             remote_pack = root / "execution/source-remote.git/objects/pack"
             self.assertTrue(list(remote_pack.glob("*.pack")))
-            # Execute the installed runner in its real split module layout. Only the adapter
+            self.assertFalse((owner / ".trellis/guru-team/runtime/eval_runner.py").exists())
+            # Execute the source-only eval runner without importing adapters. Only the adapter
             # response is doubled to reproduce the captured blocked DTO, not native behavior.
             script = '''
-import argparse, importlib.util, json, sys
+import argparse, json, sys
 from pathlib import Path
 from unittest import mock
 from runtime import eval_runner
-assert importlib.util.find_spec("adapters") is None
 root, run_root = Path(sys.argv[1]), Path(sys.argv[2])
-skills = root / ".trellis/guru-team/skills"
+skills = root / "trellis/skills/guru-team"
 observed = []
 original_validate = eval_runner.validate_instance
 def validate(value, schema, field):
@@ -98,7 +98,7 @@ def adapter(_skills, _descriptor, request_path, host_environment=None):
             "transcript_locator": str(request_path.parent / "transcript.json"),
             "native_trace_locator": str(trace), "timing_ms": 0}
 args = argparse.Namespace(adapter="codex", case="standard-intake-authoring-scope-conflict",
-    comparison_package=None, current_package=None, human_feedback=None, mode="installed",
+    comparison_package=None, current_package=None, human_feedback=None, mode="source",
     run_root=str(run_root), semantic_grading=None, skill="guru-review-change-request")
 for index, trace_events in enumerate(([],
         ["public_invocation", "evals_not_loaded", "private_runtime_not_read"])):
@@ -109,13 +109,14 @@ for index, trace_events in enumerate(([],
     assert case["actual_exit"] == "blocked", result
     assert case["status"] == "evaluation_failed", result
     assert case["semantic_results"] and not any(row["passed"] for row in case["semantic_results"]), result
+assert "adapters" not in sys.modules
 assert all(row["passed"] for row in case["deterministic_results"]), result
 assert observed == [str(skills / "packages/guru-clarify-requirements/schemas/public-blocked-output.schema.json")] * 2, observed
 assert Path(result["evidence_path"]).is_file()
 print(json.dumps({"status": case["status"], "terminal_schema": observed[0]}))
 '''
-            process = subprocess.run([sys.executable, "-B", "-c", script, str(owner), str(root / "run")],
-                cwd=owner, env={**os.environ, "PYTHONPATH": str(owner / ".trellis/guru-team"), "PYTHONDONTWRITEBYTECODE": "1"},
+            process = subprocess.run([sys.executable, "-B", "-c", script, str(REPO), str(root / "run")],
+                cwd=REPO, env={**os.environ, "PYTHONPATH": str(SKILLS), "PYTHONDONTWRITEBYTECODE": "1"},
                 capture_output=True, text=True, timeout=60)
             self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
             self.assertEqual(json.loads(process.stdout)["status"], "evaluation_failed")

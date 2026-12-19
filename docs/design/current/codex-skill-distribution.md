@@ -3,11 +3,11 @@
 导航别名：`R724/D724/T724`；`Codex Skill共享目录`。原知识状态：`current`（继承上述旧入口的原 current 条目，不表示实现通过）。原语义 owner：`guru-maintain-requirements-design-test-ssot`。这些检索别名继承自 Git `f75f0f5dd078a0c2c4c9a54ac861383774162806:docs/design/current/README.md` 的原 current 条目；该来源定位原晋升状态及所属完整正文，不将知识状态扩大为实现/安装通过。原定义、来源与关系保持。
 
 Identity：RDT-DES-CODEX-DISCOVERY；需求：RDT-REQ-CODEX-DISCOVERY；测试：RDT-TST-CODEX-DISCOVERY。
-Architecture：guru-trellis-architecture，ARCH-INT-006、ARCH-DOM-020、ADR-CODEX-SHARED-SKILLS。
+Architecture：guru-trellis-architecture，ARCH-INT-006、ARCH-INT-012、ARCH-DOM-020、ADR-CODEX-SHARED-SKILLS、ADR-SKILL-PROJECTION-WHITELIST。
 
 ## D724-01 / CON724-PROJECT：原 owner 的单一投影
 
-Guru preset owns current 平台 descriptors；pinned upstream identity/cliFlag 不变。Codex root 是 .agents/skills，原 selected_skill_roots 去重；每包 supported_platforms 与目标 exact selection 决定是否进入该根。专属包公共元数据沿既有 allowlist 投影，私有资产保持原安装位置。其它平台原 root 和 Codex 非 Skill 配置不迁移。
+Guru preset owns current 平台 descriptors；pinned upstream identity/cliFlag 不变。Codex root 是 .agents/skills，原 selected_skill_roots 去重；每包 supported_platforms 与目标 exact selection 决定是否进入该根。平台公共文件由 `trellis/skills/guru-team/runtime/installed.py` 的单一权威显式白名单（`SKILL.md`、`references/**`、`templates/**`、`agents/**` 与声明的公共 `scripts/<wrapper>`）决定，`skill_file_projection.py` 与 `validate.py` 单向复用；专属包 `agents/openai.yaml` 保留在该白名单内，运行期 DTO 资产保持在 `.trellis/guru-team/skills/packages/<id>/`，离线 evals 与 tests 不分发至业务仓。其它平台原 root 和 Codex 非 Skill 配置不迁移。
 
 ## D724-02 / CON724-RETIRE：有界 predecessor retirement
 
