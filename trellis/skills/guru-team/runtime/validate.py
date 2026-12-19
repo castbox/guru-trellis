@@ -10,6 +10,8 @@ from typing import Any
 
 from .io import CommandError, fail, read_json_file, write_json
 from .installed import (
+    PLATFORM_ALLOWED_TOP_LEVEL_DIRS,
+    RUNTIME_EXCLUDED_PACKAGE_ROOTS,
     SOURCE_ONLY_KERNEL_FILES,
     filter_platform_public_files,
     platform_projection_maps,
@@ -383,18 +385,28 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                     and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(package).parts)
                     and path.suffix not in {".pyc", ".pyo"}
                 )
+                if projection.is_symlink():
+                    raise CommandError("projection_invalid", str(projection), "Install only the declared public package projection.")
                 expected_inner = {
                     path.relative_to(package).as_posix()
                     for path in filter_platform_public_files(package, interface, source_files)
                 }
-                actual_inner = {
-                    path.relative_to(projection).as_posix()
-                    for path in projection.rglob("*")
-                    if path.is_file()
-                    and not path.is_symlink()
-                    and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(projection).parts)
-                    and path.suffix not in {".pyc", ".pyo"}
-                }
+                allowed_dirs = set(PLATFORM_ALLOWED_TOP_LEVEL_DIRS)
+                if any(item.startswith("scripts/") for item in expected_inner):
+                    allowed_dirs.add("scripts")
+                actual_inner: set[str] = set()
+                for path in projection.rglob("*"):
+                    rel = path.relative_to(projection)
+                    if {"__pycache__", ".pytest_cache"}.intersection(rel.parts):
+                        continue
+                    if path.is_symlink():
+                        raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
+                    if path.is_dir():
+                        if rel.parts[0] not in allowed_dirs or RUNTIME_EXCLUDED_PACKAGE_ROOTS.intersection(rel.parts):
+                            raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
+                        continue
+                    if path.is_file() and path.suffix not in {".pyc", ".pyo"}:
+                        actual_inner.add(rel.as_posix())
                 if actual_inner != expected_inner:
                     raise CommandError("projection_invalid", str(projection), "Install only the declared public package projection.")
                 public_only += 1

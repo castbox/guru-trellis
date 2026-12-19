@@ -58,6 +58,43 @@ class AdapterDiagnosticsTests(unittest.TestCase):
             self.assertEqual(consumed, emitted)
             self.assertEqual(json.loads(Path(consumed["evidence_path"]).read_text()), emitted)
 
+    def test_production_staging_eval_runs_without_installed_evals(self):
+        skills = Path(__file__).resolve().parents[2]
+        repo = skills.parents[2]
+        with tempfile.TemporaryDirectory(prefix="guru-prod-staging-") as temporary:
+            run_root = Path(temporary)
+            wrapper = repo / "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh"
+            result = subprocess.run(
+                [
+                    "bash",
+                    str(wrapper),
+                    "--root",
+                    str(repo),
+                    "--mode",
+                    "source",
+                    "--skill",
+                    "guru-approve-task-plan",
+                    "--adapter",
+                    "shared",
+                    "--case",
+                    "approved-initial",
+                    "--run-root",
+                    str(run_root),
+                    "--json",
+                ],
+                text=True,
+                capture_output=True,
+            )
+            self.assertIn(result.returncode, (0, 2), result.stdout + result.stderr)
+            emitted = json.loads(result.stdout)
+            case = emitted["cases"][0]
+            self.assertEqual(case["actual_exit"], "approved")
+            self.assertTrue(case["deterministic_results"])
+            self.assertTrue(
+                all(item["passed"] for item in case["deterministic_results"]),
+                case["deterministic_results"],
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -219,9 +219,8 @@ def stage_delivery_production(request, fixture, target, request_package, recipe,
     skill = request['skill_id']
     fixture = fixture.resolve()
     package = fixture / '.trellis/guru-team/skills/packages' / skill
-    for name in ('interface.json', 'evals/evals.json'):
-        if hashlib.sha256((package / name).read_bytes()).digest() != hashlib.sha256((request_package / name).read_bytes()).digest():
-            raise ValueError('Owner staging package differs from current declared contract.')
+    if hashlib.sha256((package / 'interface.json').read_bytes()).digest() != hashlib.sha256((request_package / 'interface.json').read_bytes()).digest():
+        raise ValueError('Owner staging package differs from current declared contract.')
     runtime = load_package_owner_runtime(target, skill)
     compose_production_fixture_runtime(target, runtime)
     compose_production_owner_command_runtime(target, runtime)

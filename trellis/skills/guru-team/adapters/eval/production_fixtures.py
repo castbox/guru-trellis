@@ -1110,8 +1110,6 @@ def stage_extension_verification_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("extension owner staging package does not match the evaluated contract")
 
@@ -1182,8 +1180,6 @@ def stage_task_pr_merge_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("merge owner staging package does not match the evaluated contract")
 
@@ -1327,8 +1323,6 @@ def stage_finalization_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError(
             "finalization owner staging package does not match the evaluated contract"
@@ -1509,8 +1503,6 @@ def stage_base_reconciliation_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("base reconciliation owner staging package does not match the evaluated contract")
 
@@ -1743,8 +1735,6 @@ def stage_production_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("owner staging package does not match the evaluated package contract")
     public_input = json.loads(public_input_path.read_text(encoding="utf-8"))
@@ -1953,8 +1943,6 @@ def stage_restore_archived_task_owner_execution(
     if (
         hashlib.sha256((source_package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((source_package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("restore owner staging package does not match the evaluated contract")
     if not recipe.startswith("restore-"):

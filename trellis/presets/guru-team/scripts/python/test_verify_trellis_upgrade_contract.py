@@ -1905,9 +1905,57 @@ exit 23
                     "guru-maintain-architecture-baseline",
                     "guru-bootstrap-repository-ssot",
                 ])
+                invoked_names = [Path(call.args[0][0]).name for call in invoked.call_args_list]
+                self.assertEqual(invoked_names.count("discover-skill-contract.sh"), 3)
+                self.assertEqual(invoked_names.count("run-skill-command.sh"), 1)
                 calls = [call.args[0] for call in invoked.call_args_list
                          if Path(call.args[0][0]).name == "resolve-python.sh"]
                 self.assertEqual(calls, [])
+
+    def test_python_matrix_installed_smokes_rejects_profile_mismatch_and_non_ok_extension(self) -> None:
+        target, source, work = Path("/fixture/target"), Path("/fixture/source"), Path("/fixture/work")
+
+        def load(_path):
+            return {"public_contracts": {"input": {"profiles": [{"id": "normal"}]}}}
+
+        def run_profile_mismatch(argv, **kwargs):
+            if Path(argv[0]).name == "discover-skill-contract.sh":
+                return json.dumps({
+                    "status": "ok",
+                    "input": {"profiles": [{"id": "drifted"}]},
+                })
+            return json.dumps({"status": "ok"})
+
+        with mock.patch.object(self.matrix, "_load_json", side_effect=load), \
+             mock.patch.object(self.matrix, "_prepare_clean_candidate_source", return_value=source), \
+             mock.patch.object(self.matrix, "_apply_preset"), \
+             mock.patch.object(self.matrix, "verify_native_platform_load", return_value={"status": "passed"}), \
+             mock.patch.object(self.matrix, "_run", side_effect=run_profile_mismatch):
+            with self.assertRaises(self.matrix.MatrixError) as mismatch_err:
+                self.matrix._run_installed_smokes(target, source, work, "clean", "codex")
+        self.assertIn("profile discovery mismatch", str(mismatch_err.exception))
+
+        def run_extension_not_ok(argv, **kwargs):
+            if Path(argv[0]).name == "discover-skill-contract.sh":
+                return json.dumps({
+                    "status": "ok",
+                    "input": {"profiles": [{"id": "normal"}]},
+                })
+            if Path(argv[0]).name == "run-skill-command.sh":
+                return json.dumps({
+                    "formal_exit": False,
+                    "result": {"guru_team_extension": {"status": "failed"}},
+                })
+            return json.dumps({"status": "ok"})
+
+        with mock.patch.object(self.matrix, "_load_json", side_effect=load), \
+             mock.patch.object(self.matrix, "_prepare_clean_candidate_source", return_value=source), \
+             mock.patch.object(self.matrix, "_apply_preset"), \
+             mock.patch.object(self.matrix, "verify_native_platform_load", return_value={"status": "passed"}), \
+             mock.patch.object(self.matrix, "_run", side_effect=run_extension_not_ok):
+            with self.assertRaises(self.matrix.MatrixError) as ext_err:
+                self.matrix._run_installed_smokes(target, source, work, "clean", "codex")
+        self.assertIn("did not verify extension projection", str(ext_err.exception))
 
     def test_existing_mode_cell_keeps_installed_validator_without_cumulative_smokes(self) -> None:
         target, source, work = Path("/fixture/target"), Path("/fixture/source"), Path("/fixture/work")
@@ -1962,10 +2010,15 @@ exit 23
             projection["distribution"]["platforms"],
             list(self.matrix.PLATFORM_FLAGS),
         )
-        self.assertGreater(
-            len(projection["distribution"]["skill_package_files_and_modes"]),
-            4000,
-        )
+        extension = json.loads((REPO / ".trellis/guru-team/extension.json").read_text(encoding="utf-8"))
+        projected_files = projection["distribution"]["skill_package_files_and_modes"]
+        self.assertGreater(len(projected_files), 0)
+        self.assertEqual(len(projected_files), len(extension["skill_packages"]["files"]))
+        for entry in projected_files:
+            rel_path = entry.split(":", 1)[0]
+            self.assertNotIn("/evals/", rel_path)
+            if rel_path.startswith((".agents/skills/guru-", ".claude/skills/guru-", ".cursor/skills/guru-")):
+                self.assertFalse(rel_path.endswith(".json"), f"redundant platform json: {rel_path}")
         self.assertGreater(
             len(projection["distribution"]["managed_asset_files_and_modes"]),
             0,

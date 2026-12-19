@@ -53,7 +53,7 @@ def stage(request: dict, fixture: Path, package: Path, source_repo: Path) -> Non
     public = {'profile':'delivery_branch_review','mode':'workflow','task_ref':prior['task_ref'],
         'delivery_key':key, 'base_ref':base,'branch_review_commit':head,'review_intent':'initial_review'}
     planning = projection.planning_directory(key).relative_to(fixture).as_posix()
-    architecture_package = package.parent / phase2_authoring.ARCHITECTURE
+    architecture_package = source_repo / 'trellis/skills/guru-team/packages' / phase2_authoring.ARCHITECTURE
     architecture = json.loads((architecture_package /
         'evals/files/branch-review-independent-native-input.json').read_text())
     architecture.update(delivery_key=key, planning_root=prior['planning_root'],

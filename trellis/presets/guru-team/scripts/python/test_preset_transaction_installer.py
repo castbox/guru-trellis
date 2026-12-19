@@ -113,16 +113,27 @@ class PresetTransactionInstallerTest(unittest.TestCase):
                 entries[skill_id]["interface_schema_id"],
                 canonical_entries[skill_id]["interface_schema_id"],
             )
+            installed_interface = json.loads(
+                (self.install_dst / "skills/packages" / skill_id / "interface.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(
+                installed_interface["schema_version"],
+                canonical_interface["schema_version"],
+            )
             for root in (
-                self.install_dst / "skills/packages",
                 self.repo / ".agents/skills",
                 self.repo / ".cursor/skills",
                 self.repo / ".claude/skills",
             ):
-                interface = json.loads((root / skill_id / "interface.json").read_text(encoding="utf-8"))
-                self.assertEqual(
-                    interface["schema_version"],
-                    canonical_interface["schema_version"],
+                self.assertTrue(
+                    (root / skill_id / "SKILL.md").is_file(),
+                    f"missing platform SKILL.md under {root / skill_id}",
+                )
+                self.assertFalse(
+                    (root / skill_id / "interface.json").exists(),
+                    f"non-whitelist interface.json projected under {root / skill_id}",
                 )
 
     def test_transaction_staging_excludes_existing_developer_identity(self) -> None:

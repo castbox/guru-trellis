@@ -25,6 +25,10 @@ from adapters.eval.eval_constants import (
 from adapters.eval.fixture_io import (
     run_git,
 )
+from runtime.installed import (
+    RUNTIME_EXCLUDED_PACKAGE_ROOTS,
+    SOURCE_ONLY_KERNEL_FILES,
+)
 
 
 def emit(payload: dict[str, Any]) -> int:
@@ -82,8 +86,8 @@ def package_tree_sha256(root: Path) -> str:
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         relative = path.relative_to(root)
         if (
-            relative.parts[0] in {"tests", "evals"}
-            or (root.name == "runtime" and relative.as_posix() == "eval_runner.py")
+            relative.parts[0] in RUNTIME_EXCLUDED_PACKAGE_ROOTS
+            or (root.name == "runtime" and relative.as_posix() in SOURCE_ONLY_KERNEL_FILES)
             or "__pycache__" in relative.parts
             or path.suffix in {".pyc", ".pyo"}
         ):
