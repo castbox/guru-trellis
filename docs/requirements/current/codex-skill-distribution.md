@@ -7,7 +7,7 @@ Identity：RDT-REQ-CODEX-DISCOVERY；来源：https://github.com/castbox/guru-tr
 
 ## R724-01 / BEH724-DISCOVER：单一项目发现根
 
-Codex 的项目级 Guru 公共 Skill 从 .agents/skills/<id>/ 发现。新安装和正常 reapply 不生成受管 .codex/skills/guru-*/。公共文件集合、内容和可执行位保持原分发合同，私有 runtime、执行器、tests 和运行证据沿原 owner 管理。
+Codex 的项目级 Guru 公共 Skill 从 .agents/skills/<id>/ 发现。新安装和正常 reapply 不生成受管 .codex/skills/guru-*/。平台公共投影集合遵循单一权威最小白名单（`SKILL.md`、`references/**`、`templates/**`、`agents/**` 与 `interface.json` 声明的公共 `scripts/<wrapper>`），内容和可执行位保持原分发合同；`schemas/`、`examples/`、`consumers/`、`interface.json`、`commands.json`、`runtime/`、`errors/` 保留在 `.trellis/guru-team/skills/packages/<id>/` 供运行期 DTO 校验读取，`tests/` 与离线 `evals/` 不进入业务仓库安装目录。
 
 ## R724-02 / BEH724-SELECT：平台适用性
 

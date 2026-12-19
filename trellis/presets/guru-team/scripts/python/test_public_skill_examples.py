@@ -1,68 +1,284 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
 import apply_guru_team_trellis_preset as preset
+import test_apply_guru_team_trellis_preset as installer_tests
 
 
-class PublicSkillExampleProjectionTests(unittest.TestCase):
-    def test_instruction_examples_reach_platform_links(self):
+setUpModule = installer_tests.setUpModule
+tearDownModule = installer_tests.tearDownModule
+
+
+class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
+    def test_platform_projection_excludes_non_whitelist_assets_and_keeps_runtime_copy(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            mappings = preset.managed_source_projections(root, root / ".trellis/guru-team", {"codex"})
-            examples = {
-                "guru-check-task": ("phase2-authoring.json", "phase2-rejected-candidates.json"),
-                "guru-create-task": ("public-create-issue-input.json",),
+            mappings = preset.managed_source_projections(
+                root, root / ".trellis/guru-team", {"claude", "codex", "cursor"}
+            )
+            forbidden_roots = {
+                "schemas",
+                "examples",
+                "evals",
+                "consumers",
+                "runtime",
+                "tests",
+                "errors",
             }
-            for skill_root in preset.selected_skill_roots({"codex"}):
-                for package, names in examples.items():
-                    for name in names:
-                        target = Path(skill_root) / package / "examples" / name
-                        self.assertIn(target, mappings)
-                        self.assertEqual(mappings[target].read_bytes(), (
-                            preset.guru_root_from_script() / "trellis/skills/guru-team/packages" / package / "examples" / name
-                        ).read_bytes())
+            forbidden_files = {"interface.json", "commands.json"}
+            for skill_root in preset.selected_skill_roots({"claude", "codex", "cursor"}):
+                for target in mappings:
+                    if not target.is_relative_to(skill_root):
+                        continue
+                    rel = target.relative_to(skill_root)
+                    if not rel.parts[0].startswith("guru-"):
+                        continue
+                    inner = Path(*rel.parts[1:])
+                    self.assertNotIn(inner.parts[0], forbidden_roots, str(target))
+                    self.assertNotIn(inner.as_posix(), forbidden_files, str(target))
 
-    def test_mode_call_examples_reach_selected_codex_projection(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            mappings = preset.managed_source_projections(root, root / ".trellis/guru-team", {"codex"})
-            for skill_root in preset.selected_skill_roots({"codex"}):
-                for example in ("public-input.json", "workflow-mode-selection.json"):
-                    with self.subTest(skill_root=skill_root, example=example):
-                        target = Path(skill_root) / "guru-select-workflow-mode/examples" / example
-                        self.assertTrue(target in mappings, str(target))
-                        source = mappings[target]
-                        preset.copy_managed(source, root / target)
-                        self.assertEqual((root / target).read_bytes(), preset.canonical_bytes(source))
+            for orchestration in (
+                "guru-orchestrate-issue-dag",
+                "guru-orchestrate-issue-sequence",
+            ):
+                self.assertIn(
+                    Path(".agents/skills") / orchestration / "agents/openai.yaml",
+                    mappings,
+                )
 
-    def test_only_explicit_public_examples_override_artifact_exclusion(self):
+            # Installed runtime packages still keep runtime schemas and examples,
+            # while excluding tests and evals.
+            self.assertIn(
+                Path(".trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/public-input.schema.json"),
+                mappings,
+            )
+            self.assertIn(
+                Path(".trellis/guru-team/skills/packages/guru-select-workflow-mode/examples/public-input.json"),
+                mappings,
+            )
+            for target in mappings:
+                if target.is_relative_to(Path(".trellis/guru-team/skills/packages")):
+                    self.assertNotIn("tests", target.parts, str(target))
+                    self.assertNotIn("evals", target.parts, str(target))
+
+    def test_whitelist_projects_only_allowed_roots_and_declared_public_wrapper(self):
         with tempfile.TemporaryDirectory() as directory:
             package = Path(directory)
-            examples = ("input", "owner", "output", "invocation_error", "checkpoint", "unused")
             interface = {
                 "id": "example-skill",
-                "artifacts": [{"id": name, "path": f"examples/{name}.json"} for name in examples],
                 "public_contracts": {
-                    "input": {"profiles": [{"example": {"path": "examples/input.json"}}]},
                     "invocation": {
-                        "example_argv": ["--input", "examples/input.json", "--owner-result", "examples/owner.json"],
-                        "error_example": {"path": "examples/invocation_error.json"},
-                    },
-                    "outputs": [{"example": {"path": "examples/output.json"}}],
-                    "private_artifacts": [{"schema": {"path": "schemas/checkpoint.json"}}],
+                        "wrapper": "scripts/invoke.sh",
+                    }
                 },
             }
             (package / "interface.json").write_text(json.dumps(interface), encoding="utf-8")
-            for relative in [*[f"examples/{name}.json" for name in examples], "runtime/invoke.py", "schemas/checkpoint.json"]:
+            files = (
+                "SKILL.md",
+                "references/contract.md",
+                "templates/plan.md",
+                "agents/openai.yaml",
+                "scripts/invoke.sh",
+                "scripts/record-private.sh",
+                "schemas/public-input.schema.json",
+                "examples/public-input.json",
+                "evals/evals.json",
+                "consumers/workflow/example.schema.json",
+                "commands.json",
+                "runtime/invoke.py",
+                "tests/test_contract.py",
+                "errors/catalog.json",
+            )
+            for relative in files:
                 path = package / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("{}", encoding="utf-8")
-            projected = {path.relative_to(package).as_posix() for path in preset.skill_platform_public_files(package)}
-            self.assertEqual(projected, {"interface.json", "examples/input.json", "examples/owner.json", "examples/output.json", "examples/invocation_error.json"})
+                path.write_text("placeholder", encoding="utf-8")
+
+            projected = {
+                path.relative_to(package).as_posix()
+                for path in preset.skill_platform_public_files(package)
+            }
+            self.assertEqual(
+                projected,
+                {
+                    "SKILL.md",
+                    "references/contract.md",
+                    "templates/plan.md",
+                    "agents/openai.yaml",
+                    "scripts/invoke.sh",
+                },
+            )
+            installed_set = {
+                path.relative_to(package).as_posix()
+                for path in preset.skill_package_installed_files(package)
+            }
+            self.assertNotIn("tests/test_contract.py", installed_set)
+            self.assertNotIn("evals/evals.json", installed_set)
+            self.assertIn("schemas/public-input.schema.json", installed_set)
+            self.assertIn("examples/public-input.json", installed_set)
+            self.assertIn("runtime/invoke.py", installed_set)
+
+    def test_existing_repo_upgrade_cleans_obsolete_platform_and_eval_assets_and_preserves_local_edits(self):
+        fixture = installer_tests.PlatformOverlayInstallerTest()
+        fixture.setUp()
+        self.addCleanup(fixture.tearDown)
+
+        first = fixture.install({"claude", "codex", "cursor"})
+        self.assertEqual(first["skill_installed_validation"]["returncode"], 0)
+
+        manifest_path = fixture.install_dst / "extension.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        # Seed old managed files that existed before the whitelist tightening:
+        # platform JSON files, runtime evals/adapters/schemas/eval_runner.py,
+        # eval bash wrappers, and legacy .agent/skills/ files.
+        obsolete_skill_files = {
+            ".agents/skills/guru-sync-base/schemas/public-input.schema.json": b'{"old": true}\n',
+            ".agents/skills/guru-sync-base/examples/public-input.json": b'{"old": true}\n',
+            ".claude/skills/guru-sync-base/interface.json": b'{"id": "guru-sync-base"}\n',
+            ".cursor/skills/guru-sync-base/commands.json": b'{}\n',
+            ".agent/skills/guru-sync-base/SKILL.md": b"# old antigravity path\n",
+            ".trellis/guru-team/skills/packages/guru-sync-base/evals/evals.json": b'{}\n',
+            ".trellis/guru-team/skills/adapters/eval/shared.sh": b"#!/bin/sh\n",
+            ".trellis/guru-team/skills/schemas/skill-eval-manifest.schema.json": b'{}\n',
+            ".trellis/guru-team/runtime/eval_runner.py": b"# old runner\n",
+        }
+        obsolete_managed_assets = {
+            ".trellis/guru-team/scripts/bash/discover-skill-evals.sh": b"#!/bin/sh\n# old discover\n",
+            ".trellis/guru-team/scripts/bash/run-skill-evals.sh": b"#!/bin/sh\n# old run\n",
+        }
+        for rel, content in obsolete_skill_files.items():
+            target = fixture.repo / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+            manifest["skill_packages"]["files"].append({
+                "path": rel,
+                "source": "trellis/skills/guru-team/legacy",
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "executable": False,
+                "action": "installed",
+            })
+        for rel, content in obsolete_managed_assets.items():
+            target = fixture.repo / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+            manifest["install"]["managed_assets"].append(rel)
+            manifest["install"]["managed_asset_hashes"][rel] = hashlib.sha256(content).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        upgraded = fixture.install({"claude", "codex", "cursor"})
+        self.assertEqual(upgraded["skill_packages"]["status"], "ok", upgraded["skill_packages"]["conflicts"])
+        self.assertEqual(upgraded["skill_installed_validation"]["returncode"], 0,
+                         upgraded["skill_installed_validation"])
+        for rel in (*obsolete_skill_files, *obsolete_managed_assets):
+            self.assertFalse((fixture.repo / rel).exists(), f"{rel} should be removed")
+        self.assertFalse((fixture.repo / ".trellis/guru-team/skills/adapters").exists())
+        self.assertFalse((fixture.repo / ".trellis/guru-team/skills/packages/guru-sync-base/evals").exists())
+        self.assertFalse((fixture.repo / ".agent/skills/guru-sync-base").exists())
+
+        # Local edit on an obsolete managed file must be preserved as a conflict
+        # while untouched obsolete files are still cleaned up.
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        edited_rel = ".agents/skills/guru-sync-base/examples/public-input.json"
+        untouched_rel = ".trellis/guru-team/skills/schemas/skill-eval-result.schema.json"
+        original_bytes = b'{"managed": 1}\n'
+        edited_bytes = b'{"local_user_edit": true}\n'
+        untouched_bytes = b'{"managed": 2}\n'
+        (fixture.repo / edited_rel).parent.mkdir(parents=True, exist_ok=True)
+        (fixture.repo / edited_rel).write_bytes(edited_bytes)
+        (fixture.repo / untouched_rel).write_bytes(untouched_bytes)
+        manifest["skill_packages"]["files"].extend([
+            {
+                "path": edited_rel,
+                "source": "trellis/skills/guru-team/legacy",
+                "sha256": hashlib.sha256(original_bytes).hexdigest(),
+                "executable": False,
+                "action": "installed",
+            },
+            {
+                "path": untouched_rel,
+                "source": "trellis/skills/guru-team/legacy",
+                "sha256": hashlib.sha256(untouched_bytes).hexdigest(),
+                "executable": False,
+                "action": "installed",
+            },
+        ])
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        with_edit = fixture.install({"claude", "codex", "cursor"})
+        self.assertEqual(with_edit["skill_packages"]["status"], "conflict")
+        self.assertEqual((fixture.repo / edited_rel).read_bytes(), edited_bytes)
+        sidecar = fixture.repo / f"{edited_rel}.new"
+        self.assertTrue(sidecar.is_file(), "conflict sidecar must be materialized")
+        self.assertIn(
+            untouched_rel,
+            {item["path"] for item in with_edit["skill_packages"]["removals"] if item["action"] == "removed_managed"},
+        )
+        # After resolving the preserved local edit and removing its sidecar,
+        # reapplying activates the cleanup and passes installed validation.
+        (fixture.repo / edited_rel).unlink()
+        sidecar.unlink()
+        resolved = fixture.install({"claude", "codex", "cursor"})
+        self.assertEqual(resolved["skill_packages"]["status"], "ok")
+        self.assertEqual(resolved["skill_installed_validation"]["returncode"], 0)
+        self.assertFalse((fixture.repo / untouched_rel).exists())
+
+    def test_installed_validator_rejects_residual_eval_assets_and_eval_runner_rejects_installed_mode(self):
+        fixture = installer_tests.PlatformOverlayInstallerTest()
+        fixture.setUp()
+        self.addCleanup(fixture.tearDown)
+        first = fixture.install({"codex"})
+        self.assertEqual(first["skill_installed_validation"]["returncode"], 0)
+
+        residual_cases = (
+            ".trellis/guru-team/skills/packages/guru-sync-base/evals/evals.json",
+            ".trellis/guru-team/skills/adapters/eval/shared.sh",
+            ".trellis/guru-team/skills/schemas/skill-eval-manifest.schema.json",
+            ".trellis/guru-team/runtime/eval_runner.py",
+        )
+        for rel in residual_cases:
+            with self.subTest(residual=rel):
+                target = fixture.repo / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("residual\n", encoding="utf-8")
+                try:
+                    checked = preset.run_skill_package_validator(
+                        fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+                    )
+                    self.assertNotEqual(checked["returncode"], 0, f"expected fail-closed for {rel}")
+                    self.assertEqual(checked["status"], "failed")
+                finally:
+                    target.unlink(missing_ok=True)
+                    if target.parent.name in {"evals", "eval"}:
+                        target.parent.rmdir()
+                        if target.parent.parent.name == "adapters":
+                            target.parent.parent.rmdir()
+
+        rejected = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-m",
+                "runtime.eval_runner",
+                "discover-skill-evals",
+                "--root",
+                str(fixture.repo),
+                "--mode",
+                "installed",
+            ],
+            env={**subprocess.os.environ, "PYTHONPATH": str(fixture.guru_root / "trellis/skills/guru-team")},
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("invalid choice: 'installed'", rejected.stderr)
 
 
 if __name__ == "__main__":

@@ -48,11 +48,11 @@ public fields or persisted authorization state.
 ## Public Invocation
 
 Complete the AI-owned selection before invoking the wrapper. Author public input
-under [public-input.schema.json](../schemas/public-input.schema.json), using the
-current [initial_request example](../examples/public-input.json). Author the
+under [public-input.schema.json](.trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/public-input.schema.json), using the
+current [initial_request example](.trellis/guru-team/skills/packages/guru-select-workflow-mode/examples/public-input.json). Author the
 transient owner result under
-[workflow-mode-selection.schema.json](../schemas/workflow-mode-selection.schema.json),
-using the [selection example](../examples/workflow-mode-selection.json). Set the
+[workflow-mode-selection.schema.json](.trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/workflow-mode-selection.schema.json),
+using the [selection example](.trellis/guru-team/skills/packages/guru-select-workflow-mode/examples/workflow-mode-selection.json). Set the
 actual selected `typed_exit` and matching `selection`; a `blocked` result has no
 `selection`. Both objects carry the same current `mode` and `continuation_id`.
 The example illustrates shape; it does not decide the current route.
@@ -73,16 +73,16 @@ The existing wrapper supports two alternative transports:
 - `--input` and `--owner-result` each accept a regular UTF-8 JSON file locator
   or `-` for stdin. Relative locators resolve first from the current working
   directory, then from this package. For the declared examples:
-  `bash scripts/invoke.sh --input examples/public-input.json --owner-result examples/workflow-mode-selection.json`.
+  `bash scripts/invoke.sh --input .trellis/guru-team/skills/packages/guru-select-workflow-mode/examples/public-input.json --owner-result .trellis/guru-team/skills/packages/guru-select-workflow-mode/examples/workflow-mode-selection.json`.
   At most one parameter can consume stdin. These two flags do not accept inline
   JSON objects; use `--invocation` for inline transport.
 
 Resolve `scripts/invoke.sh` from this package or its installed platform projection.
 Do not combine `--invocation` with either separate flag. Consume the complete
 stdout as one formal result under the selected original output schema:
-[standard_intake](../schemas/public-standard-intake-output.schema.json),
-[task_free](../schemas/public-task-free-output.schema.json), or
-[blocked](../schemas/public-blocked-output.schema.json). Each output contains
+[standard_intake](.trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/public-standard-intake-output.schema.json),
+[task_free](.trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/public-task-free-output.schema.json), or
+[blocked](.trellis/guru-team/skills/packages/guru-select-workflow-mode/schemas/public-blocked-output.schema.json). Each output contains
 only `exit_id`. Preserve a failed command's exit status, stdout and stderr and
 follow its specific remediation; a failed invocation is not a selected route.
 

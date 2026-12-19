@@ -61,7 +61,7 @@ first GitHub write**:
   already have written, use that original attempt through the shared recovery
   path instead of re-preparing. Once `create_new` and full content/comment review
   pass, capture current UTC `reviewed_at` and run read-only preparation (see
-  [prepare-input-1.0.json](examples/prepare-input-1.0.json)):
+  [prepare-input-1.0.json](.trellis/guru-team/skills/packages/guru-create-issue/examples/prepare-input-1.0.json)):
   `"$pkg/scripts/prepare-issue-creation.sh" --input -`. Preview the exact repo,
   full title/body, labels, and review comment for one dialogue-local write
   confirmation, then pass the receipt's unchanged `result` to `invoke.sh`.
@@ -77,7 +77,7 @@ first GitHub write**:
   body, labels, and duplicate disposition; capture UTC `reviewed_at` and fixed
   `reviewed_label_identity_sha256` over canonical
   `{"reviewed_target": target.identity_sha256, "labels": sorted_unique_casefolded_labels}`
-  (see [public-create-input.json](examples/public-create-input.json)). Preview
+  (see [public-create-input.json](.trellis/guru-team/skills/packages/guru-create-issue/examples/public-create-input.json)). Preview
   and confirm before `invoke.sh`; stale draft/time returns `refresh_review` to Sync/Intake.
 
 ## Execution, Freshness & Recovery Plumbing

@@ -710,15 +710,26 @@ or disposable copy and verify:
 
 ## Skill Evaluation Assets
 
-Canonical eval schemas, adapter descriptors/wrappers, public command wrappers,
-package-private tests, and the package-local kernel live under `trellis/`.
-The preset installs the active package's public runtime projection, excluding
-its `tests/` tree, below `.trellis/guru-team/skills/packages/` and the shared
-kernel below `.trellis/guru-team/runtime/`. Shared/Antigravity/Codex/Claude/
-Cursor discovery roots receive only the public projection: `SKILL.md`,
-interface, references, public schemas/examples/evals and the public invocation
-wrapper. They never receive package `runtime/`, `tests/`, `errors/`, private
-artifact schemas/examples, or recorder/checker/execute wrappers.
+Canonical eval corpora (`packages/*/evals/`), top-level `adapters/eval/`,
+`schemas/skill-eval*.schema.json`, `runtime/eval_runner.py`, and the
+`discover-skill-evals.sh` / `run-skill-evals.sh` wrappers are source-only
+assets under `trellis/` and are never installed into target business
+repositories. The preset installs each active package's runtime projection
+(excluding `tests/` and `evals/`) below `.trellis/guru-team/skills/packages/`
+and the closed installed shared kernel (excluding `eval_runner.py`) below
+`.trellis/guru-team/runtime/`.
+
+Shared and selected platform discovery roots (`.agents/skills/`,
+`.claude/skills/`, `.cursor/skills/`, etc.) receive only the explicit
+single-source-of-truth allowlist owned in `runtime/installed.py`: `SKILL.md`,
+`references/**`, `templates/**`, `agents/**`, and the `interface.json`-declared
+public invocation wrapper `scripts/<wrapper>`. They never receive `schemas/`,
+`examples/`, `evals/`, `consumers/`, `interface.json`, `commands.json`,
+`runtime/`, `tests/`, `errors/`, or non-public scripts. Existing installations
+retire unchanged legacy platform copies, offline eval assets, and legacy
+`discover-skill-evals.sh` / `run-skill-evals.sh` wrappers through existing
+`previous_manifest` and `LEGACY_MANAGED_ASSET_HASHES` cleanup while preserving
+locally edited files as conflicts.
 
 The shared kernel installation inventory is closed. Compatibility facts for
 extension version/provenance, workflow environment, and planning-document

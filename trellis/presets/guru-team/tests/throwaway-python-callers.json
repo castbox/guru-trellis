@@ -89,13 +89,13 @@
       ]
     },
     {
-      "id": "shell-helper-installed-run-skill-evals",
-      "owner": "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh",
+      "id": "shell-helper-installed-run-skill-command",
+      "owner": "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh",
       "kind": "shell_wrapper_second_hop",
       "classification": "installed_managed",
       "expected_launcher": "installed resolve-python.sh",
       "route": [
-        "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh",
+        "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh",
         "trellis/skills/guru-team/runtime/resolve-python.sh"
       ]
     }

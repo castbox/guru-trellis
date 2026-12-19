@@ -118,7 +118,7 @@ Execute in this exact order:
 8. run `history_previewer` once for this investigation with complete stdout
    captured in call-local memory; check the real exit status before decoding
    UTF-8 and parsing the receipt's `result`. Follow
-   [the executable preview example](../examples/history-preview.md), then show
+   [the executable preview example](.trellis/guru-team/skills/packages/guru-discover-change-context/examples/history-preview.md), then show
    all returned candidates in compact batches;
 9. AI-review every returned candidate, supplementing long or missing fields
    by candidate ID, field and offset before judging selection or exclusion.
@@ -180,7 +180,7 @@ current graph; missing or mismatched projections require context refresh.
 
 ## History Preview And Deep Read
 
-Use [examples/history-preview.md](../examples/history-preview.md) for complete
+Use [examples/history-preview.md](.trellis/guru-team/skills/packages/guru-discover-change-context/examples/history-preview.md) for complete
 byte capture, successful receipt parsing, compact batches and field reads.
 The full result stays in this invocation's memory; each display is only a fact
 projection. Preserve candidate IDs, archive paths, matched clues and sufficient
@@ -388,7 +388,7 @@ current. Previously incomplete invoke envelopes must also add the declared
 `schema_version` and `owner_context` fields.
 
 All three commands use the existing shared closed schema
-`consumers/workflow/stage0/invocations/semantic-owner.schema.json`:
+`.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner.schema.json`:
 
 ```json
 {

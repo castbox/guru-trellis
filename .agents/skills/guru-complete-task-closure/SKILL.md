@@ -124,8 +124,8 @@ Only the declared public invocation emits a formal exit; follow its consumer and
 Current input aggregate 3.0 adds `closure_shared_result_recovery`. The normal
 `completion_approved` input 2.0 and all existing outputs retain their meanings.
 Use the same public invocation for both profiles. Load the closed input from
-`schemas/public-shared-result-recovery-input.schema.json` and the corresponding
-semantic result from `schemas/shared-result-recovery-semantic.schema.json`.
+`.trellis/guru-team/skills/packages/guru-complete-task-closure/schemas/public-shared-result-recovery-input.schema.json` and the corresponding
+semantic result from `.trellis/guru-team/skills/packages/guru-complete-task-closure/schemas/shared-result-recovery-semantic.schema.json`.
 
 Normal Closure writes `closeout/closure/<base64url-result-id>.json` under the
 selected Task before provider actions. The filename encodes the UTF-8 result id

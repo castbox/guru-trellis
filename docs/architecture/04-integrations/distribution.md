@@ -7,7 +7,7 @@
 - `ARCH-INT-003`：Git/GitHub 是 base、Issue、PR、merge、release live facts provider；Task archive 仅保留 closeout history，不替代 live provider。
 - `ARCH-INT-004`：RDT 只消费 Architecture public locator/version/status；Bootstrap 只消费两个 child owner 的 minimal schema-validated result。
 - `ARCH-INT-005`：`get_context.py` 从 `.trellis/spec/**/index.md` 提供 Agent 读取入口，但 projection 不复制 authority 正文。
-- `ARCH-INT-006`：公共 Skill 按 exact target platform selection 安装到 shared `.agents/skills` 及所选平台的 current root；Codex current root 同为 `.agents/skills`，去重后只有一份公共投影。Codex 专属包和 `agents/openai.yaml` 仅在选择包含 `codex` 时进入共享根，保留原平台适用性与原生能力前置；私有 runtime、validator 和 tests 不进入发现根。旧 `.codex/skills/guru-*` 只由原维护/受管来源 owner 迁移识别；目标完整无冲突后才退出未修改旧文件，用户修改/未知内容保留并沿原冲突重试。完整采用决策见 [ADR-CODEX-SHARED-SKILLS](../adr/codex-shared-skills.md)。
+- `ARCH-INT-006`：公共 Skill 按 exact target platform selection 安装到 shared `.agents/skills` 及所选平台的 current root；Codex current root 同为 `.agents/skills`，去重后只有一份公共投影。平台发现根仅按单一权威显式白名单（`trellis/skills/guru-team/runtime/installed.py` 定义并由 `skill_file_projection.py` 与 `validate.py` 单向复用）投影 `SKILL.md`、`references/**`、`templates/**`、`agents/**` 与 `interface.json` 声明的公共 `scripts/<wrapper>`；`schemas/`、`examples/`、`evals/`、`consumers/`、`interface.json`、`commands.json`、`runtime/`、`tests/` 与 `errors/` 均不进入平台发现根，运行时 DTO 校验继续读取 `.trellis/guru-team/skills/packages/<id>/`。Codex 专属包和 `agents/openai.yaml` 仅在选择包含 `codex` 时进入共享根，保留原平台适用性与原生能力前置。旧 `.codex/skills/guru-*`、遗留 `.agent/skills/` 及退出白名单的旧平台文件与离线评测资产沿既有 `previous_manifest` 差集与 `LEGACY_MANAGED_ASSET_HASHES` 冲突保护机制清理，用户修改/未知内容保留并沿原冲突重试。完整采用决策见 [ADR-CODEX-SHARED-SKILLS](../adr/codex-shared-skills.md) 与 [ADR-SKILL-PROJECTION-WHITELIST](../adr/skill-projection-whitelist.md)。
 - `ARCH-INT-007`：项目 Architecture check 通过 current descriptor/result identity、applicability、rule/decision/GAP refs、before/after、evidence/unavailable reason 与 freshness 接入 semantic owner；公共 runtime 只校验一一绑定和 route consistency，不执行或解释项目语义。
 - `ARCH-INT-008`：installed manifest 的 immutable `repo/ref/commit` 只定位 extension source；canonical
   apply 以 `--repo target_reviewed_checkout` 写 target，postimage 分别验证 target lineage 与 extension
@@ -23,9 +23,14 @@
 - `ARCH-INT-011`：Merge 的 `phase2_reentry_required` 只投影最小 PR/task/archive/finding identity 到
   `guru-restore-archived-task`；恢复 owner 不创建替代对象，不复用旧 check/review/publication/finalization
   authority，并只把 `restored_to_phase2` 交给 Phase 2 consumer。
-- `ARCH-INT-012`：installer、source/installed validator、compatibility matrix、throwaway、runtime/eval 与
+- `ARCH-INT-012`：installer、source/installed validator、compatibility matrix、throwaway、runtime 与
   platform projection 从每个 package Interface 读取唯一 public wrapper path，验证 exact bytes/mode/launcher
-  与 private-script leak；`restore-archived-task.sh` 证明该合同不依赖 `invoke.sh` 文件名。
+  与 private-script leak；`restore-archived-task.sh` 证明该合同不依赖 `invoke.sh` 文件名。离线评测资产
+  （`packages/*/evals/`、`adapters/eval/**`、17 个 `skill-eval*.schema.json`、`runtime/eval_runner.py`、
+  `discover-skill-evals.sh`、`run-skill-evals.sh`）均为 `source-only`，仅在 `guru-trellis` 源码仓通过
+  `--mode source` 执行，不再向目标业务仓分发；业务仓安装校验禁止残留离线评测资产，installed smoke 经
+  `discover-skill-contract.sh` 与 `run-skill-command.sh` 直接验证运行时链路。详见
+  [ADR-SKILL-PROJECTION-WHITELIST](../adr/skill-projection-whitelist.md)。
 - `ARCH-INT-013`：Finalizer `base_reconciliation_required` output 通过声明的 consumer seed/projection 把
   prior `branch_review_commit` 与 exact task/base identity 投影到 Reconcile；确认后的 package-private executor
   只创建 expected-head local reconciliation commit。Review Branch bounded continuity 分离验证 prior/current

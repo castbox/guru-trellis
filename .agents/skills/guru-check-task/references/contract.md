@@ -18,7 +18,7 @@ command. No development Check result, pass or new external action is created.
 `delivery_planning_stale_recovery` is a separate semantic profile of this same
 Check owner. Its public input carries mode, task_ref, delivery_key and the
 actual `original_check_input`. Read its schema and
-`schemas/delivery-planning-stale-recovery-owner-1.0.schema.json` before invoking.
+`.trellis/guru-team/skills/packages/guru-check-task/schemas/delivery-planning-stale-recovery-owner-1.0.schema.json` before invoking.
 The private `--owner-result` is an envelope with `original_result`, optionally
 `corrected_result`, and, for old unbound results, `original_delivery`. It is
 not a downstream handoff.

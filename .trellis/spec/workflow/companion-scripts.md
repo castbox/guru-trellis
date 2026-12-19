@@ -1329,8 +1329,11 @@ Delivery/Completion projection, or task-work route is permitted.
 
 ## Skill Eval Discovery And Runner
 
-`discover-skill-evals.sh` and `run-skill-evals.sh` are thin wrappers for the
-deterministic `discover-skill-evals` and `run-skill-evals` subcommands.
+`discover-skill-evals.sh` and `run-skill-evals.sh` are source-only thin wrappers
+in `trellis/workflows/guru-team/scripts/bash/` for the deterministic
+`discover-skill-evals` and `run-skill-evals` subcommands (`--mode source` only;
+neither wrapper nor `runtime/eval_runner.py` is installed into business
+repositories).
 
 `run-skill-evals --adapter codex --codex-model <model>` optionally selects the
 native model for cases without a corpus-pinned model. It passes the existing
@@ -1339,7 +1342,7 @@ default. Other adapters and blank values are rejected before staging.
 Corpus-pinned semantic-authoring and qualification models remain authoritative.
 This execution option changes no owner, prompt, grading, output validation or
 fresh/saved lifecycle and does not modify user/global Codex configuration.
-Discovery validates source/installed registry and the row-selected Interface
+Discovery validates the source registry and the row-selected Interface
 1.4, 1.5, or 1.6 state before it
 loads the fixed package-local corpus, then validates corpus identity, profile
 and exit references, fixtures, assertions, adapter inventory, and exact public
@@ -1380,8 +1383,8 @@ grading mismatch is `evaluation_failed`. Expected non-success typed exits are
 ordinary passing behavior when their declared contract succeeds.
 
 Each closed descriptor names one executable wrapper and one native command.
-`run-skill-evals` resolves the wrapper below the selected source/installed
-`adapters/eval/` root, requires a regular executable file, and invokes it with
+`run-skill-evals` resolves the wrapper below the source
+`trellis/skills/guru-team/adapters/eval/` root, requires a regular executable file, and invokes it with
 the closed request. It never selects an adapter through an undocumented
 environment variable. The shared adapter resolves its preset-managed
 `guru-team-shared-eval` executable beside the adapter; Codex, Claude, and Cursor

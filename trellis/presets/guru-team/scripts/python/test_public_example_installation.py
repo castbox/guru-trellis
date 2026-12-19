@@ -39,24 +39,30 @@ class PublicExampleInstallationTests(unittest.TestCase):
                 self.assert_validation_passed(installed)
                 package = Path("guru-select-workflow-mode")
                 canonical = self.fixture.guru_root / "trellis/skills/guru-team/packages" / package
+                runtime_pkg = self.fixture.install_dst / "skills/packages" / package
+                for name in ("public-input.json", "workflow-mode-selection.json", "public-invocation-error.json"):
+                    relative = Path("examples") / name
+                    self.assertEqual((runtime_pkg / relative).read_bytes(), (canonical / relative).read_bytes())
+                check_runtime = self.fixture.install_dst / "skills/packages/guru-check-task"
+                check_source = self.fixture.guru_root / "trellis/skills/guru-team/packages/guru-check-task"
+                for name in ("phase2-authoring.json", "phase2-rejected-candidates.json"):
+                    self.assertEqual(
+                        (check_runtime / "examples" / name).read_bytes(),
+                        (check_source / "examples" / name).read_bytes(),
+                    )
+                issue_example = Path(".trellis/guru-team/skills/packages/guru-create-task/examples/public-create-issue-input.json")
+                read_issue = subprocess.run(["cat", str(issue_example)], cwd=self.fixture.repo, text=True, capture_output=True)
+                self.assertEqual(read_issue.returncode, 0, read_issue.stderr)
+                self.assertEqual(json.loads(read_issue.stdout)["creation"]["source_profile"], "existing_issue")
                 for skill_root in installer_tests.preset.selected_skill_roots({"codex"}):
                     projection = self.fixture.repo / skill_root / package
-                    for name in ("public-input.json", "workflow-mode-selection.json", "public-invocation-error.json"):
-                        relative = Path("examples") / name
-                        self.assertEqual((projection / relative).read_bytes(), (canonical / relative).read_bytes())
-                    self.assertFalse((projection / "runtime").exists())
+                    self.assertEqual((projection / "SKILL.md").read_bytes(), (canonical / "SKILL.md").read_bytes())
+                    for excluded in ("examples", "schemas", "interface.json", "runtime", "tests", "evals"):
+                        self.assertFalse((projection / excluded).exists(), f"{projection / excluded} must not be projected")
                     check_projection = self.fixture.repo / skill_root / "guru-check-task"
-                    check_source = self.fixture.guru_root / "trellis/skills/guru-team/packages/guru-check-task"
-                    for name in ("phase2-authoring.json", "phase2-rejected-candidates.json"):
-                        self.assertEqual(
-                            (check_projection / "examples" / name).read_bytes(),
-                            (check_source / "examples" / name).read_bytes(),
-                        )
-                    self.assertFalse((check_projection / "runtime").exists())
-                    issue_example = Path(skill_root) / "guru-create-task/examples/public-create-issue-input.json"
-                    read_issue = subprocess.run(["cat", str(issue_example)], cwd=self.fixture.repo, text=True, capture_output=True)
-                    self.assertEqual(read_issue.returncode, 0, read_issue.stderr)
-                    self.assertEqual(json.loads(read_issue.stdout)["creation"]["source_profile"], "existing_issue")
+                    self.assertEqual((check_projection / "SKILL.md").read_bytes(), (check_source / "SKILL.md").read_bytes())
+                    for excluded in ("examples", "schemas", "interface.json", "runtime", "tests", "evals"):
+                        self.assertFalse((check_projection / excluded).exists(), f"{check_projection / excluded} must not be projected")
                 self.assertEqual(list((self.fixture.repo / ".codex/skills").glob("guru-*")), [])
                 shared_check_schema = Path(".trellis/guru-team/skills/packages/guru-check-task/schemas/phase2-check.schema.json")
                 read_check_schema = subprocess.run(["cat", str(shared_check_schema)], cwd=self.fixture.repo, text=True, capture_output=True)

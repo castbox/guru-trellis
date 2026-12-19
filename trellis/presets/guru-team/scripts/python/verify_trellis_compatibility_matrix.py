@@ -2016,14 +2016,14 @@ def _run_installed_smokes(
             "cumulative_runtime_smokes": False,
             "runtime_smokes": [],
         }
-    installed_profile_evals = []
+    installed_profile_smokes = []
     for skill_id in (
         "guru-maintain-requirements-design-test-ssot",
         "guru-maintain-architecture-baseline",
         "guru-bootstrap-repository-ssot",
     ):
         discovery_log = work_root / f"discover-{skill_id}.log"
-        _run(
+        discovery_output = _run(
             (
                 str(wrappers / "discover-skill-contract.sh"),
                 "--root",
@@ -2034,45 +2034,15 @@ def _run_installed_smokes(
                 skill_id,
                 "--json",
             ),
+            capture=True,
             log=discovery_log,
         )
-        eval_output = _run(
-            (
-                str(wrappers / "run-skill-evals.sh"),
-                "--root",
-                str(target),
-                "--mode",
-                "installed",
-                "--skill",
-                skill_id,
-                "--adapter",
-                "shared",
-                "--run-root",
-                str(work_root / f"eval-{skill_id}"),
-                "--json",
-            ),
-            capture=True,
-            log=work_root / f"eval-{skill_id}.log",
+        discovery_result = _require_dict(
+            json.loads(discovery_output), f"installed {skill_id} discovery result"
         )
-        eval_result = _require_dict(
-            json.loads(eval_output), f"installed {skill_id} eval result"
-        )
-        if eval_result.get("status") != "passed":
-            raise MatrixError(f"installed {skill_id} profile eval did not pass")
-        cases = eval_result.get("cases")
+        if discovery_result.get("status") != "ok":
+            raise MatrixError(f"installed {skill_id} contract discovery did not pass")
         package = target / ".trellis/guru-team/skills/packages" / skill_id
-        corpus = _require_dict(_load_json(package / "evals/evals.json"), "eval corpus")
-        declared_cases = corpus.get("evals")
-        if not isinstance(declared_cases, list) or not declared_cases:
-            raise MatrixError(f"installed {skill_id} eval corpus has no cases")
-        expected_case_ids = _assert_shared_eval_case_identity(
-            skill_id, declared_cases, cases
-        )
-        covered_profiles = _sorted_strings(
-            str(row.get("input_profile_id"))
-            for row in declared_cases
-            if isinstance(row, dict) and isinstance(row.get("input_profile_id"), str)
-        )
         interface = _require_dict(_load_json(package / "interface.json"), "interface")
         public_contracts = _require_dict(
             interface.get("public_contracts"), "public_contracts"
@@ -2083,21 +2053,49 @@ def _run_installed_smokes(
             for row in input_contract.get("profiles", [])
             if isinstance(row, dict) and isinstance(row.get("id"), str)
         )
-        if covered_profiles != declared_profiles:
+        discovered_input = _require_dict(
+            discovery_result.get("input"), f"installed {skill_id} discovery input"
+        )
+        discovered_profiles = _sorted_strings(
+            str(row.get("id"))
+            for row in discovered_input.get("profiles", [])
+            if isinstance(row, dict) and isinstance(row.get("id"), str)
+        )
+        if discovered_profiles != declared_profiles:
             raise MatrixError(
-                f"installed {skill_id} profile coverage mismatch: "
-                f"declared={declared_profiles}, covered={covered_profiles}"
+                f"installed {skill_id} profile discovery mismatch: "
+                f"declared={declared_profiles}, discovered={discovered_profiles}"
             )
-        installed_profile_evals.append(
+        installed_profile_smokes.append(
             {
                 "skill_id": skill_id,
-                "adapter": "shared",
                 "platform_projection": platform,
-                "profiles": covered_profiles,
-                "case_count": len(expected_case_ids),
+                "profiles": discovered_profiles,
                 "status": "passed",
             }
         )
+    dispatcher_output = _run(
+        (
+            str(wrappers / "run-skill-command.sh"),
+            "--package-root",
+            str(target / ".trellis/guru-team/skills/packages/guru-verify-extension-installation"),
+            "--validator",
+            "extension_version_projection",
+            "--",
+            "--root",
+            str(target),
+        ),
+        capture=True,
+        log=work_root / "run-skill-command-smoke.log",
+    )
+    dispatcher_result = _require_dict(
+        json.loads(dispatcher_output), "installed run-skill-command smoke result"
+    )
+    extension_result = _require_dict(
+        dispatcher_result.get("result"), "installed run-skill-command smoke payload"
+    )
+    if _require_dict(extension_result.get("guru_team_extension"), "extension projection").get("status") != "ok":
+        raise MatrixError("installed run-skill-command smoke did not verify extension projection")
     clean_source = _prepare_clean_candidate_source(
         source_root, work_root / "clean-candidate-source"
     )
@@ -2108,13 +2106,13 @@ def _run_installed_smokes(
         work_root / "preset-clean-provenance.log",
     )
     # Pre-434 phase0/task-workspace/closeout transcripts require the pinned old
-    # graph. Current installed behavior is covered by the package profiles above.
+    # graph. Current installed behavior is covered by the runtime smokes above.
     return {
         "package_validator": "passed",
         "native_load": native_load,
         "cumulative_runtime_smokes": True,
-        "installed_profiles": installed_profile_evals,
-        "runtime_smokes": [row["skill_id"] for row in installed_profile_evals],
+        "installed_profiles": installed_profile_smokes,
+        "runtime_smokes": [row["skill_id"] for row in installed_profile_smokes],
     }
 
 

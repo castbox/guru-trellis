@@ -19,7 +19,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .installed import validate_skill_installed
 from .io import CommandError, read_json_file
 from .validate import validate as validate_skill_source
 
@@ -599,7 +598,7 @@ def tree_sha256(root: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         relative = path.relative_to(root)
-        if relative.parts[0] == "tests" or "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
+        if relative.parts[0] in {"tests", "evals"} or "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
             continue
         digest.update(relative.as_posix().encode("utf-8"))
         digest.update(b"\0")
@@ -685,17 +684,10 @@ def validate_instance(instance: Any, schema_path: Path, field_path: str) -> None
 
 
 def roots(root: Path, mode: str) -> tuple[Path, dict[str, Any]]:
-    if mode == "source":
-        skills = root / "trellis/skills/guru-team"
-        return skills, validate_skill_source(root, mode)
-    skills = root / ".trellis/guru-team/skills"
-    return skills, validate_skill_installed(
-        root,
-        skills,
-        root / ".trellis/workflow.md",
-        root / ".trellis/guru-team/extension.json",
-        require_workflow=False,
-    )
+    if mode != "source":
+        raise error("invalid_arguments", "mode", "Skill evals are source-only; run with --mode source in a guru-trellis source checkout.")
+    skills = root / "trellis/skills/guru-team"
+    return skills, validate_skill_source(root, mode)
 
 
 def package_context(skills: Path, skill_id: str) -> tuple[Path, dict[str, Any], dict[str, Any]]:
@@ -2184,7 +2176,7 @@ def parser() -> argparse.ArgumentParser:
     run_parser = subparsers.add_parser("run-skill-evals")
     for child in (discover_parser, run_parser):
         child.add_argument("--root", default=".")
-        child.add_argument("--mode", required=True, choices=("source", "installed"))
+        child.add_argument("--mode", required=True, choices=("source",))
         child.add_argument("--skill", required=True)
         child.add_argument("--json", action="store_true")
     run_parser.add_argument("--adapter", required=True, choices=ADAPTERS)

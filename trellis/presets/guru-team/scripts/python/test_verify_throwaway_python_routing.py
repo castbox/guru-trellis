@@ -271,7 +271,7 @@ class ThrowawayPythonRoutingTests(unittest.TestCase):
         result = self.check()
         self.assertEqual({Path(row["owner"]).name for row in result["shell_python_helpers"]},
                          {"check-skill-packages.sh", "discover-skill-contract.sh",
-                          "run-skill-evals.sh"})
+                          "run-skill-command.sh"})
         self.assertIn(ROUTING.PARALLEL_OWNER, {row["path"] for row in result["python_helpers"]})
         self.assertTrue(any(row["invocation_path"].endswith("/preview-change-context-history.sh")
                             for row in result["package_platform_wrappers"]))
@@ -280,7 +280,7 @@ class ThrowawayPythonRoutingTests(unittest.TestCase):
         for owner in (
             "trellis/workflows/guru-team/scripts/bash/check-skill-packages.sh",
             "trellis/workflows/guru-team/scripts/bash/discover-skill-contract.sh",
-            "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh",
+            "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh",
         ):
             with self.subTest(owner=owner):
                 inventory = self.load_inventory()
@@ -305,7 +305,7 @@ class ThrowawayPythonRoutingTests(unittest.TestCase):
 
     def test_current_shell_wrappers_reject_path_python(self) -> None:
         for name in ("check-skill-packages.sh", "discover-skill-contract.sh",
-                     "run-skill-evals.sh"):
+                     "run-skill-command.sh"):
             with self.subTest(name=name):
                 path = self.root / "trellis/workflows/guru-team/scripts/bash" / name
                 original = path.read_text(encoding="utf-8")
@@ -348,7 +348,7 @@ class ThrowawayPythonRoutingTests(unittest.TestCase):
             self.check()
 
     def test_matrix_installed_shell_wrapper_path_python_fails(self) -> None:
-        path = self.root / "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh"
+        path = self.root / "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh"
         path.write_text(path.read_text() + "\npython3 -V\n")
         with self.assertRaisesRegex(ROUTING.RoutingError, "bare PATH Python in shell helper"):
             self.check()

@@ -42,8 +42,8 @@ planning_root, whole scope and prior results; do not overwrite historical plans.
 The scope-only profile requires no Delivery. Draft gaps name the
 missing content, original owner and dependent stop. Complete each body at its
 own existing boundary, rather than demanding future stages early. The complete
-[detailed](../examples/planning-body/detailed/process.md) and
-[brief](../examples/planning-body/brief/process.md) examples teach this method;
+[detailed](.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/detailed/process.md) and
+[brief](.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/brief/process.md) examples teach this method;
 they are not current requirements, actual user replies or behavioral test proof.
 
 ## Whole-Task requirements, without Task Planning

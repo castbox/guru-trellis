@@ -155,17 +155,22 @@ Every `tests[]` entry is a package-relative `tests/<file>` path. It must be
 unique, lexically safe, resolve to an existing regular file below that active
 package's `tests/` root, and pass the same component-by-component `lstat`
 boundary as other package assets. Labels, missing paths, paths outside
-`tests/`, and symlink-backed evidence are invalid. Package tests remain
-canonical source-validation assets, but they are package-private and are not
-part of the installed runtime package projection. Installed
-`.trellis/guru-team/skills/packages/<skill>/` trees contain the declared public
-package files and runtime entrypoints only; platform projections continue to
-apply their stricter public allowlist. Reapply derives the installed path set
-from this projection, so unchanged historical managed `tests/` copies are
-removed with `skill_packages.removals` provenance while locally edited copies
-remain preserved through the normal conflict/sidecar path. Source validation
-reports canonical package tests separately from installed validation, and
-installed validation rejects any package-local `tests/` path.
+`tests/`, and symlink-backed evidence are invalid. Package `tests/` and offline `evals/` remain canonical
+source-only assets and are not part of the installed runtime package
+projection. Installed `.trellis/guru-team/skills/packages/<skill>/` trees
+contain the declared runtime package files (excluding `tests/` and `evals/`)
+only; platform projections apply the stricter explicit allowlist owned in
+`runtime/installed.py` (`SKILL.md`, `references/**`, `templates/**`,
+`agents/**`, and the declared public `scripts/<wrapper>`), omitting `schemas/`,
+`examples/`, `evals/`, `consumers/`, `interface.json`, `commands.json`,
+`runtime/`, `tests/`, and `errors/`. Reapply derives the installed path set
+from this projection, so unchanged historical managed `tests/`, `evals/`, and
+non-allowlist platform copies are removed with `skill_packages.removals`
+provenance while locally edited copies remain preserved through the normal
+conflict/sidecar path. Source validation reports canonical package tests
+separately from installed validation, and installed validation rejects any
+package-local `tests/` or `evals/` path as well as installed `adapters/eval/`,
+`skill-eval*.schema.json`, or `runtime/eval_runner.py`.
 
 Workflow and standalone execution use the same preconditions and may reuse
 evidence only when its identity and freshness still match. Missing, stale, or

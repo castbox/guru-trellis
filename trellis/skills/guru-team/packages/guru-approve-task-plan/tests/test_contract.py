@@ -528,8 +528,8 @@ class ApproveTaskPlanPackageContractTests(unittest.TestCase):
             repo_root
             / "trellis/skills/guru-team/packages/guru-approve-task-plan"
         )
-        mode = "source" if self.package == source_package else "installed"
-        runner = repo_root / ".trellis/guru-team/scripts/bash/run-skill-evals.sh"
+        mode = "source"
+        runner = repo_root / "trellis/workflows/guru-team/scripts/bash/run-skill-evals.sh"
         semantic = next(
             row for row in self.read("evals/evals.json")["evals"]
             if row["id"] == "approved-initial"

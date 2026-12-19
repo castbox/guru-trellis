@@ -63,7 +63,7 @@ meanings. This owner makes no source, scope or route-intent judgment and adds
 no semantic Gate, Task/session writer or checkpoint.
 
 The Interface 1.10 `call_local.public_input` declares this package's
-`schemas/public-input-current-2.0.schema.json` aggregate and its public example.
+`.trellis/guru-team/skills/packages/guru-sync-base/schemas/public-input-current-2.0.schema.json` aggregate and its public example.
 Clarify's `skill_call_local_input` consumer references this target Interface;
 discovery resolves the target-owned declaration. The producer does not choose
 another schema. The ordinary scalar CLI remains available for scalar inputs;
@@ -236,10 +236,11 @@ Interface path values retain their existing roots:
 | `schemas/` or `examples/` | `.trellis/guru-team/skills/packages/guru-sync-base/` | `trellis/skills/guru-team/packages/guru-sync-base/` |
 | `consumers/` | `.trellis/guru-team/skills/` | `trellis/skills/guru-team/` |
 
-A platform projection exposes this package's public schemas and examples under
-its own Skill directory. Shared `consumers/` schemas remain under the shared
-installed root; do not append them to `.agents/skills/guru-sync-base/` or to
-`.trellis/guru-team/skills/packages/guru-sync-base/`.
+A platform projection exposes only `SKILL.md`, `references/`, `templates/`,
+`agents/`, and the declared public `scripts/<wrapper>`. Read package schemas and
+examples from `.trellis/guru-team/skills/packages/guru-sync-base/` and shared
+`consumers/` schemas from `.trellis/guru-team/skills/consumers/`; do not copy
+them into `.agents/skills/guru-sync-base/` or other platform directories.
 
 For `public_contracts.invocation.call_local.envelope`, read the actual installed
 schema from the repository root:
@@ -266,7 +267,7 @@ and output schemas under that package's `schemas/` directory. Consume only the
 formal stdout DTO; this call does not require an `owner_result` field.
 
 For qualification refresh, the dedicated public input is
-`schemas/public-confirmation-refresh-read-input-1.0.schema.json`: supply
+`.trellis/guru-team/skills/packages/guru-sync-base/schemas/public-confirmation-refresh-read-input-1.0.schema.json`: supply
 `source_exit=refresh_context`, mode, repo_root, `route=repo_change`,
 `operation=read`, original commit as base_ref and exact return_identity.
 The envelope's schema path advances to 2.0 while its transport field

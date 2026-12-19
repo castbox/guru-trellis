@@ -299,7 +299,7 @@ evidence or source evidence actually reviewed, with matching `evidence_refs`
 (for example `transition.context_result_sha256`). Do not precompute private
 linkage or import eval runtime. Target hashes and prerequisites are derived by
 the recorder; draft `source_request_sha256` remains the existing source
-authority input described above. `examples/issue-review.json` is a complete
+authority input described above. `.trellis/guru-team/skills/packages/guru-review-change-request/examples/issue-review.json` is a complete
 recorded-result example, not the minimal authoring input. Replace owner_result
 with record receipt `result` for check, then add only check receipt `result.validation_receipt` for
 invoke. No repository file is needed for this call-local exchange.
@@ -312,7 +312,7 @@ the authored `target.draft_id`, and `public_input.target_locator` to that exact
 value. Preserve the entire transition, including mode and continuation id.
 An example's locator is fictional shape data: never substitute it, an Issue
 label such as `#145`, or a newly invented id for the producer's locator.
-`examples/change-request.json` and `examples/public-proposed-draft-input.json`
+`.trellis/guru-team/skills/packages/guru-review-change-request/examples/change-request.json` and `.trellis/guru-team/skills/packages/guru-review-change-request/examples/public-proposed-draft-input.json`
 illustrate the same draft identity; they supply no real prerequisite output.
 
 For `standalone_request`, use that same actual producer locator as
@@ -418,7 +418,7 @@ the producer's distinct draft locator. No example value supplies an identity
 or prerequisite pass. The same call works with either actual producer mode.
 
 The recorder receives minimal authoring, not the old complete
-`examples/issue-review.json` result. Omit `reviewed_linkage_sha256`,
+`.trellis/guru-team/skills/packages/guru-review-change-request/examples/issue-review.json` result. Omit `reviewed_linkage_sha256`,
 `scope_conclusion_sha256`, and `findings_count` from the authored Gate. Do not
 import eval/private runtime or hash `evidence_linkage` to supply them. Record
 derivation and target normalization are existing capabilities, not a new

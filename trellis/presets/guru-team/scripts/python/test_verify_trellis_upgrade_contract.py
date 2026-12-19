@@ -1839,26 +1839,30 @@ exit 23
             self.matrix_text.index("def _run_installed_smokes(") :
             self.matrix_text.index("\ndef validate_cell(")
         ]
-        self.assertIn('wrappers / "run-skill-evals.sh"', smoke)
-        self.assertIn('"--adapter",\n                "shared"', smoke)
+        self.assertIn('wrappers / "discover-skill-contract.sh"', smoke)
+        self.assertIn('wrappers / "run-skill-command.sh"', smoke)
+        self.assertNotIn('wrappers / "run-skill-evals.sh"', smoke)
         self.assertIn('"platform_projection": platform', smoke)
         self.assertIn('"guru-maintain-requirements-design-test-ssot"', smoke)
         self.assertIn('"guru-maintain-architecture-baseline"', smoke)
         self.assertIn('"guru-bootstrap-repository-ssot"', smoke)
-        self.assertIn("covered_profiles != declared_profiles", smoke)
+        self.assertIn("discovered_profiles != declared_profiles", smoke)
         self.assertNotIn('"--help"', smoke)
 
     def test_python_matrix_runs_installed_smokes_through_target_resolver(self) -> None:
         target, source, work = Path("/fixture/target"), Path("/fixture/source"), Path("/fixture/work")
         def load(path):
-            if path.name == "evals.json":
-                return {"evals": [{"id": "normal-case", "input_profile_id": "normal"}]}
             return {"public_contracts": {"input": {"profiles": [{"id": "normal"}]}}}
         def run(argv, **kwargs):
-            if Path(argv[0]).name == "run-skill-evals.sh":
+            if Path(argv[0]).name == "discover-skill-contract.sh":
                 return json.dumps({
-                    "status": "passed",
-                    "cases": [{"case_id": "normal-case"}],
+                    "status": "ok",
+                    "input": {"profiles": [{"id": "normal"}]},
+                })
+            if Path(argv[0]).name == "run-skill-command.sh":
+                return json.dumps({
+                    "formal_exit": False,
+                    "result": {"guru_team_extension": {"status": "ok"}},
                 })
             if any(
                 Path(str(part)).name == "verify_installed_task_workspace.py"

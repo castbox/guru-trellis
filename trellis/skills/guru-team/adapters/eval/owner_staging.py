@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 
 from adapters.eval.eval_constants import (
     ARCHITECTURE_PUBLIC_AUTHORING_FACTS,
@@ -101,8 +102,6 @@ def stage_owner_execution(
         if (
             hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
             != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-            or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-            != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
         ):
             raise ValueError("semantic authoring package does not match the evaluated contract")
         from adapters.eval.architecture_authoring import DELIVERY_CONTEXT, stage_architecture_facts
@@ -121,8 +120,6 @@ def stage_owner_execution(
         if (
             hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
             != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-            or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-            != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
             or package_tree_sha256(package) != request.get("package_sha256")
         ):
             raise ValueError("qualification installed package does not match the evaluated contract")
@@ -149,8 +146,6 @@ def stage_owner_execution(
         if (
             hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
             != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-            or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-            != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
         ):
             raise ValueError("owner staging package does not match the evaluated package contract")
         run_git(fixture, "add", ".")
@@ -216,8 +211,6 @@ def stage_owner_execution(
     if (
         hashlib.sha256((package / "interface.json").read_bytes()).hexdigest()
         != hashlib.sha256((request_package / "interface.json").read_bytes()).hexdigest()
-        or hashlib.sha256((package / "evals/evals.json").read_bytes()).hexdigest()
-        != hashlib.sha256((request_package / "evals/evals.json").read_bytes()).hexdigest()
     ):
         raise ValueError("owner staging package does not match the evaluated package contract")
     runtime_dir = fixture / ".trellis/.runtime/guru-team/evals"

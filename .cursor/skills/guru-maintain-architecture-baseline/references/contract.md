@@ -166,7 +166,7 @@ external approval and does not authorize caller self-assessment.
 The owner execution sequence is public input validation, the profile-specific
 read order below, applicable project-check execution/evidence review,
 semantic Architecture or current eligibility judgment, result authoring against
-`schemas/semantic-result.schema.json`, one `scripts/invoke.sh --invocation -`
+`.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/schemas/semantic-result.schema.json`, one `scripts/invoke.sh --invocation -`
 call, and consumption of its single typed exit. Routine confirmation is not an
 authoring prerequisite and no confirmation wording or state belongs in the
 result.

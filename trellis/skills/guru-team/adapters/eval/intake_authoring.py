@@ -73,7 +73,7 @@ def stage_intake_facts(request: dict[str, Any], execution_root: Path,
         if method.is_symlink() or not method.is_file():
             raise ValueError(f"Intake public method is unavailable: {relative}")
     package = fixture / ".trellis/guru-team/skills/packages" / INTAKE_SKILLS[-1]
-    for name in ("interface.json", "evals/evals.json"):
+    for name in ("interface.json",):
         if (package / name).read_bytes() != (Path(request["package_root"]) / name).read_bytes():
             raise ValueError("Intake installed package differs from evaluated package")
     evidence = []

@@ -9,11 +9,12 @@ from pathlib import Path
 from typing import Any
 
 from .io import CommandError, fail, read_json_file, write_json
-from .installed import platform_projection_maps, validate_skill_installed
+from .installed import filter_platform_public_files, platform_projection_maps, validate_skill_installed
 from .schema import validate_json
 
 
-APPROVED_KERNEL_FILES = {
+SOURCE_ONLY_KERNEL_FILES = frozenset({"eval_runner.py"})
+INSTALLED_KERNEL_FILES = {
     "__init__.py",
     "command.py",
     "base_selection.py",
@@ -23,7 +24,6 @@ APPROVED_KERNEL_FILES = {
     "bootstrap_transport.py",
     "compat.py",
     "discovery.py",
-    "eval_runner.py",
     "installed.py",
     "io.py",
     "issue_snapshot.py",
@@ -46,6 +46,7 @@ APPROVED_KERNEL_FILES = {
     "validate.py",
     "worktree_paths.py",
 }
+APPROVED_KERNEL_FILES = INSTALLED_KERNEL_FILES | SOURCE_ONLY_KERNEL_FILES
 
 
 def _fold_string(node: ast.AST) -> str | None:
@@ -359,6 +360,7 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
     for row in active:
         package_id = row["id"]
         package = packages / package_id
+        interface = read_json_file(package / "interface.json", f"{package_id}.interface")
         if platform_root is not None:
             projection = platform_root / package_id
             supported = set(row.get("supported_platforms", []))
@@ -367,7 +369,29 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                 if projection.exists() or projection.is_symlink():
                     raise CommandError("projection_invalid", str(projection), "Remove the package projection from a platform it does not support.")
             else:
-                if not (projection / "SKILL.md").is_file() or (projection / "runtime").exists() or (projection / "errors").exists() or (projection / "tests").exists():
+                if not projection.is_dir() or projection.is_symlink() or not (projection / "SKILL.md").is_file():
+                    raise CommandError("projection_invalid", str(projection), "Install only the declared public package projection.")
+                source_files = sorted(
+                    path
+                    for path in package.rglob("*")
+                    if path.is_file()
+                    and not path.is_symlink()
+                    and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(package).parts)
+                    and path.suffix not in {".pyc", ".pyo"}
+                )
+                expected_inner = {
+                    path.relative_to(package).as_posix()
+                    for path in filter_platform_public_files(package, interface, source_files)
+                }
+                actual_inner = {
+                    path.relative_to(projection).as_posix()
+                    for path in projection.rglob("*")
+                    if path.is_file()
+                    and not path.is_symlink()
+                    and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(projection).parts)
+                    and path.suffix not in {".pyc", ".pyo"}
+                }
+                if actual_inner != expected_inner:
                     raise CommandError("projection_invalid", str(projection), "Install only the declared public package projection.")
                 public_only += 1
         if mode == "source":
@@ -378,7 +402,6 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                 and not path.is_symlink()
                 and "tests" in path.relative_to(package).parts
             )
-        interface = read_json_file(package / "interface.json", f"{package_id}.interface")
         validate_interface_contract(skills, package, row, interface)
         if interface.get("execution_kind") == "instruction_only":
             validate_instruction_package(package, row, interface, source=mode == "source")
@@ -472,7 +495,8 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
         declared_python = {path for path in inventory if path.suffix == ".py"}
         actual_python = {path.relative_to(kernel) for path in kernel.rglob("*.py")
                          if "tests" not in path.relative_to(kernel).parts
-                         and "__pycache__" not in path.relative_to(kernel).parts}
+                         and "__pycache__" not in path.relative_to(kernel).parts
+                         and path.relative_to(kernel).as_posix() not in SOURCE_ONLY_KERNEL_FILES}
         if declared_python != actual_python:
             raise CommandError("missing_contract", "runtime.inventory",
                                "Include every production runtime module in the installer inventory; "

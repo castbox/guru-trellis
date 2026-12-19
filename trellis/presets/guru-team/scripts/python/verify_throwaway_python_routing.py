@@ -1443,7 +1443,8 @@ def check_inventory(repo_root: Path, inventory_path: Path) -> dict[str, Any]:
     smoke_source = ast.get_source_segment(matrix_source, smoke)
     if not all(token in smoke_source for token in (
         'wrappers / "check-skill-packages.sh"',
-        'wrappers / "run-skill-evals.sh"',
+        'wrappers / "discover-skill-contract.sh"',
+        'wrappers / "run-skill-command.sh"',
         'verify_native_platform_load(target, platform,',
     )):
         raise RoutingError("matrix installed managed runner drift")

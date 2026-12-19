@@ -151,9 +151,9 @@ receipt envelopes are not observations. Do not flatten the object into top-level
 `native_observation` or `next_owner_observation` fields, edit captured output, or
 use private recovery state to infer this input.
 
-See [the task-resumed example](../examples/finalize-review-task-resumed.json) for
+See [the task-resumed example](.trellis/guru-team/skills/packages/guru-maintain-legacy-task/examples/finalize-review-task-resumed.json) for
 `convert` and `archive_resume`, and
-[the history-archived example](../examples/finalize-review-history-archived.json)
+[the history-archived example](.trellis/guru-team/skills/packages/guru-maintain-legacy-task/examples/finalize-review-history-archived.json)
 for `history_closeout`. These are illustrative shapes: replace their commands,
 observations and output identity with this operation's actual reviewed values.
 They are not current evidence or a passed gate.
