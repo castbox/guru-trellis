@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-19T16:14:40Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "12-19-1009-tighten-skill-projection-whitelist",
+    "title": "收紧 preset 平台与运行时 Skill 投影白名单：停止向业务仓库分发平台冗余 JSON 与离线 evals",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist",
+    "archive_dir": ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "codex/1009-tighten-skill-projection-whitelist",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "收紧 preset 平台与运行时 Skill 投影白名单：停止向业务仓库分发平台冗余 JSON 与离线 evals",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist",
+          ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/finish-summary.json",
+          ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+          ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1009"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "codex/1009-tighten-skill-projection-whitelist"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist",
+        ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/finish-summary.json",
+        ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+        ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "收紧 preset 平台与运行时 Skill 投影白名单：停止向业务仓库分发平台冗余 JSON 与离线 evals；#1009；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
