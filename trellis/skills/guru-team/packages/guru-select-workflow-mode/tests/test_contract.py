@@ -254,30 +254,38 @@ class WorkflowModeContractTest(unittest.TestCase):
         # Pre-#887 conflict forcing Issue creation through standard_intake is removed.
         self.assertNotIn("A request whose outcome is creating a GitHub Issue requires", skill)
         self.assertNotIn("Select `standard_intake` for that requested publication scope", skill)
-        # Exclusive Lane 5 scoping and explicit exclusion of Lanes 1-4 across all three surfaces.
+        # Exclusive fresh Lane 5 scoping and explicit exclusion of Lanes 1-4 and
+        # established workflow exits across all surfaces (including P2-01 scenarios A & B).
+        workflow_norm = " ".join(workflow.split())
         for surface_name, surface, required_phrases in (
             (
                 "SKILL.md",
                 skill,
                 (
-                    "Run this Skill **only** for Guru Team Gate Lane 5 requests",
+                    "Run this Skill **only** for **fresh** Guru Team Gate Lane 5 requests",
+                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
                     "Do **not** invoke this Skill for:",
                     "**Lane 1 (Exploration, research, diagnosis, and general inquiry)**",
                     "**Lane 2 (Independent read-only review)**",
                     "**Lane 3 (Independent external operations and non-code ops)**",
                     "**Lane 4 (Issue creation and revision)**",
                     "issue_creation_direct",
+                    "`guru-create-issue` escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue` without invoking this Skill",
+                    "`guru-create-issue:created` continues directly to `guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake` without re-entering this Skill",
                 ),
             ),
             (
                 "references/contract.md",
                 contract,
                 (
-                    "Entry applies **only** to Guru Team Gate Lane 5",
-                    "Lanes 1–4 remain strictly outside this entry:",
+                    "Entry applies **only** to **fresh** Guru Team Gate Lane 5 requests",
+                    "no active Task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection",
+                    "Lanes 1–4 and established workflow exits remain strictly outside this entry:",
                     "(Lane 1)",
                     "(Lane 2)",
                     "(Lane 3)",
+                    "unbounded creation escalation directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
+                    "create-and-start `guru-create-issue:created -> guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
                     ", Lane 4)",
                 ),
             ),
@@ -291,10 +299,22 @@ class WorkflowModeContractTest(unittest.TestCase):
                     "Route Lane 3 (independent external operations and non-code ops, plus Manual Git/GitHub Operations)",
                     "without mode selection",
                     "Route Lane 4",
+                    "unbounded creation coverage escalates directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness -> guru-create-issue`",
+                    "create-and-start continues from `guru-create-issue:created` directly to `guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`",
                     "without routing through `guru-select-workflow-mode` -> `standard_intake`",
-                    "Only Lane 5",
-                    "invokes `guru-select-workflow-mode` outside an active-task route",
-                    "Every Lane 5 repository-change request not already routed through an active task invokes the selector",
+                    "Only fresh Lane 5",
+                    "with no active Task, no established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes `guru-select-workflow-mode`",
+                    "Every fresh Lane 5 repository-change request with no active task, no already-established workflow exit (such as `guru-create-issue:created`), and no still-current mode selection invokes the selector",
+                ),
+            ),
+            (
+                "workflow.md",
+                workflow_norm,
+                (
+                    "For create-and-start, after `guru-create-issue:created` and review comment readback, continue directly through `created`'s declared consumer (`guru-sync-base -> guru-issue-intake-base-router -> guru-review-change-request:existing_issue_intake`) without re-entering `guru-select-workflow-mode`.",
+                    "`guru-create-issue` escalates directly to the existing full investigation chain (`guru-sync-base -> guru-discover-change-context -> guru-clarify-requirements -> proposed_draft Readiness -> guru-create-issue`) without invoking `guru-select-workflow-mode`.",
+                    "Initial fresh Lane 5 requests selecting these full Intake profiles first complete the mandatory selector → Sync → Discovery graph",
+                    "an Issue-only creation request escalated from `guru-create-issue` because local coverage cannot be bounded enters Sync → Discovery → Clarify directly without invoking `guru-select-workflow-mode`",
                 ),
             ),
         ):
@@ -302,6 +322,8 @@ class WorkflowModeContractTest(unittest.TestCase):
                 with self.subTest(surface=surface_name, phrase=phrase):
                     self.assertIn(phrase, surface)
         self.assertNotIn("Every change-intent request not already routed through an active task invokes", wf_contract)
+        self.assertNotIn("create-and-start enters Lane 5 from the formal Issue after readback", workflow_norm)
+        self.assertNotIn("create-and-start enters Lane 5 only after formal Issue and comment readback", skill)
         self.assertIn("### Independent External Operations And Non-Code Ops", workflow)
         self.assertIn("### Manual Git/GitHub Operations", workflow)
         self.assertLess(

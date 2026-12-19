@@ -4,18 +4,24 @@ This is a semantic Skill with a minimal public handoff. The public input only
 identifies the invocation mode and caller continuation. The AI must not infer
 the selection from a script, keyword list, or recorder result.
 
-Entry applies **only** to Guru Team Gate Lane 5 (committed repository change
-delivery: modifying tracked repository files or starting formal delivery
-planning for a decided change or Issue, including committed planning that defers
-file writes or resource creation). Lanes 1–4 remain strictly outside this entry:
+Entry applies **only** to **fresh** Guru Team Gate Lane 5 requests (committed
+repository change delivery: modifying tracked repository files or starting
+formal delivery planning for a decided change or Issue, including committed
+planning that defers file writes or resource creation) that have no active Task,
+no already-established workflow exit (such as `guru-create-issue:created`), and
+no still-current mode selection. Lanes 1–4 and established workflow exits remain
+strictly outside this entry:
 exploration/research/incident diagnosis/whole-repository thematic scans/general
 Q&A (Lane 1), independent read-only review (Lane 2), independent external
 operations and non-code ops including Manual Git/GitHub Operations (Lane 3),
-and Issue creation/revision (`guru-create-issue` direct entry or Clarify
-existing-Issue revision, Lane 4). For qualifying no-task Lane 5 delivery intent,
-loading an upstream method does not replace the actual public selection or the
-selected Guru owner. Respect deferred side effects while following the
-workflow's mandatory graph.
+and Issue creation/revision (`guru-create-issue` direct entry, unbounded
+creation escalation directly to `Sync -> Discovery -> Clarify -> proposed_draft
+Readiness -> guru-create-issue`, create-and-start `guru-create-issue:created ->
+guru-sync-base -> guru-issue-intake-base-router -> existing_issue_intake`, or
+Clarify existing-Issue revision, Lane 4). For qualifying fresh no-task Lane 5
+delivery intent, loading an upstream method does not replace the actual public
+selection or the selected Guru owner. Respect deferred side effects while
+following the workflow's mandatory graph.
 
 The owner-private result is transient and contains the semantic selection,
 confirmation disposition, and current continuation identity. The public DTO

@@ -16,11 +16,13 @@ Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
 any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
-Run this Skill **only** for Guru Team Gate Lane 5 requests — committed
+Run this Skill **only** for **fresh** Guru Team Gate Lane 5 requests — committed
 repository change delivery (modifying tracked repository files or starting
 formal delivery planning for a decided change or Issue, including committed
 delivery planning where file writes or resource creation are deferred) that has
-not already entered an active-task route. Do **not** invoke this Skill for:
+no active Task, no already-established workflow exit (such as
+`guru-create-issue:created`), and no still-current mode selection. Do **not**
+invoke this Skill for:
 
 - **Lane 1 (Exploration, research, diagnosis, and general inquiry)**: incident
   troubleshooting, root-cause diagnosis, whole-repository thematic read-only
@@ -33,9 +35,14 @@ not already entered an active-task route. Do **not** invoke this Skill for:
   K8s/container/image, database/remote-config ops, local tooling, or Manual
   Git/GitHub Operations;
 - **Lane 4 (Issue creation and revision)**: Issue-only creation enters
-  `guru-create-issue` (`issue_creation_direct`) directly, and existing Issue
-  body revisions follow `guru-clarify-requirements` (create-and-start enters
-  Lane 5 only after formal Issue and comment readback).
+  `guru-create-issue` (`issue_creation_direct`) directly; when local
+  investigation cannot bound coverage, `guru-create-issue` escalates directly to
+  `Sync -> Discovery -> Clarify -> proposed_draft Readiness ->
+  guru-create-issue` without invoking this Skill; for create-and-start,
+  `guru-create-issue:created` continues directly to `guru-sync-base ->
+  guru-issue-intake-base-router ->
+  guru-review-change-request:existing_issue_intake` without re-entering this
+  Skill; and existing Issue body revisions follow `guru-clarify-requirements`.
 
 For qualifying Lane 5 requests, complete this selection before the selected
 Guru owner conducts the formal Intake/planning or task-free execution; loading

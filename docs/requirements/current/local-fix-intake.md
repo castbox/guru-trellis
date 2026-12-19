@@ -1,5 +1,7 @@
 # 局部修复 Intake 与一致性诊断
 
+#1013由原RDT owner在完整实施和真实工程结果后完成final_integration并读回；状态为integrated_pending_review，尚待TaskCommit及独立committed Review。固定前驱Git 292b8fce3b7d96c2f11c11b638066c33d57df1ec；来源、收窄边界与配对层核查见[#1013追踪](../../requirements-design-test-contributions/1013-followup-routing-tests/traceability.md)。旧观察保留原截止。
+
 #850由原RDT owner整合当前职责与关系，状态为integrated_pending_review，尚待TaskCommit及独立committed Review。固定前驱Git a72981db56d2070d8140b468cab3a97ae82effd3；来源、替代范围和本轮未验证边界见[本次追踪](../../requirements-design-test-contributions/850-wording-retirement/traceability.md)。旧观察保留原截止。
 
 #819由原RDT owner在完整实施和真实工程结果后完成final_integration并读回；状态为integrated_pending_review，尚待TaskCommit及独立committed Review。固定before=4f2adef1f7b099f78bb8429e8b8facd66dce3bfc，来源与替代边界见[#819追踪](../../requirements-design-test-contributions/819-issue-review-intake/traceability.md)。以下旧观察保其原截止；本轮实际结果由[#819 Test](../../requirements-design-test-contributions/819-issue-review-intake/test.md)拥有。
@@ -58,7 +60,7 @@ Discovery与Clarify两个原owner以真实局部profile、必要输入和逐出�
 
 局部返回保真实来源kind、selected_ref、commit；固定对象read不替owner选择Task集成branch，当前Create Task只接reviewed_base_source，selected_base_ref与delivery_target分别承担原职责。保同仓commit、acquisition等值、真实同步和原成功恢复条件，完整链不反拼旧transition。只有选定来源真实失效回原Sync；会话、Agent、时间或无关HEAD变化本身不使覆盖失效。
 
-无Issue讨论仍经原标准调查/Clarify；只讨论或草稿在对应结果结束。需要创建须完整草稿Clarify/Readiness后进入R819-01创建和评论读回；只创建至created结束，还要求开工则正式Issue经Sync→先行复核。合法standalone_request/no_issue保完整原审核和Task创建，不造空Issue或评论。Task身份、checkout、分支/资源、副作用和后续规划/交付门禁保持。
+已明确进入完整 Intake 的无 Issue 需求讨论与草稿编写仍经原标准调查/Clarify；只讨论或草稿在对应结果结束；未决定变更的探索、排障、全仓盘点、方案对比与普通问答直接走 Gate 路径 ① 只读执行。需要创建须完整草稿Clarify/Readiness后进入R819-01创建和评论读回；只创建至created结束，还要求开工则正式Issue经Sync→先行复核。合法standalone_request/no_issue保完整原审核和Task创建，不造空Issue或评论。Task身份、checkout、分支/资源、副作用和后续规划/交付门禁保持。
 
 公共profiles、逐出口schema、consumers、例子及恢复通过本项matching迁移和原installer同步；AI判覆盖/路线，脚本执行/校验客观事实，不增独立复核Skill、长期ledger或digest authority。对应D819-04、T819-03/04/05。完整当前定义由原RDT owner沿#819 final_integration整合，真实观察由本次Test单写；实施及验收状态不能由本条存在推出。
 

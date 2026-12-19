@@ -170,20 +170,30 @@ task for non-change requests):
    `guru-select-workflow-mode`.
 4. **Lane 4 — Issue creation and revision**:
    Issue-only creation invokes `guru-create-issue` (`issue_creation_direct`)
-   directly and ends at `created` after Issue and review comment readback;
-   create-and-start enters Lane 5 from the formal Issue after readback; existing
-   Issue body revisions retain their `guru-clarify-requirements` revision
-   contract. Never route Issue creation or revision through
-   `guru-select-workflow-mode` -> `standard_intake`.
+   directly and ends at `created` after Issue and review comment readback. If
+   local investigation cannot bound coverage for an Issue-only creation request,
+   `guru-create-issue` escalates directly to the existing full investigation
+   chain (`guru-sync-base -> guru-discover-change-context ->
+   guru-clarify-requirements -> proposed_draft Readiness -> guru-create-issue`)
+   without invoking `guru-select-workflow-mode`. For create-and-start, after
+   `guru-create-issue:created` and review comment readback, continue directly
+   through `created`'s declared consumer (`guru-sync-base ->
+   guru-issue-intake-base-router ->
+   guru-review-change-request:existing_issue_intake`) without re-entering
+   `guru-select-workflow-mode`. Existing Issue body revisions retain their
+   `guru-clarify-requirements` revision contract. Never route Issue creation or
+   revision through `guru-select-workflow-mode` -> `standard_intake`.
 5. **Lane 5 — Repository change delivery**:
    requests committed to modifying tracked repository files (code, config, docs,
    or tests) or starting formal delivery planning for a decided change or Issue
    (including committed delivery planning where file writes or resource creation
    are deferred). This is the **only** no-Task lane that invokes
-   `guru-select-workflow-mode`, after active-Task, incomplete-closeout, and
-   Reactivate checks; active-task change intent enters its existing
-   phase/scope-change owner. Respect deferred writes and resource creation
-   throughout the selected route.
+   `guru-select-workflow-mode` — and **only** for a fresh repository-change
+   request with no active Task, no already-established workflow exit (such as
+   `guru-create-issue:created`), and no still-current mode selection — after
+   active-Task, incomplete-closeout, and Reactivate checks; active-task change
+   intent enters its existing phase/scope-change owner. Respect deferred writes
+   and resource creation throughout the selected route.
 
 **Exploration-to-delivery transition and anti-jump-the-gun rule**:
 - Questions still resolving "why / current state / options / how to fix /
@@ -204,8 +214,14 @@ Lane 5 routing and mode-selection summary:
   `task_free` invokes `guru-execute-task-free-change`;
 - new Task intake enters whole-scope Author only through guru-create-task:created;
   existing active Tasks use the bound Task/Delivery continuation and actual owner.
-  a created Issue returns to fresh Intake when the user also requests work;
-- `guru-select-workflow-mode` owns the semantic choice for Lane 5 only. The shortest explicit
+  a created Issue continues from `guru-create-issue:created` directly to
+  `guru-sync-base -> guru-issue-intake-base-router ->
+  guru-review-change-request:existing_issue_intake` when the user also requests
+  work (without re-entering `guru-select-workflow-mode`);
+- `guru-select-workflow-mode` owns the semantic choice only for fresh Lane 5
+  repository-change requests that have no active Task, no established workflow
+  exit (such as `guru-create-issue:created`), and no still-current mode
+  selection. The shortest explicit
   request is `这次走 task-free` and routes directly. Without explicit intent,
   high-confidence bounded, reversible, low-risk work routes automatically to
   task-free; evidence that is probably suitable but insufficient opens one
@@ -264,9 +280,12 @@ and invokes Author; do not repeat completed Clarify interviews, ask routine
 planning consent, reset task identity or let the method write business docs. Invoke
 `guru-clarify-requirements` with `standard_intake` for ordinary initial Intake
 or `reviewed_plan_intake` for explicitly selected existing requirements/design.
-Initial requests selecting these full Intake profiles first complete the
-mandatory selector → Sync → Discovery graph and use actual `context_ready`
-as Clarify entry; loading a method alone
+Initial fresh Lane 5 requests selecting these full Intake profiles first
+complete the mandatory selector → Sync → Discovery graph and use actual
+`context_ready` as Clarify entry (an Issue-only creation request escalated from
+`guru-create-issue` because local coverage cannot be bounded enters Sync →
+Discovery → Clarify directly without invoking `guru-select-workflow-mode`);
+loading a method alone
 does not permit a product question before that entry. Deferred writes or
 resource creation remain deferred throughout the graph.
 Its declared profiles and context loop are package-owned; method loading does not
@@ -332,13 +351,16 @@ Discovery context_request to that same Clarify; Clarify completes only the reque
 remaining dependency after every return. Necessary full Intake retains actual
 Sync -> Discovery -> Clarify -> current_issue Readiness.
 
-For committed full-Intake draft authoring or a creation request whose unbounded
-coverage requires full Intake, use Sync -> Discovery -> Clarify (ordinary
-exploration, diagnosis, and technical option comparison remain in Gate Lane 1).
-Full-Intake draft-only work ends at the requested draft. Full Intake for
-creation continues through proposed_draft Readiness -> original Create Issue. A
-request to start work uses the formal Issue and actual live comment at Sync ->
-existing-Issue Readiness.
+For committed full-Intake draft authoring or a creation request escalated from
+`guru-create-issue` whose unbounded coverage requires full Intake, use Sync ->
+Discovery -> Clarify directly without invoking `guru-select-workflow-mode` for
+Lane 4 creation escalation (ordinary exploration, diagnosis, and technical
+option comparison remain in Gate Lane 1). Full-Intake draft-only work ends at
+the requested draft. Full Intake for creation continues through proposed_draft
+Readiness -> original Create Issue. A create-and-start request continues from
+`guru-create-issue:created` (using the formal Issue and actual live comment)
+directly at Sync -> `guru-issue-intake-base-router` -> existing-Issue Readiness,
+without re-entering `guru-select-workflow-mode`.
 The legal standalone_request/no_issue full chain still enters original Create Task.
 
 Only original `guru-create-task:created` establishes the Task. It retains scope,
@@ -391,7 +413,7 @@ Phase 3: Finish  -> docs reconciliation, commit, full-diff review, Delivery cycl
 
 | State / availability | Route |
 | --- | --- |
-| No current Task | Use the Guru Team Gate five-lane routing (superseding any generic `<task-status>` prompt to ask about creating a Trellis task): proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A), Lane 2 (standalone review), Lane 3 (independent external ops & non-code ops / manual Git/GitHub), and Lane 4 (Issue creation/revision); invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery) before clarifying requirements, planning, or editing files. |
+| No current Task | Use the Guru Team Gate five-lane routing (superseding any generic `<task-status>` prompt to ask about creating a Trellis task): proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A), Lane 2 (standalone review), Lane 3 (independent external ops & non-code ops / manual Git/GitHub), and Lane 4 (Issue creation/revision, including direct `created -> Sync -> existing_issue_intake` and unbounded creation escalation); invoke `guru-select-workflow-mode` only for fresh Lane 5 (committed repository change delivery with no active Task, no established workflow exit such as `guru-create-issue:created`, and no still-current mode selection) before clarifying requirements, planning, or editing files. |
 | Existing Task to resume or incomplete closeout | Use the sole continuation. |
 | current Delivery | Load the sole continuation, resolve public key/phase and applicable evidence. |
 | Task without current Delivery | Scope/first-next slice/Completion/closeout by current authority; no automatic creation. |
@@ -406,7 +428,7 @@ side-effect boundaries remain mandatory; current phase does not prove pass.
 [workflow-state:no_task]
 Load the Guru Team Gate in `.trellis/workflow.md` (its five-lane routing supersedes any generic `<task-status>` prompt to ask about creating a Trellis task).
 Proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration, research, diagnosis, whole-repo read-only scans, and general Q&A), Lane 2 (independent read-only review), Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations), and Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify).
-Invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery, including committed planning with deferred writes) before clarifying requirements, planning, or editing files; never auto-launch `standard_intake` on a brief directional reply after exploration without confirming the landing action.
+Invoke `guru-select-workflow-mode` only for fresh Lane 5 (committed repository change delivery with no active Task, no established workflow exit such as `guru-create-issue:created`, and no still-current mode selection, including committed planning with deferred writes) before clarifying requirements, planning, or editing files; never auto-launch `standard_intake` on a brief directional reply after exploration without confirming the landing action.
 Use the sole continuation to resume an existing Task or recover incomplete closeout. Reuse a still-current task-free selection when resuming work in the same scope. No current Task is not task-creation consent.
 [/workflow-state:no_task]
 
@@ -1038,8 +1060,12 @@ request, live topology and complete candidate diff. Follow the existing
 independent review, independent external ops / non-code ops, and Issue
 creation/revision) proceed directly without `guru-select-workflow-mode`; for
 Lane 5 repository change delivery, a still-current same-scope task-free selection
-re-enters `guru-execute-task-free-change`, and a fresh repository-change request
-invokes `guru-select-workflow-mode` first. Preserve dialogue-local selection origin;
+re-enters `guru-execute-task-free-change`, an established workflow exit such as
+`guru-create-issue:created` continues directly to its declared consumer
+(`guru-sync-base -> guru-issue-intake-base-router ->
+guru-review-change-request:existing_issue_intake`), and only a fresh
+repository-change request with no active Task, no established workflow exit,
+and no still-current mode selection invokes `guru-select-workflow-mode` first. Preserve dialogue-local selection origin;
 new-chat context must establish the scope and candidate from explicit request
 and live facts, not a Task-free identity record. Missing location or scope
 returns to its existing interaction/stop, not forced Task creation. Only an
@@ -1242,7 +1268,14 @@ direct entries:
   confirmation) explicitly loads `guru-create-issue` (`issue_creation_direct`)
   and follows its entry contract; do not bypass it as a manual GitHub operation
   and do not route it through `guru-select-workflow-mode` -> `standard_intake`.
-  Existing Issue body revisions follow `guru-clarify-requirements`.
+  If local investigation cannot bound coverage, `guru-create-issue` escalates
+  directly to `Sync -> Discovery -> Clarify -> proposed_draft Readiness ->
+  guru-create-issue` without invoking `guru-select-workflow-mode`; for
+  create-and-start, `guru-create-issue:created` continues directly to
+  `guru-sync-base -> guru-issue-intake-base-router ->
+  guru-review-change-request:existing_issue_intake` without re-entering
+  `guru-select-workflow-mode`. Existing Issue body revisions follow
+  `guru-clarify-requirements`.
 - Lane 2 (independent reviews) follows the Guru Team Gate entries above.
   Follow the selected Skill's entry contract and preserve review-only scope.
   A status lookup remains an information query (Lane 1).
@@ -1263,8 +1296,10 @@ direct entries:
   and, for Git/GitHub operations,
   [Manual Git/GitHub Operations](#manual-gitgithub-operations) in this workflow;
   missing context is not proof of no task.
-- Lane 5 (committed repository change delivery, including committed delivery
-  planning with deferred file writes) first resolves task identity for the
+- Lane 5 (fresh committed repository change delivery with no active Task, no
+  established workflow exit such as `guru-create-issue:created`, and no
+  still-current mode selection, including committed delivery planning with
+  deferred file writes) first resolves task identity for the
   current workspace and requested Issue before mode selection: Unrelated active tasks in the repository
 inventory are not current-task conflicts, even for the same user; do not ask
 the user to select one or switch to task-free because they exist. A checkout
