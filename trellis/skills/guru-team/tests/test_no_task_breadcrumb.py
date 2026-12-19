@@ -34,9 +34,11 @@ HOST_HOOK_ENV = {
 }
 
 
-def extract_context(output: dict) -> str:
-    if "injectSteps" in output:
+def extract_context(output: dict, platform: str) -> str:
+    if platform == "agents":
         return output["injectSteps"][0]["systemMessage"]["systemMessage"]
+    if platform == "cursor":
+        return output["additional_context"]
     return output["hookSpecificOutput"]["additionalContext"]
 
 
@@ -82,7 +84,7 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
 
     def injected_body(self, platform: str) -> str:
         output = json.loads(self.run_hook(f".{platform}/hooks/inject-workflow-state.py"))
-        return no_task_body(extract_context(output))
+        return no_task_body(extract_context(output, platform))
 
     def test_hooks_lead_with_five_lane_routing_and_lane5_only_mode_selection(self) -> None:
         workflow = CANONICAL.read_text(encoding="utf-8")
@@ -97,7 +99,7 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
         self.assertIn("Lane 2 (independent read-only review)", normalized)
         self.assertIn("Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations)", normalized)
         self.assertIn("Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify)", normalized)
-        self.assertIn("Invoke `guru-select-workflow-mode` only for Lane 5 (committed repository change delivery", normalized)
+        self.assertIn("Invoke `guru-select-workflow-mode` only for fresh Lane 5 (committed repository change delivery with no active Task, no established workflow exit such as `guru-create-issue:created`, and no still-current mode selection", normalized)
         self.assertIn("before clarifying requirements, planning, or editing files", normalized)
         self.assertIn("never auto-launch `standard_intake` on a brief directional reply after exploration", normalized)
 
@@ -111,16 +113,20 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
         for platform in SESSION_START_PLATFORMS:
             with self.subTest(platform=platform):
                 result = json.loads(self.run_hook(f".{platform}/hooks/session-start.py"))
-                context = extract_context(result)
+                context = extract_context(result, platform)
                 lines = context.splitlines()
                 no_task_rows = [line for line in lines if line.startswith("| No current Task |")]
                 closeout_rows = [line for line in lines if line.startswith("| ") and "incomplete closeout |" in line]
                 self.assertEqual(len(no_task_rows), 1)
-                self.assertIn("five-lane routing", no_task_rows[0])
-                self.assertIn("superseding any generic `<task-status>` prompt", no_task_rows[0])
-                self.assertIn("proceed directly without `guru-select-workflow-mode` for Lane 1", no_task_rows[0])
-                self.assertIn("invoke `guru-select-workflow-mode` only for Lane 5", no_task_rows[0])
-                self.assertIn("before clarifying requirements, planning, or editing files", no_task_rows[0])
+                row = no_task_rows[0]
+                self.assertIn("five-lane routing", row)
+                self.assertIn("superseding any generic `<task-status>` prompt", row)
+                self.assertIn("proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A)", row)
+                self.assertIn("Lane 2 (standalone review)", row)
+                self.assertIn("Lane 3 (independent external ops & non-code ops / manual Git/GitHub)", row)
+                self.assertIn("Lane 4 (Issue creation/revision, including direct `created -> Sync -> existing_issue_intake` and unbounded creation escalation)", row)
+                self.assertIn("invoke `guru-select-workflow-mode` only for fresh Lane 5 (committed repository change delivery with no active Task, no established workflow exit such as `guru-create-issue:created`, and no still-current mode selection)", row)
+                self.assertIn("before clarifying requirements, planning, or editing files", row)
                 self.assertEqual(closeout_rows, ["| Existing Task to resume or incomplete closeout | Use the sole continuation. |"])
                 self.assertIn("Before substantive engineering output", context)
                 self.assertIn("Purely transactional short Q&A", context)
