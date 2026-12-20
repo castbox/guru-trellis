@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T04:13:56Z",
+  "generated_at": "2026-12-20T05:42:33Z",
   "generator": "guru-team.finalize-task",
   "task": {
     "slug": "12-19-1009-tighten-skill-projection-whitelist",
@@ -11,7 +11,7 @@
   },
   "git": {
     "base_branch": "main",
-    "branch": "codex/1009-skill-projection-whitelist-gen2",
+    "branch": "codex/1009-skill-projection-whitelist-gen3",
     "commits": [],
     "changed_paths": []
   },
@@ -47,7 +47,7 @@
       ],
       "pr_refs": [],
       "branches": [
-        "codex/1009-skill-projection-whitelist-gen2"
+        "codex/1009-skill-projection-whitelist-gen3"
       ],
       "paths": [
         ".trellis/tasks/archive/2026-12/12-19-1009-tighten-skill-projection-whitelist",
