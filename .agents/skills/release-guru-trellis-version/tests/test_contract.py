@@ -287,7 +287,7 @@ class SkillContractTest(unittest.TestCase):
         for owner, exit_id, consumer in expected:
             with self.subTest(owner=owner, exit=exit_id):
                 interface = json.loads(
-                    (REPO / ".agents/skills" / owner / "interface.json").read_text()
+                    (PUBLIC_SKILLS / "packages" / owner / "interface.json").read_text()
                 )
                 exits = {item["id"]: item["consumer"] for item in interface["external_exits"]}
                 self.assertEqual(consumer, exits[exit_id])
