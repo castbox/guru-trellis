@@ -17,12 +17,10 @@ import threading
 import time
 import tomllib
 
-# Direct platform entrypoints load their own matching skills and kernel in
-# both source and installed layouts.
+# Source-only platform entrypoints load their matching skills and kernel from
+# the canonical source tree.
 _SKILLS_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_SKILLS_ROOT))
-if (_SKILLS_ROOT.parent / "runtime").is_dir():
-    sys.path.insert(0, str(_SKILLS_ROOT.parent))
 
 from adapters.eval.eval_constants import (
     ADAPTERS,

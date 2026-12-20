@@ -2010,6 +2010,9 @@ exit 23
             projection["distribution"]["platforms"],
             list(self.matrix.PLATFORM_FLAGS),
         )
+
+    def test_capability_projection_distribution_matches_extension_whitelist(self) -> None:
+        projection = self.matrix.capability_projection(REPO)
         extension = json.loads((REPO / ".trellis/guru-team/extension.json").read_text(encoding="utf-8"))
         projected_files = projection["distribution"]["skill_package_files_and_modes"]
         self.assertGreater(len(projected_files), 0)
