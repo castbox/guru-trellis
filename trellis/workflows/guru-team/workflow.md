@@ -902,8 +902,17 @@ After Closure, mandatory invoke
 A shared-current change requires `reviewed_promoted`; no change requires
 current `no_change`. Promotion diff re-enters fresh Phase 2, Task Commit and
 independent Branch Review before this stage can pass again.
-`guru-finish-task` alone archives the current lifecycle generation. Its
-separately reviewed, expected-head-bound bookkeeping commit/PR contains only
+`guru-finish-task` alone archives the current lifecycle generation. For an
+active Task with current Completion and Closure, use `closure_completed`
+after the Architecture check above. For a uniquely recoverable formal
+projection, resume the original transaction with `finish_reentry`.
+A manual move or merged archive PR cannot establish Finish. Report Finish
+as incomplete unless Finish generated the archive and verified both
+`task.json` and `finish-summary.json` on the target with no active copy.
+Follow [Manual Git/GitHub Operations](#manual-gitgithub-operations) for a
+manual merge without a recoverable transaction.
+
+The separately reviewed, expected-head-bound bookkeeping commit/PR contains only
 the exact task archive and allowed terminal metadata, never business code;
 it is not a Delivery cycle and never triggers Completion. The target base must
 actually contain the unique terminal archive before `success` can feed
@@ -1413,6 +1422,14 @@ workflow node, Skill, typed exit, executor, or recovery path, nor a successful
 standalone Guru invocation. Phase 2, Task Commit, Branch Review, Delivery
 Review/Publish/Merge, Completion, Closure, Finish and Cleanup keep their own
 declared consumers; a separate manual operation cannot produce their results.
+
+After a manual `git mv` and archive PR merge, report the Git result separately
+from Finish. Even preserved Delivery, Completion and Closure records cannot
+prove Finish. If the formal projection or target verification is missing,
+report incomplete Finish and name any missing `task.json` or
+`finish-summary.json`. Without a uniquely recoverable formal transaction,
+stop standard Finish and Reactivate. Use per-case manual disposition or
+`guru-maintain-legacy-task` where applicable. Do not synthesize a summary.
 
 For each operation, reread its live facts and review its correctness. Display
 the exact repository, worktree/path, branch/ref and HEAD (where applicable),

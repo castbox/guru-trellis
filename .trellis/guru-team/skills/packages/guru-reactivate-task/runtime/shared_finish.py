@@ -15,6 +15,12 @@ from runtime.task_lifecycle.identity import normalize_task_ref, origin_matches, 
 from runtime.task_lifecycle.source import normalize_repo_ref, task_source
 
 
+class MissingArchiveFiles(LifecycleContractError):
+    def __init__(self, paths):
+        super().__init__("shared_archive_mismatch", "archive_ref", "Missing archive files: " + ", ".join(paths))
+        self.paths = paths
+
+
 def require(condition, field, message):
     if not condition:
         raise LifecycleContractError("shared_archive_mismatch", field, message)
@@ -69,7 +75,10 @@ def read_shared_archive(root, key, anchor, source=None):
     require(is_ancestor(repository, commit, target), "target_ref", "The selected target must contain the exact archive commit.")
     task_bytes = commit_path_bytes(repository, commit, archive_ref + "/task.json")
     summary_bytes = commit_path_bytes(repository, commit, archive_ref + "/finish-summary.json")
-    require(task_bytes is not None and summary_bytes is not None, "archive_commit", "Read both archived Task and Finish summary at the exact commit.")
+    missing = [f"{archive_ref}/{name}" for name, data in
+               (("task.json", task_bytes), ("finish-summary.json", summary_bytes)) if data is None]
+    if missing:
+        raise MissingArchiveFiles(missing)
     require(commit_path_bytes(repository, commit, original_ref + "/task.json") is None, "original_task_ref", "The exact archive result must remove the original active record.")
     task, summary = json.loads(task_bytes), json.loads(summary_bytes)
     require(summary.get("schema_version") == 2 and summary.get("generator") == "guru-team.finalize-task"

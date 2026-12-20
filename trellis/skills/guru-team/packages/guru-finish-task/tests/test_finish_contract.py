@@ -689,8 +689,39 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
         assert "outside current Task scope" in (repo / archive_ref / "prd.md").read_text()
         assert "unverified" in (repo / archive_ref / "deliveries" / delivery_key["delivery_id"] / "design.md").read_text()
     assert invoke() == resume
-    published = invoke("--confirmed-bookkeeping-publish")
-    assert published == resume
+    if not retained_source and not missing_ownership:
+        reentry = {"profile": "finish_reentry", "mode": public["mode"],
+                   **{k: v for k, v in projected.items() if k != "exit_id"}}
+        input_path.write_text(json.dumps(reentry))
+        semantic_path.write_text(json.dumps({**semantic, "profile": "finish_reentry"}))
+        files = ("task.json", "finish-summary.json")
+        archive = repo / archive_ref
+        head = git(repo, "rev-parse", "HEAD")
+        remote_refs = git(remote, "show-ref")
+        for missing in (files[:1], files[1:], files):
+            saved = {name: (archive / name).read_bytes() for name in missing}
+            for name in missing:
+                (archive / name).unlink()
+            result = subprocess.run(["bash", str(PACKAGE / "scripts/invoke.sh"), "--root", str(repo),
+                                     "--input", str(input_path), "--semantic-result", str(semantic_path),
+                                     "--confirmed-bookkeeping-publish"], text=True, capture_output=True, env=env)
+            assert result.returncode == 3, (result.stdout, result.stderr)
+            error = json.loads(result.stdout)
+            assert error["code"] == "stale_identity"
+            assert tuple(name for name in files if name in error["remediation"]) == missing
+            assert git(repo, "rev-parse", "HEAD") == head
+            assert git(remote, "show-ref") == remote_refs
+            log = tmp_path / "gh.log"
+            assert not log.exists() or not any(json.loads(line)[:2] == ["pr", "create"]
+                                               for line in log.read_text().splitlines())
+            for name, data in saved.items():
+                assert not (archive / name).exists()
+                (archive / name).write_bytes(data)
+        assert invoke("--confirmed-bookkeeping-publish") == resume
+        input_path.write_text(json.dumps(public))
+        semantic_path.write_text(json.dumps(semantic))
+    else:
+        assert invoke("--confirmed-bookkeeping-publish") == resume
     original_merge_body = semantic["bookkeeping"]["merge_body"]
     semantic["bookkeeping"]["merge_body"] += "\n\nGuru-Delivery-Head: " + "a" * 40
     semantic_path.write_text(json.dumps(semantic))

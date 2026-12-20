@@ -20,6 +20,22 @@ Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
 any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
+Use `closure_completed` for an active Task with current Completion and Closure.
+Use `finish_reentry` only when the original `resume_finish`, current Closure
+and formal projection identify one transaction. The first publication can
+start before a `publish_prepared` record exists. Before publishing, require
+both local archive files, `task.json` and `finish-summary.json`. Name all
+missing files and stop before commit, push or PR creation.
+
+Report a manual `git mv` and PR merge separately from Finish. Preserved
+Delivery, Completion and Closure records do not establish formal generation
+or target verification. Until Finish verifies both files on the target and
+the absence of the active copy, report incomplete Finish and name any
+missing files. After a manual merge without a recoverable formal transaction,
+follow the workflow's Manual Git/GitHub Operations section for per-case
+disposition or applicable legacy maintenance. Do not rerun Finish, start
+standard Reactivate or backfill the summary.
+
 Before archive projection, verify current public Closure. Preserve the schema-2
 Task aggregate byte semantics: never write `status`, `completedAt`, `commit`, or
 `pr_url`. Finish alone owns archive summary and bookkeeping publication, with

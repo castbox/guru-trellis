@@ -26,6 +26,14 @@ On an automatic context/route failure or an explicit independent manual request,
 read `.trellis/workflow.md#manual-gitgithub-operations` (Manual Git/GitHub
 Operations). That global owner defines the boundary; this entry adds no recovery
 steps and does not turn a manual result into Guru completion.
+Report manual `git mv` and PR merge separately. Even with Delivery, Completion
+and Closure records, report incomplete Finish unless Finish generated the
+archive and verified it on the target. Name missing `task.json` or
+`finish-summary.json`. Follow Phase 3.7 for an active Task with current
+Completion and Closure (`closure_completed`) or a uniquely recoverable formal
+projection (`finish_reentry`). After a manual merge without that transaction,
+use the manual or applicable legacy maintenance route above. Do not start
+standard Finish or Reactivate.
 
 Read `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`
 when continuing a changed candidate; the invoked owners apply its shared rules.

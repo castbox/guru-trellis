@@ -97,3 +97,9 @@ Reactivate 原语义 owner 从准确 Git archive、该版本终态关系和精�
 **D712-02 / CON712-SUCCESSOR** 承接 R712-03。原 Reactivate acquire/find-successor 与共享 Identity 的 formal provenance 分支消费公共前驱关系。Python 前驱消歧复用匹配 installed native 的公共唯一性能力，保留必要 Git 内容一致性核验；不放宽普通 current Task reader。pending/applied-bind 中断重用同 operation，receipt 丢失从真实后继接续；再次归档不把只读旧前驱算作第二身份。
 
 **D712-03 / CON712-VALIDATION** 承接 R712-04。原 tools owner 独立采用成对 CLI/Core 固定候选，检查真实目标 resolver、native 与受管投影。一个完整隔离安装内，实际 AI 核历史资格并调用 installed Reactivate、Identity/Ensure/Bind、continuation、原 scope owner。控制恢复与再次归档定向回归分别证明，不要求重复完整生命周期或空 Delivery。固定候选使用既有 .6 版本时仍绑定准确 source/成对摘要，不能只按版本判等。该责任仍在 ARCH-DOM-060/ARCH-INT-063 内，不新增 migration owner、DTO 或资格台账。
+
+## D1027 归档完整性
+
+R1027 沿用原职责。工作流和 guru-finish-work 分开说明手动结果与正式状态。guru-finish-task 从活动记录走 closure_completed，唯一正式事务走 finish_reentry。正式投影后的首次发布可凭原 resume_finish 与 Closure 关系接续，不能要求提前存在发布阶段才生成的事务文件。发布前检查本地归档两文件，保留目标分支回读。仅回读会让缺件先进入远端。
+
+delivery_reactivate_shared_archive 与 delivery_reactivate_existing_implementation 共用 read_shared_archive。先解析提交并核验目标包含该提交，再从该版本读取 task.json 和 finish-summary.json。缺件沿 reactivate_blocked 和 shared_archive_mismatch 在 reason_refs 返回实际缺失路径，不申请后继资源。无需额外查询或新状态。文件齐全仍执行原资格校验。验证见 T1027。

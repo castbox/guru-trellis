@@ -24,7 +24,7 @@ from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.task_lifecycle.results import reason, task_artifact, transaction_ref
 from runtime.task_lifecycle.schema import validate_dto
 from runtime.task_lifecycle.session_adapter import resolve_session
-from shared_finish import read_shared_archive, find_successor, formal_inspection, require
+from shared_finish import MissingArchiveFiles, read_shared_archive, find_successor, formal_inspection, require
 from existing_implementation import PROFILE, validate_current, observe, pending_file_paths
 from runtime.task_lifecycle.git_facts import capture_implementation_state
 
@@ -388,6 +388,8 @@ def run(package_root, command, argv):
         raise CommandError("invalid_arguments", "arguments", "Use the Reactivate command contract.") from exc
     try:
         return execute(Path(args.root).resolve(), read_json(args.input, "input"), read_json(args.semantic_result, "semantic_result"))
+    except MissingArchiveFiles as exc:
+        return blocked(package_root, exc.code, exc.paths)
     except (CommandError, LifecycleContractError, OSError, ValueError, RuntimeError, ImportError, AttributeError) as exc:
         known = isinstance(exc, (CommandError, LifecycleContractError))
         return blocked(package_root, exc.code if known else "reactivation_state_invalid", exc.field_path if known else "task")
