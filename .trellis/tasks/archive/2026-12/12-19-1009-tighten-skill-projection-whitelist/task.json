@@ -42833,12 +42833,26 @@
       },
       "planning_root": "deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c",
       "profile": "pull_request",
-      "phase": "implementing",
+      "phase": "delivered",
       "plan_ref": {
         "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/design.md",
         "revision": "sha256:c721544a2689f9001cee3c0c239463f4d7af861d296ef659f78a2a53c16b6b77"
       },
-      "candidate": null,
+      "candidate": {
+        "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+        "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+        "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+        "kind": "git",
+        "paths": [
+          ".trellis/guru-team/runtime/installed.py",
+          ".trellis/guru-team/runtime/validate.py",
+          "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+          "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+          "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+          "trellis/skills/guru-team/runtime/installed.py",
+          "trellis/skills/guru-team/runtime/validate.py"
+        ]
+      },
       "results": {
         "planning": {
           "result_id": "planning-accepted:b12df3a6-60b9-4915-801a-d8c53bee92fb",
@@ -42878,12 +42892,204 @@
             }
           ]
         },
-        "check": null,
-        "full_review": null,
-        "readiness": null
+        "check": {
+          "result_id": "check:ee0ada5893adada209d4ddbb15ed1cbd24bf5bd3bbdea4f9cbb7ca781776799a",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+              "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+            },
+            "anchors": [
+              "REQ-1",
+              "REQ-4",
+              "AC-4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/design.md",
+            "revision": "sha256:c721544a2689f9001cee3c0c239463f4d7af861d296ef659f78a2a53c16b6b77"
+          },
+          "candidate": {
+            "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+            "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+            "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/runtime/installed.py",
+              ".trellis/guru-team/runtime/validate.py",
+              "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+              "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+              "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+              "trellis/skills/guru-team/runtime/installed.py",
+              "trellis/skills/guru-team/runtime/validate.py"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:b12df3a6-60b9-4915-801a-d8c53bee92fb",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/implement.md",
+              "revision": "sha256:253748373c77504e5cedc1e7040feb7ca063f5a0bf041502b66a98e9f23b7290"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:ee0ada5893adada209d4ddbb15ed1cbd24bf5bd3bbdea4f9cbb7ca781776799a",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+              "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+            },
+            "anchors": [
+              "REQ-1",
+              "REQ-4",
+              "AC-4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/design.md",
+            "revision": "sha256:c721544a2689f9001cee3c0c239463f4d7af861d296ef659f78a2a53c16b6b77"
+          },
+          "candidate": {
+            "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+            "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+            "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/runtime/installed.py",
+              ".trellis/guru-team/runtime/validate.py",
+              "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+              "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+              "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+              "trellis/skills/guru-team/runtime/installed.py",
+              "trellis/skills/guru-team/runtime/validate.py"
+            ]
+          },
+          "predecessor_result_id": "check:ee0ada5893adada209d4ddbb15ed1cbd24bf5bd3bbdea4f9cbb7ca781776799a",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/implement.md",
+              "revision": "sha256:253748373c77504e5cedc1e7040feb7ca063f5a0bf041502b66a98e9f23b7290"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:a6522a4adfe171168612c3d250da2e02301368fac433ab3d2262643e8b99c127",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+              "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+            },
+            "anchors": [
+              "REQ-1",
+              "REQ-4",
+              "AC-4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/design.md",
+            "revision": "sha256:c721544a2689f9001cee3c0c239463f4d7af861d296ef659f78a2a53c16b6b77"
+          },
+          "candidate": {
+            "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+            "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+            "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/runtime/installed.py",
+              ".trellis/guru-team/runtime/validate.py",
+              "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+              "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+              "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+              "trellis/skills/guru-team/runtime/installed.py",
+              "trellis/skills/guru-team/runtime/validate.py"
+            ]
+          },
+          "predecessor_result_id": "full-review:ee0ada5893adada209d4ddbb15ed1cbd24bf5bd3bbdea4f9cbb7ca781776799a",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/deliveries/6d2ad54d-b14f-4480-8253-3df1e20ca38c/implement.md",
+              "revision": "sha256:253748373c77504e5cedc1e7040feb7ca063f5a0bf041502b66a98e9f23b7290"
+            }
+          ]
+        }
       },
-      "publication_result": null,
-      "delivery_result": null,
+      "publication_result": {
+        "result_id": "publication:30ea6ef091e0f17e6d516c4e7b38b378dda329466c6337ada82a2f73901dd8a9",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1025",
+            "revision": "sha256:d0cad83b9c1e89c0bf25770081035fab0290b2441b3e63fd1dc3cdcdc0285738"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+          "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+          "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/runtime/installed.py",
+            ".trellis/guru-team/runtime/validate.py",
+            "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+            "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+            "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+            "trellis/skills/guru-team/runtime/installed.py",
+            "trellis/skills/guru-team/runtime/validate.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1025,
+        "reviewed_head": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1025",
+          "revision": "sha256:d0cad83b9c1e89c0bf25770081035fab0290b2441b3e63fd1dc3cdcdc0285738"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:154a96196d7e622c8c72f324679f638b433e46f1",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1025",
+            "revision": "154a96196d7e622c8c72f324679f638b433e46f1"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+          "content_ref": "sha256:f6b14faf97c6ec6aa7ceaa45240e549d2c831f446c798b8e309d358ceb8ec47b",
+          "head_ref": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/runtime/installed.py",
+            ".trellis/guru-team/runtime/validate.py",
+            "trellis/presets/guru-team/scripts/python/apply_guru_team_trellis_preset.py",
+            "trellis/presets/guru-team/scripts/python/skill_file_projection.py",
+            "trellis/presets/guru-team/scripts/python/test_public_skill_examples.py",
+            "trellis/skills/guru-team/runtime/installed.py",
+            "trellis/skills/guru-team/runtime/validate.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1025,
+        "reviewed_head": "7c9d5830b7ee94f12f54de28433dd382c80d7090",
+        "merge_commit": "154a96196d7e622c8c72f324679f638b433e46f1",
+        "target_ref": "main"
+      },
       "stop_result": null
     }
   ],
@@ -42979,6 +43185,44 @@
         "delivery:b07ff443df3512e0704f858a1da5397cc84ef2b3"
       ],
       "outcome": "completed"
+    },
+    {
+      "result_id": "completion:issue-1009-gen3-154a96196",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1017",
+          "revision": "8571e85473da62af9f50eaa8696b1eb2cf742993"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1021",
+          "revision": "d9358e9dbaf219d8f21209b01025b62476ec7419"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1023",
+          "revision": "b07ff443df3512e0704f858a1da5397cc84ef2b3"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1025",
+          "revision": "154a96196d7e622c8c72f324679f638b433e46f1"
+        },
+        {
+          "locator": "validation:issue-1009-gen3-D4-7c9d5830b-and-CI-3of3",
+          "revision": "full-review:ee0ada5893adada209d4ddbb15ed1cbd24bf5bd3bbdea4f9cbb7ca781776799a"
+        }
+      ],
+      "lifecycle_generation": 3,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/prd.md",
+        "revision": "sha256:dbf0c816dfcdccea596b9c004ebca51b6d6c47bb7684db19e598dc6cc3ee165b"
+      },
+      "delivery_result_ids": [
+        "delivery:8571e85473da62af9f50eaa8696b1eb2cf742993",
+        "delivery:d9358e9dbaf219d8f21209b01025b62476ec7419",
+        "delivery:b07ff443df3512e0704f858a1da5397cc84ef2b3",
+        "delivery:154a96196d7e622c8c72f324679f638b433e46f1"
+      ],
+      "outcome": "completed"
     }
   ],
   "closure_results": [
@@ -43039,6 +43283,27 @@
       ],
       "lifecycle_generation": 2,
       "completion_result_id": "completion:issue-1009-gen2-b07ff443d",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1009",
+        "revision": "CLOSED"
+      }
+    },
+    {
+      "result_id": "closure:1a6485c4fcff9156adc869f0",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1009",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-19-1009-tighten-skill-projection-whitelist/closeout/closure/Y2xvc3VyZToxYTY0ODVjNGZjZmY5MTU2YWRjODY5ZjA.json",
+          "revision": "sha256:2371aee1a7daf33db55d742c6d073753952de158d31a5850dc6edc487e84449c"
+        }
+      ],
+      "lifecycle_generation": 3,
+      "completion_result_id": "completion:issue-1009-gen3-154a96196",
       "disposition": "source_closed",
       "source_result": {
         "locator": "https://github.com/castbox/guru-trellis/issues/1009",
