@@ -576,15 +576,15 @@
       },
       "planning_root": "deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5",
       "profile": "pull_request",
-      "phase": "implementing",
+      "phase": "delivered",
       "plan_ref": {
         "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
         "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
       },
       "candidate": {
         "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
-        "content_ref": "sha256:91f05d7f0c12a2ca2f29fd1294678208b33c6cea7823e7cca2ffc67867b348ac",
-        "head_ref": "fc5661b2d6bb7fcf6bf695ffcb280f9be0f86331",
+        "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+        "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
         "kind": "git",
         "paths": [
           ".trellis/guru-team/extension.json",
@@ -630,12 +630,183 @@
             }
           ]
         },
-        "check": null,
-        "full_review": null,
-        "readiness": null
+        "check": {
+          "result_id": "check:7e323cfb64f1df1c436129cfbe6de15a6fe16b2e666132a9f0a6b0921b5b008b",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+              "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+            },
+            "anchors": [
+              "AC02"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
+            "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
+          },
+          "candidate": {
+            "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+            "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+            "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:5f758f87-33aa-43e9-944f-a2b5ff27b784",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/implement.md",
+              "revision": "sha256:1bbd38f95a98c95b378c46be5b0a1c6ba71d7b86e536fd81d642677e93a4e2e1"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:7e323cfb64f1df1c436129cfbe6de15a6fe16b2e666132a9f0a6b0921b5b008b",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+              "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+            },
+            "anchors": [
+              "AC02"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
+            "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
+          },
+          "candidate": {
+            "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+            "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+            "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+            ]
+          },
+          "predecessor_result_id": "check:7e323cfb64f1df1c436129cfbe6de15a6fe16b2e666132a9f0a6b0921b5b008b",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/implement.md",
+              "revision": "sha256:1bbd38f95a98c95b378c46be5b0a1c6ba71d7b86e536fd81d642677e93a4e2e1"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:2d19da9135dc075cf79eb8283a92ec80899e171d7e2541355552d6ca8a5da43f",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+              "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+            },
+            "anchors": [
+              "AC02"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
+            "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
+          },
+          "candidate": {
+            "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+            "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+            "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+            ]
+          },
+          "predecessor_result_id": "full-review:7e323cfb64f1df1c436129cfbe6de15a6fe16b2e666132a9f0a6b0921b5b008b",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/implement.md",
+              "revision": "sha256:1bbd38f95a98c95b378c46be5b0a1c6ba71d7b86e536fd81d642677e93a4e2e1"
+            }
+          ]
+        }
       },
-      "publication_result": null,
-      "delivery_result": null,
+      "publication_result": {
+        "result_id": "publication:dd3baa98a213874239654f8e05c4f5de4fcba0c7bcc095509c0265f4e3481523",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1030",
+            "revision": "sha256:e141a5a83328d01dfc8928de96793458a80f54a83d68a2c30e37fc3752b78dbc"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+          "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+          "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1030,
+        "reviewed_head": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1030",
+          "revision": "sha256:e141a5a83328d01dfc8928de96793458a80f54a83d68a2c30e37fc3752b78dbc"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:a0a4432718a2e9a7be31c3ff490bc0e99caae65a",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1030",
+            "revision": "a0a4432718a2e9a7be31c3ff490bc0e99caae65a"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+          "content_ref": "sha256:4f2fd4ecdd9f0c9dc2a0adf8baaf315b7c78abddc8bbcdc4b9231767af678001",
+          "head_ref": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1030,
+        "reviewed_head": "f21f0c20be955da06c9dda0c67ae220066d926a8",
+        "merge_commit": "a0a4432718a2e9a7be31c3ff490bc0e99caae65a",
+        "target_ref": "main"
+      },
       "stop_result": null
     }
   ],
@@ -662,6 +833,30 @@
         "delivery:92d12b0942af5071ea97d46bdbf85de9f96f4f76"
       ],
       "outcome": "completed"
+    },
+    {
+      "result_id": "completion:1027-finish-archive:1",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+          "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+        },
+        {
+          "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
+          "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
+        }
+      ],
+      "lifecycle_generation": 1,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+        "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+      },
+      "delivery_result_ids": [
+        "delivery:92d12b0942af5071ea97d46bdbf85de9f96f4f76",
+        "delivery:a0a4432718a2e9a7be31c3ff490bc0e99caae65a"
+      ],
+      "outcome": "completed"
     }
   ],
   "closure_results": [
@@ -680,6 +875,27 @@
       ],
       "lifecycle_generation": 0,
       "completion_result_id": "completion:1027-finish-archive:0",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1027",
+        "revision": "CLOSED"
+      }
+    },
+    {
+      "result_id": "closure:a0112bd249da00da6a48c486",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1027",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-20-1027-finish-archive/closeout/closure/Y2xvc3VyZTphMDExMmJkMjQ5ZGEwMGRhNmE0OGM0ODY.json",
+          "revision": "sha256:853f91f8a11cbbf427d3251a3264d9969d882d5c8c25c7f42b911b38b8d89291"
+        }
+      ],
+      "lifecycle_generation": 1,
+      "completion_result_id": "completion:1027-finish-archive:1",
       "disposition": "source_closed",
       "source_result": {
         "locator": "https://github.com/castbox/guru-trellis/issues/1027",
