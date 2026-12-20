@@ -341,6 +341,31 @@ def test_changed_source_role_refreshes_closure_before_finish_archive(tmp_path, m
     assert task.is_dir()
 
 
+@pytest.mark.parametrize("case", ["month", "unlisted", "absent", "blocked", "linked_task"])
+def test_finish_preserves_identity_error_without_usable_archive(tmp_path, case):
+    semantic = json.loads((PACKAGE / "examples/semantic-result.json").read_text())
+    archive = tmp_path / semantic["bookkeeping"]["archive_ref"]
+    if case != "absent":
+        archive.mkdir(parents=True)
+    if case == "month":
+        month = archive.parent.relative_to(tmp_path).as_posix()
+        semantic["bookkeeping"]["archive_ref"] = month
+        semantic["allowlist"].append(month)
+    elif case == "unlisted":
+        semantic["allowlist"].remove(semantic["bookkeeping"]["archive_ref"])
+    elif case == "blocked":
+        semantic.pop("bookkeeping")
+        semantic["route"] = {"typed_exit": "blocked", "reason_code": "missing", "remediation": "Check task."}
+    elif case == "linked_task":
+        (archive / "task.json").symlink_to(PACKAGE / "examples/public-input.json")
+    path = tmp_path / "semantic.json"
+    path.write_text(json.dumps(semantic))
+    with pytest.raises(CommandError) as caught:
+        FINISH.run(PACKAGE, {}, ["--root", str(tmp_path), "--input", "examples/public-input.json",
+                                 "--semantic-result", str(path)])
+    assert caught.value.code == ("invalid_task_ref" if case == "linked_task" else "task_not_found")
+
+
 def test_finish_identity_changes_between_lifecycle_generations():
     public = {"task_id": "demo", "closure_result": {"result_id": "closure:demo"}}
     assert FINISH.finish_ref(public, 0) != FINISH.finish_ref(public, 1)
@@ -666,6 +691,29 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
 
     assert invoke() == resume
     assert task.exists()
+    if not missing_ownership:
+        archive = repo / archive_ref
+        archive.mkdir(parents=True)
+        if retained_source:
+            state = Path(env["FAKE_GH_STATE"])
+            state.write_text(json.dumps({"issue_state": "CLOSED"}))
+            assert invoke("--confirmed-finish") == {"exit_id": "closure_refresh_required", **public["closure_result"]}
+            state.write_text(json.dumps({"issue_state": "OPEN"}))
+        else:
+            with pytest.raises(CommandError) as conflict:
+                invoke("--confirmed-finish")
+            assert conflict.value.field_path == "archive_ref"
+            month = archive.parent.relative_to(repo).as_posix()
+            semantic_path.write_text(json.dumps({
+                **semantic, "allowlist": [*semantic["allowlist"], month],
+                "bookkeeping": {**semantic["bookkeeping"], "archive_ref": month},
+            }))
+            with pytest.raises(CommandError) as invalid:
+                invoke("--confirmed-finish")
+            assert invalid.value.field_path == "semantic_result.allowlist"
+            semantic_path.write_text(json.dumps(semantic))
+        assert task.is_dir()
+        archive.rmdir()
     original_body = semantic["bookkeeping"]["commit_body"]
     semantic["bookkeeping"]["commit_body"] += "\n\nCloses #7"
     semantic_path.write_text(json.dumps(semantic))
@@ -698,10 +746,14 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
         archive = repo / archive_ref
         head = git(repo, "rev-parse", "HEAD")
         remote_refs = git(remote, "show-ref")
-        for missing in (files[:1], files[1:], files):
+        for missing, linked in ((files[:1], False), (files[1:], False), (files, False), (files[1:], True)):
             saved = {name: (archive / name).read_bytes() for name in missing}
             for name in missing:
                 (archive / name).unlink()
+            if linked:
+                summary = tmp_path / "summary.json"
+                summary.write_bytes(saved["finish-summary.json"])
+                (archive / "finish-summary.json").symlink_to(summary)
             result = subprocess.run(["bash", str(PACKAGE / "scripts/invoke.sh"), "--root", str(repo),
                                      "--input", str(input_path), "--semantic-result", str(semantic_path),
                                      "--confirmed-bookkeeping-publish"], text=True, capture_output=True, env=env)
@@ -714,6 +766,9 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             log = tmp_path / "gh.log"
             assert not log.exists() or not any(json.loads(line)[:2] == ["pr", "create"]
                                                for line in log.read_text().splitlines())
+            if linked:
+                assert (archive / "finish-summary.json").is_symlink()
+                (archive / "finish-summary.json").unlink()
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)

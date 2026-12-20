@@ -126,6 +126,17 @@ def closure_source_current(root: Path, public: dict, frozen_source: dict) -> boo
     return source == frozen_source
 
 
+def require_archive_files(archive: Path) -> None:
+    missing = []
+    for name in ("task.json", "finish-summary.json"):
+        path = archive / name
+        if not path.is_file() or path.is_symlink():
+            missing.append(name)
+    if missing:
+        raise CommandError("stale_identity", "bookkeeping.archive_ref",
+                           "Missing Finish archive files: " + ", ".join(missing), 3)
+
+
 def lifecycle_generation(root: Path, public: dict, archive_ref: str) -> int:
     candidates = [root / public["task_ref"] / "task.json", root / archive_ref / "task.json"]
     for path in candidates:
@@ -484,19 +495,20 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     if supplied["profile"] != semantic["profile"] or supplied["mode"] != semantic["mode"]:
         raise CommandError("stale_identity", "semantic_result", "Finish identity differs from Closure.", 3)
     result = closure_result_for_input(supplied)
-    # A missing archived task.json prevents TaskId resolution itself.
-    if semantic["route"]["typed_exit"] == "success":
-        archive = root / semantic["bookkeeping"]["archive_ref"]
-        if archive.is_dir():
-            missing = [name for name in ("task.json", "finish-summary.json") if not (archive / name).is_file()]
-            if missing:
-                raise CommandError("stale_identity", "bookkeeping.archive_ref",
-                                   "Missing Finish archive files: " + ", ".join(missing), 3)
-    public = resolve_finish_identity(root, result)
+    route = semantic["route"]
+    try:
+        public = resolve_finish_identity(root, result)
+    except CommandError as exc:
+        # A missing archived task.json can prevent TaskId resolution itself.
+        if exc.code == "task_not_found" and route["typed_exit"] == "success":
+            archive_ref = semantic["bookkeeping"]["archive_ref"]
+            archive_dir = root / archive_ref
+            if archive_ref.count("/") == 4 and archive_ref in semantic["allowlist"] and archive_dir.is_dir():
+                require_archive_files(archive_dir)
+        raise
     if supplied["profile"] == "finish_reentry" and supplied["transaction_id"] != finish_ref(public, public["lifecycle_generation"]):
         raise CommandError("stale_identity", "transaction_id", "Resume only the exact Finish and Closure results.", 3)
     snapshot = read_closure_snapshot(root, package_root, result)
-    route = semantic["route"]
     if route["typed_exit"] != "success":
         if route["typed_exit"] == "resume_finish":
             out = resume(public, route["reason_code"], route["remediation"])
@@ -523,6 +535,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
         return resume(public, "bookkeeping_publication_required", "Review and confirm the exact bookkeeping commit, push and PR payload.")
     if not archive_dir.is_dir():
         raise CommandError("stale_identity", "task_ref", "Active task or its current archive is missing.", 3)
+    require_archive_files(archive_dir)
     generation = lifecycle_generation(root, public, archive_ref)
     transaction_file = transaction_path(root, public, generation)
     transaction = read_transaction(transaction_file, public, bookkeeping, package_root, generation)
