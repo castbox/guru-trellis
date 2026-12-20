@@ -14,6 +14,7 @@ PROJECTION_DESCRIPTOR_FIELDS = {
     "entry_path", "entry_kind", "actual_load",
 }
 RUNTIME_EXCLUDED_PACKAGE_ROOTS = frozenset({"tests", "evals"})
+CACHE_DIR_NAMES = frozenset({"__pycache__", ".pytest_cache"})
 PLATFORM_ALLOWED_TOP_LEVEL_DIRS = frozenset({"references", "templates", "agents"})
 SOURCE_ONLY_SHARED_SCHEMA_PREFIX = "skill-eval"
 SOURCE_ONLY_KERNEL_FILES = frozenset({"eval_runner.py"})
@@ -152,11 +153,11 @@ def collect_files(root: Path, tree: Path, label: str, errors: list[str]) -> list
         parent = Path(directory)
         for name in list(names):
             path = parent / name
-            if lstat_path(root, path, label, errors, kind="directory") is None:
+            if lstat_path(root, path, label, errors, kind="directory") is None or name in CACHE_DIR_NAMES:
                 names.remove(name)
         for name in filenames:
             path = parent / name
-            if "__pycache__" in path.relative_to(tree).parts or path.suffix in {".pyc", ".pyo"}:
+            if CACHE_DIR_NAMES.intersection(path.relative_to(tree).parts) or path.suffix in {".pyc", ".pyo"}:
                 continue
             if lstat_path(root, path, label, errors, kind="file") is not None:
                 files.append(path)
@@ -521,7 +522,7 @@ def _validate(root: Path, skills_root: Path, workflow: Path, manifest_path: Path
                 for directory in sorted(target_root.rglob("*")):
                     if directory.is_dir() and not directory.is_symlink():
                         rel = directory.relative_to(target_root)
-                        if {"__pycache__", ".pytest_cache"}.intersection(rel.parts):
+                        if CACHE_DIR_NAMES.intersection(rel.parts):
                             continue
                         if rel.as_posix() not in expected_public_dirs:
                             errors.append(

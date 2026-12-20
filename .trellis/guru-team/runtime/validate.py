@@ -10,6 +10,7 @@ from typing import Any
 
 from .io import CommandError, fail, read_json_file, write_json
 from .installed import (
+    CACHE_DIR_NAMES,
     SOURCE_ONLY_KERNEL_FILES,
     expected_platform_public_dirs,
     filter_platform_public_files,
@@ -381,7 +382,7 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                     for path in package.rglob("*")
                     if path.is_file()
                     and not path.is_symlink()
-                    and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(package).parts)
+                    and not CACHE_DIR_NAMES.intersection(path.relative_to(package).parts)
                     and path.suffix not in {".pyc", ".pyo"}
                 )
                 expected_inner = {
@@ -392,10 +393,10 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
                 actual_inner: set[str] = set()
                 for path in projection.rglob("*"):
                     rel = path.relative_to(projection)
-                    if {"__pycache__", ".pytest_cache"}.intersection(rel.parts):
-                        continue
                     if path.is_symlink():
                         raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
+                    if CACHE_DIR_NAMES.intersection(rel.parts):
+                        continue
                     if path.is_dir():
                         if rel.as_posix() not in expected_dirs:
                             raise CommandError("projection_invalid", str(path), "Install only the declared public package projection.")
