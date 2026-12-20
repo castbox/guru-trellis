@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-20T11:10:32Z",
+  "installed_at": "2026-12-20T11:56:16Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
-    "commit": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+    "ref": "fc5661b2d6bb7fcf6bf695ffcb280f9be0f86331",
+    "commit": "fc5661b2d6bb7fcf6bf695ffcb280f9be0f86331",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1453,7 +1453,7 @@
       {
         "id": "guru-finish-task",
         "interface_sha256": "0393d37398d2ab45d46a64acf0b15e3479e864989626d427d87ce0c0c9f773e7",
-        "tree_sha256": "438869ffd937ef11e506156db9ad3fe1b03721b78b15e1dd2e06f8de61132c22"
+        "tree_sha256": "b9ec774486dcb10419a3a2a5e414bc99ca008fb1a003ec153a762ee8c2f5d262"
       },
       {
         "id": "guru-maintain-architecture-baseline",
@@ -9543,7 +9543,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
-        "sha256": "6a6978d6a7939433a377241beced7aa0cf8b0429b0150eadc0c6976d05b1f87f",
+        "sha256": "25ae3649f36bdd4d0bb73d16d6e4fc69ea2afbb58297a01913bd02e99afcc290",
         "executable": false,
         "action": "installed"
       },

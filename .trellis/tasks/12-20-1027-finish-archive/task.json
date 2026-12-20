@@ -581,7 +581,18 @@
         "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/0879492f-dd8e-4a8a-a68a-3077bf6c5af5/design.md",
         "revision": "sha256:bb2b5c6a7d833c2a5349d86744f0e94c833e66825cee26193a01fcaa73130a25"
       },
-      "candidate": null,
+      "candidate": {
+        "base_ref": "ef05a69f13890de779de47a6f09b5bcf545fce47",
+        "content_ref": "sha256:91f05d7f0c12a2ca2f29fd1294678208b33c6cea7823e7cca2ffc67867b348ac",
+        "head_ref": "fc5661b2d6bb7fcf6bf695ffcb280f9be0f86331",
+        "kind": "git",
+        "paths": [
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py"
+        ]
+      },
       "results": {
         "planning": {
           "result_id": "planning-accepted:5f758f87-33aa-43e9-944f-a2b5ff27b784",

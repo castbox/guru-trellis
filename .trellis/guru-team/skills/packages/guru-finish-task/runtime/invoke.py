@@ -16,7 +16,7 @@ from runtime.schema import validate_json
 from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycleKey
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_repository
-from runtime.task_lifecycle.identity import resolve_task_id
+from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, resolve_task_id
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.task_lifecycle.source import task_source, task_source_with_review
 
@@ -503,7 +503,8 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
         if exc.code == "task_not_found" and route["typed_exit"] == "success":
             archive_ref = semantic["bookkeeping"]["archive_ref"]
             archive_dir = root / archive_ref
-            if archive_ref.count("/") == 4 and archive_ref in semantic["allowlist"] and archive_dir.is_dir():
+            if (ARCHIVE_TASK_REF.fullmatch(archive_ref) and archive_ref in semantic["allowlist"]
+                    and archive_dir.is_dir()):
                 require_archive_files(archive_dir)
         raise
     if supplied["profile"] == "finish_reentry" and supplied["transaction_id"] != finish_ref(public, public["lifecycle_generation"]):

@@ -341,14 +341,16 @@ def test_changed_source_role_refreshes_closure_before_finish_archive(tmp_path, m
     assert task.is_dir()
 
 
-@pytest.mark.parametrize("case", ["month", "unlisted", "absent", "blocked", "linked_task"])
+@pytest.mark.parametrize("case", ["month", "month_trailing_slash", "unlisted", "absent", "blocked", "linked_task"])
 def test_finish_preserves_identity_error_without_usable_archive(tmp_path, case):
     semantic = json.loads((PACKAGE / "examples/semantic-result.json").read_text())
     archive = tmp_path / semantic["bookkeeping"]["archive_ref"]
     if case != "absent":
         archive.mkdir(parents=True)
-    if case == "month":
+    if case in ("month", "month_trailing_slash"):
         month = archive.parent.relative_to(tmp_path).as_posix()
+        if case == "month_trailing_slash":
+            month += "/"
         semantic["bookkeeping"]["archive_ref"] = month
         semantic["allowlist"].append(month)
     elif case == "unlisted":
