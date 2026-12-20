@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-20T03:44:13Z",
+  "installed_at": "2026-12-20T04:57:40Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "062672515afca1ad667602343edbebae6afffb92",
-    "commit": "062672515afca1ad667602343edbebae6afffb92",
+    "ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+    "commit": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -20190,7 +20190,7 @@
       {
         "path": ".trellis/guru-team/runtime/installed.py",
         "source": "trellis/skills/guru-team/runtime/installed.py",
-        "sha256": "c5296676b3e6ac1e6ee3b7b15ca5d45f6ca3a636dfc74ee3f40d50d61a75c2c5",
+        "sha256": "78f1217b4ed391318f31b3539aaa843058b601ff92f1c269fd059c87c209b3c1",
         "executable": false,
         "action": "installed"
       },
@@ -20323,7 +20323,7 @@
       {
         "path": ".trellis/guru-team/runtime/validate.py",
         "source": "trellis/skills/guru-team/runtime/validate.py",
-        "sha256": "ada8b03e88161643a273d28918d4487329d7251a80e22172b2386f2217062beb",
+        "sha256": "a564fcadae8f2fc0b47a19347aa174bf5ed5bd0f149749c1bfc5e07efb264d1e",
         "executable": false,
         "action": "installed"
       },

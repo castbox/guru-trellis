@@ -361,23 +361,29 @@ class PlatformSkillWhitelistProjectionTests(unittest.TestCase):
             non_whitelist.unlink(missing_ok=True)
             non_whitelist.parent.rmdir()
 
-        # Standard .pytest_cache inside a platform projection must be skipped
-        # symmetrically by BOTH runtime.validate and runtime.installed validators.
-        pytest_cache_file = fixture.repo / ".agents/skills/guru-sync-base/.pytest_cache/v/cache/lastfailed"
-        pytest_cache_file.parent.mkdir(parents=True, exist_ok=True)
-        pytest_cache_file.write_text("{}\n", encoding="utf-8")
-        try:
-            validated_with_cache = runtime_validate.validate(
-                fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
-            )
-            self.assertEqual(validated_with_cache["status"], "passed")
-            checked_with_cache = preset.run_skill_package_validator(
-                fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
-            )
-            self.assertEqual(checked_with_cache["returncode"], 0, checked_with_cache["errors"])
-            self.assertEqual(checked_with_cache["status"], "passed")
-        finally:
-            shutil.rmtree(fixture.repo / ".agents/skills/guru-sync-base/.pytest_cache", ignore_errors=True)
+        # Standard .pytest_cache inside both a platform projection and an instruction_only
+        # package must be skipped symmetrically by BOTH runtime.validate and runtime.installed.
+        for cache_root_rel in (
+            ".agents/skills/guru-sync-base/.pytest_cache",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/.pytest_cache",
+        ):
+            with self.subTest(pytest_cache=cache_root_rel):
+                cache_root = fixture.repo / cache_root_rel
+                pytest_cache_file = cache_root / "v/cache/lastfailed"
+                pytest_cache_file.parent.mkdir(parents=True, exist_ok=True)
+                pytest_cache_file.write_text("{}\n", encoding="utf-8")
+                try:
+                    validated_with_cache = runtime_validate.validate(
+                        fixture.repo, "installed", platform_root=fixture.repo / ".agents/skills"
+                    )
+                    self.assertEqual(validated_with_cache["status"], "passed")
+                    checked_with_cache = preset.run_skill_package_validator(
+                        fixture.repo, fixture.guru_root, "installed", Path(sys.executable)
+                    )
+                    self.assertEqual(checked_with_cache["returncode"], 0, checked_with_cache["errors"])
+                    self.assertEqual(checked_with_cache["status"], "passed")
+                finally:
+                    shutil.rmtree(cache_root, ignore_errors=True)
 
         # Empty forbidden/unexpected directories in platform_root must fail BOTH
         # runtime.validate.validate(..., platform_root=...) AND installed.py validator.

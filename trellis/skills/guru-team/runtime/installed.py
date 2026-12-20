@@ -157,9 +157,7 @@ def collect_files(root: Path, tree: Path, label: str, errors: list[str]) -> list
                 names.remove(name)
         for name in filenames:
             path = parent / name
-            if CACHE_DIR_NAMES.intersection(path.relative_to(tree).parts) or path.suffix in {".pyc", ".pyo"}:
-                continue
-            if lstat_path(root, path, label, errors, kind="file") is not None:
+            if lstat_path(root, path, label, errors, kind="file") is not None and path.suffix not in {".pyc", ".pyo"}:
                 files.append(path)
     return sorted(files)
 

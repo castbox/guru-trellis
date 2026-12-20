@@ -24,6 +24,7 @@ def _load_installed_projection_rules():
 
 
 _INSTALLED_RULES = _load_installed_projection_rules()
+CACHE_DIR_NAMES = _INSTALLED_RULES.CACHE_DIR_NAMES
 
 
 def skill_package_source_files(package_root: Path) -> list[Path]:
@@ -32,7 +33,7 @@ def skill_package_source_files(package_root: Path) -> list[Path]:
         for path in package_root.rglob("*")
         if path.is_file()
         and not path.is_symlink()
-        and not {"__pycache__", ".pytest_cache"}.intersection(path.relative_to(package_root).parts)
+        and not CACHE_DIR_NAMES.intersection(path.relative_to(package_root).parts)
         and path.suffix not in {".pyc", ".pyo"}
     )
 

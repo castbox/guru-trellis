@@ -316,9 +316,11 @@ def validate_instruction_package(
     allowed_roots = {"references", "agents"} | ({"tests"} if source else set())
     for path in package.rglob("*"):
         relative = path.relative_to(package)
-        if "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
+        if path.is_symlink():
+            raise CommandError("contract_asset_invalid", f"{package_id}/{relative.as_posix()}", "Install instruction-only Markdown, metadata and Interface assets; keep tests source-only and omit runtime wrappers or state.")
+        if CACHE_DIR_NAMES.intersection(relative.parts) or path.suffix in {".pyc", ".pyo"}:
             continue
-        if path.is_symlink() or (
+        if (
             relative.parts[0] not in allowed_roots
             and relative.as_posix() not in {"SKILL.md", "interface.json"}
         ):
@@ -507,7 +509,7 @@ def validate(root: Path, mode: str, platform_root: Path | None = None) -> dict[s
         declared_python = {path for path in inventory if path.suffix == ".py"}
         actual_python = {path.relative_to(kernel) for path in kernel.rglob("*.py")
                          if "tests" not in path.relative_to(kernel).parts
-                         and "__pycache__" not in path.relative_to(kernel).parts
+                         and not CACHE_DIR_NAMES.intersection(path.relative_to(kernel).parts)
                          and path.relative_to(kernel).as_posix() not in SOURCE_ONLY_KERNEL_FILES}
         if declared_python != actual_python:
             raise CommandError("missing_contract", "runtime.inventory",
