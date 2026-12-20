@@ -32,7 +32,7 @@ from guru_platform_inventory import (
     validate_manifest_inventory,
 )
 from skill_file_projection import (
-    skill_package_source_files, skill_package_installed_files, skill_platform_public_files,
+    CACHE_DIR_NAMES, skill_package_source_files, skill_package_installed_files, skill_platform_public_files,
 )
 from platform_projection_contract import DESCRIPTORS_BY_FLAG
 from validate_upstream_ownership import validate_repository as validate_upstream_ownership_repository
@@ -1761,7 +1761,7 @@ MANAGED_TRANSACTION_FIXED_MARGIN_BYTES = 1024 * 1024
 def transaction_path_ignored(relative: Path) -> bool:
     return (
         any(relative == root or root in relative.parents for root in TRANSACTION_IGNORED_ROOTS)
-        or bool({"__pycache__", ".pytest_cache"}.intersection(relative.parts))
+        or bool(CACHE_DIR_NAMES.intersection(relative.parts))
         or relative.suffix in {".pyc", ".pyo"}
     )
 
