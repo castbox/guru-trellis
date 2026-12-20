@@ -107,3 +107,11 @@ Reactivate 先读当前可获取后继。唯一合法后继继续其 generation�
 **R712-03 / BEH712-CONTINUATION**：公共 applied 后，原环境 owners 使用真实 key/ref 完成 Identity、Ensure、Bind、native continuation 和下一 scope owner 的实际消费。pending 或 applied 后绑定中断继续原 operation；私有回执丢失先核真实后继，不重复 prepare、增代或创建资源。后继再次归档后，受影响 TS/Python/Guru 前驱消费者继续识别同一公共关系，普通 current reader 保持严格。
 
 **R712-04 / BEH712-DISTRIBUTION**：目标工具由原 tools owner 采用固定 source/build/API 的成对包，保留 Task/session/用户内容。canonical、managed 和声明平台投影同步。隔离候选验证不证明正式 source lock、真实业务恢复或完整多平台 Release；最多一个必要代表性 clean throwaway。设计 D712，验证 T712。
+
+## R1027 手动归档与缺件
+
+按 [#1027](https://github.com/castbox/guru-trellis/issues/1027)，手动 `git mv` 并合并归档 PR 只证明 Git 操作完成。即使 task.json 有交付、Completion 和 Closure 记录，未经正式生成和目标核验，或缺少 finish-summary.json，Agent 仍须分开报告已合并的内容和 Finish 未完成的原因。
+
+活动任务具备当前 Completion、Closure 才能开始 Finish。正式投影后存在唯一可恢复的未完成事务时，恢复原 Finish。已手动合并且无事务时，报告实际缺件，按现有手动边界逐案处置或交适用的历史维护入口，不直接重跑 Finish 或标准 Reactivate。
+
+本地归档缺少 task.json 或 finish-summary.json 时，Finish 必须在提交、推送或创建归档 PR 前指出缺件并停止。两个标准续办入口均须区分历史错误与缺件，列出全部缺件且不改仓库。两方均不得自动补写摘要。对应 D1027、T1027。

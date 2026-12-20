@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import subprocess
 from pathlib import Path
 from unittest import mock
 
@@ -19,12 +20,12 @@ class ExistingFixture(Fixture):
     def pr_rows(self, repo, endpoint):
         return self.implementation_pr if endpoint.startswith('pulls/') else self.prs
 
-    def prepare_existing(self, formal=False):
+    def prepare_existing(self, formal=False, archive_input=None):
         if formal:
             import test_formal_archive_reactivate as formal_fixture
             public, semantic, scope = formal_fixture.FormalArchiveReactivateTests.prepare_formal(self)
         else:
-            public, scope = self.task2_archive()
+            public, scope = archive_input or self.task2_archive()
             semantic = self.semantic(public, scope)
         # A real implementation commit, followed by real tool/source differences.
         (self.root / 'implementation.txt').write_text('existing implementation\n')
@@ -48,6 +49,50 @@ class ExistingFixture(Fixture):
 
 
 class ExistingImplementationTests(ExistingFixture):
+    def test_both_profiles_report_missing_files_only_for_reachable_commits(self):
+        public, scope = self.task2_archive()
+        anchor = public['archive_anchor']
+        archive = anchor['archive_ref']
+        task = archive + '/task.json'
+        summary = archive + '/finish-summary.json'
+        cases = []
+        for missing in ([task], [summary], [task, summary]):
+            self.git(self.root, 'rm', '-q', '--', *missing)
+            self.git(self.root, 'commit', '-qm', 'incomplete archive')
+            cases.append((self.git(self.root, 'rev-parse', 'HEAD'), 'shared_archive_mismatch', missing))
+            self.git(self.root, 'restore', '--source', anchor['archive_commit'], '--staged', '--worktree', '--', *missing)
+            self.git(self.root, 'commit', '-qm', 'complete archive')
+        public, semantic = self.prepare_existing(archive_input=(public, scope))
+        head = self.git(self.root, 'rev-parse', 'HEAD')
+        state = capture_implementation_state(self.root)
+        refs = self.git(self.root, 'show-ref')
+        for commit, code, reasons in [
+            ('0' * 40, 'git_fact_unavailable', ['git']),
+            (head, 'shared_archive_mismatch', ['target_ref']),
+            *cases,
+        ]:
+            self.check_archive_error(public, semantic, commit, code, reasons)
+        self.assertEqual(capture_implementation_state(self.root), state)
+        self.assertEqual(self.git(self.root, 'show-ref'), refs)
+
+    def check_archive_error(self, public, semantic, commit, code, reasons):
+        anchor = {**public['archive_anchor'], 'archive_commit': commit}
+        for profile in [PROFILE, 'delivery_reactivate_shared_archive']:
+            with self.subTest(profile=profile, commit=commit):
+                value = {**public, 'profile': profile, 'archive_anchor': anchor}
+                review = {**semantic, **value}
+                if profile != PROFILE:
+                    value.pop('implementation_pr')
+                    review.pop('implementation_pr')
+                    review.pop('implementation_state')
+                result = subprocess.run(['bash', str(PACKAGE / 'scripts/invoke.sh'), '--root', str(self.root),
+                                         '--input', json.dumps(value), '--semantic-result', json.dumps(review)],
+                                        text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
+                self.assertEqual(json.loads(result.stdout), {'exit_id': 'reactivate_blocked',
+                                 'reason_code': code, 'reason_refs': reasons})
+                self.assertFalse((self.root / anchor['original_task_ref']).exists())
+
     def test_reopen_preserves_index_working_bytes_head_pr_and_caller_ownership(self):
         public, semantic = self.prepare_existing()
         index = self.git(self.root, 'ls-files', '--stage')

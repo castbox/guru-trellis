@@ -484,6 +484,14 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     if supplied["profile"] != semantic["profile"] or supplied["mode"] != semantic["mode"]:
         raise CommandError("stale_identity", "semantic_result", "Finish identity differs from Closure.", 3)
     result = closure_result_for_input(supplied)
+    # A missing archived task.json prevents TaskId resolution itself.
+    if semantic["route"]["typed_exit"] == "success":
+        archive = root / semantic["bookkeeping"]["archive_ref"]
+        if archive.is_dir():
+            missing = [name for name in ("task.json", "finish-summary.json") if not (archive / name).is_file()]
+            if missing:
+                raise CommandError("stale_identity", "bookkeeping.archive_ref",
+                                   "Missing Finish archive files: " + ", ".join(missing), 3)
     public = resolve_finish_identity(root, result)
     if supplied["profile"] == "finish_reentry" and supplied["transaction_id"] != finish_ref(public, public["lifecycle_generation"]):
         raise CommandError("stale_identity", "transaction_id", "Resume only the exact Finish and Closure results.", 3)

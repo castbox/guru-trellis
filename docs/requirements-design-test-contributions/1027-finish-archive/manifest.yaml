@@ -1,0 +1,13 @@
+task_ref: 1027-finish-archive
+status: integrated_pending_review
+applicable_git_revision: 75a539c95f53eeb5cbe4190ce702b50126f66d63
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements: [docs/requirements/current/completion-closure.md]
+  design: [docs/design/current/completion-closure.md]
+  test: [docs/test/current/completion-closure.md]

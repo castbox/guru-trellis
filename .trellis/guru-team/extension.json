@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-20T04:57:40Z",
+  "installed_at": "2026-12-20T08:57:08Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
-    "commit": "ef4924e0f4d21170b5675e7701779b3daa7b8f10",
+    "ref": "75a539c95f53eeb5cbe4190ce702b50126f66d63",
+    "commit": "75a539c95f53eeb5cbe4190ce702b50126f66d63",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1453,7 +1453,7 @@
       {
         "id": "guru-finish-task",
         "interface_sha256": "0393d37398d2ab45d46a64acf0b15e3479e864989626d427d87ce0c0c9f773e7",
-        "tree_sha256": "9de2c4c0ede22059c3ec50a6d78987f4a25fe2051208abca2102dce27e734172"
+        "tree_sha256": "599bdecca1c169ff55d42f1790a91a2e375821a16a00780dee0cb2eb069a894f"
       },
       {
         "id": "guru-maintain-architecture-baseline",
@@ -1508,7 +1508,7 @@
       {
         "id": "guru-reactivate-task",
         "interface_sha256": "83f85febade13c6c95921037b62641d32777b8df691b9f8225e11e3a33a4c9e9",
-        "tree_sha256": "fdca75f382272ade4e7710c9047e11dfcd78376c7a0f4f63c274eb0bff474a12"
+        "tree_sha256": "817a150117ed4c98342058cba503b07f3e66d57ea483cdc644fd5a376cb50b56"
       },
       {
         "id": "guru-rebind-task-branch",
@@ -9389,7 +9389,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "010ee6ff891687b865eefc17fe9a6f6852a2e29c95e16180ff15dd8cc7a73594",
+        "sha256": "4d95a10ff18ae445ca7e44376edf92bb9f5cf0c837f06091756c334a5be98a05",
         "executable": false,
         "action": "installed"
       },
@@ -9543,7 +9543,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
-        "sha256": "279e9902b1ecc071977c833eb0703824147edbb89d5fd308eb235e06aa265c35",
+        "sha256": "6353fe28506a9af47f091311121fb17130e0f4d22f7b657a89e4f44f9faa9ea0",
         "executable": false,
         "action": "installed"
       },
@@ -15129,14 +15129,14 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reactivate-task/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-reactivate-task/runtime/invoke.py",
-        "sha256": "ca89a508ac8598015f1181999b25d7a5d433753033354c7ac3af8cea96d6ded6",
+        "sha256": "173d4c658ac54db37209d7c9993bd7c5a8777730caeb5e7ca3ee29f0895c9353",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-reactivate-task/runtime/shared_finish.py",
         "source": "trellis/skills/guru-team/packages/guru-reactivate-task/runtime/shared_finish.py",
-        "sha256": "975efba4392c4462dc121de69c18926ff5290ee6996f0202688f50ec403dbd46",
+        "sha256": "04c8327fe59e1cdb28d4b53d7dd25268ef9f566dcd83a7105055746cb45bd21c",
         "executable": false,
         "action": "installed"
       },
@@ -21884,7 +21884,7 @@
       {
         "path": ".agents/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "010ee6ff891687b865eefc17fe9a6f6852a2e29c95e16180ff15dd8cc7a73594",
+        "sha256": "4d95a10ff18ae445ca7e44376edf92bb9f5cf0c837f06091756c334a5be98a05",
         "executable": false,
         "action": "installed"
       },
@@ -21905,7 +21905,7 @@
       {
         "path": ".claude/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "010ee6ff891687b865eefc17fe9a6f6852a2e29c95e16180ff15dd8cc7a73594",
+        "sha256": "4d95a10ff18ae445ca7e44376edf92bb9f5cf0c837f06091756c334a5be98a05",
         "executable": false,
         "action": "installed"
       },
@@ -21926,7 +21926,7 @@
       {
         "path": ".cursor/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "010ee6ff891687b865eefc17fe9a6f6852a2e29c95e16180ff15dd8cc7a73594",
+        "sha256": "4d95a10ff18ae445ca7e44376edf92bb9f5cf0c837f06091756c334a5be98a05",
         "executable": false,
         "action": "installed"
       },
@@ -23502,28 +23502,28 @@
       {
         "path": ".agents/skills/guru-finish-work/SKILL.md",
         "source": "trellis/presets/guru-team/overlays/.agents/skills/guru-finish-work/SKILL.md",
-        "sha256": "7541395e1a7e6abaa1a7a79de176dc9af828cc93837f681443274616c55fb86f",
+        "sha256": "be5d761e6d152a82b37443a994d0d08d52db977d8c012e87443f6bd20f450bbe",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".claude/commands/guru/finish-work.md",
         "source": "trellis/presets/guru-team/overlays/.claude/commands/guru/finish-work.md",
-        "sha256": "76dd3aa9d1adf37aa9629f91356849ca1388c4efd23e138487495f08b109df16",
+        "sha256": "a73dc36373e6e6ccf2d9fb34d37c3ab3b58c188d07ff2ac805f2755e14cb0f07",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".codex/prompts/guru-finish-work.md",
         "source": "trellis/presets/guru-team/overlays/.codex/prompts/guru-finish-work.md",
-        "sha256": "76dd3aa9d1adf37aa9629f91356849ca1388c4efd23e138487495f08b109df16",
+        "sha256": "a73dc36373e6e6ccf2d9fb34d37c3ab3b58c188d07ff2ac805f2755e14cb0f07",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".cursor/commands/guru-finish-work.md",
         "source": "trellis/presets/guru-team/overlays/.cursor/commands/guru-finish-work.md",
-        "sha256": "76dd3aa9d1adf37aa9629f91356849ca1388c4efd23e138487495f08b109df16",
+        "sha256": "a73dc36373e6e6ccf2d9fb34d37c3ab3b58c188d07ff2ac805f2755e14cb0f07",
         "executable": false,
         "action": "installed"
       }

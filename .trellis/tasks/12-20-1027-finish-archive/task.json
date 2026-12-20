@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1027-finish-archive",
+  "name": "1027-finish-archive",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1027,
+    "disposition": "exact_source"
+  },
+  "title": "修复手动归档误报与续办缺件诊断",
+  "description": "区分手动合并与正式 Finish，阻止发布不完整归档并指出缺失文件。",
+  "dev_type": null,
+  "scope": "工作流、Finish 与 Reactivate 及受管副本和回归测试",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-20",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+    "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+  },
+  "deliveries": [
+    {
+      "id": "54ae1c74-61f2-497f-8283-381d8e33bbb1",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+          "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1/design.md",
+        "revision": "sha256:320f1c685cd0e349e4f00d506c6f3f5a0557784ba2999828bc5237ff707722c8"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:53686cfb-329b-416b-8b9e-a18c7f68136c",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/prd.md",
+              "revision": "sha256:01bebd1128337ecf7ccf3dec2dd044963ec67bb0519ddeb988e0256b8cc81d6a"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1/design.md",
+            "revision": "sha256:320f1c685cd0e349e4f00d506c6f3f5a0557784ba2999828bc5237ff707722c8"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1/prd.md",
+              "revision": "sha256:1b77adda2f11bbda0d57a5bccfff6a6875152007290937740d7fab5dd448f2ca"
+            },
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1/design.md",
+              "revision": "sha256:320f1c685cd0e349e4f00d506c6f3f5a0557784ba2999828bc5237ff707722c8"
+            },
+            {
+              "locator": ".trellis/tasks/12-20-1027-finish-archive/deliveries/54ae1c74-61f2-497f-8283-381d8e33bbb1/implement.md",
+              "revision": "sha256:d15ae6a517d79ec71d08e80483c02d670ad7637813245eab744abfee2bee615d"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
