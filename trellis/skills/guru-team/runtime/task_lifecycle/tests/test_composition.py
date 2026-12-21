@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
@@ -252,6 +254,59 @@ class CompositionTests(unittest.TestCase):
         self.git("update-index", "--assume-unchanged", ref)
         record.write_text('{"id":"new-task"}')
         self.assert_preflight_error("task_identity_already_exists", record)
+
+    def test_sparse_checkout_cannot_clear_link_in_full_checkout_of_same_tree(self):
+        tasks = self.repo / ".trellis/tasks"
+        (tasks / "keep").mkdir(parents=True)
+        (tasks / "keep/task.json").write_text('{"id":"other"}')
+        (tasks / "legacy").symlink_to("keep")
+        self.commit_tasks(self.repo)
+        sibling = self.repo.resolve().parent / "full"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        self.git("sparse-checkout", "set", "--no-cone", "/*", "!/.trellis/tasks/legacy")
+        self.assert_preflight_error("invalid_task_ref", sibling / ".trellis/tasks/legacy")
+
+    def test_git_performance_diagnostics_allow_free_identity(self):
+        prior = self.repo / ".trellis/tasks/keep/task.json"
+        prior.parent.mkdir(parents=True)
+        prior.write_text('{"id":"other"}')
+        self.commit_tasks(self.repo)
+        with patch.dict(os.environ, {"GIT_TRACE_PERFORMANCE": "1"}):
+            result = prepare_creation_inputs(self.repo, self.creation(), self.acquisition())
+        self.assertEqual(result.task_id, TASK_ID)
+
+    def test_empty_metadata_directory_still_rejects_active_record(self):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        (tasks / "keep").mkdir(parents=True)
+        (tasks / "keep/task.json").write_text('{"id":"other"}')
+        self.commit_tasks(self.repo)
+        (tasks / "old/task.json").mkdir(parents=True)
+        self.assert_preflight_error("task_not_found", tasks / "old")
+
+    def test_detached_monthly_archive_alone_reserves_identity(self):
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        record = sibling / ".trellis/tasks/archive/2026-09/prior/task.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"NEW-TASK"}')
+        self.commit_tasks(sibling)
+        self.assert_preflight_error("task_identity_already_exists", record)
+
+    def test_linked_target_metadata_is_invalid_before_directory_collision(self):
+        target = self.repo.resolve() / TASK_REF
+        target.mkdir(parents=True)
+        (target / "metadata.json").write_text('{"id":"other"}')
+        (target / "task.json").symlink_to("metadata.json")
+        self.commit_tasks(self.repo)
+        self.assert_preflight_error("invalid_task_ref", target)
+
+    def test_working_tree_encoding_uses_checkout_bytes(self):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        (tasks / "old").mkdir(parents=True)
+        (tasks / ".gitattributes").write_text("*.json working-tree-encoding=UTF-16\n")
+        (tasks / "old/task.json").write_text('{"id":"other"}', encoding="utf-16")
+        self.commit_tasks(self.repo)
+        self.assert_preflight_error("invalid_task_ref", tasks / "old")
 
     def test_clean_checkout_orders_active_directories_before_monthly_archives(self):
         root = self.repo.resolve() / ".trellis/tasks"

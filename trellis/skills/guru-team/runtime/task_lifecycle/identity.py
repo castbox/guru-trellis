@@ -337,7 +337,8 @@ class TaskTreeIdentities:
             self.decoded[oid] = result
         return result
 
-    def checkout(self, head: str, root: Path) -> str | None:
+    def checkout(self, head: str, root: Path) -> tuple[str | None, bool]:
+        """Return the occupied locator and whether the tree alone established it."""
         paths = []
         for path in self.reader.paths_under(head, ".trellis/tasks"):
             ref = path.removesuffix("/task.json")
@@ -348,7 +349,7 @@ class TaskTreeIdentities:
             )):
                 # A directory at task.json, link or submodule needs the actual
                 # filesystem component checks in their original order.
-                return task_identity_reservation(root, self.key, self.target)
+                return task_identity_reservation(root, self.key, self.target), False
             if metadata:
                 paths.append(path)
         self.reader.prepare(head, paths)
@@ -358,7 +359,7 @@ class TaskTreeIdentities:
             ref = normalize_task_ref(path.removesuffix("/task.json"))
             value, utf8 = self._identity(head, path)
             if not utf8:
-                return task_identity_reservation(root, self.key, self.target)
+                return task_identity_reservation(root, self.key, self.target), False
             try:
                 if value is _MISSING:
                     raise LifecycleContractError("invalid_task_metadata", path, "Use one task metadata object.")
@@ -368,8 +369,8 @@ class TaskTreeIdentities:
                     continue
                 raise
             if key == self.key:
-                return path
-        return None
+                return path, True
+        return None, True
 
     def history(self, head: str) -> str | None:
         paths = [path for path in self.reader.paths_under(head, ".trellis/tasks")

@@ -262,12 +262,13 @@ def ordinary_clean_checkout(path: Path, prefix: str) -> bool:
     """Only reuse HEAD when the checked-out files under prefix represent its blobs."""
     status = _git(["--no-optional-locks", "status", "--porcelain=v1", "--no-renames",
                    "--untracked-files=all", "--ignored", "--", prefix], cwd=path)
-    if status.stdout or status.stderr:
+    if status.stdout:
         return False
-    # Status can omit skip-worktree and assume-unchanged entries. Restrict
-    # index flags and checkout conversions to the metadata files we read.
+    # Status omits empty directories as well as skip-worktree and
+    # assume-unchanged entries. A directory named task.json needs a disk read.
     metadata = f"{prefix}/*/task.json"
-    index = _git_bytes(path, ["ls-files", "-vz", "--", metadata])
+    index = _git_bytes(path, ["ls-files", "-vz", "--cached", "--others", "--directory",
+                              "--", metadata, metadata + "/"])
     if re.search(rb"(?:^|\0)[^H\0] ", index):
         return False
     ordinary = f":(exclude,attr:!filter !working-tree-encoding !ident){metadata}"
@@ -354,7 +355,7 @@ class TaskObjectReader:
         result = _git(["cat-file", "--batch-check=%(objectname) %(objecttype)"],
                       common_dir=self.repository.common_dir, stdin=request)
         rows = result.stdout.splitlines()
-        if result.stderr or len(rows) != 2 * len(pending):
+        if len(rows) != 2 * len(pending):
             raise LifecycleContractError("git_fact_unavailable", prefix, "Restore readable Git task trees.")
         for index, head in enumerate(pending):
             row = rows[2 * index + 1]

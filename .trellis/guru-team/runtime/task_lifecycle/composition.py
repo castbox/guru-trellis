@@ -287,8 +287,9 @@ def prepare_creation_inputs(
                 elif head in checked:
                     continue
                 else:
-                    occupied = identities.checkout(head, root)
-                    checked.add(head)
+                    occupied, tree_only = identities.checkout(head, root)
+                    if tree_only:
+                        checked.add(head)
             except LifecycleContractError as exc:
                 raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
             if occupied is not None:
