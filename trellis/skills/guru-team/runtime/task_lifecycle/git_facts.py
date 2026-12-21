@@ -66,6 +66,7 @@ def _git(
     cwd: Path | None = None,
     common_dir: Path | None = None,
     check: bool = True,
+    stdin: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     command = ["git"]
     if common_dir is not None:
@@ -75,6 +76,7 @@ def _git(
         completed = subprocess.run(
             command,
             cwd=cwd,
+            input=stdin,
             check=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -256,6 +258,22 @@ def list_task_history_branch_refs(repository: RepositoryFacts) -> tuple[tuple[st
     return _list_branch_refs(repository, "refs/heads", "refs/remotes")
 
 
+def ordinary_clean_checkout(path: Path, prefix: str) -> bool:
+    """Only reuse HEAD when the checked-out files under prefix represent its blobs."""
+    status = _git(["--no-optional-locks", "status", "--porcelain=v1", "--no-renames",
+                   "--untracked-files=all", "--ignored", "--", prefix], cwd=path)
+    if status.stdout or status.stderr:
+        return False
+    # Status can omit skip-worktree and assume-unchanged entries. Restrict
+    # index flags and checkout conversions to the metadata files we read.
+    metadata = f"{prefix}/*/task.json"
+    index = _git_bytes(path, ["ls-files", "-vz", "--", metadata])
+    if re.search(rb"(?:^|\0)[^H\0] ", index):
+        return False
+    ordinary = f":(exclude,attr:!filter !working-tree-encoding !ident){metadata}"
+    return not _git_bytes(path, ["ls-files", "-z", "--", metadata, ordinary])
+
+
 def commit_path_bytes(repository: RepositoryFacts, commit: str, path: str) -> bytes | None:
     completed = subprocess.run(
         ["git", f"--git-dir={repository.common_dir}", "show", f"{commit}:{path}"],
@@ -287,6 +305,8 @@ class TaskObjectReader:
         self.objects = GitObjectBatch(repository.context_path, git_dir=repository.common_dir)
         self.paths = {}
         self.subtrees = {}
+        self._tree_heads = {}
+        self._prefix_heads = {}
         self.fallback_paths = set()
         self.failed_objects = set()
 
@@ -324,16 +344,38 @@ class TaskObjectReader:
             self.paths[commit, locator] = rows[locator]
         return rows
 
+    def subtree_heads(self, heads: Iterable[str], prefix: str) -> dict[str, str | None]:
+        """Map each immutable head to the first commit with the same subtree."""
+        selected = self._prefix_heads.setdefault(prefix, {})
+        pending = list(dict.fromkeys(head for head in heads if head not in selected))
+        if not pending:
+            return selected
+        request = "".join(f"{head}\n{head}:{prefix}\n" for head in pending)
+        result = _git(["cat-file", "--batch-check=%(objectname) %(objecttype)"],
+                      common_dir=self.repository.common_dir, stdin=request)
+        rows = result.stdout.splitlines()
+        if result.stderr or len(rows) != 2 * len(pending):
+            raise LifecycleContractError("git_fact_unavailable", prefix, "Restore readable Git task trees.")
+        for index, head in enumerate(pending):
+            row = rows[2 * index + 1]
+            if rows[2 * index] != f"{head} commit":
+                raise LifecycleContractError("git_fact_unavailable", "commit", "Restore a readable branch head.")
+            if row == f"{head}:{prefix} missing" or row.endswith((" blob", " commit")):
+                selected[head] = None
+            elif row.endswith(" tree"):
+                oid = row.split()[0]
+                selected[head] = self._tree_heads.setdefault((prefix, oid), head)
+            else:
+                raise LifecycleContractError("git_fact_unavailable", prefix, "Restore a readable Git task tree.")
+        return selected
+
     def paths_under(self, commit, prefix):
         commit = self._commit(commit)
         key = (commit, prefix)
         if key not in self.subtrees:
             rows = self._tree(commit, [prefix], recursive=True)
             if rows is None:
-                # Preserve the original creation subtree inspection failure.
-                subprocess.run(["git", f"--git-dir={self.repository.common_dir}", "ls-tree",
-                                "-r", "--name-only", commit, "--", prefix],
-                               capture_output=True, text=True, check=True)
+                raise LifecycleContractError("git_fact_unavailable", prefix, "Restore a readable Git task tree.")
             self.subtrees[key] = tuple(rows)
         return self.subtrees[key]
 
