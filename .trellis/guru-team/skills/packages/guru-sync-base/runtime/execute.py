@@ -15,11 +15,11 @@ def run(package_root, command, argv):
     if a.expected_resolution_sha256!=before["resolution_sha256"]: raise CommandError("stale_identity","expected_resolution_sha256","Resolve again from current Git state.",3)
     base=before["selected_base"]; remote=before["remote"]; authority=authority_checkout(root,base); local=f"refs/heads/{base}"; tracking=f"refs/remotes/{remote}/{base}"; local_before=head(authority,local)
     git(authority,"fetch","--no-tags",remote,f"refs/heads/{base}:{tracking}"); remote_after=head(authority,tracking)
-    authority=authority_checkout(root,base)
     if local_before!=remote_after:
         if subprocess.run(["git","merge-base","--is-ancestor",local,tracking],cwd=authority,stdout=subprocess.PIPE,stderr=subprocess.PIPE).returncode:
             raise CommandError("git_failed","repository.base","The selected local base cannot fast-forward to the fetched remote base.",4)
-        git(authority,"merge","--ff-only",tracking)
+        authority = authority_checkout(root, base, update_to=remote_after)
+        git(authority,"merge","--ff-only","--no-autostash",tracking)
     authority=authority_checkout(root,base); after=head(authority)
     if not clean(authority) or after!=remote_after: raise CommandError("stale_identity","repository.head","Rerun from current clean Git state.",3)
     post={key:before[key] for key in ("schema_version","skill_id","status","source","selected_base","remote","candidates")}; post["decision_checkout"]={"branch":base,"head":after,"clean":True}

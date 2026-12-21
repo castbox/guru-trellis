@@ -697,10 +697,19 @@ preserved_worktree_paths:
   - pubspec.lock
 ```
 
-Committed Task Commit reentry and Branch Review clean checks leave those files
-in place. Other dirty content still blocks. No glob or directory matching is
-performed. Candidate paths, content verification and complete B..H review stay
-unchanged, including a configured path changed in that range. The AI still
-judges dependency and test validity against the preserved worktree projection.
-Existing configuration is preserved during tools updates; configure the list
-in the selected checkout when needed.
+Git continues tracking these files. Directory and glob matching are unsupported.
+Installation and tools updates retain existing project configuration.
+
+- Task Commit leaves each listed file's index and worktree state intact. To
+  deliver a listed change, explicitly adjust project policy and task scope
+  before the usual exact commit and review.
+- Committed reentry and Branch Review allow staged and unstaged local changes
+  to listed files. Candidate verification and full B..H review still include
+  committed differences to those paths. Check and Review compare actual
+  dependency versions, `sha256` and sources and report any effect on tests.
+- Reconcile, Sync and Rebind allow only unstaged local changes to listed files.
+  Reconcile leaves those files in place and stops if other changes also need
+  shelving. Reconcile and Sync stop before overwriting a local change. Save
+  it separately and coordinate with upstream, or revise policy and scope first.
+  Sync uses the selected base checkout's list. Rebind uses each checkout's own
+  list. Cleanup continues to reject a dirty worktree.

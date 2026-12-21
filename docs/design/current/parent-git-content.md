@@ -9,3 +9,13 @@ D739-02（R739-01/03）：原TaskCommit snapshot以index_blob/mode表示父gitli
 D739-03（R739-02/03）：Check验证真实public Task/Delivery/Planning后精确识别当前task.json，Reconcile同边界保留bytes/index并独占exact tree/parents/message提交。Review/Reconcile及真实快照consumer复用父事实，保留ordinary unstaged/unmerged/stale。canonical合同与受管投影沿原upgrade-tools更新，不热改业务或生成脚本。
 
 当前定义不表示所有上游调用者已具备gitlink能力。父/child边界及权衡由Architecture原单元拥有；本单元消费而不复制其算法。要求：../../requirements/current/parent-git-content.md；测试：../../test/current/parent-git-content.md。
+
+## 已跟踪文件的本地保留
+
+D765-1：parent_git.preserved_worktree_paths 读取项目策略。TaskCommit 在 prepare 和执行校验中检查 exact_stage_paths，包括改名源，沿用隔离索引。Review 与重入不缩小历史范围或候选验证。AI 对照提交、索引和工作树的版本、sha256 及来源，区分本机投影与依赖变更。
+
+D765-2：按各自原始状态检查索引列和精确路径。Sync 在目标工作树保持 clean 三个字段同义。Reconcile 在 stash 前拒绝已暂存保留差异及混合状态。仅有保留差异时直接合并。两者在写入前检查实际覆盖，含本地删除。resolved 入口保持树、父序及当前任务元数据校验，用户改动不得混入合并树。
+
+D765-3：原树新引用保持完整快照。已有目标在准备、执行和恢复时沿用同一目标准入条件。WorktreeFacts.clean 和父仓状态保持原始语义，清理不消费例外。
+
+来源为 #765。R765、D765、T765 按同尾号关联，架构边界见 guru-parent-git-content。提案见 docs/requirements-design-test-contributions/765-preserved-paths。

@@ -33,6 +33,9 @@ class RebindTaskBranchTests(unittest.TestCase):
         task = self.root / ".trellis/tasks/demo"
         task.mkdir(parents=True)
         (task / "task.json").write_text(json.dumps(public_task({"id": "demo", "name": "demo", "source": {"kind": "no_issue"}, "lifecycle_generation": 0})), encoding="utf-8")
+        (self.root / ".gitignore").write_text(".trellis/guru-team/config.yml\n")
+        for name in ("current.lock", "target.lock"):
+            (self.root / name).write_text("original\n")
         self.git("add", ".")
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
         self.head = self.git("rev-parse", "HEAD")
@@ -67,6 +70,53 @@ class RebindTaskBranchTests(unittest.TestCase):
         self.assertEqual(recovery, result)
         self.assertEqual(BranchBindingStore(self.repository).read(self.key), binding)
         self.assertEqual(MODULE.invoke(self.root, payload)["exit_id"], "blocked")
+
+    def local_change(self, root, name):
+        config = root / ".trellis/guru-team/config.yml"
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text(f"preserved_worktree_paths:\n  - {name}\n")
+        (root / name).write_text(f"local {name}\n")
+        return root / name
+
+    def test_same_checkout_preserves_only_unstaged_listed_changes(self):
+        local = self.local_change(self.root, "current.lock")
+        self.git("add", local.name)
+        with self.assertRaisesRegex(Exception, "dirty_or_unregistered_checkout"):
+            MODULE.prepare(self.root, self.request)
+        self.git("restore", "--staged", local.name)
+        plan = MODULE.prepare(self.root, self.request)
+        payload = {"profile": "delivery_task_branch_rebind", "mode": "workflow", "action": "execute", "plan": plan}
+        self.assertEqual("rebound", MODULE.invoke(self.root, payload)["exit_id"])
+        self.assertEqual("rebound", MODULE.invoke(self.root, {**payload, "action": "recover"})["exit_id"])
+        self.assertEqual("task/new", self.git("branch", "--show-current"))
+        self.assertEqual("local current.lock\n", local.read_text())
+        self.assertEqual("original", self.git("show", ":current.lock"))
+
+    def test_existing_target_uses_each_checkout_policy(self):
+        target = self.root / "peer"
+        self.git("worktree", "add", "-q", "-b", "task/new", str(target))
+        with (self.root / ".git/info/exclude").open("a") as stream:
+            stream.write("\n/peer/\n")
+        current = self.local_change(self.root, "current.lock")
+        peer = self.local_change(target, "target.lock")
+        request = {**self.request, "route": "existing_target"}
+        plan = MODULE.prepare(self.root, request)
+        payload = {"profile": "delivery_task_branch_rebind", "mode": "workflow", "action": "execute", "plan": plan}
+        self.git("-C", str(target), "add", peer.name)
+        self.assertEqual("blocked", MODULE.invoke(self.root, payload)["exit_id"])
+        self.git("-C", str(target), "restore", "--staged", peer.name)
+        unlisted = target / "current.lock"
+        unlisted.write_text("other\n")
+        with self.assertRaisesRegex(Exception, "target_checkout_not_clean"):
+            MODULE.prepare(self.root, request)
+        unlisted.write_text("original\n")
+        self.assertEqual("rebound", MODULE.invoke(self.root, payload)["exit_id"])
+        self.assertEqual("rebound", MODULE.invoke(self.root, {**payload, "action": "recover"})["exit_id"])
+        self.assertEqual("task/new", BranchBindingStore(self.repository).read(self.key).branch_name)
+        self.assertEqual("local current.lock\n", current.read_text())
+        self.assertEqual("local target.lock\n", peer.read_text())
+        self.assertEqual("original", self.git("show", ":current.lock"))
+        self.assertEqual("original", self.git("-C", str(target), "show", ":target.lock"))
 
     def test_dirty_and_base_head_drift_block_before_mutation(self) -> None:
         (self.root / "dirty.txt").write_text("dirty", encoding="utf-8")

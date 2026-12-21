@@ -56,10 +56,17 @@ class CommittedReentryTest(unittest.TestCase):
         owner={'status':status,'summary':'Fixture current clean candidate.','evidence':['Actual current candidate, planning and full range.']}
         return self.call(PACKAGE.name,'invoke.sh','--input',self.write('reentry.json',public),'--owner-result',self.write('reentry-owner.json',owner),*extra,ok=ok)
 
-    def prepare(self, passed, ok=True):
+    def prepare(self, passed, ok=True, preserved=()):
         from runtime.reviewed_content import reviewed_content_metadata_path
-        paths=subprocess.run(['git','status','--porcelain=v1','--untracked-files=all'],cwd=self.repo,capture_output=True,text=True,check=True).stdout.splitlines()
-        authoring={'path_classifications':[{'path':row[3:],'category':'unrelated-preserved' if reviewed_content_metadata_path(row[3:]) else 'task-reviewed','reason':'Preserve derived public metadata; commit only genuine content.','coverage_source':'Current approved plan and engineering checks'} for row in paths],
+        status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
+                                         cwd=self.repo, text=True)
+        fields = iter(status.split("\0")[:-1])
+        names = []
+        for row in fields:
+            names.append(row[3:])
+            if row[0] in "RC":
+                next(fields)  # Git reports a separate source field for a rename or copy.
+        authoring={'path_classifications':[{'path':name,'category':'unrelated-preserved' if name in preserved or reviewed_content_metadata_path(name) else 'task-reviewed','reason':'Preserve derived public metadata; commit only genuine content.','coverage_source':'Current approved plan and engineering checks'} for name in names],
                    'message':{'type':'fix','scope':'fixture','summary':'验证Delivery增量','background':'保留clean候选接续。','changes':'提交真实增量。','boundaries':'只作用临时仓库。','validations':'运行真实wrapper。'},
                    'ai_review':{'status':'passed','summary':'Fixture-only authoring.','evidence':['Actual dirty snapshot.']}}
         public={'profile':'delivery_pre_review_commit','mode':'workflow','task_ref':self.task_ref,'delivery_key':self.key,'base_ref':self.projection.content_base(self.key)}
@@ -136,6 +143,64 @@ class CommittedReentryTest(unittest.TestCase):
         args=('--candidate-artifact',prepared['candidate_artifact']); output=self.call(PACKAGE.name,'invoke.sh',*args)
         self.assertEqual(output,self.call(PACKAGE.name,'invoke.sh',*args)); self.assertEqual(before+1,int(self.git('rev-list','--count','HEAD')))
         self.restart_implementation(); self.assertEqual(output['branch_review_commit'],self.reentry(self.pre_review())['branch_review_commit'])
+
+    def configure_preservation(self, *names):
+        config = self.repo / '.trellis/guru-team/config.yml'
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text("preserved_worktree_paths:\n" + "".join(f"  - {name}\n" for name in names))
+        for name in names:
+            (self.repo / name).write_text("original\n")
+        self.git("add", *names, ".trellis/guru-team/config.yml")
+        self.git("commit", "-qm", "configure tracked files")
+
+    def test_exact_commit_preserves_unstaged_staged_and_split(self):
+        self.pre_review()
+        names = ("working.lock", "indexed.lock", "split.lock")
+        self.configure_preservation(*names)
+        for name in names[1:]:
+            (self.repo / name).write_text("index\n")
+        self.git("add", *names[1:])
+        for name in names[::2]:
+            (self.repo / name).write_text("disk\n")
+        (self.repo / "app.txt").write_text("reviewed\n")
+
+        def state():
+            return (self.git("ls-files", "--stage", "--", *names),
+                    [(self.repo / name).read_bytes() for name in names])
+
+        before = state()
+        rejected = self.prepare({}, ok=False)
+        self.assertEqual("exact_stage_paths", rejected["field_path"])
+        self.assertIn("split.lock", rejected["remediation"])
+        prepared = self.prepare({}, preserved=names)
+        output = self.call(PACKAGE.name, "invoke.sh", "--candidate-artifact", prepared["candidate_artifact"])
+        self.assertEqual("app.txt", self.git("diff", "--name-only", "HEAD^", "HEAD"))
+        self.assertEqual("reviewed", self.git("show", "HEAD:app.txt"))
+        self.assertEqual(output["branch_review_commit"], self.reentry({})["branch_review_commit"])
+        self.assertEqual(before, state())
+
+    def test_execution_rejects_newly_preserved_path(self):
+        self.pre_review()
+        (self.repo / "app.txt").write_text("reviewed\n")
+        prepared = self.prepare({})
+        config = self.repo / ".trellis/guru-team/config.yml"
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text("preserved_worktree_paths:\n  - app.txt\n")
+        before = self.snapshot()
+        error = self.call(PACKAGE.name, "invoke.sh", "--candidate-artifact", prepared["candidate_artifact"], ok=False)
+        self.assertEqual("exact_stage_paths", error["field_path"])
+        self.assertIn("app.txt", error["remediation"])
+        self.assertEqual(before, self.snapshot())
+
+    def test_reject_implicit_preserved_rename_source(self):
+        self.pre_review()
+        self.configure_preservation("old.lock")
+        self.git("mv", "old.lock", "new.lock")
+        before = self.snapshot()
+        error = self.prepare({}, ok=False)
+        self.assertEqual("exact_stage_paths", error["field_path"])
+        self.assertIn("old.lock", error["remediation"])
+        self.assertEqual(before, self.snapshot())
 
     def test_normal_mode_base_and_checkout_changes_require_reentry(self):
         passed=self.pre_review(); (self.repo/'app.txt').chmod(0o755); self.git('commit','-qam','change executable mode')

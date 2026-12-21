@@ -12,6 +12,12 @@ Issue739及原resolved合并现场说明，父仓合法stage0指针与旧HEAD不
 
 拒绝只加resolved特例，因为普通流程与共享身份仍会阻断；拒绝全局ignore-submodules=all，因为会隐藏父cached gitlink变化；拒绝排除gitlink或维护第二Delivery content authority，因为会丢失被审Git内容并绕过真实consumer。选择在原runtime内复用最小父仓事实，不新增长期state或旧新双读。
 
+## 项目保留路径决定
+
+[#765](https://github.com/castbox/guru-trellis/issues/765) 将本地差异的适用性留给操作方。隔离提交可保留索引，但合并提交会读取索引。因此精确提交校验选取范围，合并、快进与公开重绑只允许未暂存例外。清理若复用该例外会丢文件，必须读取原始状态。历史范围和公共候选仍由原职责校验。
+
+优先复用配置与现有状态记录。按工作树批量核对实际路径，基线写入前考虑 Git 会静默恢复的删除。无新增状态。混合时先处理非保留差异，避免局部回放成本。若操作不再读写同一索引或支持范围变化，由原 owner 重审。此前未配置的行为与 gitlink 决定保持。
+
 ## 兼容和完成边界
 
 旧未执行private候选因语义变化重新prepare；已经生成commit/receipt的操作由原owner核真实结果并恢复，不能重复提交。结果receipt语义未变不强行改版。受管投影由完整upgrade-tools owner更新，不热改目标或上游生成脚本。

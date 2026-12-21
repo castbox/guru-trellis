@@ -97,6 +97,12 @@ Only exact tracked paths are excluded from that check; other dirty content
 still blocks. Candidate paths and verification remain unchanged. Review the
 complete B..H, including any listed path changed there, and judge dependency
 and test validity against the preserved worktree projection.
+For Check and Branch Review, compare the committed dependency data, index
+and actual worktree inputs. Distinguish mirror URLs and local path mappings
+from changes to versions, `sha256` values and dependency sources. Report the
+specific differences and which tests they affect. If the local inputs cannot
+establish the delivery result, repeat the affected checks with the delivery
+dependencies or state the remaining evidence gap.
 
 Read Author's references/planning-body.md, applicable Delivery PRD/design/implement
 templates and all necessary source references with their associated conditions.

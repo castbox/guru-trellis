@@ -14,6 +14,14 @@ Identity：guru-parent-git-content。Owner：Guru Git事实runtime及各Skill原
 
 resolved Check仍固定HEAD、唯一MERGE_HEAD、stage0 index/tree。仅公开验证的当前Task task.json自然metadata例外由原Check/Reconcile承接，保留bytes/index；其它Task及业务unstaged、unmerged和过期父内容继续阻断。原Reconcile独占精确tree/parents/message提交，随后新HEAD进入独立正式candidate/Check/Review。
 
+## 已跟踪文件的本地保留
+
+项目按所在工作树设置 preserved_worktree_paths，只匹配精确的仓库相对已跟踪文件。原始 Git 事实、破坏性清理和完整提交区间不作过滤。ARCH-DOM-042 的精确提交排除本地保留差异，误选时先调整政策和任务范围。重入与审核可保留索引及工作树差异。审核者仍检查历史变更并分析实际依赖差额与验证影响。
+
+ARCH-CUR-013、ARCH-RUNTIME-LOCATION 的实际同步、ARCH-INT-027 的公开重绑和 Reconcile 只豁免未暂存保留差异。各自的 clean 仅表示满足该操作条件。两端重绑分别核对，文件留在原工作树。基线操作若会覆盖则停止。存在已暂存保留差异时不得启动这些操作。审核前混有其他本地改动时不得收起保留文件，需先处理其他改动。
+
+此规则只对精确命中的普通工作树差异替代上文业务 unstaged 阻断。resolved 仍校验集成树、父序、元数据和终态，不能将本地保留改动带入集成。空配置沿原行为。来源见 #765 和 ADR-PARENT-GIT-CONTENT 的保留路径决定。
+
 ## 上游与采用边界
 
 正式Delivery candidate、commit验证和GitCandidateContent归castbox/Trellis公共API。17015调查时这些接口仅支持regular blob，显式gitlink正式Delivery及新HEAD/history链当时存在上游缺口；这是历史观察，不再是当前上游能力结论。castbox/Trellis #62已由[PR63](https://github.com/castbox/Trellis/pull/63)合并，固定merge为3c37c75897f530c3ae8c5c4d85f6c1f3455b2e5f（head0336f397e1c38194d6d853149e0c1e9db14200cf）。同签名API在candidate capture/verify、local commit验证及GitCandidateContent中采用父index/tree原子条目；gitlink行是[path,57344,OID]，普通文件摘要表示保持。此处仅说明上游公开合同，不复制其实现算法。

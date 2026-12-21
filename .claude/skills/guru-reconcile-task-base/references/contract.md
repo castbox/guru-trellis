@@ -138,8 +138,21 @@ old base from the live merge base. For post-review profiles it validates the
 adjacent old-base ancestry and prior full-review ancestry. It creates one local
 `--no-ff` merge commit and verifies exact parent order, result ancestry,
 candidate tree identity, and final cleanliness for post-review profiles.
-Pre-review planning or implementation changes may be staged, unstaged, or
-untracked. The executor temporarily shelves them, commits only the reviewed
+Read `preserved_worktree_paths` from the task checkout's
+`.trellis/guru-team/config.yml`. Only unstaged local changes to exact tracked
+files qualify. Before merging, reject staged changes to listed paths. If
+listed local changes coexist with other pending changes, leave all files
+in place and require the caller to handle the other changes first. With
+only qualifying changes, preview the resulting tree with
+`git merge-tree --write-tree`. Merge directly without a stash or Git autostash.
+If the merge would replace a local change or restore a locally deleted
+file, stop before merging and report the paths. Save the changes separately
+and reconcile with upstream, or revise the project policy and task scope
+before retrying. Recovery and result checks use the same exception.
+
+With no local changes to listed files, including when the list is empty
+or absent, pre-review changes may be staged, unstaged, or untracked.
+The executor temporarily shelves them, commits only the reviewed
 base merge tree, then restores their index and worktree state before returning.
 Its checker reads the committed tree rather than the restored dirty index.
 An unsuccessful merge or candidate mismatch aborts back to the prior HEAD and
@@ -213,8 +226,13 @@ judgments. The real index/worktree are never rewritten by candidate building.
 `MERGE_HEAD`, zero unmerged entries, no other sequencer, and the reviewed
 candidate path set. Every prior-HEAD-to-candidate change must be selected;
 selected live index mode/oid/stage entries must equal the candidate, and
-selected paths must have no unstaged changes. It loads that exact tree into a
-temporary detached checkout, runs the AI-supplied argv-array baseline checks,
+selected paths must have no unstaged changes except the listed local
+changes kept outside the stage-0 tree. For both resolved routes, reject
+staged edits to listed files. A listed entry produced by Git's merge of
+the committed parents may remain in the reviewed integration tree.
+
+The executor loads that exact tree into a temporary detached checkout,
+runs the AI-supplied argv-array baseline checks,
 returns the original candidate facts using `index_tree_digest`, and removes
 the checkout. Baseline validation proves integration and planning applicability;
 unimplemented business scope is not a prerequisite and receives no Check pass.
@@ -236,8 +254,9 @@ to the original Activation owner for the same Task generation and Delivery.
 
 If stdout is lost, the same request may recover only the current HEAD with
 those exact parents/tree/message/digest, the same selected base/old pair and a
-terminal Git operation state. Unrelated pending changes remain allowed. The
-receipt identifies the existing commit; recovery never commits or amends.
+terminal Git operation state. Unrelated pending changes remain allowed only
+when no preserved local changes coexist. The receipt identifies the existing
+commit. Recovery never commits or amends.
 Ordinary HEAD/base/tree/index changes, unresolved conflicts or changed reviewed
 paths stop without altering the existing state and require this owner's fresh
 read/re-entry. Actual authority/planning changes follow its existing semantic
@@ -254,8 +273,10 @@ It never consumes the ordinary Task Commit path.
 
 `execute-resolved-base-reconciliation` accepts only the exact branch-bound task
 worktree with `HEAD == committed_candidate_anchor`, one `MERGE_HEAD == new_base_head`,
-zero unresolved entries, zero unstaged parent business or untracked paths, and no other Git
-sequencer. Only the exact current `task_ref/task.json`, already validated through
+zero unresolved entries, no untracked paths and no other Git sequencer.
+Keep only the qualifying unstaged local changes described above and the
+following metadata exception outside the tree. Only the exact current
+`task_ref/task.json`, already validated through
 the public Task/Delivery identity, may retain an unstaged regular-file metadata
 update from the original workflow. Other Task records and arbitrary metadata
 paths receive no exception. Preserve that file's exact worktree bytes and index
@@ -266,8 +287,9 @@ mutation.
 
 If stdout is lost after that commit, the same request may recover only when
 current `HEAD` has the exact reviewed parents, tree, and message in a terminal
-Git state with only the same current-Task metadata exception. Recovery preserves
-its current bytes and index entry, returns the existing commit and never creates a
+Git state with the same preserved-file and current-Task metadata exceptions.
+Recovery preserves the current bytes and index entries of those files.
+It returns the existing commit and never creates a
 second commit. The executor records no public Check gate and does not advance the public
 Delivery phase. The original implementation owner retains fixed B, legally
 re-enters implementation when required and binds the actual reconciled HEAD

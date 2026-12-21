@@ -1,8 +1,9 @@
 from __future__ import annotations
 import argparse, os, subprocess, sys, tempfile
 from pathlib import Path
-from common import PRE_REVIEW_PROFILES, POST_REVIEW_PROFILES, committed_tree_digest, git, checkpoint_path, index_tree_digest, is_ancestor, merge_base, operation_pair, parse, read_json, repo_root, require_clean_worktree, parent_changes, resolve_commit, task_identity, validate_json, validate_public, validate_result
+from common import PRE_REVIEW_PROFILES, POST_REVIEW_PROFILES, committed_tree_digest, git, checkpoint_path, index_tree_digest, is_ancestor, merge_base, operation_pair, parse, read_json, repo_root, require_clean_worktree, resolve_commit, task_identity, validate_json, validate_public, validate_result
 from runtime.io import CommandError
+from runtime.parent_git import preserved_overwrite
 from resolved import commit_tree, require_merge_state, tree_index, validate_integration_paths, verify_commit, task_metadata_snapshot, require_resolved_worktree
 
 def _managed_validation_command(command: list[str]) -> list[str]:
@@ -68,8 +69,7 @@ def reconcile(package_root: Path, argv: list[str]) -> dict:
             raise CommandError("stale_identity","branch_review_commit","Use the prior full-review commit for this task history.",3)
     head=resolve_commit(repo,"HEAD","HEAD")
     if not resolved and head != prior:
-        if request["profile"] in POST_REVIEW_PROFILES:
-            require_clean_worktree(repo)
+        require_clean_worktree(repo, allow_pending=request["profile"] in PRE_REVIEW_PROFILES)
         tree=git(repo,"rev-parse",head+"^{tree}")
         verify_commit(repo,head,[prior,new_base],tree,request["commit_message"],request["candidate_tree_sha256"],recovery=True)
         result={"schema_version":"1.0","status":"committed","profile":request["profile"],"task_ref":request["task_ref"],"delivery_key":request["delivery_key"],"branch":request["branch"],"prior_task_head":prior,"old_base_head":old_base,"new_base_head":new_base,"resume_target":request["resume_target"],"reconciled_task_head":head,"candidate_tree_sha256":request["candidate_tree_sha256"]}
@@ -85,6 +85,7 @@ def reconcile(package_root: Path, argv: list[str]) -> dict:
                 raise CommandError("stale_identity","candidate_tree_sha256","Use the reviewed integration tree digest.",3)
             validate_integration_paths(repo,prior,tree,resolved["integration_paths"],index,live_index=False)
             if head != prior:
+                require_clean_worktree(repo, allow_pending=True)
                 verify_commit(repo,head,[prior,new_base],tree,request["commit_message"],request["candidate_tree_sha256"],recovery=True)
                 reconciled=head
             else:
@@ -93,11 +94,14 @@ def reconcile(package_root: Path, argv: list[str]) -> dict:
                 reconciled=commit_tree(repo,[prior,new_base],tree,request["commit_message"],request["candidate_tree_sha256"],index=index)
         result={"schema_version":"1.0","status":"committed","profile":request["profile"],"task_ref":request["task_ref"],"delivery_key":request["delivery_key"],"branch":request["branch"],"prior_task_head":prior,"old_base_head":old_base,"new_base_head":new_base,"resume_target":request["resume_target"],"reconciled_task_head":reconciled,"candidate_tree_sha256":request["candidate_tree_sha256"]}
         validate_json(result,package_root/"schemas/delivery-reconciliation-result.schema.json","result"); return result
-    dirty=bool(parent_changes(repo))
-    if dirty and request["profile"] not in PRE_REVIEW_PROFILES:
-        require_clean_worktree(repo)
+    local, pending = require_clean_worktree(repo, allow_pending=request["profile"] in PRE_REVIEW_PROFILES)
+    if local:
+        merged_tree = git(repo, "merge-tree", "--write-tree", prior, new_base).splitlines()[0]
+        conflict = preserved_overwrite(repo, local, merged_tree)
+        if conflict:
+            raise CommandError("reconciliation_failed", "merge", conflict, 3)
     stash_oid=None
-    if dirty:
+    if pending:
         previous=git(repo,"rev-parse","--verify","-q","refs/stash",check=False)
         saved=subprocess.run(["git","stash","push","--include-untracked","-m","guru-reconcile-task-base temporary worktree"],cwd=repo,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         if saved.returncode:
@@ -107,8 +111,9 @@ def reconcile(package_root: Path, argv: list[str]) -> dict:
             raise CommandError("reconciliation_failed","worktree","No pending changes were preserved; inspect the task worktree.",3)
     merge_started=False
     try:
-        require_clean_worktree(repo)
-        merge=subprocess.run(["git","merge","--no-commit","--no-ff",new_base],cwd=repo,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        if pending:
+            require_clean_worktree(repo)
+        merge=subprocess.run(["git","merge","--no-autostash","--no-commit","--no-ff",new_base],cwd=repo,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         merge_started=(repo/".git/MERGE_HEAD").is_file() or bool(subprocess.run(["git","rev-parse","-q","--verify","MERGE_HEAD"],cwd=repo,stdout=subprocess.PIPE,stderr=subprocess.PIPE).returncode==0)
         if merge.returncode:
             raise CommandError("reconciliation_failed","merge",merge.stderr.strip() or "The reviewed merge did not apply cleanly.",3)

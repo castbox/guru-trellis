@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib, json, re, subprocess
 from pathlib import Path
 from runtime.io import CommandError
+from runtime.parent_git import only_preserved_changes, preserved_overwrite
 
 DEFAULT_BASE_CANDIDATES = ("dev", "develop", "main", "master")
 
@@ -13,7 +14,7 @@ def git(root,*args,check=True):
     except OSError as exc:
         raise CommandError("git_failed","repository",f"Git inspection failed: {exc}",4) from exc
     if check and p.returncode: raise CommandError("git_failed","repository",p.stderr.strip() or "Repair Git state and retry.",4)
-    return p.stdout.strip()
+    return p.stdout if "-z" in args else p.stdout.strip()
 def _is_repository_root(root):
     value=git(root,"rev-parse","--show-toplevel",check=False)
     return bool(value) and Path(value).resolve()==root
@@ -22,7 +23,17 @@ def repo(value):
     root=Path(value or ".").resolve()
     if not _is_repository_root(root): raise CommandError("unsafe_path","root","Use the exact Git repository root.")
     return root
-def clean(root): return git(root,"status","--porcelain=v1","-z")==""
+def clean(root, *, update_to=None):
+    rows = git(root, "status", "--porcelain=v1", "-z").split("\0")[:-1]
+    if not only_preserved_changes(root, rows):
+        return False
+    if update_to:
+        conflict = preserved_overwrite(root, {row[3:] for row in rows}, update_to)
+        if conflict:
+            raise CommandError("git_failed", "repository.preserved_paths", conflict, 4)
+    return True
+
+
 def head(root,ref="HEAD"): return git(root,"rev-parse","--verify",ref)
 def branch(root): return git(root,"symbolic-ref","--short","HEAD")
 def valid_name(value,label):
@@ -138,7 +149,7 @@ def _registered_worktrees(root):
     if record: records.append(record)
     return records
 
-def authority_checkout(root,selected_base,require_clean=False):
+def authority_checkout(root,selected_base,require_clean=False, *, update_to=None):
     selected_base=valid_branch(root,selected_base,"selected_base")
     selected_ref=f"refs/heads/{selected_base}"
     matches=[item for item in _registered_worktrees(root) if item.get("branch")==selected_ref]
@@ -156,8 +167,8 @@ def authority_checkout(root,selected_base,require_clean=False):
     authority_head=head(authority)
     if git(authority,"symbolic-ref","HEAD",check=False)!=selected_ref or item.get("HEAD")!=authority_head or authority_head!=local_head:
         raise CommandError("git_failed","repository.authority_checkout","The selected-base checkout branch, HEAD, and local ref identity do not match.",4)
-    if require_clean and not clean(authority):
-        raise CommandError("git_failed","repository.authority_checkout","Clean the selected-base authority checkout before synchronization.",4)
+    if require_clean and not clean(authority, update_to=update_to):
+        raise CommandError("git_failed","repository.authority_checkout","Resolve staged or unlisted changes in the selected-base authority checkout before synchronization.",4)
     return authority
 
 

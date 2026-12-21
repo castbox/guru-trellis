@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0",
+  "id": "765-preserved-paths",
+  "name": "765-preserved-paths",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 765,
+    "disposition": "exact_source"
+  },
+  "title": "统一保留已跟踪文件的本地改动",
+  "description": "https://github.com/castbox/guru-trellis/issues/765",
+  "dev_type": null,
+  "scope": "补全提交、合并、同步和重绑的项目保留路径政策，验证审查及清理边界",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-21",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-21-765-preserved-paths/prd.md",
+    "revision": "sha256:f4b438e477b983d6cebb9ae99b090f9f70770b49a4406ef0882bce4b502cec62"
+  },
+  "deliveries": [
+    {
+      "id": "1b15e965-6422-428c-86c9-d000a772546e",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-21-765-preserved-paths/prd.md",
+          "revision": "sha256:f4b438e477b983d6cebb9ae99b090f9f70770b49a4406ef0882bce4b502cec62"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03",
+          "AC04",
+          "AC05",
+          "AC06"
+        ]
+      },
+      "planning_root": "deliveries/1b15e965-6422-428c-86c9-d000a772546e",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-21-765-preserved-paths/deliveries/1b15e965-6422-428c-86c9-d000a772546e/design.md",
+        "revision": "sha256:98c8acbbb439dbddfcdd38231d19454384695726951ced85e455619afeed3f7f"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:022460c2-107b-4099-9543-bee93c9f5497",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-21-765-preserved-paths/prd.md",
+              "revision": "sha256:f4b438e477b983d6cebb9ae99b090f9f70770b49a4406ef0882bce4b502cec62"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03",
+              "AC04",
+              "AC05",
+              "AC06"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-21-765-preserved-paths/deliveries/1b15e965-6422-428c-86c9-d000a772546e/design.md",
+            "revision": "sha256:98c8acbbb439dbddfcdd38231d19454384695726951ced85e455619afeed3f7f"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-21-765-preserved-paths/deliveries/1b15e965-6422-428c-86c9-d000a772546e/prd.md",
+              "revision": "sha256:2eab6b648419ad96f9196873a098625b7ee41684187eed2b11e9bfe09c015660"
+            },
+            {
+              "locator": ".trellis/tasks/12-21-765-preserved-paths/deliveries/1b15e965-6422-428c-86c9-d000a772546e/design.md",
+              "revision": "sha256:98c8acbbb439dbddfcdd38231d19454384695726951ced85e455619afeed3f7f"
+            },
+            {
+              "locator": ".trellis/tasks/12-21-765-preserved-paths/deliveries/1b15e965-6422-428c-86c9-d000a772546e/implement.md",
+              "revision": "sha256:fd7d8d7984a150df2632722a361c8e5750566ab67ca562201552b1d9a915bf5b"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

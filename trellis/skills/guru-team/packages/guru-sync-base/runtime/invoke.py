@@ -1,6 +1,7 @@
 from __future__ import annotations
 import argparse
 import json
+import sys
 from runtime.io import CommandError, read_json
 from execute import run as execute
 from check import run as check
@@ -60,6 +61,8 @@ def run(package_root, command, argv):
     try:
         resolved=execute(package_root,command,[*base_args,"--resolve-only"]); synced=execute(package_root,command,[*base_args,"--execute","--expected-resolution-sha256",resolved["resolution_sha256"]]); checked=check(package_root,command,["--mode",mode,"--root",repo_locator,"--result-json",json.dumps(synced),"--expected-resolution-sha256",resolved["resolution_sha256"]])
     except CommandError as exc:
+        if exc.field_path == "repository.preserved_paths":
+            print(exc.remediation, file=sys.stderr)
         if exc.code in _BLOCKED_OWNER_CODES:
             return {"exit_id":"blocked"}
         raise
