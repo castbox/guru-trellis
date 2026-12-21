@@ -132,6 +132,12 @@ candidates, authority checkout branch and HEAD as the existing
 path remains invocation-local routing state and is not added to the closed
 result schema.
 
+For sync, `decision_checkout.clean`, `clean_before` and `clean_after` allow
+only unstaged changes to exact tracked files listed in the authority checkout's
+`.trellis/guru-team/config.yml` under `preserved_worktree_paths`. Missing or
+empty lists grant no exception. Resolve, execution and result validation
+reject staged changes and any unlisted changes.
+
 ## Digest-Bound Execution
 
 Within the same public invocation, the runtime executes the `sync_executor`
@@ -156,9 +162,15 @@ installation, without receiving the new Git-object variant.
 Execution performs only an explicit remote-tracking refspec fetch. An already
 equal local base is unchanged. A behind local base can fast-forward only when it
 is an ancestor of the fetched remote and the authority checkout is clean and
-currently on the selected base; then it uses `git merge --ff-only`. It never
+currently on the selected base; then it uses `git merge --ff-only --no-autostash`. It never
 uses `git branch -f`, reset, checkout, stash, rebase, force, or implicit current
 branch selection.
+
+If the fast-forward would overwrite a local preserved change or restore a
+locally deleted file, stop before the merge. Keep the file and index state.
+Public invocation returns `blocked` on stdout and reports the affected paths
+and choices on stderr. Save the changes separately and reconcile them with
+upstream, or explicitly revise the policy and scope before retrying.
 
 Success requires the checkout to remain clean and these full commit ids to be
 equal after synchronization:

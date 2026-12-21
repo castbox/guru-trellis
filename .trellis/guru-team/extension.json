@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-21T07:10:58Z",
+  "installed_at": "2026-12-21T14:18:31Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "b9963e062ca921df4d55aa451c1ca1442499e15f",
-    "commit": "b9963e062ca921df4d55aa451c1ca1442499e15f",
+    "ref": "850e92789deb4bf2a4580d172f11607aa4a122f0",
+    "commit": "850e92789deb4bf2a4580d172f11607aa4a122f0",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1423,7 +1423,7 @@
       {
         "id": "guru-create-task-commit",
         "interface_sha256": "f1e20881c4194fbc28694dce6a017f3296deebd699b3591a48281887fd724a8f",
-        "tree_sha256": "54893c689d0a956de250413899d63fab3e4a8503b46c3de272b2d21ea2b45fe4"
+        "tree_sha256": "890c6733da66455a84f6cb43845a2420285d5e406c345f069344b4d39397d34e"
       },
       {
         "id": "guru-discover-change-context",
@@ -1513,17 +1513,17 @@
       {
         "id": "guru-rebind-task-branch",
         "interface_sha256": "aa3adbb3775728c247e31d5239782b003aa51e3dfa2b348460faf807811d0102",
-        "tree_sha256": "07120653a7689f305811e330551ba1c71df61fb441595dc6f765e8718c742324"
+        "tree_sha256": "249698137b1c0980f1aac7b0e85ea3180d57d11a4b2b4f7eb659643d850e3327"
       },
       {
         "id": "guru-reconcile-task-base",
         "interface_sha256": "ea39269a110135651a8982bce386656f6cbb996c556c5c68a2389ea530eb3ad3",
-        "tree_sha256": "77155743fde2d30e1b2714073f3fc3479a2cc9d7deb1fcf43c70cbf43f4e4d22"
+        "tree_sha256": "81aed242957d74a3661c3e9a690cc2bd019c001a64ffbc6d1f94bb12a9c498ab"
       },
       {
         "id": "guru-review-branch",
         "interface_sha256": "fc6a79384578b527716593552a52a6b6cb0fbf60b8bfcef386298a1aee8f649a",
-        "tree_sha256": "c87678fe21ac4ed52892bba36e863ad24ccecc3c1ef3836e8ca54335e806f0ba"
+        "tree_sha256": "3495f87bd2d11f9360c92e221cfb48bb405143b8e0905778bc1ee5427b27ca52"
       },
       {
         "id": "guru-review-change",
@@ -1548,7 +1548,7 @@
       {
         "id": "guru-sync-base",
         "interface_sha256": "0ffc55f7892abe718380f39f58ac01ae3a8bdcada5f65e82ada50a69652108c3",
-        "tree_sha256": "76b7ebd7e5b465ce8e78c02fc1c860a440db638489e2793291bbe1198132000a"
+        "tree_sha256": "b04fd445854893c7aa471f1613923b5a7a56e2a04c12238da66acc20c490ccdf"
       },
       {
         "id": "guru-upgrade-installation",
@@ -7646,7 +7646,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
-        "sha256": "c111a54ddac5f25ee45a07dc0279efde7257f34f730ae02704a3986c51a70afd",
+        "sha256": "52ade4090908e8d501051e641e8d54755a5791d000d1a31e3c0510b9fda9cc2b",
         "executable": false,
         "action": "installed"
       },
@@ -7660,7 +7660,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-create-task-commit/runtime/common.py",
         "source": "trellis/skills/guru-team/packages/guru-create-task-commit/runtime/common.py",
-        "sha256": "cf6e2bd70cd8c2f4375d3e2e67c8480299728330ecd8383f491bca27952581df",
+        "sha256": "730dc285c92b09b38dddac5ab7b4af0b57a3b42a0c2d4714981af7125b2a5881",
         "executable": false,
         "action": "installed"
       },
@@ -15297,7 +15297,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-rebind-task-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-rebind-task-branch/SKILL.md",
-        "sha256": "0f96d993b7081a3f2771087c30dcfa02d4731d26bcca9847750bd858ce053f3e",
+        "sha256": "04b13a3e095e970d42b766bde2c401f572fcc7358be0f1b3421daec9094cbe8c",
         "executable": false,
         "action": "installed"
       },
@@ -15409,7 +15409,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-rebind-task-branch/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-rebind-task-branch/runtime/invoke.py",
-        "sha256": "941e76786e2c120ea03d79c99147395663a597d0f6f132a8b4b970aad3d1e30b",
+        "sha256": "13203acfda76952992e98c0f4c6f45464cc82b9bfac7d30062eb2291d4129f88",
         "executable": false,
         "action": "installed"
       },
@@ -15738,7 +15738,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "3a0455e256675d6dd242cdaef51e64907270073269a821a6d469c6933f40b4f7",
+        "sha256": "fc993a7d2ac87f188f1679029ca797a7d73c2762804a414022e92cdde6949d40",
         "executable": false,
         "action": "installed"
       },
@@ -15752,14 +15752,14 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/runtime/common.py",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/runtime/common.py",
-        "sha256": "f49bae602ad8bbfcf3a17d7224dcaa4b9c28d546e9144c8e5f7e28547a3fddb0",
+        "sha256": "ba160705c52273d108d811106dc974232e3d076e902b8ae2096f3cfeae1c3488",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/runtime/execute.py",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/runtime/execute.py",
-        "sha256": "a1d2de266ebd55a1db84dbb3e75c9d7c938f337ea0b074d0931aaeb66095d48f",
+        "sha256": "67821b911f7314ff5cd219790b67369ef8836f5558bdcbb5d44fda9ea1506e25",
         "executable": false,
         "action": "installed"
       },
@@ -15787,7 +15787,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/runtime/resolved.py",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/runtime/resolved.py",
-        "sha256": "bf9b1b8bbf2744192631f3f36033db1bb7e974246943420d886b2ce869ea4b4a",
+        "sha256": "89f7ea4e3a0f961f138ff2cd1ca91f155efb41480bc76e220565aa075a561123",
         "executable": false,
         "action": "installed"
       },
@@ -16683,7 +16683,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "32eb3303096fe4d23b1a6bafcd7a0bd8352b5febaa819a7dfcb71d1fc5155413",
+        "sha256": "b768e376b5f6f4c8085476f0d411043f89ce530eff78bdd69cee736ff32844f6",
         "executable": false,
         "action": "installed"
       },
@@ -18986,7 +18986,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-sync-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/references/contract.md",
-        "sha256": "81e5522eb24448ed61f2f4921fd361c28f197da0579ed8f527e0c56610135e2e",
+        "sha256": "8e851021ba83078aaee54a720c3720fbd7a2c067345d28c994293e0ee867c056",
         "executable": false,
         "action": "installed"
       },
@@ -19000,21 +19000,21 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-sync-base/runtime/common.py",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/runtime/common.py",
-        "sha256": "cfee42c2a3892889e9c38184e2ec63d0963fc5b913b8e4ed3f1f954aaa227095",
+        "sha256": "4b2cac5066dddcf8f0e6893a43041dbedc6c5c5c33ba129ad46bf35d7dad3699",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-sync-base/runtime/execute.py",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/runtime/execute.py",
-        "sha256": "53516b99cd1232ad5ad4f392374774700e388c8ed2aa5f1cb4526b6cdfb74a63",
+        "sha256": "2f3412fb0187832d49acc6bba1c547bd6c57e8019f8489e0b4ba47278315fe51",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-sync-base/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/runtime/invoke.py",
-        "sha256": "eff5aa82688edbeda1ced58a2049c1dab5693facbfa92a7db618388bf1f3ef28",
+        "sha256": "97aa6972babc462d4942cce95d32921fc74863a4673024aa173c40f80567c361",
         "executable": false,
         "action": "installed"
       },
@@ -20134,7 +20134,7 @@
       {
         "path": ".trellis/guru-team/runtime/base_selection.py",
         "source": "trellis/skills/guru-team/runtime/base_selection.py",
-        "sha256": "bd23264e14e6346c782025ef629f406ff49359bfa444e0c3f901a47be14ce661",
+        "sha256": "d8504bdcc27bf71a272c532f1ffa978a0901a89cd292860d55472bc17e6ba778",
         "executable": false,
         "action": "installed"
       },
@@ -20260,7 +20260,7 @@
       {
         "path": ".trellis/guru-team/runtime/parent_git.py",
         "source": "trellis/skills/guru-team/runtime/parent_git.py",
-        "sha256": "54539eadd0ab3253ba26b49c30cfa93b3bfb9883fbe505f587ec13a6f39a677a",
+        "sha256": "1b37edcbbad2a16a0e3611b0542ce5eeeaf0e7b7b61089341ab9dfbe639ed7b1",
         "executable": false,
         "action": "installed"
       },
@@ -20477,7 +20477,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/rebind.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/rebind.py",
-        "sha256": "569e5c26bde6e7f5e6e0a267cbdb6110b213dc1e93df778d3ddeb4366e3a1d90",
+        "sha256": "09e7499332f8c1398f752836579a951207d440d3df25664b0c04473df6450060",
         "executable": false,
         "action": "installed"
       },
@@ -21534,7 +21534,7 @@
       {
         "path": ".agents/skills/guru-create-task-commit/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
-        "sha256": "c111a54ddac5f25ee45a07dc0279efde7257f34f730ae02704a3986c51a70afd",
+        "sha256": "52ade4090908e8d501051e641e8d54755a5791d000d1a31e3c0510b9fda9cc2b",
         "executable": false,
         "action": "installed"
       },
@@ -21555,7 +21555,7 @@
       {
         "path": ".claude/skills/guru-create-task-commit/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
-        "sha256": "c111a54ddac5f25ee45a07dc0279efde7257f34f730ae02704a3986c51a70afd",
+        "sha256": "52ade4090908e8d501051e641e8d54755a5791d000d1a31e3c0510b9fda9cc2b",
         "executable": false,
         "action": "installed"
       },
@@ -21576,7 +21576,7 @@
       {
         "path": ".cursor/skills/guru-create-task-commit/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
-        "sha256": "c111a54ddac5f25ee45a07dc0279efde7257f34f730ae02704a3986c51a70afd",
+        "sha256": "52ade4090908e8d501051e641e8d54755a5791d000d1a31e3c0510b9fda9cc2b",
         "executable": false,
         "action": "installed"
       },
@@ -22710,7 +22710,7 @@
       {
         "path": ".agents/skills/guru-rebind-task-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-rebind-task-branch/SKILL.md",
-        "sha256": "0f96d993b7081a3f2771087c30dcfa02d4731d26bcca9847750bd858ce053f3e",
+        "sha256": "04b13a3e095e970d42b766bde2c401f572fcc7358be0f1b3421daec9094cbe8c",
         "executable": false,
         "action": "installed"
       },
@@ -22724,7 +22724,7 @@
       {
         "path": ".claude/skills/guru-rebind-task-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-rebind-task-branch/SKILL.md",
-        "sha256": "0f96d993b7081a3f2771087c30dcfa02d4731d26bcca9847750bd858ce053f3e",
+        "sha256": "04b13a3e095e970d42b766bde2c401f572fcc7358be0f1b3421daec9094cbe8c",
         "executable": false,
         "action": "installed"
       },
@@ -22738,7 +22738,7 @@
       {
         "path": ".cursor/skills/guru-rebind-task-branch/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-rebind-task-branch/SKILL.md",
-        "sha256": "0f96d993b7081a3f2771087c30dcfa02d4731d26bcca9847750bd858ce053f3e",
+        "sha256": "04b13a3e095e970d42b766bde2c401f572fcc7358be0f1b3421daec9094cbe8c",
         "executable": false,
         "action": "installed"
       },
@@ -22759,7 +22759,7 @@
       {
         "path": ".agents/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "3a0455e256675d6dd242cdaef51e64907270073269a821a6d469c6933f40b4f7",
+        "sha256": "fc993a7d2ac87f188f1679029ca797a7d73c2762804a414022e92cdde6949d40",
         "executable": false,
         "action": "installed"
       },
@@ -22780,7 +22780,7 @@
       {
         "path": ".claude/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "3a0455e256675d6dd242cdaef51e64907270073269a821a6d469c6933f40b4f7",
+        "sha256": "fc993a7d2ac87f188f1679029ca797a7d73c2762804a414022e92cdde6949d40",
         "executable": false,
         "action": "installed"
       },
@@ -22801,7 +22801,7 @@
       {
         "path": ".cursor/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "3a0455e256675d6dd242cdaef51e64907270073269a821a6d469c6933f40b4f7",
+        "sha256": "fc993a7d2ac87f188f1679029ca797a7d73c2762804a414022e92cdde6949d40",
         "executable": false,
         "action": "installed"
       },
@@ -22822,7 +22822,7 @@
       {
         "path": ".agents/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "32eb3303096fe4d23b1a6bafcd7a0bd8352b5febaa819a7dfcb71d1fc5155413",
+        "sha256": "b768e376b5f6f4c8085476f0d411043f89ce530eff78bdd69cee736ff32844f6",
         "executable": false,
         "action": "installed"
       },
@@ -22850,7 +22850,7 @@
       {
         "path": ".claude/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "32eb3303096fe4d23b1a6bafcd7a0bd8352b5febaa819a7dfcb71d1fc5155413",
+        "sha256": "b768e376b5f6f4c8085476f0d411043f89ce530eff78bdd69cee736ff32844f6",
         "executable": false,
         "action": "installed"
       },
@@ -22878,7 +22878,7 @@
       {
         "path": ".cursor/skills/guru-review-branch/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
-        "sha256": "32eb3303096fe4d23b1a6bafcd7a0bd8352b5febaa819a7dfcb71d1fc5155413",
+        "sha256": "b768e376b5f6f4c8085476f0d411043f89ce530eff78bdd69cee736ff32844f6",
         "executable": false,
         "action": "installed"
       },
@@ -23221,7 +23221,7 @@
       {
         "path": ".agents/skills/guru-sync-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/references/contract.md",
-        "sha256": "81e5522eb24448ed61f2f4921fd361c28f197da0579ed8f527e0c56610135e2e",
+        "sha256": "8e851021ba83078aaee54a720c3720fbd7a2c067345d28c994293e0ee867c056",
         "executable": false,
         "action": "installed"
       },
@@ -23242,7 +23242,7 @@
       {
         "path": ".claude/skills/guru-sync-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/references/contract.md",
-        "sha256": "81e5522eb24448ed61f2f4921fd361c28f197da0579ed8f527e0c56610135e2e",
+        "sha256": "8e851021ba83078aaee54a720c3720fbd7a2c067345d28c994293e0ee867c056",
         "executable": false,
         "action": "installed"
       },
@@ -23263,7 +23263,7 @@
       {
         "path": ".cursor/skills/guru-sync-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-sync-base/references/contract.md",
-        "sha256": "81e5522eb24448ed61f2f4921fd361c28f197da0579ed8f527e0c56610135e2e",
+        "sha256": "8e851021ba83078aaee54a720c3720fbd7a2c067345d28c994293e0ee867c056",
         "executable": false,
         "action": "installed"
       },

@@ -470,6 +470,94 @@ class BaseSyncPackageContractTests(unittest.TestCase):
             for forbidden in ('git(authority,"checkout"', 'git(authority,"switch"', 'git(authority,"reset"', 'git(authority,"rebase"', 'git(authority,"stash"', '["git","branch"', '["git","worktree","add"'):
                 self.assertNotIn(forbidden, execute)
 
+    def preserved_authority(self, *, overwrite=False):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name) / "repo"
+        remote = root.parent / "remote.git"
+        root.mkdir()
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "test@example.invalid")
+        git("config", "user.name", "Test")
+        git("config", "merge.autoStash", "true")
+        (root / ".gitignore").write_text(".trellis/\n")
+        lock = root / "local graph.lock"
+        lock.write_text("old\n")
+        git("add", ".")
+        git("commit", "-qm", "original")
+        before = git("rev-parse", "HEAD")
+        (lock if overwrite else root / "source").write_text("new\n")
+        git("add", ".")
+        git("commit", "-qm", "upstream")
+        git("clone", "-q", "--bare", ".", str(remote))
+        git("remote", "add", "origin", str(remote))
+        git("reset", "-q", "--hard", before)
+        config = root / ".trellis/guru-team/config.yml"
+        config.parent.mkdir(parents=True)
+        config.write_text("preserved_worktree_paths:\n  - local graph.lock\n")
+        lock.write_text("local\n")
+        return root, git, lock
+
+    def test_preserved_fast_forward_and_check_use_authority_policy(self):
+        from runtime.io import project_intermediate_receipt
+        root, git, lock = self.preserved_authority()
+        session = root.parent / "session"
+        git("worktree", "add", "-q", "--detach", str(session))
+
+        def call(script, *args):
+            result = subprocess.run([str(self.package / "scripts" / script), "--root", str(session),
+                                     "--mode", "workflow", *args], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result)
+            return project_intermediate_receipt(json.loads(result.stdout), self.package.parents[1] / "schemas")
+
+        resolved = call("sync-base.sh", "--base", "main", "--resolve-only")
+        self.assertIs(resolved["decision_checkout"]["clean"], True)
+        expected = ("--expected-resolution-sha256", resolved["resolution_sha256"])
+        synced = call("sync-base.sh", "--base", "main", "--execute", *expected)
+        self.assertIs(synced["decision_checkout"]["clean_before"], True)
+        self.assertIs(synced["decision_checkout"]["clean_after"], True)
+        checked = call("check-base-sync.sh", "--result-json", json.dumps(synced), *expected)
+        self.assertEqual(git("rev-parse", "origin/main"), checked["head"])
+        self.assertEqual("new\n", (root / "source").read_text())
+        self.assertEqual("old", git("show", ":" + lock.name))
+        self.assertEqual("local\n", lock.read_text())
+
+    def test_preserved_sync_blocks_staged_unlisted_and_overwrite(self):
+        root, git, lock = self.preserved_authority(overwrite=True)
+        original = git("rev-parse", "HEAD")
+
+        def blocked():
+            result = subprocess.run([str(self.package / "scripts/invoke.sh"), "--invocation", "-"],
+                input=json.dumps({"mode": "workflow", "repo_root": str(root), "base_branch": "main"}),
+                capture_output=True, text=True, check=True)
+            self.assertEqual({"exit_id": "blocked"}, json.loads(result.stdout))
+            self.assertEqual(original, git("rev-parse", "HEAD"))
+            return result.stderr
+
+        git("add", lock.name)
+        blocked()
+        self.assertEqual("local", git("show", ":" + lock.name))
+        git("restore", "--staged", lock.name)
+        other = root / "notes"
+        other.write_text("unlisted\n")
+        blocked()
+        self.assertEqual("", git("branch", "-r"))
+        other.unlink()
+        for content in (b"local\n", None):
+            if content is None:
+                lock.unlink()
+            diagnostic = blocked()
+            self.assertIn(lock.name, diagnostic)
+            self.assertIn("upstream", diagnostic)
+            self.assertEqual(content, lock.read_bytes() if lock.exists() else None)
+            self.assertEqual("old", git("show", ":" + lock.name))
+        git("remote", "set-url", "origin", str(root.parent / "missing-remote"))
+        self.assertNotIn("missing-remote", blocked())
+
     def test_public_invoke_skipped_is_schema_valid(self) -> None:
         from jsonschema import Draft202012Validator
         schema = json.loads((self.package / "schemas/public-skipped-output.schema.json").read_text())

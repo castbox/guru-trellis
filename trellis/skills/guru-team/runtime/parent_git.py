@@ -125,7 +125,7 @@ def parent_status_records(root: Path) -> list[dict[str, str | None]]:
 
 
 def preserved_worktree_paths(root: Path) -> set[str]:
-    """Read exact tracked paths exempted only from committed clean checks."""
+    """Read the exact tracked paths configured for preservation in this checkout."""
     from runtime.base_selection import _scalar
     from runtime.io import CommandError
 
@@ -168,3 +168,32 @@ def preserved_worktree_paths(root: Path) -> set[str]:
         return set()
     tracked = set(index_entries(root, paths=values)) | set(head_entries(root, paths=values))
     return set(values) & tracked
+
+
+def unstaged_preserved(status: str, path: str, preserved: set[str]) -> bool:
+    return status in {" M", " D", " T"} and path in preserved
+
+
+def only_preserved_changes(root: Path, records: list[str] | tuple[str, ...]) -> bool:
+    """Check raw porcelain fields, preserving the space in the index column."""
+    if not records:
+        return True
+    # Reject staged, untracked and unmerged records before looking up stage 0.
+    if any(row[0] != " " for row in records):
+        return False
+    preserved = preserved_worktree_paths(root)
+    return all(unstaged_preserved(row[:2], row[3:], preserved) for row in records)
+
+
+def preserved_overwrite(root: Path, paths: set[str], target_tree: str) -> str | None:
+    """Git can silently repopulate a locally deleted file during a tree update."""
+    if not paths:
+        return None
+    changed = _git(root, "--literal-pathspecs", "diff", "--name-only", "--no-renames",
+                   "-z", "HEAD", target_tree, "--", *paths)
+    conflicts = paths.intersection(changed.decode("utf-8").split("\0"))
+    if conflicts:
+        return (f"The update would replace preserved local changes in {sorted(conflicts)}. "
+                "Save them separately and reconcile with upstream, or revise the project "
+                "policy and task scope before retrying.")
+    return None

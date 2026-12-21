@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from runtime.io import CommandError
-from runtime.parent_git import ParentGitError, parent_status_records
+from runtime.parent_git import ParentGitError, parent_status_records, preserved_worktree_paths, unstaged_preserved
 from runtime.task_lifecycle import LifecycleContractError, resolve_active_task_checkout
 from runtime.delivery_projection import DeliveryProjection
 
@@ -270,9 +270,25 @@ def parent_changes(repo: Path) -> list[dict]:
         raise CommandError("stale_identity", "worktree", str(exc), 3) from exc
 
 
-def require_clean_worktree(repo: Path) -> None:
-    if parent_changes(repo):
+def require_clean_worktree(repo: Path, *, allow_pending: bool = False) -> tuple[set[str], bool]:
+    rows = parent_changes(repo)
+    preserved = preserved_worktree_paths(repo) if rows else set()
+    local = set()
+    for row in rows:
+        path = row["path"]
+        if unstaged_preserved(row["status_text"], path, preserved):
+            local.add(path)
+        elif path in preserved or row["renamed_from"] in preserved:
+            staged = path if path in preserved else row["renamed_from"]
+            raise CommandError("stale_identity", "worktree",
+                               f"Resolve staged changes to preserved path {staged} before reconciliation.", 3)
+    pending = len(rows) > len(local)
+    if pending and local:
+        raise CommandError("stale_identity", "worktree",
+                           "Handle the other local changes first. Preserved files cannot be stashed.", 3)
+    if pending and not allow_pending:
         raise CommandError("stale_identity", "worktree", "Use a clean branch-bound task worktree.", 3)
+    return local, pending
 
 
 def digest(value: Any) -> str:
@@ -362,8 +378,7 @@ def validate_result(
             raise CommandError("stale_identity", "new_base_head", "The reviewed new base must remain an ancestor.", 3)
         if result["profile"] in POST_REVIEW_PROFILES and not is_ancestor(repo, result["branch_review_commit"], result["task_head"]):
             raise CommandError("stale_identity", "branch_review_commit", "The prior full-review commit must remain an ancestor.", 3)
-        if result["profile"] in POST_REVIEW_PROFILES:
-            require_clean_worktree(repo)
+        require_clean_worktree(repo, allow_pending=result["profile"] in PRE_REVIEW_PROFILES)
         if committed_tree_digest(repo, tree_memo=tree_memo) != receipt["candidate_tree_sha256"]:
             raise CommandError("stale_identity", "candidate_tree_sha256", "The committed tree must match the reviewed candidate.", 3)
     elif receipt is not None or result["task_head"] != result["prior_task_head"]:

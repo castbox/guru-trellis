@@ -59,6 +59,13 @@ Classify every dirty path exactly once:
 - `unreviewed-blocking`: possibly in scope but not covered by the current approved plan;
 - `ambiguous-blocking`: the AI cannot classify reliably.
 
+Classify dirty files listed in `preserved_worktree_paths` as
+`unrelated-preserved`. Leave both the original index entry and worktree
+content intact, including when they differ. Prepare and execution reject
+any listed path in `exact_stage_paths`, including an inherited rename source.
+If the task must deliver a listed file, first explicitly revise the project
+policy and task scope. Then review and prepare the exact changes again.
+
 Only `task-reviewed` paths and a rename source inherited from its reviewed
 destination may enter `exact_stage_paths`. Copy provenance does not grant stage
 authority. Every ordinary file binds exact bytes and mode; every gitlink binds

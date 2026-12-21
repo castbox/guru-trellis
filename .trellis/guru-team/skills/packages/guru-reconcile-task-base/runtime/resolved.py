@@ -9,6 +9,7 @@ from typing import Iterator
 
 from common import git, index_tree_digest, resolve_commit, parent_changes
 from runtime.io import CommandError
+from runtime.parent_git import head_entries, index_entries, preserved_worktree_paths, unstaged_preserved
 
 
 from runtime.git_merge import git_path, other_sequencer, require_merge_state
@@ -25,19 +26,40 @@ def task_metadata_snapshot(repo: Path, task_ref: str) -> tuple[str, bytes, bytes
     return path, target.read_bytes(), entry
 
 
+def resolved_changes(repo: Path, *, terminal: bool = False) -> tuple[list[dict], bool]:
+    """Exclude local unstaged files, while retaining Git's own staged merge result."""
+    rows = parent_changes(repo)
+    preserved = preserved_worktree_paths(repo)
+    staged = {path for row in rows if row["status_text"][0] != " "
+              for path in (row["path"], row["renamed_from"]) if path in preserved}
+    if staged and not terminal:
+        paths = sorted(staged)
+        index = index_entries(repo, paths=paths)
+        # A conflicted merge records the automatic result in AUTO_MERGE.
+        source = git(repo, "rev-parse", "--verify", "-q", "AUTO_MERGE", check=False) or "MERGE_HEAD"
+        merged = head_entries(repo, source, paths=paths)
+        staged = {path for path in staged if merged.get(path) != index.get(path)}
+    if staged:
+        raise CommandError("stale_identity", "worktree",
+                           f"Resolve staged changes to preserved paths {sorted(staged)} before reconciliation.", 3)
+    remaining = [row for row in rows if not unstaged_preserved(row["status_text"], row["path"], preserved)]
+    return remaining, len(remaining) < len(rows)
+
+
 def require_resolved_worktree(repo: Path, metadata: tuple[str, bytes, bytes],
                               *, terminal: bool = False) -> None:
-    """Only the exact current Task record may differ outside the reviewed tree."""
+    """Validate the current Task record and all non-preserved changes."""
     path = metadata[0]
     if task_metadata_snapshot(repo, str(Path(path).parent)) != metadata:
         raise CommandError("stale_identity", "task_metadata", "Preserve the current Task bytes and index entry.", 3)
-    for row in parent_changes(repo):
+    rows, _ = resolved_changes(repo, terminal=terminal)
+    for row in rows:
         state, changed = row["status_text"], row["path"]
         metadata_states = {" M"} if terminal else {" M", "MM", "AM"}
         if changed == path and state in metadata_states:
             continue
         if terminal or state[1] != " " or state[0] in {"?", "U"}:
-            raise CommandError("stale_identity", "worktree", "Stage every resolved business change; preserve only current Task metadata.", 3)
+            raise CommandError("stale_identity", "worktree", "Stage the resolved business changes outside the preserved paths and current Task metadata.", 3)
 
 
 def commit_facts(repo: Path, commit: str) -> tuple[list[str], str, str]:
@@ -82,11 +104,15 @@ def validate_integration_paths(repo: Path, prior: str, tree: str, paths: list[st
     if any(candidate.get(path) != actual.get(path) for path in selected):
         raise CommandError("stale_identity", "repository.index",
                            "The reviewed integration paths differ from the live stage-0 index.", 3)
-    for row in parent_changes(repo):
+    rows, has_local = resolved_changes(repo)
+    for row in rows:
         if any(row["path"] == path or row["path"].startswith(path + "/") for path in paths):
             if row["status_text"][1] != " ":
                 raise CommandError("stale_identity", "worktree",
                                    "Stage the reviewed integration paths before reconciliation.", 3)
+        elif has_local:
+            raise CommandError("stale_identity", "worktree",
+                               "Handle the other pending changes before reconciling with preserved files.", 3)
 
 
 def verify_commit(repo: Path, commit: str, parents: list[str], tree: str, message: str,

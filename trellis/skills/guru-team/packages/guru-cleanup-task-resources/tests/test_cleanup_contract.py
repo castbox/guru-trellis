@@ -280,6 +280,9 @@ def test_failed_deletion_keeps_ledger_pending_until_retry(tmp_path, monkeypatch)
 def test_normal_cleanup_deletes_worktree_branch_and_remote_in_order(tmp_path, monkeypatch):
     root = tmp_path / "repo"
     root.mkdir()
+    config = root / ".trellis/guru-team/config.yml"
+    config.parent.mkdir(parents=True)
+    config.write_text("preserved_worktree_paths:\n  - tracked\n")
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
     git(root, "config", "user.email", "test@example.invalid")
     git(root, "config", "user.name", "Test")

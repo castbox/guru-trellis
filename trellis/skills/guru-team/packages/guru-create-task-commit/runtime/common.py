@@ -4,7 +4,7 @@ from pathlib import Path
 from runtime.io import CommandError
 from runtime.schema import validate_json
 from runtime.task_lifecycle import LifecycleContractError, resolve_active_task_checkout
-from runtime.parent_git import ParentGitError, head_entries, index_entries as parent_index_entries, parent_status_records
+from runtime.parent_git import ParentGitError, head_entries, index_entries as parent_index_entries, parent_status_records, preserved_worktree_paths
 def parse(p,argv):
  p.add_argument("--json",action="store_true")
  try:return p.parse_args(argv)
@@ -155,6 +155,9 @@ def validate_candidate(package_root,repo,c):
  entries={x["path"]:x for x in c["dirty_snapshot"]["entries"]}
  by={x["path"]:x for x in c["path_classifications"]};exact=set(c["exact_stage_paths"]);reviewed={p for p,x in by.items() if x["category"]=="task-reviewed"};rename_sources={entries[p]["renamed_from"] for p in reviewed if p in entries and entries[p].get("renamed_from")}
  if not exact or not reviewed.issubset(exact) or not exact.issubset(reviewed|rename_sources) or not rename_sources.issubset(exact) or any(x["category"] in {"unreviewed-blocking","ambiguous-blocking"} for x in c["path_classifications"]):raise CommandError("schema_mismatch","exact_stage_paths","Stage reviewed paths plus their exact rename sources and resolve blocking classifications.")
+ preserved=exact & preserved_worktree_paths(repo)
+ if preserved:
+  raise CommandError("schema_mismatch","exact_stage_paths",f"Exclude preserved paths {sorted(preserved)}. To deliver them, first update the project policy and task scope.")
  live={row["path"]:row for row in capture_snapshot(repo)["entries"]}
  for path in exact:
   row=entries.get(path)

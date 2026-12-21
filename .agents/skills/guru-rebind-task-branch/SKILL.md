@@ -22,6 +22,15 @@ the current HEAD is contained in the reviewed target base; no uncommitted or
 undelivered content moves through this owner. Show the branch/worktree effects
 before execution. Existing caller-owned resources remain caller-owned.
 
+For `same_checkout_new_ref`, the current checkout may have only unstaged
+changes to exact tracked files in its `.trellis/guru-team/config.yml`
+`preserved_worktree_paths` list. Keep the full pre-state and preserve those
+bytes and index entries. For `existing_target`, apply the same rule separately
+to the current and target checkouts using each checkout's own list. Staged
+or unlisted changes still block. Missing or empty lists grant no exception.
+Recovery uses the original plan and the same target cleanliness rule.
+Cleanup still uses raw Git status and cannot remove a dirty worktree.
+
 Use `scripts/record-plan.sh` to capture the exact pre-state and
 `scripts/invoke.sh --root <repository> --input -` to execute or recover.
 After lost output, recover from the same plan without executing again. Never

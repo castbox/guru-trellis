@@ -5,12 +5,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Literal
 
+from runtime.parent_git import only_preserved_changes
 from .branch_resolution import Ownership, OwnershipCurrent, OwnershipPort
 from .branch_store import BranchBinding, BranchBindingStore, TaskLifecycleKey, normalize_branch_name
 from .errors import LifecycleContractError
 from .git_facts import (
     CheckoutStateSnapshot,
     RepositoryFacts,
+    WorktreeFacts,
     branch_checked_out_paths,
     capture_checkout_state,
     find_registration,
@@ -133,6 +135,10 @@ def _current_control_state(
     return binding, ownership
 
 
+def clean_for_rebind(facts: WorktreeFacts) -> bool:
+    return only_preserved_changes(facts.path, facts.dirty_paths)
+
+
 def _registered_facts(repository: RepositoryFacts, checkout: Path):
     registration = find_registration(repository, checkout)
     if registration is None:
@@ -246,7 +252,7 @@ def prepare_rebind(
             "route",
             "Use same_checkout_new_ref or existing_target.",
         )
-    if not current.clean:
+    if not clean_for_rebind(current):
         raise LifecycleContractError(
             "dirty_checkout",
             "current_checkout",
@@ -261,7 +267,7 @@ def prepare_rebind(
             "Use one uniquely registered target checkout for existing_target.",
         )
     target_facts = _registered_facts(repository, target_paths[0])
-    if not target_facts.clean or target_facts.head is None:
+    if not clean_for_rebind(target_facts) or target_facts.head is None:
         raise LifecycleContractError(
             "target_checkout_not_clean",
             "target_checkout",
@@ -410,7 +416,7 @@ def execute_rebind(
             assert plan.target_checkout is not None and plan.target_head is not None
             checkout_path = plan.target_checkout
             target_facts = _registered_facts(repository, checkout_path)
-            if target_facts.head != plan.target_head or not target_facts.clean:
+            if target_facts.head != plan.target_head or not clean_for_rebind(target_facts):
                 raise LifecycleContractError(
                     "rebind_plan_stale",
                     "target_checkout",
@@ -512,7 +518,7 @@ def recover_rebind(
         if (
             target.branch_ref != binding.branch_ref
             or target.head != plan.target_head
-            or not target.clean
+            or not clean_for_rebind(target)
             or not _working_artifact_matches(
                 target.path,
                 task_ref=plan.task_ref,

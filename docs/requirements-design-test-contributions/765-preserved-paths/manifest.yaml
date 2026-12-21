@@ -1,0 +1,9 @@
+task: 765-preserved-paths
+source: https://github.com/castbox/guru-trellis/issues/765
+base: 850e92789deb4bf2a4580d172f11607aa4a122f0
+authority: guru-trellis-rdt
+architecture: guru-trellis-architecture
+targets:
+  requirements.md: docs/requirements/current/parent-git-content.md
+  design.md: docs/design/current/parent-git-content.md
+  test.md: docs/test/current/parent-git-content.md

@@ -10,7 +10,7 @@ from runtime.schema import validate_json
 from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycleKey
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import CheckoutStateSnapshot, discover_worktree_facts, inspect_repository, is_ancestor, local_branch_head
-from runtime.task_lifecycle.rebind import RebindPlan, execute_rebind, prepare_rebind, recover_rebind
+from runtime.task_lifecycle.rebind import RebindPlan, clean_for_rebind, execute_rebind, prepare_rebind, recover_rebind
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 
 
@@ -52,7 +52,7 @@ def prepare(root: Path, data: dict) -> dict:
     repository = inspect_repository(root)
     current = Path(data["current_checkout"]).resolve()
     matches = [row for row in discover_worktree_facts(repository) if row.path == current]
-    if len(matches) != 1 or matches[0].inspection_error or not matches[0].clean:
+    if len(matches) != 1 or matches[0].inspection_error or not clean_for_rebind(matches[0]):
         raise LifecycleContractError("dirty_or_unregistered_checkout", "current_checkout", "Review one clean registered current checkout.")
     base_ref = data["selected_base_ref"]
     base_head = local_branch_head(repository, base_ref)
