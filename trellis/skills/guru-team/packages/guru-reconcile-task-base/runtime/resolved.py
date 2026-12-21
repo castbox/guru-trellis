@@ -9,7 +9,7 @@ from typing import Iterator
 
 from common import git, index_tree_digest, resolve_commit, parent_changes
 from runtime.io import CommandError
-from runtime.parent_git import head_entries, index_entries, preserved_worktree_paths, unstaged_preserved
+from runtime.parent_git import head_entries, index_entries, preserved_worktree_paths
 
 
 from runtime.git_merge import git_path, other_sequencer, require_merge_state
@@ -42,7 +42,9 @@ def resolved_changes(repo: Path, *, terminal: bool = False) -> tuple[list[dict],
     if staged:
         raise CommandError("stale_identity", "worktree",
                            f"Resolve staged changes to preserved paths {sorted(staged)} before reconciliation.", 3)
-    remaining = [row for row in rows if not unstaged_preserved(row["status_text"], row["path"], preserved)]
+    # The index column is verified above. A tool may have edited the merged file since then.
+    remaining = [row for row in rows
+                 if row["path"] not in preserved or row["status_text"][1] not in {"M", "D", "T"}]
     return remaining, len(remaining) < len(rows)
 
 

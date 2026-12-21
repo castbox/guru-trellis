@@ -518,6 +518,29 @@ class RuntimeTest(unittest.TestCase):
                 self.assertEqual("local\n", local.read_text())
                 self.git("reset", "--keep", self.head)
 
+    def assert_staged_preserved_blocks_recovery(self, args, public, receipt):
+        owner = record.run(PACKAGE, {}, [
+            "--root", str(self.repo), "--skill-input", str(self.write("public.json", public)),
+            "--semantic-review-file", str(self.write("gate.json", self.gate(receipt["candidate_tree_sha256"]))),
+            "--typed-exit", "reconciled", "--reconciliation-result", str(self.write("receipt.json", receipt))])
+        self.git("add", "task.txt")
+        with self.assertRaises(CommandError) as recovery:
+            execute.reconcile(PACKAGE, args)
+        self.assertEqual("worktree", recovery.exception.field_path)
+        with self.assertRaises(CommandError) as validation:
+            invoke.run(PACKAGE, {}, ["--root", str(self.repo), "--invocation", str(
+                self.write("envelope.json", {"public_input": public, "owner_result": owner}))])
+        self.assertEqual("worktree", validation.exception.field_path)
+        self.assertEqual("local", self.git("show", ":task.txt"))
+        self.assertEqual(receipt["reconciled_task_head"], self.git("rev-parse", "HEAD"))
+
+    def test_pre_review_staged_preserved_blocks_recovery_and_validation(self):
+        self.preserve("task.txt")
+        (self.repo / "task.txt").write_text("local\n")
+        public, _, receipt = self.execute_reconciliation("delivery_post_commit")
+        args = ["--root", str(self.repo), "--request", str(self.inputs / "delivery_post_commit-reconciliation-request.json")]
+        self.assert_staged_preserved_blocks_recovery(args, public, receipt)
+
     def test_preserved_mixed_and_staged_stop_before_stash(self):
         self.preserve("task.txt")
         local = self.repo / "task.txt"
@@ -720,6 +743,7 @@ class RuntimeTest(unittest.TestCase):
     def test_resolved_preserved_local_and_upstream_entries(self):
         request = self.resolved_merge()
         self.preserve("base.txt", "task.txt")
+        (self.repo / "base.txt").write_text("local projection\n")
         local = self.repo / "task.txt"
         local.write_text("local\n")
         args = ["--root", str(self.repo), "--input", str(self.write("resolved.json", request))]
@@ -727,6 +751,8 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual("committed", first["status"])
         self.assertEqual("recovered", execute.resolved_reconcile(PACKAGE, args)["status"])
         self.assertEqual("new", self.git("show", "HEAD:base.txt"))
+        self.assertEqual("new", self.git("show", ":base.txt"))
+        self.assertEqual("local projection\n", (self.repo / "base.txt").read_text())
         self.assertEqual("task", self.git("show", "HEAD:task.txt"))
         self.assertEqual("local\n", local.read_text())
 
@@ -1035,10 +1061,15 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual("pending\n", pending.read_text())
         self.assertEqual(self.head, self.git("rev-parse", "HEAD"))
         pending.unlink()
+        (self.repo / "base.txt").write_text("local projection\n")
         first = execute.reconcile(PACKAGE, args)
         self.assertEqual(first, execute.reconcile(PACKAGE, args))
+        self.assertEqual("new", self.git("show", "HEAD:base.txt"))
+        self.assertEqual("new", self.git("show", ":base.txt"))
+        self.assertEqual("local projection\n", (self.repo / "base.txt").read_text())
         self.assertEqual("task", self.git("show", "HEAD:task.txt"))
         self.assertEqual("local\n", local.read_text())
+        self.assert_staged_preserved_blocks_recovery(args, self.public("delivery_post_plan"), first)
 
     def test_post_plan_resolved_preview_commit_and_recovery_preserve_pending(self):
         request = self.preimplementation_candidate()

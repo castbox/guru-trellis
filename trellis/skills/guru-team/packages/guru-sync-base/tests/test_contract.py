@@ -505,6 +505,9 @@ class BaseSyncPackageContractTests(unittest.TestCase):
     def test_preserved_fast_forward_and_check_use_authority_policy(self):
         from runtime.io import project_intermediate_receipt
         root, git, lock = self.preserved_authority()
+        hook = root / ".git/hooks/post-merge"
+        hook.write_text('#!/bin/sh\ncat "local graph.lock" > .git/lock-at-merge\n')
+        hook.chmod(0o755)
         session = root.parent / "session"
         git("worktree", "add", "-q", "--detach", str(session))
 
@@ -518,6 +521,7 @@ class BaseSyncPackageContractTests(unittest.TestCase):
         self.assertIs(resolved["decision_checkout"]["clean"], True)
         expected = ("--expected-resolution-sha256", resolved["resolution_sha256"])
         synced = call("sync-base.sh", "--base", "main", "--execute", *expected)
+        self.assertEqual("local\n", (root / ".git/lock-at-merge").read_text())
         self.assertIs(synced["decision_checkout"]["clean_before"], True)
         self.assertIs(synced["decision_checkout"]["clean_after"], True)
         checked = call("check-base-sync.sh", "--result-json", json.dumps(synced), *expected)

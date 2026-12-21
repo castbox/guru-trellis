@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-21T14:18:31Z",
+  "installed_at": "2026-12-21T14:48:14Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "850e92789deb4bf2a4580d172f11607aa4a122f0",
-    "commit": "850e92789deb4bf2a4580d172f11607aa4a122f0",
+    "ref": "0ab81247d2449fdb97913100005b1ff027f236f1",
+    "commit": "0ab81247d2449fdb97913100005b1ff027f236f1",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1518,7 +1518,7 @@
       {
         "id": "guru-reconcile-task-base",
         "interface_sha256": "ea39269a110135651a8982bce386656f6cbb996c556c5c68a2389ea530eb3ad3",
-        "tree_sha256": "81aed242957d74a3661c3e9a690cc2bd019c001a64ffbc6d1f94bb12a9c498ab"
+        "tree_sha256": "c3a50f629ae62b8e9884a39220631f5db4e835660c4067a29f1ebfb31990de07"
       },
       {
         "id": "guru-review-branch",
@@ -15787,7 +15787,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/runtime/resolved.py",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/runtime/resolved.py",
-        "sha256": "89f7ea4e3a0f961f138ff2cd1ca91f155efb41480bc76e220565aa075a561123",
+        "sha256": "10c892beff595443f705184c392dc8ed737cf5888049a318fa9dbdc76cb8214d",
         "executable": false,
         "action": "installed"
       },
