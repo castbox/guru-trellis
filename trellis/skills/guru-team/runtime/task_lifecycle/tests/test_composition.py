@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
@@ -199,6 +201,196 @@ class CompositionTests(unittest.TestCase):
         subprocess.run(["git", "add", ".trellis/tasks"], cwd=sibling, check=True)
         subprocess.run(["git", "commit", "-qm", "legacy artifact"], cwd=sibling, check=True)
         self.assertEqual(prepare_creation_inputs(self.repo, self.creation(), self.acquisition()).task_id, TASK_ID)
+
+    def commit_tasks(self, root: Path) -> str:
+        self.git("-C", str(root), "add", "-A", "--", ".trellis/tasks")
+        self.git("-C", str(root), "commit", "-qm", "task records")
+        head = self.git("-C", str(root), "rev-parse", "HEAD")
+        if root == self.repo:
+            self.head = head
+        return head
+
+    def assert_preflight_error(self, code: str, locator: Path | str) -> None:
+        with self.assertRaises(LifecycleContractError) as raised:
+            prepare_creation_inputs(self.repo, self.creation(), self.acquisition())
+        self.assertEqual((raised.exception.code, raised.exception.field_path), (code, str(locator)))
+
+    def test_detached_shared_tree_uses_current_files_and_empty_target(self):
+        ref = ".trellis/tasks/old/task.json"
+        prior = self.repo / ref
+        prior.parent.mkdir(parents=True)
+        prior.write_text('{"id":"old"}')
+        self.commit_tasks(self.repo)
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        self.git("-C", str(sibling), "commit", "--allow-empty", "-qm", "same task tree")
+        self.assertEqual(prepare_creation_inputs(self.repo, self.creation(), self.acquisition()).task_id, TASK_ID)
+        (sibling / TASK_REF).mkdir()
+        self.assert_preflight_error("task_identity_already_exists", sibling / TASK_REF)
+        (sibling / TASK_REF).rmdir()
+
+        record = sibling / ref
+        record.write_text('{"id":"NEW-TASK"}')
+        self.assert_preflight_error("task_identity_already_exists", record)
+        self.git("-C", str(sibling), "add", ref)
+        self.assert_preflight_error("task_identity_already_exists", record)
+        self.commit_tasks(sibling)
+        self.assert_preflight_error("task_identity_already_exists", record)
+        record.unlink()
+        self.assertEqual(prepare_creation_inputs(self.repo, self.creation(), self.acquisition()).task_id, TASK_ID)
+
+    def test_ignored_and_assume_unchanged_metadata_are_read_from_disk(self):
+        ref = ".trellis/tasks/old/task.json"
+        record = self.repo.resolve() / ref
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"old"}')
+        self.commit_tasks(self.repo)
+        ignored = self.repo.resolve() / ".trellis/tasks/local/task.json"
+        (self.repo / ".git/info/exclude").write_text(".trellis/tasks/local/\n")
+        ignored.parent.mkdir()
+        ignored.write_text('{"id":"new-task"}')
+        self.assert_preflight_error("task_identity_already_exists", ignored)
+        ignored.unlink()
+        self.git("update-index", "--assume-unchanged", ref)
+        record.write_text('{"id":"new-task"}')
+        self.assert_preflight_error("task_identity_already_exists", record)
+
+    def test_sparse_checkout_cannot_clear_link_in_full_checkout_of_same_tree(self):
+        tasks = self.repo / ".trellis/tasks"
+        (tasks / "keep").mkdir(parents=True)
+        (tasks / "keep/task.json").write_text('{"id":"other"}')
+        (tasks / "legacy").symlink_to("keep")
+        self.commit_tasks(self.repo)
+        sibling = self.repo.resolve().parent / "full"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        self.git("sparse-checkout", "set", "--no-cone", "/*", "!/.trellis/tasks/legacy")
+        self.assert_preflight_error("invalid_task_ref", sibling / ".trellis/tasks/legacy")
+
+    def test_git_performance_diagnostics_allow_free_identity(self):
+        prior = self.repo / ".trellis/tasks/keep/task.json"
+        prior.parent.mkdir(parents=True)
+        prior.write_text('{"id":"other"}')
+        self.commit_tasks(self.repo)
+        with patch.dict(os.environ, {"GIT_TRACE_PERFORMANCE": "1"}):
+            result = prepare_creation_inputs(self.repo, self.creation(), self.acquisition())
+        self.assertEqual(result.task_id, TASK_ID)
+
+    def test_empty_metadata_directory_still_rejects_active_record(self):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        (tasks / "keep").mkdir(parents=True)
+        (tasks / "keep/task.json").write_text('{"id":"other"}')
+        self.commit_tasks(self.repo)
+        (tasks / "old/task.json").mkdir(parents=True)
+        self.assert_preflight_error("task_not_found", tasks / "old")
+
+    def test_detached_monthly_archive_alone_reserves_identity(self):
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        record = sibling / ".trellis/tasks/archive/2026-09/prior/task.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"NEW-TASK"}')
+        self.commit_tasks(sibling)
+        self.assert_preflight_error("task_identity_already_exists", record)
+
+    def test_linked_target_metadata_is_invalid_before_directory_collision(self):
+        target = self.repo.resolve() / TASK_REF
+        target.mkdir(parents=True)
+        (target / "metadata.json").write_text('{"id":"other"}')
+        (target / "task.json").symlink_to("metadata.json")
+        self.commit_tasks(self.repo)
+        self.assert_preflight_error("invalid_task_ref", target)
+
+    def test_working_tree_encoding_uses_checkout_bytes(self):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        (tasks / "old").mkdir(parents=True)
+        (tasks / ".gitattributes").write_text("*.json working-tree-encoding=UTF-16\n")
+        (tasks / "old/task.json").write_text('{"id":"other"}', encoding="utf-16")
+        self.commit_tasks(self.repo)
+        self.assert_preflight_error("invalid_task_ref", tasks / "old")
+
+    def test_clean_checkout_orders_active_directories_before_monthly_archives(self):
+        root = self.repo.resolve() / ".trellis/tasks"
+        for directory in ("archive/2026-02/prior", "z-first", "z"):
+            path = root / directory / "task.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"id":"NEW-TASK"}')
+        self.commit_tasks(self.repo)
+        self.assert_preflight_error("task_identity_already_exists", root / "z/task.json")
+
+    def test_same_bad_blob_skipped_in_archive_but_rejected_in_active_checkout(self):
+        archived = self.repo / ".trellis/tasks/archive/2026-09/prior/task.json"
+        archived.parent.mkdir(parents=True)
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        active = sibling / ".trellis/tasks/other/task.json"
+        active.parent.mkdir(parents=True)
+        for raw, code, locator in (
+            (b"{", "invalid_task_metadata", active),
+            (b"[]", "invalid_task_metadata", active),
+            (b'{"id":"not/legal"}', "invalid_task_id", f"{active}.id"),
+        ):
+            with self.subTest(raw=raw):
+                archived.write_bytes(raw)
+                active.write_bytes(raw)
+                self.commit_tasks(self.repo)
+                self.commit_tasks(sibling)
+                self.assert_preflight_error(code, locator)
+        active.write_bytes(b"\xff")
+        self.commit_tasks(sibling)
+        self.assert_preflight_error("invalid_task_ref", active.parent)
+        active.unlink()
+        active.mkdir()
+        (active / "notes").write_text("misplaced")
+        self.commit_tasks(sibling)
+        self.assert_preflight_error("task_not_found", active.parent)
+
+    def test_links_at_task_components_block_even_when_dangling(self):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        for suffix in ("", "archive", "archive/2026-09", "archive/2026-09/task.json",
+                       "archive/2026-09/prior/task.json", "other/task.json"):
+            with self.subTest(suffix=suffix):
+                path = tasks / suffix
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.symlink_to("missing")
+                self.commit_tasks(self.repo)
+                locator = path.parent if suffix in ("archive/2026-09/prior/task.json", "other/task.json") else path
+                self.assert_preflight_error("invalid_task_ref", locator)
+                path.unlink()
+
+    def test_history_preserves_nonmonthly_paths_and_first_branch_locator(self):
+        path = ".trellis/tasks/archive/legacy/group/prior/task.json"
+        record = self.repo / path
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"NEW-TASK"}')
+        self.commit_tasks(self.repo)
+        self.git("branch", "a-first")
+        self.git("update-ref", "refs/remotes/origin/other", self.head)
+        self.assert_preflight_error("task_identity_already_exists", f"refs/heads/a-first:{path}")
+
+    def test_remote_target_checked_even_if_blob_seen_at_unrelated_path(self):
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        unrelated = sibling / ".trellis/tasks/old/task.json"
+        target = sibling / TASK_REF / "task.json"
+        unrelated.parent.mkdir(parents=True)
+        target.parent.mkdir()
+        for body, code in (("{", "invalid_task_identity"), ('{"id":"old"}', "task_identity_already_exists")):
+            with self.subTest(body=body):
+                unrelated.write_text(body)
+                self.git("update-ref", "refs/heads/old", self.commit_tasks(sibling))
+                target.write_text(body)
+                self.git("update-ref", "refs/remotes/origin/current", self.commit_tasks(sibling))
+                target.unlink()
+                target.parent.rmdir()
+                unrelated.unlink()
+                self.assert_preflight_error(code, f"refs/remotes/origin/current:{TASK_REF}/task.json")
+                target.parent.mkdir()
+
+    def test_missing_registered_checkout_blocks_before_history(self):
+        sibling = self.repo.resolve().parent / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        sibling.rename(sibling.with_name("moved"))
+        self.assert_preflight_error("creation_checkout_stale", "git.worktree_list")
 
     def test_creation_rejects_target_ref_with_nonobject_branch_artifact(self) -> None:
         sibling = Path(self.temporary.name) / "legacy"

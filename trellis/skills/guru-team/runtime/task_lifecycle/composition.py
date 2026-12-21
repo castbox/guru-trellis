@@ -4,15 +4,21 @@ from copy import deepcopy
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import re
 from typing import Any
 
 from .branch_store import BranchBinding, BranchBindingStore, TaskLifecycleKey
 from .checkout_acquisition import CheckoutAcquisitionPlan, CheckoutAcquisitionResult
 from .checkout_resolution import canonical_head_ref
 from .errors import LifecycleContractError
-from .git_facts import TaskObjectReader, find_registration, inspect_registered_worktree, inspect_repository, is_ancestor, list_task_history_branch_refs, list_worktree_registrations, local_branch_head, run_common_git
-from .identity import lifecycle_generation, normalize_task_id, normalize_task_ref, resolve_task_ref, task_identity_reservation, task_resource_state
+from .git_facts import (
+    TaskObjectReader, find_registration, inspect_registered_worktree, inspect_repository,
+    list_task_history_branch_refs, list_worktree_registrations, local_branch_head, ordinary_clean_checkout,
+    run_common_git,
+)
+from .identity import (
+    TaskTreeIdentities, normalize_task_id, normalize_task_ref, resolve_task_ref,
+    task_identity_reservation, task_resource_state, task_target_exists,
+)
 from .resource_ledger import ResourceLedgerStore
 from .schema import load_contract, validate_dto
 from .session_adapter import OfficialSessionPort, SessionAdapterResult, bind_session
@@ -259,44 +265,52 @@ def prepare_creation_inputs(
             and local_branch_head(repository, inputs.selected_base_ref) != inputs.reviewed_base_head):
         raise LifecycleContractError("creation_base_stale", "reviewed_base_source.commit", "Refresh the synchronized base through the original Sync owner.")
     task_id, task_ref = inputs.task_id, inputs.task_ref
-    for registration in list_worktree_registrations(repository):
-        if registration.bare:
-            continue
-        if not registration.path.is_dir():
-            raise LifecycleContractError("creation_checkout_stale", "git.worktree_list", "Resolve registered task checkouts before creation.")
-        try:
-            occupied = task_identity_reservation(registration.path, task_id, task_ref)
-        except LifecycleContractError as exc:
-            raise LifecycleContractError(
-                exc.code, str(registration.path / exc.field_path), exc.remediation,
-            ) from exc
-        if occupied is not None:
-            raise LifecycleContractError(
-                "task_identity_already_exists", str(registration.path / occupied),
-                "Resolve the existing task or select an unused TaskId and TaskRef.",
-            )
     with TaskObjectReader(repository) as reader:
-        for _branch_ref, head in list_task_history_branch_refs(repository):
-            paths = [path for path in reader.paths_under(head, ".trellis/tasks")
-                     if re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path)]
-            committed = reader.prepare(head, paths)
-            for path in paths:
-                payload = reader.read_path(committed, path)
-                try:
-                    metadata = json.loads(payload) if payload is not None else None
-                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                    if path.removesuffix("/task.json") == task_ref:
-                        raise LifecycleContractError("invalid_task_identity", f"{_branch_ref}:{path}", "Resolve the task artifact on the local branch.") from exc
+        identities = TaskTreeIdentities(reader, task_id, task_ref)
+        registrations = [row for row in list_worktree_registrations(repository) if not row.bare]
+        heads = reader.subtree_heads(
+            (row.registered_head for row in registrations if row.registered_head.strip("0")), ".trellis/tasks",
+        )
+        checked = set()
+        for registration in registrations:
+            root = registration.path
+            if not root.is_dir():
+                raise LifecycleContractError("creation_checkout_stale", "git.worktree_list", "Resolve registered task checkouts before creation.")
+            try:
+                head = heads.get(registration.registered_head)
+                if task_target_exists(root, task_ref):
+                    occupied = task_ref
+                elif not (root / ".trellis/tasks").is_dir():
                     continue
-                if not isinstance(metadata, dict):
-                    if path.removesuffix("/task.json") == task_ref:
-                        raise LifecycleContractError("invalid_task_identity", f"{_branch_ref}:{path}", "Resolve the task artifact on the local branch.")
+                elif head is None or not ordinary_clean_checkout(root, ".trellis/tasks"):
+                    occupied = task_identity_reservation(root, task_id, task_ref)
+                elif head in checked:
                     continue
-                if (
-                    str(metadata.get("id", "")).casefold() == task_id.casefold()
-                    or path.removesuffix("/task.json") == task_ref
-                ):
-                    raise LifecycleContractError("task_identity_already_exists", f"{_branch_ref}:{path}", "Resolve the existing task or select an unused TaskId and TaskRef.")
+                else:
+                    occupied, tree_only = identities.checkout(head, root)
+                    if tree_only:
+                        checked.add(head)
+            except LifecycleContractError as exc:
+                raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
+            if occupied is not None:
+                raise LifecycleContractError("task_identity_already_exists", str(root / occupied),
+                                             "Resolve the existing task or select an unused TaskId and TaskRef.")
+
+        branches = list_task_history_branch_refs(repository)
+        heads = reader.subtree_heads((head for _, head in branches), ".trellis/tasks")
+        history = set()
+        for branch, commit in branches:
+            head = heads[commit]
+            if head is None or head in history:
+                continue
+            history.add(head)
+            try:
+                occupied = identities.history(head)
+            except LifecycleContractError as exc:
+                raise LifecycleContractError(exc.code, f"{branch}:{exc.field_path}", exc.remediation) from exc
+            if occupied is not None:
+                raise LifecycleContractError("task_identity_already_exists", f"{branch}:{occupied}",
+                                             "Resolve the existing task or select an unused TaskId and TaskRef.")
     for ledger in ResourceLedgerStore(repository).iter_ledgers(task_id=task_id):
         if ledger.task_id.casefold() == task_id.casefold() and any(row.state != "resolved" for row in ledger.resources):
             raise LifecycleContractError(
