@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-21T06:18:10Z",
+  "installed_at": "2026-12-21T07:10:58Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "7290e4c66f7ca6b21d1a1f6d2249318c6bb331a1",
-    "commit": "7290e4c66f7ca6b21d1a1f6d2249318c6bb331a1",
+    "ref": "b9963e062ca921df4d55aa451c1ca1442499e15f",
+    "commit": "b9963e062ca921df4d55aa451c1ca1442499e15f",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -20442,7 +20442,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/composition.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/composition.py",
-        "sha256": "1bdbe47e1de561a73e30558765f67359ccfe8ecaa81417ee4c523929dac4a798",
+        "sha256": "421ccd790652bdc4758cceab4c38a4abdffb7e41db00604d506f2a4d79fc3b5c",
         "executable": false,
         "action": "installed"
       },
@@ -20456,7 +20456,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/git_facts.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/git_facts.py",
-        "sha256": "23e76cf4a2cbe9219f2f3a976fb6011da1f71728849d410bdc0fec8af7c82b37",
+        "sha256": "3fe2f2c006c0b46b87058854f99b28f97c4870840dfaf5f5839e6e51e19d196b",
         "executable": false,
         "action": "installed"
       },
@@ -20470,7 +20470,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/identity.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/identity.py",
-        "sha256": "700f108db5573f6cc0a7fc09838318a971c0c453c64515c8af04a21fb87aa6f1",
+        "sha256": "4d48f699b802910225e7744bb9ff6eca18ec441ea7af28f3b866379c6c0a3efb",
         "executable": false,
         "action": "installed"
       },
