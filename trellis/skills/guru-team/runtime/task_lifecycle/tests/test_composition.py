@@ -267,11 +267,18 @@ class CompositionTests(unittest.TestCase):
         self.assert_preflight_error("invalid_task_ref", sibling / ".trellis/tasks/legacy")
 
     def test_metadata_spelling_follows_checkout_filesystem(self):
-        record = self.repo.resolve() / ".trellis/tasks/old/Task.json"
+        self.assert_checkout_spelling("old/Task.json", "old/task.json")
+
+    def test_archive_spelling_follows_checkout_filesystem(self):
+        self.assert_checkout_spelling("Archive/2026-09/prior/task.json", "archive/2026-09/prior/task.json")
+
+    def assert_checkout_spelling(self, spelling: str, canonical_name: str):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        record = tasks / spelling
         record.parent.mkdir(parents=True)
         record.write_text('{"id":"NEW-TASK"}')
         self.commit_tasks(self.repo)
-        canonical = record.with_name("task.json")
+        canonical = tasks / canonical_name
         if canonical.exists():
             self.assert_preflight_error("task_identity_already_exists", canonical)
         else:
