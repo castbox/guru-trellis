@@ -318,8 +318,8 @@ class TaskTreeIdentities:
         self.decoded: dict[str, tuple[object, bool]] = {}
 
     def _identity(self, head: str, path: str) -> tuple[object, bool]:
-        _, kind, oid = self.reader.paths[head, path]
-        if kind == "blob" and oid in self.decoded:
+        oid = self.reader.blob_oid(head, path)
+        if oid is not None and oid in self.decoded:
             return self.decoded[oid]
         raw = self.reader.read_path(head, path)
         # Non-UTF-8 JSON and BOMs can have different meanings for the byte
@@ -333,7 +333,7 @@ class TaskTreeIdentities:
         except json.JSONDecodeError:
             data = None
         result = (data.get("id", "") if isinstance(data, dict) else _MISSING, utf8)
-        if kind == "blob" and raw is not None:
+        if oid is not None and raw is not None:
             self.decoded[oid] = result
         return result
 
@@ -341,13 +341,20 @@ class TaskTreeIdentities:
         """Return the occupied locator and whether the tree alone established it."""
         paths = []
         for path in self.reader.paths_under(head, ".trellis/tasks"):
+            # Only the checkout can tell whether a differently cased name
+            # resolves to the canonical metadata file or archive directory.
+            folded = path.casefold()
+            if (folded.endswith("/task.json") and not path.endswith("/task.json")
+                    or "/task.json/" in folded
+                    or folded.startswith(".trellis/tasks/archive/") and not path.startswith(".trellis/tasks/archive/")):
+                return task_identity_reservation(root, self.key, self.target), False
             ref = path.removesuffix("/task.json")
             metadata = ref != path and (ACTIVE_TASK_REF.fullmatch(ref) or ARCHIVE_TASK_REF.fullmatch(ref))
-            if "/task.json/" in path or (self.reader.paths[head, path][0] in {"120000", "160000"} and (
+            if self.reader.is_special_tree_entry(head, path) and (
                 metadata or ACTIVE_TASK_REF.fullmatch(path) or ARCHIVE_TASK_REF.fullmatch(path)
                 or re.fullmatch(r"\.trellis/tasks/archive(?:/[0-9]{4}-[0-9]{2})?", path)
-            )):
-                # A directory at task.json, link or submodule needs the actual
+            ):
+                # A link or submodule needs the actual
                 # filesystem component checks in their original order.
                 return task_identity_reservation(root, self.key, self.target), False
             if metadata:

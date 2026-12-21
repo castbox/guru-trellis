@@ -264,15 +264,13 @@ def ordinary_clean_checkout(path: Path, prefix: str) -> bool:
                    "--untracked-files=all", "--ignored", "--", prefix], cwd=path)
     if status.stdout:
         return False
-    # Status omits empty directories as well as skip-worktree and
-    # assume-unchanged entries. A directory named task.json needs a disk read.
-    metadata = f"{prefix}/*/task.json"
+    # Status omits empty directories and can hide index flags.
     index = _git_bytes(path, ["ls-files", "-vz", "--cached", "--others", "--directory",
-                              "--", metadata, metadata + "/"])
+                              "--", prefix])
     if re.search(rb"(?:^|\0)[^H\0] ", index):
         return False
-    ordinary = f":(exclude,attr:!filter !working-tree-encoding !ident){metadata}"
-    return not _git_bytes(path, ["ls-files", "-z", "--", metadata, ordinary])
+    ordinary = f":(exclude,attr:!filter !working-tree-encoding !ident){prefix}"
+    return not _git_bytes(path, ["ls-files", "-z", "--", prefix, ordinary])
 
 
 def commit_path_bytes(repository: RepositoryFacts, commit: str, path: str) -> bytes | None:
@@ -304,7 +302,7 @@ class TaskObjectReader:
     def __init__(self, repository: RepositoryFacts):
         self.repository = repository
         self.objects = GitObjectBatch(repository.context_path, git_dir=repository.common_dir)
-        self.paths = {}
+        self._paths = {}
         self.subtrees = {}
         self._tree_heads = {}
         self._prefix_heads = {}
@@ -342,7 +340,7 @@ class TaskObjectReader:
             mode, kind, oid = metadata.decode("ascii").split()
             locator = path.decode("utf-8")
             rows[locator] = (mode, kind, oid)
-            self.paths[commit, locator] = rows[locator]
+            self._paths[commit, locator] = rows[locator]
         return rows
 
     def subtree_heads(self, heads: Iterable[str], prefix: str) -> dict[str, str | None]:
@@ -380,12 +378,21 @@ class TaskObjectReader:
             self.subtrees[key] = tuple(rows)
         return self.subtrees[key]
 
+    def blob_oid(self, commit: str, path: str) -> str | None:
+        """Return the blob identity for a path enumerated by paths_under."""
+        _, kind, oid = self._paths[commit, path]
+        return oid if kind == "blob" else None
+
+    def is_special_tree_entry(self, commit: str, path: str) -> bool:
+        """Identify symlinks and gitlinks in an enumerated tree."""
+        return self._paths[commit, path][0] in {"120000", "160000"}
+
     def prepare(self, commit, paths):
         """Prepare only immutable metadata and offsets, never a batch of bytes."""
         if not paths:
             return commit
         commit = self._commit(commit)
-        pending = list(dict.fromkeys(path for path in paths if (commit, path) not in self.paths
+        pending = list(dict.fromkeys(path for path in paths if (commit, path) not in self._paths
                                      and (commit, path) not in self.fallback_paths))
         fixed_size = sum(len(arg.encode("utf-8")) + 1 for arg in
                          ["git", f"--git-dir={self.repository.common_dir}", "ls-tree", "-z", commit, "--"])
@@ -406,9 +413,9 @@ class TaskObjectReader:
                 self.fallback_paths.update((commit, path) for path in chunk)
             else:
                 for path in chunk:
-                    self.paths[commit, path] = rows.get(path)
+                    self._paths[commit, path] = rows.get(path)
         blobs = dict.fromkeys(row[2] for path in paths if (commit, path) not in self.fallback_paths
-                              and (row := self.paths[commit, path]) is not None and row[1] == "blob")
+                              and (row := self._paths[commit, path]) is not None and row[1] == "blob")
         try:
             self.objects.ensure(blobs)
         except GitObjectBatchError as exc:
@@ -425,7 +432,7 @@ class TaskObjectReader:
         commit = self.prepare(commit, [path])
         if (commit, path) in self.fallback_paths:
             return commit_path_bytes(self.repository, commit, path)
-        row = self.paths[commit, path]
+        row = self._paths[commit, path]
         if row is None:
             return None
         if row[1] != "blob" or row[2] in self.failed_objects:

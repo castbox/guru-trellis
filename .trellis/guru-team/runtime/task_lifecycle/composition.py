@@ -291,6 +291,8 @@ def prepare_creation_inputs(
                     if tree_only:
                         checked.add(head)
             except LifecycleContractError as exc:
+                if exc.code == "git_fact_unavailable":
+                    raise
                 raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
             if occupied is not None:
                 raise LifecycleContractError("task_identity_already_exists", str(root / occupied),
@@ -307,6 +309,8 @@ def prepare_creation_inputs(
             try:
                 occupied = identities.history(head)
             except LifecycleContractError as exc:
+                if exc.code == "git_fact_unavailable":
+                    raise
                 raise LifecycleContractError(exc.code, f"{branch}:{exc.field_path}", exc.remediation) from exc
             if occupied is not None:
                 raise LifecycleContractError("task_identity_already_exists", f"{branch}:{occupied}",

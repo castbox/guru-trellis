@@ -266,6 +266,32 @@ class CompositionTests(unittest.TestCase):
         self.git("sparse-checkout", "set", "--no-cone", "/*", "!/.trellis/tasks/legacy")
         self.assert_preflight_error("invalid_task_ref", sibling / ".trellis/tasks/legacy")
 
+    def test_metadata_spelling_follows_checkout_filesystem(self):
+        self.assert_checkout_spelling("old/Task.json", "old/task.json")
+
+    def test_archive_spelling_follows_checkout_filesystem(self):
+        self.assert_checkout_spelling("Archive/2026-09/prior/task.json", "archive/2026-09/prior/task.json")
+
+    def assert_checkout_spelling(self, spelling: str, canonical_name: str):
+        tasks = self.repo.resolve() / ".trellis/tasks"
+        record = tasks / spelling
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"NEW-TASK"}')
+        self.commit_tasks(self.repo)
+        canonical = tasks / canonical_name
+        if canonical.exists():
+            self.assert_preflight_error("task_identity_already_exists", canonical)
+        else:
+            self.assertEqual(prepare_creation_inputs(self.repo, self.creation(), self.acquisition()).task_id, TASK_ID)
+
+    def test_git_status_failure_preserves_git_field(self):
+        record = self.repo / ".trellis/tasks/old/task.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"other"}')
+        self.commit_tasks(self.repo)
+        self.git("config", "status.showUntrackedFiles", "invalid")
+        self.assert_preflight_error("git_fact_unavailable", "git")
+
     def test_git_performance_diagnostics_allow_free_identity(self):
         prior = self.repo / ".trellis/tasks/keep/task.json"
         prior.parent.mkdir(parents=True)
@@ -327,6 +353,9 @@ class CompositionTests(unittest.TestCase):
         for raw, code, locator in (
             (b"{", "invalid_task_metadata", active),
             (b"[]", "invalid_task_metadata", active),
+            ('{"id":"other"}'.encode("utf-8-sig"), "invalid_task_metadata", active),
+            ('{"id":"other"}'.encode("utf-16-le"), "invalid_task_metadata", active),
+            ('{"id":"other"}'.encode("utf-16-be"), "invalid_task_metadata", active),
             (b'{"id":"not/legal"}', "invalid_task_id", f"{active}.id"),
         ):
             with self.subTest(raw=raw):
