@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-23T11:12:26Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "12-23-1042-planning-candidate",
+    "title": "让 Planning 独立架构候选评估支持显式对象只读接入",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/12-23-1042-planning-candidate",
+    "archive_dir": ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "codex/1042-planning-candidate",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "让 Planning 独立架构候选评估支持显式对象只读接入",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate",
+          ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/finish-summary.json",
+          ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/prd.md",
+          ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1042"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "codex/1042-planning-candidate"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate",
+        ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/finish-summary.json",
+        ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/prd.md",
+        ".trellis/tasks/archive/2026-12/12-23-1042-planning-candidate/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "让 Planning 独立架构候选评估支持显式对象只读接入；#1042；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
