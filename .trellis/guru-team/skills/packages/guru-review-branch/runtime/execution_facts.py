@@ -94,7 +94,7 @@ def probe_directory(directory: Path, boundary: Path, location: str) -> list[dict
 
 def _selection_write_needed(projection: DeliveryProjection, key: dict) -> bool:
     # Use the original read-only preflight. Missing binding/selection is not
-    # repaired here, including when final_plan runs with a context key.
+    # repaired here, including when Planning runs with a context key.
     try:
         return projection.selection_preflight(key)
     except LifecycleContractError as exc:
@@ -135,7 +135,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     ok, delivery = _observe(checks, "read_task_delivery", task_location,
                             lambda: projection.resolve(key))
     if ok:
-        # Reuse the same explicit-object checks as the final-plan owner. This
+        # Reuse the same explicit-object checks as the Planning assessment owner. This
         # validates Task/C4/checkout/profile without selecting or binding.
         ok, _ = _observe(checks, "read_explicit_checkout", "<checkout>",
                          lambda: projection._explicit_current(key))
@@ -200,8 +200,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
                 with path.open("rb") as stream:
                     stream.read(1)
             _observe(checks, "read_planning_object", "<checkout>/" + rel(repo, planning / name), read_first_byte)
-        final_plan = args.purpose == "planning" and args.planning_purpose == "final_plan"
-        if not final_plan:
+        if args.purpose == "branch_review":
             targets = []
             if session_write_needed:
                 official = official_session_port(repo)
@@ -210,24 +209,22 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
                 # no actual context key is placed in output or written.
                 sessions = official.session_path(repo, "execution-facts", facts).parent
                 targets.append((sessions, facts.common_dir or repo, "<git-common-dir>/trellis/sessions"))
-            if args.purpose == "branch_review":
-                target = checkpoint(repo, task_dir, key).parent
-                targets.extend(((task_dir, repo, "<checkout>/" + rel(repo, task_dir)),
-                                (target, repo, "<checkout>/" + rel(repo, target))))
+            target = checkpoint(repo, task_dir, key).parent
+            targets.extend(((task_dir, repo, "<checkout>/" + rel(repo, task_dir)),
+                            (target, repo, "<checkout>/" + rel(repo, target))))
             for directory, boundary, location in targets:
                 if args.probe_writes:
                     checks.extend(probe_directory(directory, boundary, location))
                 else:
                     checks.append({"operation": "probe_directory_write", "location": location, "status": "not_probed"})
-            if args.purpose == "branch_review":
-                location = "<temporary-directory>"
-                if args.probe_writes:
-                    available, temp_dir = _observe(checks, "resolve_temporary_directory", location, tempfile.gettempdir)
-                    if available:
-                        directory = Path(temp_dir).resolve()
-                        checks.extend(probe_directory(directory, directory, location))
-                else:
-                    checks.append({"operation": "probe_directory_write", "location": location, "status": "not_probed"})
+            location = "<temporary-directory>"
+            if args.probe_writes:
+                available, temp_dir = _observe(checks, "resolve_temporary_directory", location, tempfile.gettempdir)
+                if available:
+                    directory = Path(temp_dir).resolve()
+                    checks.extend(probe_directory(directory, directory, location))
+            else:
+                checks.append({"operation": "probe_directory_write", "location": location, "status": "not_probed"})
     output = {"checks": checks}
     validate_json(output, package_root / "schemas/execution-facts-output-1.0.schema.json", "stdout")
     return output

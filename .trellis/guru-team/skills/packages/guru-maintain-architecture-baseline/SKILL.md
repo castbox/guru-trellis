@@ -70,10 +70,11 @@ and `adopted-mechanism-review.md`:
   large reads, whereas `implementation_discovery` checks its actual native
   prelude and object locators directly before reading constitution / baseline /
   change-contract ahead of candidate facts (never preloading PRD or pass
-  narratives; the caller never self-fills a reviewer pass). Planning `final_plan`
-  validates the explicit object read-only without writing Task/Delivery session
-  selection; other purposes execute `Explicit receiving-session continuation`
-  when required. Later candidates follow `Candidate Applicability And Coverage`.
+  narratives; the caller never self-fills a reviewer pass). Both Planning purposes
+  validate the explicit object read-only. Neither probes writes nor restores
+  missing Task or Delivery selection. Existing conflicts and query failures
+  stop the assessment. Other stages execute `Explicit receiving-session
+  continuation` when required. Later candidates follow `Candidate Applicability And Coverage`.
 - **Two-stage Delivery Planning (`schema_version="delivery-1.0"`, purpose-bound
   Planning 3.0)**: Every Delivery enters `delivery_task_impact_sync` twice:
   `candidate_assessment` consumes prewrite `design_facts`/`constraint_refs` (or

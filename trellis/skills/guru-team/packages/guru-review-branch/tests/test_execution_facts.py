@@ -74,7 +74,7 @@ class QueryTests(unittest.TestCase):
         self.flow = module.DeliveryFlow()
         self.flow.planning_only = self._testMethodName in {
             "test_final_plan_with_missing_receiving_session_never_probes_or_binds",
-            "test_final_plan_rejects_a_different_selection_without_overwriting_it",
+            "test_planning_rejects_a_different_selection_without_overwriting_it",
             "test_candidate_assessment_does_not_require_future_author_bodies",
             "test_final_plan_reads_design_without_requiring_other_planning_bodies",
             "test_final_plan_query_does_not_refresh_the_index",
@@ -236,7 +236,7 @@ class QueryTests(unittest.TestCase):
             finally:
                 directory.chmod(mode)
 
-    def test_final_plan_rejects_a_different_selection_without_overwriting_it(self):
+    def test_planning_rejects_a_different_selection_without_overwriting_it(self):
         from runtime.delivery_projection.adapter import official_session_port
         # A second Delivery created and selected through the original public API.
         key = {**self.flow.key, "delivery_id": "5073de38-9b65-4b52-9e16-c772f062338e"}
@@ -250,18 +250,57 @@ class QueryTests(unittest.TestCase):
             official = official_session_port(self.flow.repo)
             path = official.session_path(self.flow.repo, "execution-other-selection", official.repository_facts(self.flow.repo))
             before = path.read_bytes()
-            error = self.query("--purpose", "planning", "--planning-purpose", "final_plan", success=False)
-            self.assertEqual("stale_identity", error["code"])
-            self.assertEqual(before, path.read_bytes())
+            for purpose in ("candidate_assessment", "final_plan"):
+                error = self.query("--purpose", "planning", "--planning-purpose", purpose, success=False)
+                self.assertEqual("stale_identity", error["code"])
+                self.assertIn("delivery_selection_conflict", error["remediation"])
+                self.assertEqual(before, path.read_bytes())
 
     def test_candidate_assessment_does_not_require_future_author_bodies(self):
         planning = self.flow.projection.planning_directory(self.flow.key)
         (planning / "design.md").unlink()
         (planning / "implement.md").unlink()
-        rows = self.query("--purpose", "planning", "--planning-purpose", "candidate_assessment")["checks"]
-        self.assertTrue(all(row["status"] in {"available", "not_probed"} for row in rows), rows)
-        objects = [row["location"] for row in rows if row["operation"] == "read_planning_object"]
-        self.assertEqual(["<checkout>/" + self.flow.task_ref + "/" + self.flow.projection.resolve(self.flow.key)["planning_root"] + "/prd.md"], objects)
+        from runtime.delivery_projection.adapter import official_session_port
+        from runtime.task_lifecycle.session_adapter import bind_session
+
+        repo = self.flow.repo
+        projection = self.flow.projection
+        def files():
+            return {p: p.read_bytes() for p in repo.rglob("*") if p.is_file()}
+
+        def check():
+            current = projection.current()
+            before = files()
+            rows = self.query("--purpose", "planning", "--planning-purpose", "candidate_assessment", "--probe-writes")["checks"]
+            self.assertTrue(all(row["status"] == "available" for row in rows), rows)
+            self.assertFalse(any("write" in row["operation"] or "temporary" in row["operation"] for row in rows))
+            objects = [row["location"] for row in rows if row["operation"] == "read_planning_object"]
+            self.assertEqual(["<checkout>/" + (planning / "prd.md").relative_to(repo.resolve()).as_posix()], objects)
+            self.assertEqual(files(), before)
+            self.assertEqual(projection.current(), current)
+
+        with patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "execution-candidate-unbound"}):
+            self.assertEqual(projection.current()["kind"], "no_current_task")
+            check()
+            official = official_session_port(repo)
+            bind_session(official, repo, {k: self.flow.key[k] for k in ("task_id", "lifecycle_generation")})
+            self.assertEqual(projection.current()["kind"], "no_current_delivery")
+            check()
+            projection.select(self.flow.key)
+            self.assertEqual(projection.current()["key"], self.flow.key)
+            check()
+            session = official.session_path(repo, "execution-candidate-unbound", official.repository_facts(repo))
+            session.write_text("invalid JSON")
+            before = files()
+            error = self.query("--purpose", "planning", "--planning-purpose", "candidate_assessment", success=False)
+            self.assertIn("binding_invalid", error["remediation"])
+            self.assertEqual(files(), before)
+
+        environment = {k: v for k, v in os.environ.items()
+                       if not k.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_"))}
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertFalse(projection.has_context())
+            check()
 
     def test_final_plan_reads_design_without_requiring_other_planning_bodies(self):
         planning = self.flow.projection.planning_directory(self.flow.key)

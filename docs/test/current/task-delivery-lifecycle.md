@@ -145,7 +145,7 @@ T638-01..07的完整场景由 [knowledge test](knowledge-maintenance.md#t638稳�
 
 | 稳定身份 → requirement/design | 正常输入与入口 | 必须观察及证据边界 |
 | --- | --- | --- |
-| T679-01 → R679-01/D679-01 | 正常 writer 隔离 Task/D1；真实主接收者与 fresh Architecture 接收者初始未绑定/未选 | 普通执行自行读安装合同，经原 owners 补缺并到原 Author/Architecture 正式出口；独立 final_plan 按 T694-01 只读对象入口评审。提示只给事实、目标、边界；人工预绑、环境借用或 mock 不证明原生行为。 |
+| T679-01 → R679-01/D679-01 | 正常 writer 隔离 Task/D1；真实主接收者与 fresh Architecture 接收者初始未绑定/未选 | 普通执行按安装合同补齐选择并到 Author 正式出口。两种独立 Planning 评估按 T694-01 只读对象入口评审。提示只给事实、目标、边界；人工预绑、环境借用或 mock 不证明原生行为。 |
 | T679-02 → R679-01/02、D679-01/02 | 原正常 Bind/Selection 和公共 phase/scope/reopen 操作形成五种 current、不同选择、真实失配；原 API/读取 error 边界 | 首失败、原 owner 和后续重读正确；已有方案回未完义务，无 context 不写 session，保 Task/gen/key/root、规划、Git 与并行会话。unit/mock error 仅证明该层。 |
 | T679-03 → R679-03/D679-03 | 原 Intake fixtures 执行公开 recipe；两 mode × 两 profile、合法不同 caller_locator、普通错 request_id/mode；一条真实 mode 的 native error replay | package 只证明 transport。原生 Agent 从未改 producer/source 完整重建 consumer、重审十维，经真实 record/check/invoke 到 ready；不能由 helper 代填映射/receipt。fixture 必须包含当前 runtime public-wrapper 检查的真实依赖。 |
 | T679-04 → R679-04/D679-04 | 原 Approval artifacts 测试提取并执行文档命令：selected/missing、Task-only、正常 public closeout 后 archive | 真实 key 返回实际路径；缺文件准确；Task-only 无 slice/selection 副作用，archive 保实际 ref/key。无 key 错误对照不当成正向展示通过。 |
@@ -158,12 +158,14 @@ T638-01..07的完整场景由 [knowledge test](knowledge-maintenance.md#t638稳�
 
 | 稳定身份 → requirement/design | 正常入口 | 必须观察及边界 |
 | --- | --- | --- |
-| T694-01 → R694-01/02、D694-01 | 实际 installed upstream public API 形成有 context 无绑定、同 Task 无选择、匹配选择及无 context；原正式 Architecture wrapper | final_plan 通过完整对象校验并返回 typed stdout；Task、session、planning、baseline 和资源字节不变。语义 fixture 只证明集成层，不代替 AI 判断。 |
+| T694-01 → R694-01/02、D694-01 | 实际 installed upstream public API 形成有 context 无绑定、同 Task 无选择、匹配选择及无 context；原正式 Architecture wrapper | 两种 Planning 评估通过完整对象校验并返回 typed stdout；Task、session、planning、baseline 和资源字节不变。语义 fixture 只证明集成层，不代替 AI 判断。 |
 | T694-02 → R694-01、D694-01 | 正常不同选择、scope/phase/root/generation/C4 失配、普通读取错误 | 保实际首失败和原 owner，不覆盖或改报成功；其他目的/Planning consumers 原 guard 保持。unit API error 不证明原生恢复。 |
-| T694-03 → R694-02、D694-02 | 实际 invoke stdout 与 Interface 当前 aggregate/分支/projection/current consumer、相邻 Approval 当前输入 | key/root/purpose/design freshness 保持；只允许原成功到 Approval，非成功保原路由；Approval 自身选择规则不变。 |
+| T694-03 → R694-02、D694-02 | 实际 invoke stdout 与 Interface 当前 aggregate/分支/projection/current consumer、相邻 Approval 当前输入 | 保留 key、root、purpose 与内容新鲜度。候选成功只到 Author，最终方案成功只到 Approval。两者各自检查选择，非成功保原路由。 |
 | T694-04 → R694-02、D694-02 | canonical/installed/声明平台、matching reapply/drift/mode/sidecar，提交前完整整合及提交后独立质量链 | 路由/无写与普通恢复 runtime 边界一致；原独立读序保持。source、fixture、installed、Agent 与未验证边界分开，不新增专项或完整矩阵。 |
 
-本项实际观察由 [#694 Test](../../requirements-design-test-contributions/694-final-plan-object/test.md) 唯一维护。历史 T679 的原结果不证明新入口已验证。
+按 [#1042](https://github.com/castbox/guru-trellis/issues/1042) 在 workflow 和 standalone 验证纯事实候选及 design_locator。检查过期候选被拒绝，contract_incomplete、architecture_conflict、sync_required、blocked 原样返回且不写会话。
+
+原 final_plan 观察由 [#694 Test](../../requirements-design-test-contributions/694-final-plan-object/test.md) 唯一维护。历史 T679 的原结果不证明新入口已验证。
 
 
 ## T713：公开执行合同与定向交付验收
@@ -280,13 +282,13 @@ Agent读完整来源及整体/切片要求，由Author写规划，独立Architec
 
 ## T912 正式交接验证
 
-从当前安装派发独立候选 Architecture 和正式 Branch Review。对每一入口观察新接收者自己的状态读回及原正式结果。验收要求在首次依赖会话状态的调用前完成确认和必要续接。定向观察仅缺选择时补齐、匹配时复用和不同合法选择保留。Task-only、显式对象和工程证据使用原边界。会话状态契约测试与实际 Agent 派发证据分别核对。安装投影、phase/step 读取及 drift 证明 matching 来源实际分发。
+从当前安装派发独立候选 Architecture 和正式 Branch Review。对每一入口观察新接收者自己的状态读回及原正式结果。验收要求在首次依赖会话状态的调用前完成确认和必要续接。独立候选不补绑或补选。正式 Branch Review 按需补齐，匹配时复用，不覆盖其他合法选择。Task-only、显式对象和工程证据使用原边界。会话状态契约测试与实际 Agent 派发证据分别核对。安装投影、phase/step 读取及 drift 证明 matching 来源实际分发。
 
 ## T929：启动恢复与证据分层
 
 | 对应requirement/design | 正常入口/输入 | 必须观察与边界 |
 | --- | --- | --- |
-| T929-01→R929-01/02、D929 | 真实linked-worktree，原query/支持的Codex载体，必要额外范围缺失及具备 | 昂贵读取前具体失败；最小范围可用且probe清理、不改正式记录；final_plan有context缺绑定/选择、session不可写仍只读核合法对象，不调用Bind/Selection或写probe |
+| T929-01→R929-01/02、D929 | 真实linked-worktree，原query/支持的Codex载体，必要额外范围缺失及具备 | 昂贵读取前具体失败；最小范围可用且probe清理、不改正式记录；两种 Planning 评估在有 context 但缺绑定或选择、session 不可写时仍只读校验合法对象，不调用Bind/Selection或写probe |
 | T929-02→R929-02/03、D929 | 正常owners建最小Task/Delivery/B..H，fresh Agent原独立Review入口及最小元数据权限 | 完整authority/diff/consumers与独立判断，原writer产生匹配的check/full_review和真实前驱，候选内容不变；probe/Bind/fixture语义不能替代 |
 | T929-03→R929-03、D929 | 同候选部分结果写失败/普通中断、checkpoint退休loststdout | 真实已写结果复用、只补缺步或原结果恢复，实际覆盖不足补审；不重复gate/全测 |
 | T929-04→R929-04/05、D929 | 含其他Task历史pass的正常authority与合法design对象，真实generic/CLI和代表未执行/缺结果 | 直接执行不递归，完整适用authority及历史语义正确，无反馈基于原handle/events定位并按原出口；方法差异按既有Real Agent comparison，不宣称通用成本比例 |

@@ -336,7 +336,7 @@
           "flag": "--planning-purpose",
           "required": false,
           "kind": "enum",
-          "description": "Required for planning; forbidden for branch_review. final_plan performs no write probes.",
+          "description": "Required for planning; forbidden for branch_review. Both Planning purposes skip write probes.",
           "repeatable": false,
           "conflicts": [],
           "values": [
@@ -364,7 +364,7 @@
           "flag": "--probe-writes",
           "required": false,
           "kind": "boolean",
-          "description": "Exercise necessary temporary writes and clean up; ignored for final_plan.",
+          "description": "Exercise necessary temporary writes and clean up; ignored for both Planning purposes.",
           "repeatable": false,
           "conflicts": []
         }
