@@ -1,0 +1,644 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-23-1042-planning-candidate",
+  "id": "1042-planning-candidate",
+  "name": "1042-planning-candidate",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1042,
+    "disposition": "exact_source"
+  },
+  "title": "让 Planning 独立架构候选评估支持显式对象只读接入",
+  "description": "按 #1042 统一独立候选评估的预检与正式入口。",
+  "dev_type": null,
+  "scope": "覆盖四类合法会话、冲突拒绝、候选形态和出口隔离，同步受管副本与架构基线，保持执行及正式分支审查约束。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-23",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+    "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+  },
+  "deliveries": [
+    {
+      "id": "b0abfb9c-4a8a-46c7-99f4-ca9deee38da9",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+          "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+        "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+      },
+      "candidate": {
+        "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+        "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+        "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+          ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+          ".agents/skills/guru-review-branch/SKILL.md",
+          ".agents/skills/guru-review-branch/references/contract.md",
+          ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+          ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+          ".claude/skills/guru-review-branch/SKILL.md",
+          ".claude/skills/guru-review-branch/references/contract.md",
+          ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+          ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+          ".cursor/skills/guru-review-branch/SKILL.md",
+          ".cursor/skills/guru-review-branch/references/contract.md",
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+          ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+          ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+          ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+          ".trellis/spec/workflow/skill-package-contract.md",
+          ".trellis/workflow.md",
+          "docs/architecture/01-current/system.md",
+          "docs/architecture/03-domains/ownership.md",
+          "docs/architecture/03-domains/workflow-context.md",
+          "docs/architecture/04-integrations/review-execution.md",
+          "docs/architecture/06-governance/change-contract.md",
+          "docs/architecture/adr/README.md",
+          "docs/architecture/adr/explicit-review-object.md",
+          "docs/architecture/contributions/1042-planning-candidate.md",
+          "docs/architecture/contributions/1042-planning-candidate/adr.md",
+          "docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+          "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+          "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+          "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+          "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+          "docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/test/current/task-delivery-lifecycle.md",
+          "trellis/presets/guru-team/README.md",
+          "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+          "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+          "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+          "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+          "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+          "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+          "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+          "trellis/workflows/guru-team/README.md",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:f1945e2c-07f3-45f9-b3b0-88cdf2eabf38",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+              "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+            "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/prd.md",
+              "revision": "sha256:16425716b879d9672f323eb8ab5031932c55111e5fa1a6584b20c571bdf3e977"
+            },
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+              "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+            },
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/implement.md",
+              "revision": "sha256:7c822fa5ba8b1fd0ed72af2d980e7a432b488d1bb928e3040a7a7ff3551713d9"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:ea77337dde2e080ace80894e13aa25af556649238e855f1e9e7a930a1d36aa38",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+              "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+            "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+          },
+          "candidate": {
+            "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+            "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+            "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+              ".trellis/spec/workflow/skill-package-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/03-domains/ownership.md",
+              "docs/architecture/03-domains/workflow-context.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/adr/README.md",
+              "docs/architecture/adr/explicit-review-object.md",
+              "docs/architecture/contributions/1042-planning-candidate.md",
+              "docs/architecture/contributions/1042-planning-candidate/adr.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:f1945e2c-07f3-45f9-b3b0-88cdf2eabf38",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/implement.md",
+              "revision": "sha256:7c822fa5ba8b1fd0ed72af2d980e7a432b488d1bb928e3040a7a7ff3551713d9"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:ea77337dde2e080ace80894e13aa25af556649238e855f1e9e7a930a1d36aa38",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+              "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+            "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+          },
+          "candidate": {
+            "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+            "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+            "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+              ".trellis/spec/workflow/skill-package-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/03-domains/ownership.md",
+              "docs/architecture/03-domains/workflow-context.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/adr/README.md",
+              "docs/architecture/adr/explicit-review-object.md",
+              "docs/architecture/contributions/1042-planning-candidate.md",
+              "docs/architecture/contributions/1042-planning-candidate/adr.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "check:ea77337dde2e080ace80894e13aa25af556649238e855f1e9e7a930a1d36aa38",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/implement.md",
+              "revision": "sha256:7c822fa5ba8b1fd0ed72af2d980e7a432b488d1bb928e3040a7a7ff3551713d9"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:1cbadf4526979cdbb8fe99d17ff5ab4e099f25e274e0b821cb32e1d60af67b69",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+              "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/design.md",
+            "revision": "sha256:26fbfe7923fdf5fc71556d627e7e02df70796d79efc4b218210b00afc753074e"
+          },
+          "candidate": {
+            "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+            "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+            "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".agents/skills/guru-review-branch/SKILL.md",
+              ".agents/skills/guru-review-branch/references/contract.md",
+              ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".claude/skills/guru-review-branch/SKILL.md",
+              ".claude/skills/guru-review-branch/references/contract.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+              ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+              ".cursor/skills/guru-review-branch/SKILL.md",
+              ".cursor/skills/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+              ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+              ".trellis/spec/workflow/skill-package-contract.md",
+              ".trellis/workflow.md",
+              "docs/architecture/01-current/system.md",
+              "docs/architecture/03-domains/ownership.md",
+              "docs/architecture/03-domains/workflow-context.md",
+              "docs/architecture/04-integrations/review-execution.md",
+              "docs/architecture/06-governance/change-contract.md",
+              "docs/architecture/adr/README.md",
+              "docs/architecture/adr/explicit-review-object.md",
+              "docs/architecture/contributions/1042-planning-candidate.md",
+              "docs/architecture/contributions/1042-planning-candidate/adr.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+              "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/presets/guru-team/README.md",
+              "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+              "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+              "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+              "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+              "trellis/workflows/guru-team/README.md",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:ea77337dde2e080ace80894e13aa25af556649238e855f1e9e7a930a1d36aa38",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-23-1042-planning-candidate/deliveries/b0abfb9c-4a8a-46c7-99f4-ca9deee38da9/implement.md",
+              "revision": "sha256:7c822fa5ba8b1fd0ed72af2d980e7a432b488d1bb928e3040a7a7ff3551713d9"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:17cbd1fabcafc0abce49b3309deed8d46a41dd9dce288052eaf98fb95d28076e",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1044",
+            "revision": "sha256:d5679abd28a4b24da91865957defe65a408248dfd192d72075a914cff17506d8"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+          "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+          "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".agents/skills/guru-review-branch/SKILL.md",
+            ".agents/skills/guru-review-branch/references/contract.md",
+            ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".claude/skills/guru-review-branch/SKILL.md",
+            ".claude/skills/guru-review-branch/references/contract.md",
+            ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".cursor/skills/guru-review-branch/SKILL.md",
+            ".cursor/skills/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+            ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+            ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+            ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+            ".trellis/spec/workflow/skill-package-contract.md",
+            ".trellis/workflow.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/03-domains/ownership.md",
+            "docs/architecture/03-domains/workflow-context.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/06-governance/change-contract.md",
+            "docs/architecture/adr/README.md",
+            "docs/architecture/adr/explicit-review-object.md",
+            "docs/architecture/contributions/1042-planning-candidate.md",
+            "docs/architecture/contributions/1042-planning-candidate/adr.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+            "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+            "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+            "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+            "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+            "trellis/workflows/guru-team/README.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1044,
+        "reviewed_head": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1044",
+          "revision": "sha256:d5679abd28a4b24da91865957defe65a408248dfd192d72075a914cff17506d8"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:36a8f7a31b817e0a6369618917fb5516a30e6ce8",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1044",
+            "revision": "36a8f7a31b817e0a6369618917fb5516a30e6ce8"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f2256d948a7ce95a32279ed9aa87cb042785451e",
+          "content_ref": "sha256:3651db1eb32eb691395936390afbe670361448efeb0f78dc31b46ebf44991d94",
+          "head_ref": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".agents/skills/guru-review-branch/SKILL.md",
+            ".agents/skills/guru-review-branch/references/contract.md",
+            ".claude/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".claude/skills/guru-review-branch/SKILL.md",
+            ".claude/skills/guru-review-branch/references/contract.md",
+            ".cursor/skills/guru-maintain-architecture-baseline/SKILL.md",
+            ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
+            ".cursor/skills/guru-review-branch/SKILL.md",
+            ".cursor/skills/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+            ".trellis/guru-team/skills/packages/guru-review-branch/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/commands.json",
+            ".trellis/guru-team/skills/packages/guru-review-branch/interface.json",
+            ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-review-branch/runtime/execution_facts.py",
+            ".trellis/spec/workflow/skill-package-contract.md",
+            ".trellis/workflow.md",
+            "docs/architecture/01-current/system.md",
+            "docs/architecture/03-domains/ownership.md",
+            "docs/architecture/03-domains/workflow-context.md",
+            "docs/architecture/04-integrations/review-execution.md",
+            "docs/architecture/06-governance/change-contract.md",
+            "docs/architecture/adr/README.md",
+            "docs/architecture/adr/explicit-review-object.md",
+            "docs/architecture/contributions/1042-planning-candidate.md",
+            "docs/architecture/contributions/1042-planning-candidate/adr.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/design.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/manifest.yaml",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/requirements.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/test.md",
+            "docs/requirements-design-test-contributions/1042-planning-candidate/traceability.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/presets/guru-team/README.md",
+            "trellis/presets/guru-team/spec/workflow/skill-package-contract.md",
+            "trellis/skills/guru-team/packages/guru-author-task-plan/tests/test_receiving_session.py",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/tests/test_contract.py",
+            "trellis/skills/guru-team/packages/guru-review-branch/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/commands.json",
+            "trellis/skills/guru-team/packages/guru-review-branch/interface.json",
+            "trellis/skills/guru-team/packages/guru-review-branch/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-review-branch/runtime/execution_facts.py",
+            "trellis/skills/guru-team/packages/guru-review-branch/tests/test_execution_facts.py",
+            "trellis/workflows/guru-team/README.md",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1044,
+        "reviewed_head": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f",
+        "merge_commit": "36a8f7a31b817e0a6369618917fb5516a30e6ce8",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:1042-36a8f7a31b817e0a6369618917fb5516a30e6ce8",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1044",
+          "revision": "36a8f7a31b817e0a6369618917fb5516a30e6ce8"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/51315158227",
+          "revision": "2c7fe68245afdf17ca3cf622dcf951766fe8b05f"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-23-1042-planning-candidate/prd.md",
+        "revision": "sha256:cd5fcb97fa08e79d088277395f309e843328e88a5dff7d2417bb0776a14cf623"
+      },
+      "delivery_result_ids": [
+        "delivery:36a8f7a31b817e0a6369618917fb5516a30e6ce8"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:4ae144aeba621ee38a62ae54",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1042",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-23-1042-planning-candidate/closeout/closure/Y2xvc3VyZTo0YWUxNDRhZWJhNjIxZWUzOGE2MmFlNTQ.json",
+          "revision": "sha256:e00039d64c25569096d870dca2c829ad77bd50879231247329ef78eeb1a36c89"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:1042-36a8f7a31b817e0a6369618917fb5516a30e6ce8",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1042",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
