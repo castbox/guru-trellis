@@ -51,7 +51,13 @@ an explicit by-name DAG or ordered-sequence orchestration request loads
 
 A user request to create/open/file a GitHub Issue must explicitly load
 `guru-create-issue`, including equivalent Chinese intent such as “新建 issue”,
-“创建 Issue”, “新增 Issue”, and contextual “同意新建 issue”. The Skill owns
+“创建 Issue”, “新增 Issue”, “建单”, and contextual “同意新建 issue”.
+For title/body revisions, including “审核 #编号 并按审核建议直接修改 issue”,
+load `guru-clarify-requirements`. Both Lane 4 routes require the selected
+Skill and shared `issue-content.md` before drafting or running
+`gh issue create` / `gh issue edit`. Never bypass the Skill.
+
+For creation, `guru-create-issue` owns
 its entry and creation behavior. For an Issue-only request, invoke that
 owner before starting Intake. If the owner actually needs the full Intake
 chain or the applicable active-scope route, follow that route and return to it. Do not
@@ -66,7 +72,8 @@ object is identifiable, clarify that object before invoking a review Skill.
 Discussing a Skill or quoting its trigger phrases is not a request to review
 an Issue or implementation.
 
-An explicit GitHub Issue content review request must load its semantic owner:
+Before read-only GitHub Issue review (including one or more #编号 or URL
+references), load shared `issue-content.md` with the selected semantic owner:
 “审核 Issue” / “审查 Issue” / “评审 Issue” / “review Issue” and Issue
 requirements-completeness checks load
 `guru-clarify-requirements:standalone_issue_requirements`. Explicit readiness
@@ -156,7 +163,8 @@ task for non-change requests):
    (`guru-review-change`), Issue requirements or wording review
    (`guru-clarify-requirements:standalone_*`), Issue readiness review
    (`guru-review-change-request:standalone_issue_readiness`), and explicit
-   document specialist reviews. Follow the object/purpose distinctions above,
+   document specialist reviews. Load the applicable Issue Skill and shared
+   `issue-content.md` before Issue review. Follow the object/purpose distinctions above,
    preserving exact review-only scope without entering change Intake or
    manufacturing Task/Delivery identity; formal stage requests retain their
    original prerequisites. Whole-repository thematic scans remain in Lane 1.
@@ -169,6 +177,10 @@ task for non-change requests):
    independent Git/GitHub operations), without invoking
    `guru-select-workflow-mode`.
 4. **Lane 4 — Issue creation and revision**:
+   Before drafting or running `gh issue create` / `gh issue edit`, load
+   `guru-create-issue` for creation or `guru-clarify-requirements` for title/body
+   revisions (including direct review-and-edit), plus shared `issue-content.md`.
+   If either is missing, stop. Never bypass the Skill.
    Issue-only creation invokes `guru-create-issue` (`issue_creation_direct`)
    directly and ends at `created` after Issue and review comment readback. If
    local investigation cannot bound coverage for an Issue-only creation request,
@@ -180,7 +192,7 @@ task for non-change requests):
    through `created`'s declared consumer (`guru-sync-base ->
    guru-issue-intake-base-router ->
    guru-review-change-request:existing_issue_intake`) without re-entering
-   `guru-select-workflow-mode`. Existing Issue body revisions retain their
+   `guru-select-workflow-mode`. Existing Issue title/body revisions retain their
    `guru-clarify-requirements` revision contract. Never route Issue creation or
    revision through `guru-select-workflow-mode` -> `standard_intake`.
 5. **Lane 5 — Repository change delivery**:
@@ -426,7 +438,7 @@ Phase 3: Finish  -> docs reconciliation, commit, full-diff review, Delivery cycl
 
 | State / availability | Route |
 | --- | --- |
-| No current Task | Use the Guru Team Gate five-lane routing for initial no-Task requests (superseding any generic `<task-status>` prompt to ask about creating a Trellis task): proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A), Lane 2 (standalone review), Lane 3 (independent external ops & non-code ops / manual Git/GitHub), and Lane 4 (Issue creation/revision, including direct `created -> Sync -> existing_issue_intake` and unbounded creation escalation); invoke `guru-select-workflow-mode` for fresh initial Lane 5 (committed repository change delivery with no active Task and no still-current mode selection) before clarifying requirements, planning, or editing files. Already-emitted typed exits always continue directly to their sole declared consumer (e.g., `guru-create-issue:created` -> `guru-sync-base`, `guru-execute-task-free-change:reselect_mode` -> `guru-select-workflow-mode`, `guru-execute-task-free-change:explicit_choice_required` -> `guru-execute-task-free-change`). |
+| No current Task | Use the Guru Team Gate five-lane routing for initial no-Task requests (superseding any generic `<task-status>` prompt to ask about creating a Trellis task): proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A), Lane 2 (standalone review), Lane 3 (independent external ops & non-code ops / manual Git/GitHub), and Lane 4 (Issue creation/revision, including direct `created -> Sync -> existing_issue_intake` and unbounded creation escalation); invoke `guru-select-workflow-mode` for fresh initial Lane 5 (committed repository change delivery with no active Task and no still-current mode selection) before clarifying requirements, planning, or editing files. Lane 2: before read-only Issue review (#编号 or URL), load `guru-clarify-requirements` (explicit readiness: `guru-review-change-request`) and shared `issue-content.md`. Lane 4: for creation (建单) load `guru-create-issue`, for title/body edits including direct review-and-edit load `guru-clarify-requirements`. Never draft or run `gh issue create` / `gh issue edit` before loading the corresponding Skill and shared `issue-content.md`. Already-emitted typed exits always continue directly to their sole declared consumer (e.g., `guru-create-issue:created` -> `guru-sync-base`, `guru-execute-task-free-change:reselect_mode` -> `guru-select-workflow-mode`, `guru-execute-task-free-change:explicit_choice_required` -> `guru-execute-task-free-change`). |
 | Existing Task to resume or incomplete closeout | Use the sole continuation. |
 | current Delivery | Load the sole continuation, resolve public key/phase and applicable evidence. |
 | Task without current Delivery | Scope/first-next slice/Completion/closeout by current authority; no automatic creation. |
@@ -440,7 +452,8 @@ side-effect boundaries remain mandatory; current phase does not prove pass.
 
 [workflow-state:no_task]
 Load the Guru Team Gate in `.trellis/workflow.md` (its five-lane routing supersedes any generic `<task-status>` prompt to ask about creating a Trellis task).
-Proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration, research, diagnosis, whole-repo read-only scans, and general Q&A), Lane 2 (independent read-only review), Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations), and Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify).
+Proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration, research, diagnosis, whole-repo read-only scans, and general Q&A), Lane 2 (independent read-only review), Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations), and Lane 4 (Issue creation/revision).
+Lane 2: before read-only Issue review (#编号 or URL), load `guru-clarify-requirements` (explicit readiness: `guru-review-change-request`) and shared `issue-content.md`. Lane 4: for creation (建单) load `guru-create-issue`, for title/body edits including direct review-and-edit load `guru-clarify-requirements`. Never draft or run `gh issue create` / `gh issue edit` before loading the corresponding Skill and shared `issue-content.md`.
 Invoke `guru-select-workflow-mode` for fresh initial Lane 5 (committed repository change delivery with no active Task and no still-current mode selection, including committed planning with deferred writes) before clarifying requirements, planning, or editing files; route already-emitted typed exits directly to their sole declared consumer (`guru-create-issue:created` -> `guru-sync-base`, `guru-execute-task-free-change:reselect_mode` -> `guru-select-workflow-mode`, `guru-execute-task-free-change:explicit_choice_required` -> `guru-execute-task-free-change`); never auto-launch `standard_intake` on a brief directional reply after exploration without confirming the landing action.
 Use the sole continuation to resume an existing Task or recover incomplete closeout. Reuse a still-current task-free selection when resuming work in the same scope. No current Task is not task-creation consent.
 [/workflow-state:no_task]

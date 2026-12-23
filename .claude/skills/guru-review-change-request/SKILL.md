@@ -34,6 +34,11 @@ in full before judging readiness. Across the ten readiness dimensions
 `target_authority_current`, `prerequisite_hash_linkage`), enforce
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`:
 
+- Apply `issue-content.md` §§2–4 in every applicable Issue or draft review.
+  Under `delivery_unit_consistency`, reject out-of-scope cross-repository or
+  cluster work in implementation and acceptance. Under `requirement_completeness`,
+  flag lost confirmed root causes or key contracts that leave implementation
+  ambiguous. Resolve these gaps through the selected profile before readiness.
 - **6 Positive Anchors**: single responsibility & clean entry/domain/utility
   decoupling (separating business identity, persisted literals, and display copy);
   shortest direct completion path (Pure Read queries, batch I/O); complete real

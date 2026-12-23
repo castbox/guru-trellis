@@ -114,3 +114,11 @@ Clarify 和 Readiness 各自决定审核和补查。共用的客观检查使用�
 
 - `issue-content.md`（100 → 65 行）在 §1 加载 `clean-design-and-anti-defensive-policy.md`、§2 按四层边界将无依据防御性/伪安全机制与核心业务交付目标分离并当轮剔除（保留简短完整原正文不强制形式改写）、§3 区分已确认 `design_constraint` 与未定案 `advisory` 候选/建议方案并保留证明本 Issue 自身已承诺行为必需的最小集成或目标/共享环境验证（跨包有界读取至 `## Validation Scope Ownership` 前停止，禁止可变配置键值断言与多义务硬塞单条验收）、§4 保持基本行为独立可理解与写前拦截。
 - `guru-create-issue/SKILL.md`（142 → 120 行）、`guru-clarify-requirements/SKILL.md`（354 → 164 行）与 `guru-review-change-request/SKILL.md`（187 → 135 行）采用“首部浓缩正负向近距锚点 + 中部 profile/机械接口 + 尾部按 profile/出口限定的 `## Pre-Invoke Semantic Self-Check`”布局（其中 `guru-review-change-request` 严格区分 `issue-review-owner-2.0.schema.json`、`standalone_issue_readiness` 与完整链三 profile 字段边界），剥离历史 `MIGRATION` 墓碑至按需 `references/historical-migrations.md`，完整保留相对链接、`semantic-retrieval.md` 归属边界、多单协调拓扑、确认超时补查重与全部公共 I/O。对应 [T986-01](../../test/current/issue-content.md)、[#986 追踪（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md) 与 [#986 追踪（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/traceability.md)。
+
+## D1043-01 / CON1043-ISSUE：共用内容规则与入口
+
+承接 [R1043-01](../../requirements/current/issue-content.md)。[工作流](../../../trellis/workflows/guru-team/workflow.md) 的 Gate、Phase Index 和 no_task 在审核、起草或调用写命令前定位同一份 [内容规范](../../../trellis/skills/guru-team/packages/guru-clarify-requirements/references/issue-content.md)。Lane 2 由 Clarify 只读审核，明确就绪审核交 Readiness。Lane 4 的创建交 Create Issue，标题或正文审改交 Clarify。
+
+仅靠描述自动匹配可能漏掉直接审改。显式路由让不同平台共用同一读取顺序，维护成本限于原入口及其投影。共享正文第 2–4 节拥有保真、模板、隔离与复审方法。创建写前和澄清审改时对照来源。Readiness 用 delivery_unit_consistency 检查越界，用 requirement_completeness 检查已定契约遗漏。Author 读取来源时隔离备忘。保留 D880、D887、D986 的原接口、十维和反防御边界。入口或责任归属改变时重核加载顺序及 [T1043-01](../../test/current/issue-content.md)。
+
+本单元依据 [#1043 来源和替代范围](../../requirements-design-test-contributions/1043-issue-content/traceability.md) 整合。提交前状态为 `integrated_pending_review`。
