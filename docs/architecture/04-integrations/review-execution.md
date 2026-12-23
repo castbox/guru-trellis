@@ -28,7 +28,7 @@ Identity：`guru-review-execution-boundary`。状态：`integrated_pending_revie
 
 原 Bind／Selection 使用 Git common-dir 下的 `trellis/sessions`。正式 Review 使用原 Task 的 `task.json` 和 JSON writer 同目录临时项，以及本 checkout 的 `.trellis/.runtime/guru-team/owner-checkpoints/<task-directory>/<Delivery>/review-gate.json`。必要 call-local carrier 使用后清理。源码、测试、文档与其他 Task 不属于 reviewer 写入职责，固定候选需保持。启动者按实际载体配置必要范围，不以全盘访问替代最小范围判断。
 
-这些写集按原实际职责适用：`candidate_assessment` 有 context 时保留原绑定／选择职责，confirmed no-context 保留原显式对象路径；`branch_review` 保留完整正式写集。`final_plan` 遵从 ADR-EXPLICIT-REVIEW-OBJECT，完整显式对象可只读校验，合法已有选择复用；无绑定／选择时不恢复、不写选择、不探测上述写能力，即使 session 目录不可写也不能据此阻塞。不同选择、损坏绑定和真实冲突仍回原 owner；例外不扩展到 Author／Approval／Activation 或其他 stage。
+`branch_review` 保留完整正式写集。`candidate_assessment` 和 `final_plan` 均遵从 ADR-EXPLICIT-REVIEW-OBJECT，完整显式对象可只读校验，合法已有选择复用；无绑定／选择时不恢复、不写选择、不探测上述写能力，即使 session 目录不可写也不能据此阻塞。不同选择、损坏绑定和真实冲突仍回原 owner；例外不扩展到 Author／Approval／Activation 或其他 stage。
 
 目录 probe 不等于正式写入成功。实际需要绑定／选择的原入口仍由 Identity／Ensure／Bind／Selection 完成状态校验；原 reviewer 独立判断，原 recorder/checker/invoke 顺序记录 check 与 full_review 及其真实 predecessor。不同合法选择、真实身份／阶段／内容错误由原 owner 处理，不借环境身份或绕过 public API。
 

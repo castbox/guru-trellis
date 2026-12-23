@@ -512,8 +512,9 @@ qualification and dependency judgments; the workflow does not duplicate them.
 
 Before each Delivery Planning owner entry, execute the sole continuation's
 purpose-specific explicit receiving-session route for its actual
-TaskId/generation/key. Independent Architecture `final_plan` enters its
-original Skill's read-only object entry; other Planning calls restore missing
+TaskId/generation/key. Independent Architecture assessments for
+`candidate_assessment` and `final_plan` use the original Skill's read-only
+object entry. Other Planning calls restore missing
 execution facts only through the original Bind/Selection owners. Planning
 validators remain read-only and cannot supply those writes.
 
@@ -529,8 +530,10 @@ presentation/acceptance → Delivery activation.
 
 The current Architecture router dispatches by purpose, never by a guessed
 stage or prior prose. Candidate current cannot reach Approval; final current
-cannot return to Author. Sync/bootstrap/repair re-enters the original purpose.
-Conflicts/gaps, regression and blocked retain their explicit consumers/stops.
+cannot return to Author. After `sync_required` or `baseline_incomplete`,
+resume the original purpose through the declared sync or bootstrap route.
+Return `architecture_conflict`, `contract_incomplete` and `fitness_regression`
+to their declared consumers. Stop on `blocked` without advancing Planning.
 Author and qualification packages own their step-local profile rules; Author owns content revision and Approval owns its current independent review. Missing/stale
 upstream output returns to its producer, and unknown/multiple/unmapped exits
 stop. Old unnamed planning writers, direct planning Wording→Approval and
@@ -1105,13 +1108,14 @@ check proves native continuation.
 
 ### Explicit receiving-session continuation
 
-For an independent Architecture `delivery_task_impact_sync / planning /
-final_plan` assessment with a complete explicit object, invoke
+For independent Architecture `delivery_task_impact_sync / planning` with a
+complete explicit object for `candidate_assessment` or `final_plan`, invoke
 `guru-maintain-architecture-baseline` directly. Its step-local read-only entry
 owns object validation after authority-first reading. Do not run the ordinary
 binding/selection recovery below as a prerequisite for that one-off review.
-Only its declared successful final-plan result enters adjacent Approval;
-Approval still satisfies its own execution selection entry.
+Route candidate success only to Author `delivery_solution_planning` and
+final-plan success only to adjacent Approval. Each consumer satisfies its
+own execution selection requirements.
 
 Apply this route when a caller continues an explicit Task or Delivery or takes
 over a formal step that requires current session state. This includes initial

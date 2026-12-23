@@ -537,11 +537,9 @@ def _check_owner_result(package_root: Path, public: dict, owner: dict) -> dict:
 
 
 def _planning_current(projection, public: dict) -> dict:
-    """Read the final-plan object without changing execution selection."""
+    """Read the explicit Planning object without changing execution selection."""
     key = public["delivery_key"]
     current = projection.current(key)
-    if public["planning_purpose"] != "final_plan":
-        return current
     kind = current.get("kind")
     selected = current.get("key")
     if kind == "no_current_delivery":
@@ -600,10 +598,6 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
             if planning:
                 current = _planning_current(projection, public)
                 kind = current.get("kind")
-                if kind == "no_current_task":
-                    raise CommandError("stale_identity", "session.task", "This receiving session has no Task binding. Invoke guru-establish-task-identity, guru-ensure-task-checkout and guru-bind-task-session for the explicit Task, then reread current before Architecture.", 3)
-                if kind == "no_current_delivery":
-                    raise CommandError("stale_identity", "session.delivery", "This receiving session has no Delivery selection. Invoke guru-create-delivery:delivery_selection for the explicit applicable key, then reread current before Architecture.", 3)
                 if kind == "terminal_delivery":
                     raise CommandError("stale_identity", "delivery.phase", "The receiving session selects a terminal Delivery. Return to its original terminal/release owner; do not reopen it through Architecture.", 3)
                 if kind == "error":

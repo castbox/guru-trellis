@@ -73,7 +73,7 @@ The common method composes the original semantic SSOTs. Independent review
 actually assesses Architecture applicability and requirement implementation;
 it does not replace those methods with a dimension list. Original Architecture
 stage protocols and results remain with that owner, including the bounded
-explicit-object `final_plan` entry.
+explicit-object entry for Planning `candidate_assessment` and `final_plan`.
 For independent change review, `guru-review-change` requires actual subagents
 for distinct perspectives and an independent owner to integrate their evidence.
 Its dispatch rules do not change formal Check. The formal

@@ -506,7 +506,7 @@
       "id": "review_execution_facts",
       "command": "scripts/inspect-review-execution.sh",
       "runtime_command": "inspect-review-execution",
-      "objective_scope": "Read explicit execution objects and report optional temporary write probes; no formal records, selection or quality judgment. final_plan is read-only."
+      "objective_scope": "Read explicit execution objects and report optional temporary write probes; no formal records, selection or quality judgment. Both Planning purposes are read-only."
     }
   ],
   "external_exits": [
