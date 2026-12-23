@@ -1,6 +1,6 @@
 ---
 name: guru-clarify-requirements
-description: Use when the user asks to review a GitHub Issue or its requirements, including 审核 Issue、评审 Issue、检查 Issue 需求是否完整, or asks for requirements clarification or active-task scope changes. Use the existing evidence-first semantic loop and standalone review contract.
+description: "Review or revise one or more GitHub Issues（审核 Issue、评审 Issue、复审、修订、修改单个或多个 Issue、检查 Issue 需求是否完整，含 #编号、GitHub Issue URL、按审核建议直接修改 issue）. Load this Skill and issue-content.md before review, title/body revision or gh issue edit. Also use for requirements clarification or active-task scope changes."
 ---
 
 # Guru Clarify Requirements
@@ -77,6 +77,14 @@ only the qualifier's minimal `scope_confirmation_required` projection to ask the
 exact authority choice and return to the original owner without re-qualifying.
 
 ## Intent Routing & Active Profiles
+
+Apply `issue-content.md` §§2–4 to each Issue independently. In revisions,
+remove out-of-scope and defensive additions and restore missing precise code
+evidence and boundary branches without losing established details. Re-review
+may pass with no changes. Never expand scope to produce a finding. For explicit
+review-and-edit requests, use the original source-action contract
+(`issue_body_edit` for body edits) with its confirmation and readback.
+In read-only reviews, report gaps without editing.
 
 - **Independent Issue review (`standalone_issue_requirements`)**: For general
   requests to review an Issue (“审核 Issue”, “评审 Issue”, “检查 Issue 需求是否完整”),

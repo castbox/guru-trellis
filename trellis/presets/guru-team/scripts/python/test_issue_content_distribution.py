@@ -31,7 +31,12 @@ class IssueContentDistributionTest(unittest.TestCase):
         clarify = "guru-clarify-requirements"
         body = Path(clarify) / "references/issue-content.md"
         review_body = Path(clarify) / "references/issue-review-comment.md"
-        platform_assets = [body, review_body]
+        platform_assets = [
+            body,
+            review_body,
+            Path("guru-review-change-request/references/issue-intake.md"),
+            Path("guru-author-task-plan/references/planning-body.md"),
+        ]
         example_assets = [
             Path(clarify) / "examples/issue-content" / kind / "process.md"
             for kind in ("brief", "detailed", "revision", "acceptance-boundary")

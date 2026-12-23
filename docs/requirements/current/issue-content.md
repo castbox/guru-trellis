@@ -148,3 +148,13 @@ Issue 结果、证据、责任层与场景集合规则由 `issue-content.md` 单
 
 - 唯一 Issue 内容规范与 `guru-create-issue`、`guru-clarify-requirements`、`guru-review-change-request` 在创建、澄清与就绪审核首尾热区统一应用跨技术栈受管规范 `clean-design-and-anti-defensive-policy.md`。正文只表达业务行为、职责归属、完整分支条件与边界外沿可观察结果（验收不对可变配置键值或私有实现做断言）；写入 Issue 的已确认设计作为下游规范性 `design_constraint`，未定案候选/建议方案必须保留 `advisory` 角色而不自动升格为来源承诺；仅当有效需求明确要求联合交付/指定目标环境，或本 Issue 自身已承诺行为必须经该集成或目标/共享环境才能证明时保留对应最小验证（普通组件工作不外推联调、逐单部署或全链路 E2E）。
 - 统一执行四层适用边界：（1）未经业务目标要求的 9 类负向信号（功能启停开关/配置审批门禁、配置键值/私有实现测试断言、并发锁/租约/CAS/TOCTOU 重读、自造幂等/回执/读夹写/缓存当真值、非账务流水账本/内部业务版本、生产预算/限流降级、多级 fallback/永久双读写/投机钩子、非底层安全框架自造加解密/签名/`KeyRing`/参数 TTL/重放随机数/防篡改摘要链、按环境或客户端版本分叉/N+1/错误文本匹配）在当轮直接剔除或退回，不转为待确认选项或后续跟进；（2）经用户显式确认且其本身即核心业务交付目标的机制（如核心账务账本、明确对外幂等契约、底层安全框架密码学原语、配置/安装器本身即交付物的受管行为）允许按真实必要性设计，严禁扩大为泛化的“有技术理由即可引入”；（3）真实身份认证、服务端权限与数据归属过滤、敏感信息脱敏与标准密码哈希完整保留；（4）外部传输协议固有 `timeout/cancel` 与既有有界 LLM API 调用重试按原合同保留。`guru-review-change-request` 尾部自检严格遵循各 profile 既有封闭 Schema（`existing_issue_intake` / `issue_review_return` 使用 `issue-review-owner-2.0.schema.json`，禁止注入 `findings`、`scope_conclusion` 或 `ai_review_gate.reviewer`）。对应 [D986-01](../../design/current/issue-content.md)、[T986-01](../../test/current/issue-content.md)、[#986 追踪（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md) 与 [#986 追踪（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/traceability.md)。
+
+## R1043-01 / BEH1043-ISSUE：代码单从创建到规划的交付边界
+
+[需求来源 #1043](https://github.com/castbox/guru-trellis/issues/1043) 细化 R153-02、R868-03、R880-02、R887-02 与 R986-01。只读审核、建单和标题或正文修订都须先加载对应 Skill 和共享规范。编号、链接、多单和直接审改遵守同一规则。单纯审核不产生写入权限。
+
+普通代码单以本仓 PR 和 CI 为完成边界。必要的外仓和集群提示只作末尾禁执行备忘，规划不得将其转为步骤、命令或验收。环境证据的必要性本身不能扩大操作范围。明确联合交付或环境发布按约定责任执行。独立机械改名与复杂修复分别交付。
+
+已查明的复现、精确代码证据、已定接口与字面值、分支和测试范围须可从正文还原。只有未查明或未定的技术细节留给规划。缺陷和中大型变更采用共享工程模板，简单完整单无需重写。复审只纠正真实缺口，先核边界及必要性，允许零问题通过。对应 [D1043-01](../../design/current/issue-content.md) 与 [T1043-01](../../test/current/issue-content.md)。
+
+本单元依据 [#1043 来源和替代范围](../../requirements-design-test-contributions/1043-issue-content/traceability.md) 整合。提交前状态为 `integrated_pending_review`。

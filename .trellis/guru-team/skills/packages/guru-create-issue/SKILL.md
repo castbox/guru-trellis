@@ -1,6 +1,6 @@
 ---
 name: guru-create-issue
-description: Create one reviewed Issue, reread its content and review comment, and recover the same objects.
+description: "Create, open or file a GitHub Issue（创建、新建、提 GitHub Issue、建单）. Load this Skill and issue-content.md before drafting or running gh issue create. Review, reread and recover the same Issue and review comment."
 ---
 
 # Create Issue
@@ -28,6 +28,10 @@ acceptance criteria, and exact review comment against live sources and enforce
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` **before the
 first GitHub write**:
 
+- Apply `issue-content.md` §§2–4 to the final draft. Block out-of-scope
+  cross-repository work or cluster operations in implementation or acceptance.
+  Check the conversation and investigation for missing symptoms, code-level
+  root-cause evidence or agreed design details. Resolve gaps before creation.
 - **6 Positive Anchors**: single responsibility & clean entry/domain/utility
   decoupling (separating business identity, persisted literals, and display copy);
   shortest direct completion path (Pure Read queries, batch I/O); complete

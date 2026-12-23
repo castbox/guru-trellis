@@ -1,4 +1,4 @@
-"""No-task guidance delivered by the real platform hooks (#948, #1010).
+"""No-task guidance delivered by the real platform hooks (#948, #1010, #1043).
 
 Claude, Codex, and Antigravity deliver the per-turn breadcrumb. Claude, Cursor,
 Codex, and Antigravity deliver the Phase Index at SessionStart. The assertions
@@ -86,19 +86,39 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
         output = json.loads(self.run_hook(f".{platform}/hooks/inject-workflow-state.py"))
         return no_task_body(extract_context(output, platform))
 
+    def assert_issue_routes(self, guidance: str) -> None:
+        self.assertIn(
+            "Lane 2: before read-only Issue review (#编号 or URL), load "
+            "`guru-clarify-requirements` (explicit readiness: `guru-review-change-request`) "
+            "and shared `issue-content.md`.",
+            guidance,
+        )
+        self.assertIn(
+            "Lane 4: for creation (建单) load `guru-create-issue`, for title/body edits "
+            "including direct review-and-edit load `guru-clarify-requirements`.",
+            guidance,
+        )
+        self.assertIn(
+            "Never draft or run `gh issue create` / `gh issue edit` before loading "
+            "the corresponding Skill and shared `issue-content.md`.",
+            guidance,
+        )
+
     def test_hooks_lead_with_five_lane_routing_and_lane5_only_mode_selection(self) -> None:
         workflow = CANONICAL.read_text(encoding="utf-8")
         expected = workflow.split("[workflow-state:no_task]\n", 1)[1].split("[/workflow-state:no_task]", 1)[0].strip()
         for platform in HOOKS:
             with self.subTest(platform=platform):
-                self.assertEqual(self.injected_body(platform), expected)
+                body = self.injected_body(platform)
+                self.assertEqual(body, expected)
+                self.assert_issue_routes(" ".join(body.split()))
         normalized = " ".join(expected.split())
         self.assertTrue(normalized.startswith("Load the Guru Team Gate in `.trellis/workflow.md`"))
         self.assertIn("supersedes any generic `<task-status>` prompt to ask about creating a Trellis task", normalized)
         self.assertIn("Proceed directly without `guru-select-workflow-mode` for Lane 1", normalized)
         self.assertIn("Lane 2 (independent read-only review)", normalized)
         self.assertIn("Lane 3 (independent external operations and non-code ops, including Manual Git/GitHub Operations)", normalized)
-        self.assertIn("Lane 4 (Issue creation/revision via `guru-create-issue` / Clarify)", normalized)
+        self.assertIn("Lane 4 (Issue creation/revision)", normalized)
         self.assertIn("Invoke `guru-select-workflow-mode` for fresh initial Lane 5 (committed repository change delivery with no active Task and no still-current mode selection", normalized)
         self.assertIn("route already-emitted typed exits directly to their sole declared consumer (`guru-create-issue:created` -> `guru-sync-base`, `guru-execute-task-free-change:reselect_mode` -> `guru-select-workflow-mode`, `guru-execute-task-free-change:explicit_choice_required` -> `guru-execute-task-free-change`)", normalized)
         self.assertNotIn("no established workflow exit", normalized)
@@ -121,6 +141,7 @@ class NoTaskBreadcrumbTests(unittest.TestCase):
                 closeout_rows = [line for line in lines if line.startswith("| ") and "incomplete closeout |" in line]
                 self.assertEqual(len(no_task_rows), 1)
                 row = no_task_rows[0]
+                self.assert_issue_routes(row)
                 self.assertIn("five-lane routing", row)
                 self.assertIn("superseding any generic `<task-status>` prompt", row)
                 self.assertIn("proceed directly without `guru-select-workflow-mode` for Lane 1 (exploration/research/diagnosis/whole-repo scan/Q&A)", row)

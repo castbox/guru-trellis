@@ -140,3 +140,13 @@ Task context validation 通过（13 implement / 11 check）；404 个 Guru Pytho
 ## T986-01 / SC986-CLEAN-ISSUE：Issue 热区铁律、封闭 Schema 边界与 22 平台分发回归
 
 R986-01 → D986-01（第 0 代前驱 `main@b87c24257461109d611225a2159049a0890bf759`；第 1 代后继纠错前驱 `main@4dcaa4503e0f5c84ff35509ba4c00185c56a34ed`，状态 `integrated_pending_review`）。第 1 代在隔离工作树经 `guru-upgrade-tools`（`install` + `local_candidate`）同步后，`guru-create-issue`（18/18 `OK`, 0.036s）、`guru-clarify-requirements`（39/39 `OK`, 36.463s）、`guru-review-change-request`（27/27 `OK`, 1.670s）、`test_stage0_fixtures.py`（10/10 `OK`, 148.439s）、`test_issue_content_distribution.py`（22 声明平台真实 writer/reapply，170.145s `OK`）及 `SC05`/`SC06`/`SC09`/`SC10`/`SC12`/`SC13` 真实封闭 Schema 与语义边界核验全部通过（确认 `issue-review-owner-2.0.schema.json` 严格拒绝额外 `findings`/`scope_conclusion`/`ai_review_gate.reviewer`、`advisory` 候选设计不升格为 `design_constraint` 且保留证明自身承诺必需的最小集成/环境验证）。历史与后继记录分别见 [#986 测试记录（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 测试记录（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md)。
+
+## T1043-01 / SC1043-ISSUE：入口、分发与内容判断
+
+对应 [R1043-01](../../requirements/current/issue-content.md) 和 [D1043-01](../../design/current/issue-content.md)。用 test_no_task_breadcrumb.py 观察四平台 SessionStart 及 Claude、Codex、Antigravity 每轮注入的读写路由与加载顺序。用 test_issue_content_distribution.py 检查真实安装和重应用后的正文、审核与规划引用、用户文件和冲突副本。
+
+内容走读时，以已知函数、行号、枚举值及空值分支的缺陷为输入。建单须能还原因果和单测，集群建索引仅留末尾备忘。只读复审无问题时不改写。直接修改纠正错误字面值，规划不执行备忘。另核短单裁剪和明确联合交付，防止误删原承诺。注入、分发和走读不能证明每个模型都按要求操作。
+
+本单元依据 [#1043 来源和替代范围](../../requirements-design-test-contributions/1043-issue-content/traceability.md) 整合。提交前状态为 `integrated_pending_review`。
+
+本批本地验证覆盖四个 Skill 包 106 项、Stage 0 夹具 10 项、入口 4 项及分发 1 项，均通过。源包、安装包和 dogfood 漂移检查通过。采用 local_candidate，未验证正式来源锁、完整升级矩阵或外部仓采用。另查手动 Git 合同时，包数量与 TaskCommit 引用两项断言在固定前驱和本批均失败，未计入上述结果。

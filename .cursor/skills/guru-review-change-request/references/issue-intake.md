@@ -9,7 +9,12 @@ Clear historical comments can suffice; no comment alone is not a blocker.
 Apply the original [Issue content method](../../guru-clarify-requirements/references/issue-content.md)
 and its shared validation reference within those ten dimensions, including
 responsibility boundaries, minimal acceptance and later-round evidence reuse.
-An ordinary content gap uses this profile's original supplement exits below.
+For both Intake and independent review, check implementation and acceptance
+against the agreed repository boundary under `delivery_unit_consistency`.
+Distinguish excluded cross-repository and cluster reminders from obligations.
+Compare the body with confirmed diagnoses and contracts under
+`requirement_completeness`. Report material omissions or excess obligations
+without editing. In Intake, return ordinary gaps through the supplement exits below.
 
 ## Input and local recording
 
