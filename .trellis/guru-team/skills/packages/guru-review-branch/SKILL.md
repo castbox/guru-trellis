@@ -87,8 +87,8 @@ receiving-session continuation` for this Task and Delivery. Verify the matching
 selection and fixed committed candidate before the first Architecture, Delivery
 qualification, or Branch Review call that depends on current session state.
 Original session owners perform any necessary binding or selection writes.
-Preserve the frozen candidate during recovery. Planning
-Architecture remains separate. Material later changes refresh affected judgments.
+Preserve the frozen candidate during recovery. Planning Architecture uses the
+same preflight read-only for both purposes, without binding or selection writes. Material later changes refresh affected judgments.
 Original document owners integrate/read back before commit; pending integration
 is not reviewed promotion. Committed review covers actual before/after and all
 integration files. Do not modify frozen H while reviewing it.

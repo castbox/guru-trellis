@@ -32,11 +32,13 @@ owner before paying the full read cost. Corrected conditions reenter the same
 object. Formal calls still validate their current facts and actual failures.
 
 Candidate source, tests and documents remain read-only by the reviewer's role.
-Probe Git common-dir `trellis/sessions` only if the original Bind or Delivery
-Selection still needs to write there. Reuse an exact current selection.
+For `branch_review`, probe Git common-dir `trellis/sessions` only if the original
+Bind or Delivery Selection still needs to write there. Reuse an exact current selection.
 The query validates the existing managed Python environment without saving a
-runtime hint. It reads the Git index without refreshing it. The `final_plan`
-query performs no write probes. A failed object check retains its original
+runtime hint. It reads the Git index without refreshing it. For Planning, `candidate_assessment`
+checks read access to prd.md and `final_plan` to design.md. Both check existing
+session state for conflicts and errors. Neither needs execution selection or
+performs write probes, even with `--probe-writes`. A failed object check retains its original
 reason code and field location when these are available.
 Original Review writes this Task's `task.json` and the official JSON writer's same-directory
 temporary file, plus this checkout's original Delivery-scoped

@@ -135,7 +135,7 @@ local branch/worktree/runtime 责任限对应 common-dir；remote ref 是共享�
 
 ## D679：接收者前置事实与原 owner 接续
 
-**D679-01 / CON679-RECEIVE** 承接 R679-01。普通执行的原 workflow created consumers、唯一 continuation 与 Planning 编排显式调用原 Identity/Ensure，然后按接收者自身事实进入原 Bind 和 Selection。当前各 Planning Skills 在自己的 entry 中核相同前置；Architecture 在原 baseline-first 之后按 purpose 核接收事实；final_plan 按 D694-01 只读核对象，其他 purpose 保原恢复。workflow 只拥有跨 Skill 顺序，step-local Skills 仍拥有内部判断和写入。adapter.current 的有 context / 无 context 边界不变，不新增绑定 writer、wrapper、状态或全局映射。
+**D679-01 / CON679-RECEIVE** 承接 R679-01。普通执行的原 workflow created consumers、唯一 continuation 与 Planning 编排显式调用原 Identity/Ensure，然后按接收者自身事实进入原 Bind 和 Selection。当前各 Planning Skills 在自己的 entry 中核相同前置；Architecture 在原 baseline-first 之后按 purpose 核接收事实；两种 Planning 评估按 D694-01 只读核对象，其他阶段保留原恢复。workflow 只拥有跨 Skill 顺序，step-local Skills 仍拥有内部判断和写入。adapter.current 的有 context / 无 context 边界不变，不新增绑定 writer、wrapper、状态或全局映射。
 
 **D679-02 / CON679-DIAGNOSTIC** 承接 R679-02。Author/Architecture 原 planning guard 按公共 kind、selected key、generation、phase、scope 顺序检查；更早的 resolve/API 首失败保原具体条件。外层 stale_identity/出口不变，session.task、session.delivery、delivery.phase、current.error/current.kind/current.key、delivery_key.lifecycle_generation 和 delivery.scope_ref.authority 定位实际条件。runtime 只报客观事实，不 bind/select 或决定语义 route。Approval/Activation 保原 guard，由明确 caller 接续承担补缺与错误分流。
 
@@ -147,9 +147,9 @@ local branch/worktree/runtime 责任限对应 common-dir；remote ref 是共享�
 
 ## D694：Architecture 本地只读对象入口
 
-**D694-01 / CON694-OBJECT** 承接 R694-01。原 Architecture package invoke 的 Planning 本地 helper 使用已有 planning_purpose，只对 final_plan 读取真实 current 后复用原显式 Task/C4/checkout、public relationship/profile 校验。no_current_task、匹配 Task 的 no_current_delivery 及匹配 current 可核对象；不同 key、terminal、error 保原处理。原非终态 planning、scope/root/design freshness 及 owner-result 校验继续执行。共享 DeliveryProjection.current(key) 和 official session/selection writers 不变，不新增持久状态、wrapper、public field/profile 或全局 fallback。
+**D694-01 / CON694-OBJECT** 承接 R694-01。原 Architecture package invoke 的 Planning 本地 helper 为两个用途读取实际 current，再复用原显式 Task/C4/checkout、public relationship/profile 校验。no_current_task、匹配 Task 的 no_current_delivery 及匹配 current 可核对象；不同 key、terminal、error 保原处理。继续校验非终态 planning、范围、目录和 owner result。候选按事实与约束引用摘要或 design_locator 文件字节核验，最终方案核验实际设计。共享 DeliveryProjection.current(key) 和 official session/selection writers 不变，不新增持久状态、wrapper、public field/profile 或全局 fallback。
 
-**D694-02 / CON694-ROUTE** 承接 R694-02。workflow 只路由一次性 final_plan 到原 Architecture Skill，Skill 独占 authority-first、对象校验、独立判断和无写入边界。其实际 output 沿 Interface 当前 aggregate、Delivery planning branch、direct current projection 到 current router，再按 purpose 投影相邻 Approval 当前输入。Approval 自身 guard 保持。其他出口回原 consumer，普通恢复仍由原 Identity/Ensure/Bind/Selection 写必要 runtime。matching workflow/package/preset 成套采用，无数据迁移；理由及取舍由 [ADR-EXPLICIT-REVIEW-OBJECT](../../architecture/adr/explicit-review-object.md) 拥有。
+**D694-02 / CON694-ROUTE** 承接 R694-02。workflow 将两种独立 Planning 评估路由到原 Architecture Skill，Skill 独占 authority-first、对象校验、独立判断和无写入边界。其实际 output 沿 Interface 当前 aggregate、Delivery planning branch、direct current projection 到 current router，再按 purpose 分别交 Author 的 delivery_solution_planning 或相邻 Approval。执行入口各自校验选择。其他出口回原 consumer，普通恢复仍由原 Identity/Ensure/Bind/Selection 写必要 runtime。matching workflow/package/preset 成套采用，无数据迁移；理由及取舍由 [ADR-EXPLICIT-REVIEW-OBJECT](../../architecture/adr/explicit-review-object.md) 拥有。
 
 本差额窄修订 D679-01，保留其他原职责和错误合同。候选完整拟写由原owner final_integration/readback后TaskCommit；完整committed candidate的一次独立Review覆盖实际内容。
 
@@ -247,13 +247,13 @@ Author requirements_ready经candidate assessment回solution_planning，plan_read
 
 ## D912 接收会话前置
 
-Workflow 的 Explicit receiving-session continuation 统一协调初次派发、替换和接回。派发交接执行角色、原入口、确切对象、适用的候选和预期结果类型，并允许原会话 owner 执行必要的状态写入。接收者先读本会话实际状态，再按显式对象比对。只在确实缺少 Task 时进入 Bind，只在原入口需要选择且同一 Task 未选择时进入 Delivery Selection。Branch Review 在独立 Architecture、资格判定及自身 recorder/invoke 首次依赖状态前校验。各原阶段合同保留其自身的权限及读序。实际调用者更换时重新应用适用前置。
+Workflow 的 Explicit receiving-session continuation 统一协调初次派发、替换和接回。派发交接执行角色、原入口、确切对象、适用的候选和预期结果类型，并允许原会话 owner 执行必要的状态写入。接收者先读本会话实际状态，再按显式对象比对。只在原入口需要绑定且确实缺少 Task 时进入 Bind，只在原入口需要选择且同一 Task 未选择时进入 Delivery Selection。Branch Review 在独立 Architecture、资格判定及自身 recorder/invoke 首次依赖状态前校验。各原阶段合同保留其自身的权限及读序。实际调用者更换时重新应用适用前置。
 
 ## D929：独立审查执行事实与原writer
 
 承接R929-01..06，保留D679/D694/D794原owner。执行前最小事实检查移到长authority前，独立语义读取顺序不变。原Review package的inspect-review-execution只查询固定对象/关系及职责所需目录操作；临时probe不改正式记录，只输出当次事实，不判质量或route，不落能力ledger。
 
-按实际purpose区分职责：candidate_assessment有context时保原绑定/选择，confirmed no-context保原路径；首次candidate可只有调用期design_facts，预检不要求未来design/implement。final_plan检查实际design并保完整显式对象只读入口，不把context存在等同写需求；branch_review核原完整写集。Bind/Selection使用common-dir/trellis/sessions，Review使用本Task task.json及同目录temp、原checkout/Delivery checkpoint；必要call-local carrier用后清理。launcher只补必要真实范围，候选与其他Task/refs不写。实际正式journey验证完整性，probe不承诺后续成功。
+按实际purpose区分职责：两种 Planning 评估均读取已有选择并拒绝冲突，即使指定 --probe-writes 也不探测写权限。candidate_assessment 只检查 prd.md 可读，允许尚无设计和实施文档。final_plan 检查 design.md。branch_review 核原完整写集。Bind/Selection使用common-dir/trellis/sessions，Review使用本Task task.json及同目录temp、原checkout/Delivery checkpoint；必要call-local carrier用后清理。launcher只补必要真实范围，候选与其他Task/refs不写。实际正式journey验证完整性，probe不承诺后续成功。
 
 原session adapter分开projection读取、旧record读取、write_record、postwrite读取边界。Bind runtime通过stderr给操作/匿名位置/异常类别/可得errno，stdout/code保原语义；原bool已丢值不编造、不重probe猜原因。无原异常消息、payload/context key或机器身份。
 
@@ -293,7 +293,7 @@ Workflow 的 Explicit receiving-session continuation 统一协调初次派发、
 
 - **D944-01 / CON944-WORKFLOW-BREADCRUMB**：`trellis/workflows/guru-team/workflow.md` 独占 9 个活动态 `[workflow-state:*]` 简短提醒、`Phase Index`/`[trellis-continuation]`/`Caller entry details` 的共享合同复用提示与 `Explicit receiving-session continuation` 跨步骤顺序。保持 `companion-scripts.md#reading-required-contracts-in-full` 导航位于 `clear-technical-writing.md` 之前，保留 `Load the sole continuation` 句首表述，不修改上游 `inject-workflow-state.py` 或向 41 个 `SKILL.md` 批量复制读取规则。
 - **D944-02 / CON944-CALLER-SINGLE-READ**：`guru-bind-task-session/SKILL.md` 与 `guru-establish-task-branch-binding/references/task-carrier-recovery.md` §6 统一改为 `bash .trellis/guru-team/scripts/bash/read-continuation-context.sh --root .`（按需 `--delivery-record -`）与缺正文时按需执行 `python3 .trellis/scripts/get_context.py --mode continuation`；`guru-publish-task-delivery` 的冲突恢复读回保持原边界。
-- **D944-03 / CON944-RECEIVING-CONTINUITY**：派发方在 `task_ref` 已知时一并传递给接收调用方。接收方先执行 `read-continuation-context.sh --root .`：`current` 匹配直接复用；同 Task/代际 `no_current_delivery` 以已校验 `task.task_ref` 与 `--root <task.checkout_path>` 直进 `guru-create-delivery:delivery_selection`；`no_current_task` 且缺失 `task_ref` 先调用仅需 `task_id`/`lifecycle_generation` 的 `guru-ensure-task-checkout` 取得 `task_ref` 与 `checkout_path` 后再发 `continue_session` 强制三元组查询（不含 `delivery_id`）；`binding_required` 因 `continuation.py` 在 checkout/Identity 校验前提前返回，按是否已执行 Ensure 补齐 Ensure（C4/载体缺失则走 `task-carrier-recovery`）+ Identity（`--root <checkout_path>`）后再进 Bind；`mode=explicit` 需显式 DeliveryKey 时同步通过 `--delivery-record -` 或 `inspect_task`（含 `delivery_id`）核验记录/profile/阶段；独立 Architecture `final_plan` 只读例外及冲突/终态/错误原 owner 停点保持不变。
+- **D944-03 / CON944-RECEIVING-CONTINUITY**：派发方在 `task_ref` 已知时一并传递给接收调用方。接收方先执行 `read-continuation-context.sh --root .`：`current` 匹配直接复用；同 Task/代际 `no_current_delivery` 以已校验 `task.task_ref` 与 `--root <task.checkout_path>` 直进 `guru-create-delivery:delivery_selection`；`no_current_task` 且缺失 `task_ref` 先调用仅需 `task_id`/`lifecycle_generation` 的 `guru-ensure-task-checkout` 取得 `task_ref` 与 `checkout_path` 后再发 `continue_session` 强制三元组查询（不含 `delivery_id`）；`binding_required` 因 `continuation.py` 在 checkout/Identity 校验前提前返回，按是否已执行 Ensure 补齐 Ensure（C4/载体缺失则走 `task-carrier-recovery`）+ Identity（`--root <checkout_path>`）后再进 Bind；`mode=explicit` 需显式 DeliveryKey 时同步通过 `--delivery-record -` 或 `inspect_task`（含 `delivery_id`）核验记录/profile/阶段；独立 Architecture 的两种 Planning 评估只读例外及冲突/终态/错误原 owner 停点保持不变。
 
 选择直接复用现有 `#899` 只读入口与共享阅读规范，避免引入已读台账、缓存、锁、预算守卫或新脚本参数，零新增运行时复杂度。受管 dogfood、4 平台投影与 `.trellis/guru-team/extension.json` 唯一通过 `guru-upgrade-tools`（`install` + `local_candidate`）同步；本项经独立 Architecture 评估为 `no_architecture_impact`，不改 Architecture Baseline。验证见 [T944](../../test/current/task-delivery-lifecycle.md#t944续跑调用方收敛与定向验证)。
 

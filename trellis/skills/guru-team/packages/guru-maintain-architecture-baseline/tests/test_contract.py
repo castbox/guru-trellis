@@ -1463,12 +1463,16 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         ):
             self.assertIn(phrase, contract)
 
-    def test_prewrite_current_assesses_real_facts_without_future_contribution(self):
+    def candidate_object(self):
         public = self.load("public-input-candidate-assessment-3.0.json")
         selected = self.architecture_selection(public)
         for field in ("promotion_state", "contribution_locator", "contribution_identity"):
             selected.pop(field)
         selected["decision_refs"] = ["source:Design A planning owner"]
+        return public, selected
+
+    def test_prewrite_current_assesses_real_facts_without_future_contribution(self):
+        public, selected = self.candidate_object()
         result = self.invoke(public, selected)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         output = json.loads(result.stdout)
@@ -1544,41 +1548,42 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
                 for root in roots for p in root.rglob("*")
                 if p.is_file() and not p.is_relative_to(self.repository / ".trellis/.runtime/guru-team/python")}
 
-    def test_final_plan_retains_no_context_explicit_entry_without_writes(self):
-        public, selected = self.final_plan_object()
-        environment = {k: v for k, v in os.environ.items()
-                       if not k.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_"))}
-        with patch.dict(os.environ, environment, clear=True):
-            self.assertFalse(self.upstream.projection.has_context())
-            before = self.repository_bytes()
-            result = self.invoke(public, selected)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(self.repository_bytes(), before)
-            self.assertEqual(self.upstream.projection.current()["kind"], "no_current_task")
-
     def test_final_plan_reads_explicit_object_without_selecting_in_receiving_session(self):
+        self.check_receiving_sessions(*self.final_plan_object())
+
+    def test_candidate_assessment_reads_explicit_object_without_selecting(self):
+        self.check_receiving_sessions(*self.candidate_object())
+
+    def check_receiving_sessions(self, public, selected):
         from runtime.task_lifecycle.session_adapter import bind_session
         from runtime.delivery_projection.adapter import official_session_port
 
-        public, selected = self.final_plan_object()
         for mode in ("workflow", "standalone"):
-            for entry in ("unbound", "task_only", "matching"):
+            for entry in ("unbound", "task_only", "matching", "no_context"):
                 with self.subTest(mode=mode, entry=entry), patch.dict(os.environ, {
                     "TRELLIS_CONTEXT_ID": "architecture-" + mode + "-" + entry,
                 }):
                     public["mode"] = mode
-                    if entry == "task_only":
+                    if entry == "no_context":
+                        for name in list(os.environ):
+                            if name.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_")):
+                                del os.environ[name]
+                        self.assertFalse(self.upstream.projection.has_context())
+                    elif entry == "task_only":
                         bound = bind_session(official_session_port(self.repository), self.repository,
                             {k: self.delivery_key[k] for k in ("task_id", "lifecycle_generation")})
                         self.assertEqual(bound.status, "session_bound")
                     elif entry == "matching":
                         self.upstream.projection.select(self.delivery_key)
                     kind = self.upstream.projection.current()["kind"]
-                    self.assertEqual(kind, {"unbound": "no_current_task", "task_only": "no_current_delivery", "matching": "current"}[entry])
+                    self.assertEqual(kind, {"no_context": "no_current_task", "unbound": "no_current_task", "task_only": "no_current_delivery", "matching": "current"}[entry])
                     before = self.repository_bytes()
                     result = self.invoke(public, selected)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                    self.assertEqual(json.loads(result.stdout)["delivery_key"], self.delivery_key)
+                    output = json.loads(result.stdout)
+                    self.assertEqual(output["delivery_key"], self.delivery_key)
+                    self.assertEqual(output["exit_id"], "baseline_current")
+                    self.assertEqual(output["planning_purpose"], public["planning_purpose"])
                     self.assertEqual(self.repository_bytes(), before)
                     self.assertEqual(self.upstream.projection.current()["kind"], kind)
 
@@ -1625,12 +1630,34 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             result = self.invoke(public, selected)
             self.assertEqual(json.loads(result.stdout)["field_path"], "delivery.phase")
 
-    def test_candidate_assessment_still_requires_receiving_session_selection(self):
-        public = self.load("public-input-candidate-assessment-3.0.json")
+    def test_unbound_candidate_rejects_stale_facts_root_and_design_bytes(self):
+        public, selected = self.candidate_object()
         with patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "architecture-candidate-unbound"}):
-            result = self.invoke(public, {"typed_exit": "blocked", "reason_code": "authority_missing", "remediation": "Read current authority."})
-            self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
-            self.assertEqual(json.loads(result.stdout)["field_path"], "session.task")
+            before = self.repository_bytes()
+            wrong_root = self.invoke({**public, "planning_root": "deliveries/other"}, selected)
+            self.assertEqual(json.loads(wrong_root.stdout)["field_path"], "planning_root")
+            public["candidate"]["constraint_refs"].append("issue:example/repo#12 Design B")
+            stale = self.invoke(public, selected)
+            self.assertEqual(json.loads(stale.stdout)["field_path"], "input.freshness_identity")
+            self.assertEqual(self.repository_bytes(), before)
+
+            design = self.upstream.projection.planning_directory(self.delivery_key) / "design.md"
+            design.write_text("Draft before final Planning.")
+            public["candidate"] = {"design_locator": design.relative_to(self.repository.resolve()).as_posix()}
+            public["freshness_identity"] = "sha256:" + hashlib.sha256(design.read_bytes()).hexdigest()
+            selected["project_checks"] = [self.project_check(public)]
+            before = self.repository_bytes()
+            result = self.invoke(public, selected)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            output = json.loads(result.stdout)
+            self.assertEqual(output["planning_purpose"], "candidate_assessment")
+            self.assertEqual(output["freshness_identity"], public["freshness_identity"])
+            self.assertEqual(self.repository_bytes(), before)
+            design.write_text("Revised draft.")
+            before = self.repository_bytes()
+            stale = self.invoke(public, selected)
+            self.assertEqual(json.loads(stale.stdout)["field_path"], "input.freshness_identity")
+            self.assertEqual(self.repository_bytes(), before)
 
     def test_final_plan_reports_real_scope_and_checkout_changes(self):
         from runtime.delivery_projection.adapter import authority_ref
@@ -1671,6 +1698,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["field_path"], "current.key")
             self.assertEqual(self.repository_bytes(), before)
 
+    @patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "architecture-exits-unbound"})
     def test_planning_other_exits_preserve_both_purposes(self):
         cases = {
             "sync_required": {"sync_kind":"baseline_advanced", "expected_current_identity":"current-v0", "current_identity":"current-v1", "sync_target":{"kind":"baseline","locator":"docs/architecture/README.md","expected_identity":"current-v0","current_identity":"current-v1"}},
@@ -1689,9 +1717,13 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
                 public["freshness_identity"] = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
             for exit_id, fields in cases.items():
                 with self.subTest(purpose=purpose, exit=exit_id):
+                    before = self.repository_bytes()
                     result = self.invoke(public, {"typed_exit":exit_id, **fields})
+                    self.assertEqual(self.repository_bytes(), before)
+                    self.assertEqual(self.upstream.projection.current()["kind"], "no_current_task")
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     output = json.loads(result.stdout)
+                    self.assertEqual(output["exit_id"], exit_id)
                     self.assertEqual(output["planning_purpose"], purpose)
                     self.assertEqual(output["task_locator"], public["task_locator"])
                     if exit_id == "sync_required":

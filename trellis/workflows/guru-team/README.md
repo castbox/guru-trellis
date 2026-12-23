@@ -3,7 +3,7 @@
 独立审查先检查实际上下文和职责所需的最小读写能力，再完整读取适用 authority。
 linked worktree 的工作区写权限不包含主仓 Git common-dir；正式元数据范围必须实测，
 不能用预检成功代替完整 Review。审查者亲自完成所领职责。同候选恢复优先采用有效工作、只补缺步。
-完整职责、只读 `final_plan` 例外、错误诊断及成套采用见
+独立 Planning 的两种评估均不探测会话目录写权限。正式审查的执行条件及错误诊断见
 [独立审查执行条件迁移](../../presets/guru-team/MIGRATION-929.md)。已有业务仓的知识组织由其原 owner 采用，
 源码改动不代表该业务仓已经迁移或故障已修复。
 
@@ -305,7 +305,7 @@ owns reviewer method and input boundaries; this workflow routes the real result.
 Delivery/Completion consume current conclusions and matching-stage eligibility.
 Actual native and projection evidence is owned by [#404 Test](../../../docs/requirements-design-test-contributions/404-independent-architecture-review/test.md).
 
-独立 Architecture `final_plan` 的完整显式对象由原 Skill 只读校验，不为一次性评审写 Task/Delivery 选择。普通执行恢复及相邻 Approval 保原选择合同。采用时更新同源 workflow 和完整 preset；见 [MIGRATION-694](../../presets/guru-team/MIGRATION-694.md)。源码与分发一致不代表现有业务安装或所有平台 Agent 已采用。
+独立 Architecture 的 `candidate_assessment` 和 `final_plan` 均由原 Skill 只读核验完整显式对象。缺少绑定或选择时不补写，已有冲突仍报错。Author 和 Approval 分别接收对应结果，各自核对执行选择。成套更新同源 workflow 和完整 preset 后，候选评估也适用 [MIGRATION-694](../../presets/guru-team/MIGRATION-694.md) 的只读规则。源码与分发一致不代表现有业务安装或所有平台 Agent 已采用。
 
 ## 候选变化后的审核与验证
 

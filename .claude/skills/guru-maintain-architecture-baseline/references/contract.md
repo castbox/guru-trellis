@@ -246,11 +246,11 @@ For `branch_review`, apply the original Review contract's reuse rule for
 this same review invocation. For `implementation_discovery`, check the actual
 prelude and object locators here. Apply its original receiving-session and
 candidate checks in the authority-first order below.
-For `final_plan`, the complete explicit object retains the read-only exception:
+Both Planning purposes use the complete explicit object read-only:
 no session/Task/checkpoint write probe or missing binding/selection recovery,
 even with a context key and an unwritable session directory. An exact existing
 selection is reused; another selection, corrupt state or a real error retains
-its original owner. Other purposes retain their original context-dependent
+its original owner. Other stages retain their original context-dependent
 binding and selection duties. The query supplies intermediate facts only; the
 AI judges capability and returns a real gap to the existing owner. It cannot
 form impact, quality pass, route authority or execution selection. After a
@@ -291,8 +291,8 @@ The reviewer reads and judges in this order:
 
 After step 1 and before step 2, a receiving Delivery reviewer applies this
 Skill's entry for the original purpose. For `delivery_task_impact_sync`,
-`stage=planning`, `planning_purpose=final_plan`, the complete explicit object is
-the review input; it is not execution selection. Read the receiving session's
+`stage=planning`, both `candidate_assessment` and `final_plan` use the complete
+explicit object as review input. It grants no execution selection. Read the receiving session's
 actual current facts first. With no Task binding, or a matching Task/generation
 without Delivery selection, validate the explicit object without invoking
 Identity/Ensure/Bind/Selection or writing session state. Reuse an exact matching
@@ -300,17 +300,20 @@ selection. The original explicit-task entry remains valid when the resolver
 confirms no context. A different Task/key, terminal selection, corrupt binding
 or query error retains its actual first failure and original owner.
 
-All these final-plan paths validate the current TaskId/generation, C4 branch
+Both Planning paths validate the current TaskId/generation, C4 branch
 relationship, unique registered checkout, public Task/Delivery relationship,
 supported profile, nonterminal planning phase, accepted_scope/scope_ref,
-planning_root and actual design content freshness. The package-local entry
+planning_root and freshness_identity. For candidate_assessment, the preflight
+reads only the Delivery prd.md for file access. The formal entry checks the
+design_facts and constraint_refs together or the actual design_locator bytes.
+For final_plan, both entries require the current design. The package-local entry
 reuses the existing explicit projection checks; it does not change shared
 `current(key)` behavior. This one-off review writes no business code, planning,
 shared baseline, lifecycle, session selection or resource record. The original
 formal invoke still validates the AI-authored judgment and returns its typed
 result; object validation alone supplies no semantic conclusion.
 
-Other purposes and stages use original Identity/Ensure/Bind and explicit
+Other stages use original Identity/Ensure/Bind and explicit
 Delivery Selection when required by their entry. Ordinary execution recovery
 may write only the original owner's necessary session runtime. Recheck the same
 public key, generation, phase, scope and root, then continue the original
@@ -692,10 +695,9 @@ Delivery's three planning documents and the Task's overall scope separately.
 The installed public API validates key/relationship and planning_root; the
 semantic owner result binds both fields and its exact public input. Independent
 assessment, required concerns, contribution, ADR, project checks and promotion
-retain their contracts. Planning `final_plan` uses the read-only explicit-object
+retain their contracts. Both Planning purposes use the read-only explicit-object
 entry above, including when the receiving context has no binding or matching
-Task has no selection. Other Planning purposes require matching official
-selection when context exists. Confirmed no-context retains the existing
+Task has no selection. Confirmed no-context retains the existing
 explicit-key entry with current-generation/C4/public-record checks. Stale,
 conflict and errors never enable fallback. Independent review and the original stage responsibilities
 remain under this original Architecture owner and contract. No second judgment

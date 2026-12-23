@@ -46,6 +46,15 @@ class ReceivingSessionTests(unittest.TestCase):
                 for token in owner_tokens:
                     self.assertIn(token, error["remediation"])
 
+    def check_unselected_receiver(self, field, owner, kind):
+        assessment = self.chain.architecture(self.candidate)
+        self.assertEqual(assessment["planning_purpose"], "candidate_assessment")
+        self.assertEqual(assessment["exit_id"], "baseline_current")
+        self.assertEqual(self.projection.current()["kind"], kind)
+        error = self.chain.author(self.public, self.output, expected=3)
+        self.assertEqual((error["code"], error["field_path"]), ("stale_identity", field))
+        self.assertIn(owner, error["remediation"])
+
     def bind_receiver(self):
         chain = self.chain
         public = {"profile": "delivery_rebind_missing_session", "mode": "workflow",
@@ -75,10 +84,10 @@ class ReceivingSessionTests(unittest.TestCase):
         refs = subprocess.check_output(["git", "show-ref"], cwd=chain.root)
         with patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "fresh-receiving-session"}):
             self.assertEqual(self.projection.current()["kind"], "no_current_task")
-            self.failures("session.task", "guru-bind-task-session")
+            self.check_unselected_receiver("session.task", "guru-bind-task-session", "no_current_task")
             self.assertEqual(self.bind_receiver()["exit_id"], "session_rebound")
             self.assertEqual(self.projection.current()["kind"], "no_current_delivery")
-            self.failures("session.delivery", "guru-create-delivery:delivery_selection")
+            self.check_unselected_receiver("session.delivery", "guru-create-delivery:delivery_selection", "no_current_delivery")
             selected = self.select_receiver()
             self.assertEqual(selected["delivery_key"], chain.key)
             self.assertEqual(self.projection.current()["key"], chain.key)
