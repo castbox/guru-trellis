@@ -1191,11 +1191,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-23T11:23:01Z",
+  "installed_at": "2026-12-23T12:03:43Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "5141bdbfe34b8b902d815fd105408af9c802623f",
-    "commit": "5141bdbfe34b8b902d815fd105408af9c802623f",
+    "ref": "fe8e466d6671f4e1207d3581fb0e2c643358349e",
+    "commit": "fe8e466d6671f4e1207d3581fb0e2c643358349e",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1528,7 +1528,7 @@
       {
         "id": "guru-review-change",
         "interface_sha256": "8f88bbd68c3b63947e2327781041c7fa4f9d617fe7fd73f08872ae160d214139",
-        "tree_sha256": "a42bb90524da0e53e530e861ddaeb743aa6b37bcec6dfa337ecf6d42a5f6f200"
+        "tree_sha256": "187177b709fb62e1bcbe9c859b7e4acc370a7f13bfd575ae8386bf2e5023117a"
       },
       {
         "id": "guru-review-change-request",
@@ -17425,7 +17425,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
+        "sha256": "706a63a6a7708f6f5b55e81ebf6bb10b54fc6504e61ab72b8804fc68bdeb8f6e",
         "executable": false,
         "action": "installed"
       },
@@ -22913,7 +22913,7 @@
       {
         "path": ".agents/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
+        "sha256": "706a63a6a7708f6f5b55e81ebf6bb10b54fc6504e61ab72b8804fc68bdeb8f6e",
         "executable": false,
         "action": "installed"
       },
@@ -22948,7 +22948,7 @@
       {
         "path": ".claude/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
+        "sha256": "706a63a6a7708f6f5b55e81ebf6bb10b54fc6504e61ab72b8804fc68bdeb8f6e",
         "executable": false,
         "action": "installed"
       },
@@ -22983,7 +22983,7 @@
       {
         "path": ".cursor/skills/guru-review-change/references/review-method.md",
         "source": "trellis/skills/guru-team/packages/guru-review-change/references/review-method.md",
-        "sha256": "9f1ea6c9efaaadd8d94cb8d68bb3e18726474230a5df56eeac0deba75871c7ef",
+        "sha256": "706a63a6a7708f6f5b55e81ebf6bb10b54fc6504e61ab72b8804fc68bdeb8f6e",
         "executable": false,
         "action": "installed"
       },

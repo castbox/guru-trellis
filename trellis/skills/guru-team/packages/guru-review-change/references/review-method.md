@@ -77,9 +77,9 @@ input/result, qualification profiles, exact range, original recorder and routes.
 A formal caller consumes an already applicable independent Architecture
 assessment under its original entry; reading this composition does not dispatch
 another assessment merely to repeat it. A generic report never supplies their
-formal pass. The Architecture
-`final_plan` explicit-object entry remains limited to its real Task/Delivery
-planning object and original validation; it is not an entry for arbitrary
+formal pass. The Architecture Planning explicit-object entry
+(`candidate_assessment` and `final_plan`) remains limited to its real
+Task/Delivery planning object and original validation; it is not an entry for arbitrary
 Task-free code review. Completion's formal entry, source disposition and
 lifecycle actions also remain outside this independent review.
 
