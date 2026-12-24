@@ -1,0 +1,9 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "清晰技术写作规范"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "跨技术栈清洁设计与反防御规范"}
+{"file": ".agents/skills/release-guru-trellis-version/references/contract.md", "reason": "仓库两阶段发版合同"}
+{"file": "trellis/guru-team-extension.json", "reason": "canonical 扩展版本清单"}
+{"file": "trellis/presets/guru-team/source/trellis-source.json", "reason": "Fork 来源锁定文件"}
+{"file": "trellis/skills/guru-team/packages/guru-upgrade-installation/runtime/owner.py", "reason": "升级目标版本常量"}
+{"file": "README.md", "reason": "根公开安装与版本文档"}
+{"file": "trellis/presets/guru-team/README.md", "reason": "preset 公开文档"}
+{"file": "trellis/workflows/guru-team/README.md", "reason": "workflow 公开文档"}
