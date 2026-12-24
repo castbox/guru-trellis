@@ -46,8 +46,7 @@ and test validity against the preserved worktree projection.
 
 The two calls remain prepare-task-commit.sh and invoke.sh --candidate-artifact.
 Before mutation, review exact content, engineering evidence, knowledge after,
-path classifications and message, then present the precise action. The current
-dialogue supplies any required Git confirmation. Never persist authorization.
+path classifications and message. Never persist authorization.
 The current candidate contains the complete dirty preimage and exact paths.
 Old unexecuted candidates require complete reprepare. A current receipt recovers
 the same actual parent/HEAD/tree/message and cleanup without another commit.
@@ -90,18 +89,21 @@ then runs the shared parser. Issue close keywords belong to the PR body.
 
 Before any Git side effect, the AI reviews scope, stage paths, message meaning,
 issue refs, deployment/upgrade/security impact, unrelated preservation and
-evidence freshness. Scripts cannot infer this semantic pass. Branch name,
-branch role, protection, sharing, other task ownership, remote branch presence,
-open PR presence, and publication state are not commit eligibility facts and
-must not be queried to grant or deny this action.
+evidence freshness. Scripts cannot infer this semantic pass.
 
-When the current conversation already contains one exact commit request, that
-request is the authority for the matching displayed action. Otherwise, when one
-current, unique commit action requires user authorization,
-display its repo, branch, HEAD, paths and message and prompt `确认继续`. Any clear
-affirmative response authorizes the displayed action in the conversation only;
-the user never repeats its SHA, digest or prescribed sentence. Reconfirm only
-when plan, target, HEAD, scope or authority changes.
+Run `check-task-checkout-boundary.sh` and verify that the isolated Task branch
+differs from both the base and Delivery target branches. If the checkout
+mismatches, a path is `unreviewed-blocking` or `ambiguous-blocking`, or the
+commit is nonstandard, stop before mutation. Report the specific obstacle
+and ask the user to decide. Recheck the resolved action. A reply cannot
+override failed checks. Branch protection, sharing, remote presence and PR
+state do not grant commit authority.
+
+For a standard isolated pre-review commit with only `task-reviewed` and
+protected `unrelated-preserved` changes, prepare after semantic review.
+Show the repository, branch, HEAD, exact paths and message. Execute the
+unchanged candidate without asking for separate confirmation. If the action
+changes, repeat the affected review and preparation.
 
 Return `revision-required` when the candidate can be corrected without new
 scope/evidence. Return `blocked` when task ownership, evidence or a path remains
@@ -119,8 +121,7 @@ Platform discovery copies include `scripts/invoke.sh` but do not include this
 preparation script.
 
 The unique recommended normal path is one
-`scripts/prepare-task-commit.sh` call followed, after the unchanged action is
-confirmed in the current conversation, by one
+`scripts/prepare-task-commit.sh` call followed directly by one
 `scripts/invoke.sh --candidate-artifact <prepared-locator>` call. Its stable
 command id is `invoke-guru-create-task-commit`. The normal branch accepts only
 the prepared package-owned candidate locator; it never accepts confirmation,
@@ -131,8 +132,7 @@ compatibility checker first because the executor already performs the same
 authoritative candidate validation at the mutation boundary. It then projects
 the executor's actual result through the current Delivery output schemas. Thus
 the normal Agent path is two package invocations rather than prepare, check,
-create, and legacy projection, while preserving one pre-confirmation prepare
-and one post-confirmation authoritative validation.
+create, and legacy projection, with authoritative validation at execution.
 
 After the commit object, parent, tree and message are verified and the live
 pre-publication conditions still hold, the exact executor writes one minimal

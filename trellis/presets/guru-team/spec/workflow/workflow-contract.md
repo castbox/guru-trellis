@@ -758,10 +758,10 @@ mutation. No-Issue, reference-only, follow-up and parent dispositions use
 
 After Closure, fresh `task_impact_sync(stage=acceptance_finish)` gates
 `guru-finish-task`. Finish alone persists the terminal archive through its
-reviewed local archive and bookkeeping Git/GitHub boundaries. Only verified
-success on the target baseline enters `guru-cleanup-task-resources`, which
-reviews exact owned resources and requests its own confirmation. Partial
-cleanup does not undo Completion, Closure or Finish. The global workflow
+reviewed local archive and bookkeeping transaction. The same dialogue
+confirmation covers matching normal Cleanup after verified target success.
+Cleanup reviews the exact resources independently. Partial cleanup does
+not undo Completion, Closure or Finish. The global workflow
 never invokes package-private closeout scripts directly.
 
 ### Active-task continuation authority
@@ -918,13 +918,22 @@ Automatically consume mapped typed exits, stale/re-entry/reprepare routes, and
 recorder/validator steps. Do not simulate a human approval chain and do not
 persist authorization state, text, refs, digests, or process.
 
-Current side-effect boundaries are distinct: new Issue creation when needed,
-task creation/checkout, Phase 1 plan acceptance and activation, Task Commit
-when not already exactly requested, Delivery push/PR, Delivery merge,
-post-Completion source Issue closure when applicable, Finish archive and
-bookkeeping, and Cleanup. Each owner displays its current exact action and
-obtains confirmation where required by its contract; an earlier confirmation
-does not authorize a later action. Delivery activation after accepted Planning,
+Keep independent confirmations for new Issue creation, Task creation/checkout
+unless explicitly requested, Phase 1 plan acceptance and activation, Delivery
+push/PR, Delivery merge and applicable post-Completion source Issue closure.
+
+After engineering self-check and knowledge integration, Task Commit proceeds
+without a separate pause when `check-task-checkout-boundary.sh` verifies an
+isolated task worktree off both base and Delivery target branches and semantic
+review finds only `task-reviewed` and protected `unrelated-preserved` paths.
+Stage only reviewed changes and continue to independent Branch Review.
+Stop for a user decision on `unreviewed-blocking`, `ambiguous-blocking`,
+checkout mismatch or a nonstandard commit.
+
+One exact Finish plan covers archive, bookkeeping and the listed normal
+Cleanup after success under Post-Delivery Task Lifecycle. No confirmation
+extends to effects outside its current plan.
+Delivery activation after accepted Planning,
 implementation, Phase 2 check, Branch Review, mapped exits and read-only
 recovery add no second routine confirmation. Branch classification, protection,
 sharing, ownership and PR state are facts, not operation authority.
@@ -1087,20 +1096,25 @@ close an Issue, or treat a shared carrier as terminal proof. Package contracts
 own the precise input and remaining-action behavior.
 
 `guru-finish-task` owns terminal archive persistence after Closure. It reviews a
-lifecycle-only allowlist, then uses three separate mutation boundaries: local
-archive projection, bookkeeping commit/push/PR publication, and expected-head
-merge. The bookkeeping PR is administrative: it creates no task or Delivery
-result and never re-enters Completion. Finish returns `success` only after the
-remote target baseline contains the unique final archive, the active task is
-absent, and terminal metadata is readable there. Local movement, commit, push,
-or PR creation alone returns `resume_finish`.
+lifecycle-only allowlist. Before execution show the archive destination,
+exact `.trellis/` paths, repository, base/head, bookkeeping commit and push,
+PR creation and expected-head merge. Include the Guru-owned linked worktree
+paths, local branches and remote refs to delete after success, using Git
+common-dir registration and live Git facts. Obtain one dialogue confirmation.
+The administrative PR creates no Task or Delivery result and never re-enters
+Completion. Finish verifies the unique archive and readable terminal metadata
+on the remote target with no active copy before sealing the resources.
 
-`guru-cleanup-task-resources` consumes current Finish `success` or its declared
-`manual_cleanup_required` handoff. It
-freshly reviews the exact owned branch, worktree and ignored runtime resources,
-requires an independent confirmation, and preserves every previous lifecycle
-result when cleanup is partial. A Reactivate invalidates the prior Finish
-receipt, so old success cannot delete current resources.
+After `success`, switch to a retained checkout in the same Git common-dir
+outside the deletion set. `guru-cleanup-task-resources` uses ResourceSealRefDTO
+to review the sealed targets and live state. For an exact match to the current
+plan invoke `normal` with `--confirmed-cleanup` without asking again. Never
+include caller-owned or unknown resources in normal Cleanup. If a worktree
+is dirty, HEAD differs from the sealed bookkeeping head, the set changes,
+no retained checkout exists, the plan is unavailable or Finish returns
+`manual_cleanup_required`, stop and report. Obtain fresh confirmation before
+eligible deletion. Cleanup failure or partial deletion preserves all prior
+lifecycle results. Reactivate invalidates the prior Finish receipt.
 If the terminal resource ledger is missing, manual selection also requires the
 exact same-generation manual Finish result from the common-dir store; archived
 status alone does not authorize resource deletion.

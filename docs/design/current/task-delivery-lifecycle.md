@@ -322,3 +322,7 @@ Workflow 的 Explicit receiving-session continuation 统一协调初次派发、
 - **D975-02 / CON975-CREATION-PURITY-SSOT**：`trellis/skills/guru-team/packages/guru-create-delivery/references/contract.md` 独占切片职责纯粹性 3 条准绳（独立用户旅程/依赖/兼容性/验收边界与拆分建议/强耦合保留理由、独立参数扫描矩阵或专项 QA 巡检归独立 QA Delivery 且功能必需验收留在功能片、职责混杂复用既有 `scope_revision_required` 返回原 Clarify），不新增公开出口、schema、前缀硬拦截或固定数量上限。
 - **D975-03 / CON975-AUTHOR-REWORK-BOUNDARY**：`trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md` 按引用承接 Clarify `#delivery-scope-revision` 与 `[Delivery Creation](../../guru-create-delivery/references/contract.md)`，不重复复述 3 条切片纯度规则，仅保留 Author 自身边界（same-slice scope rework 触发复核，职责混杂需重订范围时沿既有 `clarify_scope` 返回原 Clarify，不新增 profile、exit、schema 或台账）。
 - 受管 dogfood、4 默认平台（`antigravity`/`claude`/`codex`/`cursor`）对应的 3 个去重公共 `skill_root` 及 `.trellis/guru-team/extension.json` 经 `guru-upgrade-tools`（`install` + `local_candidate`）同步；独立 Architecture `candidate_assessment` 与 `final_plan` 均判定 `no_architecture_impact`（`no_change`），不改 `docs/architecture/` 或根/current 共享索引。验证见 [T975](../../test/current/task-delivery-lifecycle.md#t975范围归属单-ssot-与受管投影定向验证) 与 [#975 关系（第 1 代）](../../requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md)。
+
+## D1053-01 提交前的路径判断
+
+对 R1053-01，guru-create-task-commit 结合 check-task-checkout-boundary.sh、分支和全部脏路径分类决定是否直接 prepare 和 invoke。仅 task-reviewed 进入隔离索引，unrelated-preserved 保持原状。两类阻断路径和不满足隔离条件的提交均不能自动执行。保留原 hook 和固定候选交接。验证见 T1053-01。

@@ -157,7 +157,7 @@
           "flag": "--candidate-artifact",
           "required": false,
           "kind": "string",
-          "description": "Prepared candidate locator shown in the confirmed commit action.",
+          "description": "Prepared candidate locator for the reviewed local commit.",
           "repeatable": false,
           "conflicts": [
             "--invocation",

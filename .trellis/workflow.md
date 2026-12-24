@@ -841,7 +841,11 @@ the earliest affected owner. Frozen review content is not edited during review.
 Explicitly invoke `guru-create-task-commit:delivery_pre_review_commit` for necessary
 dirty content, or `delivery_pre_review_committed_reentry` for an existing clean
 commit. Its original semantic gate and exact executor own the local side effect.
-It does not require or grant independent Check/full_review success.
+After engineering self-check and knowledge integration, proceed without a
+separate prompt on a verified isolated task worktree off the base and Delivery
+target branches when every dirty path is reviewed or unrelated and preserved.
+Stop for the user's decision on a checkout mismatch, unreviewed or ambiguous
+paths, or a nonstandard commit. Independent Check/full_review remains pending.
 
 Consume only `pre_review_committed` through `guru-pre-review-commit-router`. The
 original implementation constructor preserves this Delivery fixed B and binds
@@ -928,12 +932,19 @@ as incomplete unless Finish generated the archive and verified both
 Follow [Manual Git/GitHub Operations](#manual-gitgithub-operations) for a
 manual merge without a recoverable transaction.
 
-The separately reviewed, expected-head-bound bookkeeping commit/PR contains only
-the exact task archive and allowed terminal metadata, never business code;
-it is not a Delivery cycle and never triggers Completion. The target base must
-actually contain the unique terminal archive before `success` can feed
-`guru-cleanup-task-resources`. Cleanup owns a separate exact resource review
-and confirmation; failure does not undo Completion, Closure or Finish.
+Before Finish mutations, obtain one confirmation for the complete plan
+reviewed by Finish, including the exact archive and bookkeeping PR targets
+and subsequent deletion of the listed Guru-owned worktrees and local and
+remote branches. The expected-head bookkeeping PR contains only the exact
+task archive and allowed terminal metadata. It never triggers Completion.
+
+Only verified Finish `success` hands ResourceSealRefDTO to
+`guru-cleanup-task-resources` for normal deletion. If the seal and live
+resources match the current dialogue's plan, proceed directly after Cleanup's
+own review. A dirty worktree, HEAD drift, changed set, missing retained
+checkout or `manual_cleanup_required` cancels that coverage. Stop, report
+and obtain separate confirmation before any eligible deletion. Cleanup
+failure does not undo Completion, Closure or Finish.
 Before invoking Cleanup, resolve a retained checkout of the same Git common-dir
 that is not among the sealed deletion targets, and invoke Cleanup with that
 checkout as its repository root. In particular, after Finish in a Guru-owned
@@ -1647,7 +1658,9 @@ applying these boundaries; it owns the shared interaction semantics.
 - For one current, unique, unambiguous side-effect plan, prompt only 确认继续 and accept any clear affirmative reply.
 - Automatically consume mapped exits and mapped re-entry routes.
 - Authorization exists only in the current dialogue and is never persisted.
-- Issue/task creation, task commit, Delivery push/PR, Delivery merge, post-Completion Issue Closure, Finish archive/bookkeeping, cleanup, and any new external mutation keep their own bounded authority.
+- Keep independent boundaries for new Issues, Task creation/checkout unless explicitly requested, Phase 1 acceptance and activation, Delivery push/PR, Delivery merge, applicable source Issue closure and any other independent external mutation.
+- Proceed directly from eligible isolated local pre-review commits to independent Branch Review under §3.4.
+- Confirm Finish archive and bookkeeping together with the exact conditional normal Cleanup under §3.7.
 - No Skill pass creates permission for a later unrelated side effect.
 The confirmation boundary marker IDs below remain static compatibility identifiers;
 they do not route to a Finalizer. Current side-effect plans and consumers are

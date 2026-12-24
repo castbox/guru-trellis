@@ -13,7 +13,7 @@ cannot be read, pause substantive output, then read it and resume the same
 request when available. No additional approval is needed for that recovery.
 
 `judgment_mode=semantic`: review current Closure and terminal bookkeeping,
-complete the AI Review Gate, confirm each actual mutation boundary in the
+complete the AI Review Gate, confirm the combined plan once in the
 current dialogue, then invoke the executor/validator and return one typed exit.
 
 Read `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
@@ -21,8 +21,14 @@ any confirmation, choice or clarification. This Skill retains its own action
 plan, confirmation boundary and execution/recovery contract.
 
 Use `closure_completed` for an active Task with current Completion and Closure.
-Use `finish_reentry` only when the original `resume_finish`, current Closure
-and formal projection identify one transaction. The first publication can
+Use `finish_reentry` to resume the exact transaction identified by current
+Closure and the formal projection. If an interruption left no `resume_finish`, call the original
+`closure_completed` entry again with the same current Closure and reviewed
+payload, omitting `--confirmed-finish`. For pending work, project the returned
+`resume_finish` into `finish_reentry`, including its exact `transaction_id`.
+Never construct that identity yourself. Consume a recovered terminal exit
+directly.
+The first publication can
 start before a `publish_prepared` record exists. Before publishing, require
 both local archive files, `task.json` and `finish-summary.json`. Name all
 missing files and stop before commit, push or PR creation.
@@ -38,8 +44,8 @@ standard Reactivate or backfill the summary.
 
 Before archive projection, verify current public Closure. Preserve the schema-2
 Task aggregate byte semantics: never write `status`, `completedAt`, `commit`, or
-`pr_url`. Finish alone owns archive summary and bookkeeping publication, with
-separate confirmations for its exact Git/GitHub mutations. Public Delivery
+`pr_url`. Finish alone owns archive summary and bookkeeping publication.
+Public Delivery
 facts and planning roots move with the Task; archive and terminal persistence
 do not erase them or pretend Cleanup succeeded.
 
@@ -65,9 +71,39 @@ For a noncanonical legacy task still lacking `task.json.source`, the exact
 Closure-frozen non-exact source is used until the already-required archive
 metadata write materializes it; a short Issue scope never grants close authority.
 
-The normal transaction has three independently confirmed mutations: local
-archive projection, bookkeeping commit/push/PR publication, and expected-head
-merge. The executor recovers only that exact transaction and returns `success`
+## One Finish and Cleanup preview
+
+Before mutating, review and display one complete plan in the current dialogue.
+
+- Show the archive destination, exact `.trellis/` lifecycle allowlist, repository,
+  base and head branches, current HEAD, bookkeeping commit and push, PR creation
+  with the reviewed payload, and merge bound to the resulting bookkeeping HEAD.
+- Read the current Task generation's Git common-dir resource ledger and live
+  worktree and branch facts. List the Guru-owned linked worktree paths, local
+  branch names and remote refs to delete after success. Exclude caller-owned
+  and unknown resources. Report missing ownership without guessing targets.
+
+Obtain one confirmation covering those effects. Run with `--confirmed-finish`
+to project, publish, merge, verify the target, seal and retire the binding
+in one invocation. Without the flag, pending projection, publication or merge
+returns `resume_finish` (confirmation_required). On interruption continue
+with `finish_reentry` from the projection or recorded publication or merge
+stage. Reuse the flag only for the same unchanged plan in this dialogue.
+Otherwise preview and confirm the remaining effects anew. A completed
+transaction needs no flag to verify and recover its result. Never record
+authorization or infer it from the transaction or seal.
+
+After `success`, switch to a retained checkout outside the deletion set in
+the same Git common-dir. Cleanup independently checks the sealed set and live
+facts against the preview. For a match invoke `normal` with `--confirmed-cleanup`
+directly. A dirty worktree, HEAD drift from the sealed bookkeeping commit,
+changed set, missing retained checkout or `manual_cleanup_required` invalidates
+the joint deletion confirmation. Stop, report and obtain fresh confirmation
+before eligible deletion. Partial or failed Cleanup preserves Finish.
+
+## Terminal verification and recovery
+
+The executor recovers only that exact transaction and returns `success`
 only after the remote target baseline contains the final archive and no active
 copy. Before moving the task out of the active tree, the archive projection
 uses the Fixed Fork session API to retire only pointers for this exact TaskId
@@ -125,7 +161,7 @@ semantic result:
 
 ```bash
 bash scripts/invoke.sh --root <repository-root> \
-  --input <current-input-file> --semantic-result <reviewed-semantic-file>
+  --input <current-input-file> --semantic-result <reviewed-semantic-file> --confirmed-finish
 ```
 
 The packaged examples describe input shape. They do not establish a current

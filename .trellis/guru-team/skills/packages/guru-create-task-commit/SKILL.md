@@ -27,11 +27,16 @@ engineering self-checks and necessary knowledge integration/readback first.
 This semantic gate judges the exact local commit action; independent complete
 implementation review remains pending.
 
-For dirty work, use the installed complete package's
-`scripts/prepare-task-commit.sh` once, present exact repository/branch/HEAD,
-paths and structured Chinese message, then invoke
-`scripts/invoke.sh --candidate-artifact <prepared-locator>` after the current
-dialogue authorizes that unchanged action. Preserve unrelated paths and index.
+For dirty work, verify the isolated task worktree with
+`check-task-checkout-boundary.sh` and exclude base and Delivery target branches.
+On a checkout mismatch, nonstandard commit, `unreviewed-blocking` or
+`ambiguous-blocking` path, stop for the user's decision. With only
+`task-reviewed` and protected `unrelated-preserved` paths, complete semantic
+review and run the installed complete package's `scripts/prepare-task-commit.sh`
+once. Show the exact repository, branch, HEAD, reviewed paths and structured
+Chinese message. Directly invoke
+`scripts/invoke.sh --candidate-artifact <prepared-locator>` for that unchanged
+action without a separate prompt. Preserve unrelated paths and index.
 No authorization enters public input, runtime, Task state or archive.
 
 For clean committed reentry, use `scripts/invoke.sh --input <input.json>

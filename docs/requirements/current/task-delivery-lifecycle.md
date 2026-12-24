@@ -357,3 +357,7 @@ Author完成完整规划和自检后，独立Architecture final_plan直接进入
 - **R975-03 / BEH975-SLICE-PURITY-SSOT**：在 Delivery Creation 与 Author 同片范围返工时，按独立用户旅程、依赖关系、兼容性与验收边界判断切片纯粹性；包含多个可独立验收交付的业务旅程或预计范围明显过宽时，先给出列明每片职责、顺序与理由的拆分建议再询问需求方，确因强耦合无法独立交付时说明保留理由。独立的参数扫描矩阵或专项 QA 巡检归为独立 QA Delivery，不与功能交付混在同一切片；功能自身必需验收仍留在功能片，不得用切 QA 片规避功能完成条件。发现切片职责混杂需重订范围时，Creation 复用既有 `scope_revision_required`、Author 复用既有 `clarify_scope` 返回原 Clarify，不新增公开出口（如 `scope_too_large`）、schema、DTO 字段、台账、`QA-` 前缀硬拦截或固定数量硬上限。切片纯度准绳由 `guru-create-delivery/references/contract.md` 唯一单写，`guru-author-task-plan/references/authoring.md` 简洁引用并仅保留自身返工与退回边界。
 
 对应 [D975](../../design/current/task-delivery-lifecycle.md#d975新增责任归属与切片纯粹性三方分工及单-ssot) 与 [T975](../../test/current/task-delivery-lifecycle.md#t975范围归属单-ssot-与受管投影定向验证)；追溯见 [#975 关系（第 1 代）](../../requirements-design-test-contributions/975-scope-allocation-purity-gen1/traceability.md)。
+
+## R1053-01 隔离工作树内的预审提交
+
+在 R636-01 的工程自检和知识整合完成后，若 Agent 已验证隔离工作树和任务身份，分支既非基线也非交付目标，且仅有已审路径和能原样保留的无关路径，语义审查通过即可直接提交已审内容。未审、歧义、检出失配或非标准提交须停止交用户决策。提交仍只交独立审核。建单、未显式请求的任务与检出、规划验收与激活、业务推送与 PR、业务合并及按需关闭源单分别保留原边界。见 D1053-01、T1053-01。

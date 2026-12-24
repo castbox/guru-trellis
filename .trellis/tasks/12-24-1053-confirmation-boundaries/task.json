@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "id": "1053-confirmation-boundaries",
+  "name": "1053-confirmation-boundaries",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1053,
+    "disposition": "exact_source"
+  },
+  "title": "收敛隔离提交与收尾确认边界",
+  "description": "在隔离工作树直接执行预审提交，一次确认完成归档记账及受管清理。",
+  "dev_type": null,
+  "scope": "工作流、三个技能、测试及受管投影",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-24",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+    "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+  },
+  "deliveries": [
+    {
+      "id": "c3a35e5f-d5f1-4866-8966-9b64ea3bec3d",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+          "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+        },
+        "anchors": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4"
+        ]
+      },
+      "planning_root": "deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+        "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:1881852b-7bd6-41c2-955d-ba79193bc034",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+              "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+            "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/prd.md",
+              "revision": "sha256:79bd47a8c7c262e167bb114398bcc5e1b630aae2e26895820b59b3a5f4a89a21"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+              "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/implement.md",
+              "revision": "sha256:71cea94ae60c41f2e84b73b90dc78541cb4ddda79e211e125598f3733c365f18"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

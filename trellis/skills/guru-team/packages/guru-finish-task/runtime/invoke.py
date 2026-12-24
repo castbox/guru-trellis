@@ -481,8 +481,6 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     parser.add_argument("--input", required=True)
     parser.add_argument("--semantic-result", required=True)
     parser.add_argument("--confirmed-finish", action="store_true")
-    parser.add_argument("--confirmed-bookkeeping-publish", action="store_true")
-    parser.add_argument("--confirmed-bookkeeping-merge", action="store_true")
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
@@ -531,9 +529,8 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     if task_dir.is_dir():
         lifecycle_generation(root, public, archive_ref)
         if not args.confirmed_finish:
-            return resume(public, "confirmation_required", "Confirm the reviewed local archive projection.")
+            return resume(public, "confirmation_required", "Confirm the reviewed Finish and Cleanup plan.")
         project_archive(root, public, task_ref, archive_ref, archive_path, snapshot["source"])
-        return resume(public, "bookkeeping_publication_required", "Review and confirm the exact bookkeeping commit, push and PR payload.")
     if not archive_dir.is_dir():
         raise CommandError("stale_identity", "task_ref", "Active task or its current archive is missing.", 3)
     require_archive_files(archive_dir)
@@ -541,12 +538,12 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict:
     transaction_file = transaction_path(root, public, generation)
     transaction = read_transaction(transaction_file, public, bookkeeping, package_root, generation)
     if transaction is None or transaction.get("stage") in {"projected", "publish_prepared", "committed"}:
-        if not args.confirmed_bookkeeping_publish:
-            return resume(public, "bookkeeping_publication_confirmation_required", "Confirm the reviewed bookkeeping commit, push and PR creation.")
+        if not args.confirmed_finish:
+            return resume(public, "confirmation_required", "Confirm the reviewed Finish and Cleanup plan.")
         transaction = publish(root, public, bookkeeping, allowlist, transaction_file, transaction, package_root, generation)
     if transaction.get("stage") == "pr_open":
-        if not args.confirmed_bookkeeping_merge:
-            return resume(public, "bookkeeping_merge_confirmation_required", "Confirm the exact expected-head bookkeeping PR merge.")
+        if not args.confirmed_finish:
+            return resume(public, "confirmation_required", "Confirm the reviewed Finish and Cleanup plan.")
         transaction = merge(root, public, bookkeeping, transaction, transaction_file, package_root)
     if transaction.get("stage") != "success":
         return resume(public, "bookkeeping_verification_required", "Recover and verify the same bookkeeping transaction.")
