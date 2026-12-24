@@ -78,10 +78,18 @@ Before mutating, review and display one complete plan in the current dialogue.
 - Show the archive destination, exact `.trellis/` lifecycle allowlist, repository,
   base and head branches, current HEAD, bookkeeping commit and push, PR creation
   with the reviewed payload, and merge bound to the resulting bookkeeping HEAD.
-- Read the current Task generation's Git common-dir resource ledger and live
-  worktree and branch facts. List the Guru-owned linked worktree paths, local
-  branch names and remote refs to delete after success. Exclude caller-owned
-  and unknown resources. Report missing ownership without guessing targets.
+- Use Cleanup's read-only command below with the absolute checkout root and
+  current TaskId and generation. Read the intermediate receipt's `result`.
+  List the Guru-owned linked worktree paths, local branches and remote refs
+  from `resources` with their live state. Never read the private ledger
+  directly or add caller-owned or unknown resources. On
+  `resource_ownership_missing`, report missing ownership and exclude automatic
+  deletion. If the query fails, stop and resolve the missing facts.
+
+```bash
+bash .trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh \
+  --root "$checkout" --task-id "$task_id" --lifecycle-generation "$generation" --json
+```
 
 Obtain one confirmation covering those effects. Run with `--confirmed-finish`
 to project, publish, merge, verify the target, seal and retire the binding
@@ -94,8 +102,9 @@ transaction needs no flag to verify and recover its result. Never record
 authorization or infer it from the transaction or seal.
 
 After `success`, switch to a retained checkout outside the deletion set in
-the same Git common-dir. Cleanup independently checks the sealed set and live
-facts against the preview. For a match invoke `normal` with `--confirmed-cleanup`
+the same Git common-dir. From that checkout, Cleanup reruns the query for
+the same generation and independently compares the sealed set and live facts
+with the preview. For a match invoke `normal` with `--confirmed-cleanup`
 directly. A dirty worktree, HEAD drift from the sealed bookkeeping commit,
 changed set, missing retained checkout or `manual_cleanup_required` invalidates
 the joint deletion confirmation. Stop, report and obtain fresh confirmation

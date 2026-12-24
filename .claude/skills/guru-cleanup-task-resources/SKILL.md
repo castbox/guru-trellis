@@ -46,11 +46,39 @@ Add `--confirmed-cleanup` only under the deletion-confirmation boundary below.
 The file paths above are placeholders for caller-authored input and judgment;
 package examples describe their shapes and do not supply current results.
 
+## Read-only resource preview
+
+Before Finish and again from the retained checkout after Finish, run this
+query with the absolute checkout root, exact TaskId and lifecycle generation.
+A relative `--root` resolves from the launcher's repository root.
+
+```bash
+bash .trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh \
+  --root "$checkout" --task-id "$task_id" --lifecycle-generation "$generation" --json
+```
+
+Use the intermediate receipt's `result` only for review. The query requires
+no seal and never performs deletion. Do not read the private ledger directly.
+`ownership=registered` can have an empty `resources` list.
+`ownership=resource_ownership_missing` means no registration for this
+generation. Report that gap and exclude automatic deletion. A failed query
+also stops automatic deletion.
+
+Compare each resource by kind, full ref and applicable checkout path or
+remote name and repository. Current resources change from `state=current`
+to `state=cleanup_pending` at sealing. Check `present`, `live_head`, worktree `dirty`
+and local branch `checked_out`. A missing target has no live HEAD. Before
+Finish, a remote may already have a publication head. After Finish, verify
+`finish_result_id` against the handoff and compare each live HEAD with its
+`expected_cleanup_head`. Allow only the planned advance to the bookkeeping
+commit for current resources. Earlier retired targets retain their own
+expected HEAD. The Agent judges the match and reports discrepancies.
+
 ## Deletion confirmation
 
 Before Finish, the Agent previews the archive and bookkeeping PR together
 with the Guru-owned linked worktree paths, local branches and remote refs
-from the Git common-dir ledger and live Git. One confirmation in the current
+from the read-only query. One confirmation in the current
 dialogue covers Finish and the listed normal deletions after `success`.
 
 After success switch to a retained checkout in the same Git common-dir outside

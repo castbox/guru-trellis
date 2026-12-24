@@ -84,6 +84,14 @@ def test_current_profiles_require_semantic_file(tmp_path, monkeypatch, example):
     assert (caught.value.code, caught.value.field_path) == ("invalid_arguments", "arguments")
 
 
+@pytest.mark.parametrize("flag", ["--confirmed-bookkeeping-publish", "--confirmed-bookkeeping-merge"])
+def test_retired_bookkeeping_flags_are_rejected(flag):
+    with pytest.raises(CommandError) as caught:
+        FINISH.run(PACKAGE, {}, ["--input", str(PACKAGE / "examples/public-input.json"),
+                                "--semantic-result", str(PACKAGE / "examples/semantic-result.json"), flag])
+    assert (caught.value.code, caught.value.field_path) == ("invalid_arguments", "arguments")
+
+
 def test_missing_root_value_returns_argument_error():
     with pytest.raises(CommandError) as caught:
         FINISH.run(PACKAGE, {}, ["--input", str(PACKAGE / "examples/public-input.json"),

@@ -259,7 +259,7 @@ dialogue-local and is never persisted.
 
 ## Integrated Public Graph
 
-The current source registry has 41 active packages, 227 package exits, and 122
+The current source registry has 41 active packages, 227 package exits, and 123
 commands. The business-task workflow routing table declares 33 mandatory
 invocations and 191 external exits; standalone-only and explicit maintenance or
 orchestration owners (`guru-verify-extension-installation`,
