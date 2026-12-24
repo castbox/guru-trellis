@@ -173,6 +173,12 @@
       "command": "scripts/invoke.sh",
       "runtime_command": "invoke-guru-cleanup-task-resources",
       "objective_scope": "Validate current Finish identity and cleanup scope."
+    },
+    {
+      "id": "resource_preview",
+      "command": "scripts/preview-task-cleanup-resources.sh",
+      "runtime_command": "preview-task-cleanup-resources",
+      "objective_scope": "Read current and pending Guru-owned resources and live Git facts for one Task generation before and after Finish."
     }
   ],
   "external_exits": [

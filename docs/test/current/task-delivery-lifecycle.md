@@ -355,3 +355,7 @@ Agent读完整来源及整体/切片要求，由Author写规划，独立Architec
 
 - **T975-01（合同单 SSOT 与 RDT 承接核查）**：审阅三份 canonical step-local 合同（`guru-clarify-requirements/references/contract.md`、`guru-create-delivery/references/contract.md`、`guru-author-task-plan/references/authoring.md`）与第 1 代 diff，确认 `authoring.md` L219–230 已移除重复的 3 条切片纯度规则并收敛为对 `[Delivery Creation](../../guru-create-delivery/references/contract.md)` 的简洁引用（保留 same-slice scope rework 复核与 `clarify_scope` 退回边界），`guru-create-delivery/references/contract.md` 保持唯一 SSOT，零新增公开 API/exit/schema/runtime/台账；RDT 第 1 代隔离贡献与三份 Current 单元整合完整保留 `#976` 第 1 代更新，`docs/architecture/` 零改动；最终语义放行由提交后全新独立子 Agent `guru-review-branch` 判断。
 - **T975-02（受管同步、三包单测与四平台投影验证）**：第 0 代交付证据见 PR `#979`（`620b5b0b7b0bc8375ded7412788013474950d919`）；第 1 代在隔离 worktree 复用锁定上游 `castbox/Trellis@d58304c6617ef5e5fbf4fc1509decaf2c5ca3cb9` 隔离构建运行 `guru-upgrade-tools`（`install` + `local_candidate`）返回 `tools_upgraded`（`0.7.0-guru.14`，零无关 Hook 漂移），受影响三包单元测试（`guru-create-delivery` 7/7、`guru-author-task-plan` 22/22、`guru-clarify-requirements` 39/39）、`check-skill-packages.sh`（source & installed）、`check-dogfood-overlay-drift.sh`、`check-upstream-ownership.sh`、`authoring.md` 5 处逐字节 `cmp`、`.codex/skills/` 洁净与 0-sidecar 检查均通过。详细记录见 [#975 测试增量（第 1 代）](../../requirements-design-test-contributions/975-scope-allocation-purity-gen1/test.md)；未验证边界为 `formal_fork_source_lock`、静态合同审查不替代真实多轮在线 Agent 行为实验，以及完整多平台 Throwaway installer/升级/Release 矩阵。
+
+## T1053-01 本地提交与独立审核
+
+按 R1053-01、D1053-01 对照工作流与提交技能。在合规隔离检出中，已审路径可直接提交，未审或歧义路径不得继续。用提交包测试检查精确提交、无关内容保留及审核交接。另核对业务操作仍需独立决策。

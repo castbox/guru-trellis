@@ -833,7 +833,7 @@ edges, private artifact ids, examples, the 160-case/5-invocation production
 control, and eval case bindings. Versioned v2/v3/v4 files are immutable legacy
 assets and are not alternate current selectors, input projectors, or fixtures.
 Then validate the current package closure
-at 41 active Skills, 227 external exits, and 122 commands, while the integrated business
+at 41 active Skills, 227 external exits, and 123 commands, while the integrated business
 workflow projection is 33 invokes and 191 exits. Derive workflow and stop target
 cardinalities from the current registry and Interface declarations. The older
 32/142/102 and 22/98 counts are pinned-old, not alternate current selectors.
@@ -1409,7 +1409,7 @@ crash protocol or attack model is added outside accepted normal-path scope.
   unconsumed business field, and an
   over-specified planned target contract.
 + Source, installed, shared/Codex/Claude/Cursor and representative local throwaway
-  validation prove the 41-Skill/227-exit/122-command current package closure
+  validation prove the 41-Skill/227-exit/123-command current package closure
   and the integrated business graph at 33 invokes and 191 exits. Derive target
   cardinalities from the current registry and Interface declarations. The older
   32/142/102 and 22/98 counts are pinned-old, not current acceptance. Update
@@ -1499,8 +1499,13 @@ Closure alone applies the reviewed source Issue disposition, with its own
 confirmation where mutation is needed. Finish then archives this lifecycle
 generation and merges an independently reviewed bookkeeping PR; success
 requires the unique archive on the target baseline and a sealed current
-ResourceSealRefDTO. Cleanup independently confirms exact owned resources;
-its failure cannot undo Completion, Closure or Finish. Reactivate tests bind
+ResourceSealRefDTO. Verify that Cleanup independently checks
+the sealed resources against the joint Finish preview and live facts. An
+exact match in a retained checkout proceeds without another prompt. Drift,
+a missing retained checkout or `manual_cleanup_required` stops automatic
+deletion and requires a report and fresh confirmation before eligible
+deletion. Explicit selection and `machine_handoff` require separate
+confirmation. Partial or failed Cleanup cannot undo Completion, Closure or Finish. Reactivate tests bind
 the normally finished archived TaskId, source, terminal Git identity and new
 generation, and reject stale prior-generation receipts. Tests cover the
 declared recovery exits and unique workflow/stop consumers, source/installed

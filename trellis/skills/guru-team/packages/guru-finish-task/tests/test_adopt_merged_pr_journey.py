@@ -240,10 +240,7 @@ def test_adopt_merged_pr_completes_and_archives_original_task(tmp_path):
         },
         "route": {"typed_exit": "success"},
     }
-    for flag in ("--confirmed-finish", "--confirmed-bookkeeping-publish"):
-        out = invoke("guru-finish-task", finish_input, finish_review, flag)
-        assert out["exit_id"] == "resume_finish", out
-    finished = invoke("guru-finish-task", finish_input, finish_review, "--confirmed-bookkeeping-merge")
+    finished = invoke("guru-finish-task", finish_input, finish_review, "--confirmed-finish")
     assert finished["exit_id"] == "success", finished
 
     target = git(remote, "rev-parse", "refs/heads/main")

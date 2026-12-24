@@ -1144,6 +1144,7 @@
       "preview-change-context-history",
       "preview-installation-upgrade",
       "preview-legacy-task-maintenance",
+      "preview-task-cleanup-resources",
       "preview-task-delivery-merge",
       "preview-task-delivery-publication",
       "preview-tools-upgrade",

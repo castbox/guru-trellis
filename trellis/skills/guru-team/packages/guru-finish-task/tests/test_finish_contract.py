@@ -84,6 +84,14 @@ def test_current_profiles_require_semantic_file(tmp_path, monkeypatch, example):
     assert (caught.value.code, caught.value.field_path) == ("invalid_arguments", "arguments")
 
 
+@pytest.mark.parametrize("flag", ["--confirmed-bookkeeping-publish", "--confirmed-bookkeeping-merge"])
+def test_retired_bookkeeping_flags_are_rejected(flag):
+    with pytest.raises(CommandError) as caught:
+        FINISH.run(PACKAGE, {}, ["--input", str(PACKAGE / "examples/public-input.json"),
+                                "--semantic-result", str(PACKAGE / "examples/semantic-result.json"), flag])
+    assert (caught.value.code, caught.value.field_path) == ("invalid_arguments", "arguments")
+
+
 def test_missing_root_value_returns_argument_error():
     with pytest.raises(CommandError) as caught:
         FINISH.run(PACKAGE, {}, ["--input", str(PACKAGE / "examples/public-input.json"),
@@ -212,6 +220,8 @@ elif args[:2] == ['pr', 'create']:
 elif args[:2] == ['pr', 'view']:
     print(json.dumps(state['pr']))
 elif args[:2] == ['pr', 'merge']:
+    if state.get('merge_pending'):
+        raise SystemExit('Required checks are pending')
     expected = args[args.index('--match-head-commit') + 1]
     base = subprocess.run(['git', '--git-dir', str(remote), 'rev-parse', 'refs/heads/main'], text=True, capture_output=True, check=True).stdout.strip()
     tree = subprocess.run(['git', '-C', str(repo), 'rev-parse', expected + '^{tree}'], text=True, capture_output=True, check=True).stdout.strip()
@@ -728,22 +738,25 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
     assert task.exists()
     semantic["bookkeeping"]["commit_body"] = original_body
     semantic_path.write_text(json.dumps(semantic))
-    projected = invoke("--confirmed-finish")
-    assert projected == resume and not task.exists() and (repo / archive_ref).is_dir()
-    assert "archive_dir" not in json.loads((repo / archive_ref / "task.json").read_text())
-    if retained_source:
-        assert json.loads((repo / archive_ref / "task.json").read_text()) == {
-            **before_archive, "artifact_origin": ".trellis/tasks/demo"}
-        assert before_archive["source"] == source and before_archive["lifecycle_generation"] == 0
-        assert before_archive["deliveries"][0]["delivery_result"]["result_id"] == "delivery:demo"
-        assert "outside current Task scope" in (repo / archive_ref / "prd.md").read_text()
-        assert "unverified" in (repo / archive_ref / "deliveries" / delivery_key["delivery_id"] / "design.md").read_text()
-    assert invoke() == resume
-    if not retained_source and not missing_ownership:
+    if missing_ownership:
+        store.path_for(key).unlink()
+    interrupted = not retained_source and not missing_ownership
+    if interrupted:
+        # An unrelated edit stops publication after projection, before commit.
+        outside = repo / "notes.txt"
+        outside.write_text("unrelated work")
+        with pytest.raises(AssertionError, match="semantic_result.allowlist"):
+            owner_wrapper("guru-finish-task", public, semantic, "--confirmed-finish")
+        assert not task.exists() and (repo / archive_ref).is_dir()
+        outside.unlink()
+        pending = owner_wrapper("guru-finish-task", public, semantic)
+        assert pending == resume
+        assert git(repo, "rev-parse", "HEAD") == base_head
         reentry = {"profile": "finish_reentry", "mode": public["mode"],
-                   **{k: v for k, v in projected.items() if k != "exit_id"}}
+                   **{k: v for k, v in pending.items() if k != "exit_id"}}
+        review = {**semantic, "profile": "finish_reentry"}
         input_path.write_text(json.dumps(reentry))
-        semantic_path.write_text(json.dumps({**semantic, "profile": "finish_reentry"}))
+        semantic_path.write_text(json.dumps(review))
         files = ("task.json", "finish-summary.json")
         archive = repo / archive_ref
         head = git(repo, "rev-parse", "HEAD")
@@ -758,7 +771,7 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
                 (archive / "finish-summary.json").symlink_to(summary)
             result = subprocess.run(["bash", str(PACKAGE / "scripts/invoke.sh"), "--root", str(repo),
                                      "--input", str(input_path), "--semantic-result", str(semantic_path),
-                                     "--confirmed-bookkeeping-publish"], text=True, capture_output=True, env=env)
+                                     "--confirmed-finish"], text=True, capture_output=True, env=env)
             assert result.returncode == 3, (result.stdout, result.stderr)
             error = json.loads(result.stdout)
             assert error["code"] == "stale_identity"
@@ -774,28 +787,37 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)
-        assert invoke("--confirmed-bookkeeping-publish") == resume
-        input_path.write_text(json.dumps(public))
-        semantic_path.write_text(json.dumps(semantic))
+        # The provider defers the merge. Keep the open PR for reentry.
+        state_path = Path(env["FAKE_GH_STATE"])
+        state_path.write_text(json.dumps({"merge_pending": True}))
+        with pytest.raises(AssertionError, match="Required checks are pending"):
+            owner_wrapper("guru-finish-task", reentry, review, "--confirmed-finish")
+        state = json.loads(state_path.read_text())
+        assert state["pr"]["state"] == "OPEN"
+        del state["merge_pending"]
+        state_path.write_text(json.dumps(state))
+        assert owner_wrapper("guru-finish-task", reentry, review) == resume
+        assert git(remote, "rev-parse", "refs/heads/main") == base_head
+        invalid_merge = {**review["bookkeeping"], "merge_body": "Guru-Delivery-Head: " + "a" * 40}
+        with pytest.raises(AssertionError, match="semantic_result.bookkeeping"):
+            owner_wrapper("guru-finish-task", reentry, {**review, "bookkeeping": invalid_merge}, "--confirmed-finish")
+        assert git(remote, "rev-parse", "refs/heads/main") == base_head
+
+        finished = owner_wrapper("guru-finish-task", reentry, review, "--confirmed-finish")
     else:
-        assert invoke("--confirmed-bookkeeping-publish") == resume
-    original_merge_body = semantic["bookkeeping"]["merge_body"]
-    semantic["bookkeeping"]["merge_body"] += "\n\nGuru-Delivery-Head: " + "a" * 40
-    semantic_path.write_text(json.dumps(semantic))
-    with pytest.raises((CommandError, AssertionError)) as caught:
-        invoke("--confirmed-bookkeeping-merge")
+        finished = invoke("--confirmed-finish")
+    assert not task.exists() and (repo / archive_ref).is_dir()
+    assert "archive_dir" not in json.loads((repo / archive_ref / "task.json").read_text())
+    reentry = {"profile": "finish_reentry", "mode": public["mode"],
+               **{k: v for k, v in resume.items() if k != "exit_id"}}
+    assert owner_wrapper("guru-finish-task", reentry, {**semantic, "profile": "finish_reentry"}) == finished
     if retained_source:
-        assert "semantic_result.bookkeeping" in str(caught.value)
-    else:
-        assert caught.value.field_path == "semantic_result.bookkeeping"
-    assert not any(row[:2] == ["pr", "merge"] for row in map(json.loads, (tmp_path / "gh.log").read_text().splitlines()))
-    semantic["bookkeeping"]["merge_body"] = original_merge_body
-    semantic_path.write_text(json.dumps(semantic))
-    if missing_ownership:
-        store.path_for(key).unlink()
-    finished = invoke("--confirmed-bookkeeping-merge")
-    assert invoke() == finished
-    if retained_source:
+        assert json.loads((repo / archive_ref / "task.json").read_text()) == {
+            **before_archive, "artifact_origin": ".trellis/tasks/demo"}
+        assert before_archive["source"] == source and before_archive["lifecycle_generation"] == 0
+        assert before_archive["deliveries"][0]["delivery_result"]["result_id"] == "delivery:demo"
+        assert "outside current Task scope" in (repo / archive_ref / "prd.md").read_text()
+        assert "unverified" in (repo / archive_ref / "deliveries" / delivery_key["delivery_id"] / "design.md").read_text()
         assert json.loads(Path(env["FAKE_GH_STATE"]).read_text())["issue_state"] == "OPEN"
         calls = [json.loads(line)[:2] for line in Path(env["FAKE_GH_LOG"]).read_text().splitlines()]
         assert ["issue", "close"] not in calls
@@ -845,7 +867,10 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
                                              "--semantic-result", str(cleanup_semantic), "--confirmed-cleanup"])["exit_id"] == "cleaned"
     assert store.read(key).resources[0].state == "resolved"
     log = (tmp_path / "gh.log").read_text()
-    assert log.count('"create"') == 1 and log.count('"merge"') == 1 and '--match-head-commit' in log
+    assert log.count('"create"') == 1
+    merges = [row for row in map(json.loads, log.splitlines()) if row[:2] == ["pr", "merge"]]
+    assert len(merges) == (2 if interrupted else 1)
+    assert all(row[row.index("--match-head-commit") + 1] == store.read(key).finish_head for row in merges)
     target = git(repo, "rev-parse", "refs/remotes/origin/main")
     assert subprocess.run(["git", "cat-file", "-e", f"{target}:{archive_ref}/finish-summary.json"], cwd=repo).returncode == 0
     assert subprocess.run(["git", "cat-file", "-e", f"{target}:.trellis/tasks/demo/task.json"], cwd=repo).returncode != 0

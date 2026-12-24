@@ -157,8 +157,14 @@ current result enters `guru-finish-task`, which alone archives the generation,
 publishes and merges its separately reviewed bookkeeping PR, and verifies the
 archive on the target baseline before `success`. The bookkeeping PR is not a
 business Delivery. Only that generation's Finish ResourceSealRefDTO enters
-`guru-cleanup-task-resources` for a separate exact-resource review and
-confirmation. Cleanup does not roll back Completion, Closure, or Finish.
+`guru-cleanup-task-resources` for normal Cleanup. Before Finish, use
+`preview-task-cleanup-resources` to include exact targets in one confirmation.
+After success, independently check sealed and live resources from a retained
+checkout. A match proceeds directly. On drift, missing retained checkout or
+`manual_cleanup_required`, stop and report. Require separate confirmation
+before eligible deletion. Explicit selection and `machine_handoff` each
+require independent confirmation. Cleanup failure or partial deletion
+preserves Completion, Closure and Finish.
 `guru-reactivate-task` is a separate post-Finish owner for a normally archived
 TaskId; old-generation results cannot authorize a new generation. These five
 owners use their own package `invoke-<skill-id>` public commands, not the
@@ -1843,7 +1849,7 @@ projection, and successful checkpoint retirement within one invocation-local
 snapshot. Finalizer remains `invoke-guru-finalize-task` through
 `scripts/invoke.sh`; its Happy Path may loop only over package-declared
 same-plan deterministic recovery/reprepare transitions. Commit remains
-`prepare-task-commit` followed by confirmed `invoke-guru-create-task-commit`
+`prepare-task-commit` followed by reviewed `invoke-guru-create-task-commit`
 through `scripts/invoke.sh`. Older argument shapes select compatibility branches
 inside those same commands. Component commands remain package-owned diagnostic,
 testing, and bounded-recovery surfaces, not the normal workflow sequence.

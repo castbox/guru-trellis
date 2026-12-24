@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -275,6 +276,136 @@ def test_failed_deletion_keeps_ledger_pending_until_retry(tmp_path, monkeypatch)
     assert invoke(tmp_path, root, public, confirmed=True)["exit_id"] == "cleaned"
     assert calls == 2
     assert store.read(TaskLifecycleKey("demo", 0)).resources[0].state == "resolved"
+
+
+def preview_command(root, key, package=PACKAGE):
+    return subprocess.run([
+        str(package / "scripts/preview-task-cleanup-resources.sh"), "--root", str(root),
+        "--task-id", key.task_id, "--lifecycle-generation", str(key.lifecycle_generation), "--json",
+    ], text=True, capture_output=True)
+
+
+def preview_resources(root, key, package=PACKAGE):
+    result = preview_command(root, key, package)
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    receipt = json.loads(result.stdout)
+    assert receipt["formal_exit"] is False
+    return receipt["result"]
+
+
+def test_preview_cold_launcher_leaves_its_own_checkout_unchanged(tmp_path, monkeypatch):
+    monkeypatch.delenv("GURU_TEAM_SKIP_SELECTION_HINT_WRITE", raising=False)
+    root, _, _, _ = fixture(tmp_path)
+    launcher = tmp_path / "launcher"
+    skills = launcher / "trellis/skills/guru-team"
+    package = skills / "packages" / PACKAGE.name
+    for source in (ROOT / "runtime", ROOT / "schemas", PACKAGE):
+        shutil.copytree(source, skills / source.relative_to(ROOT),
+                        ignore=shutil.ignore_patterns("tests", "__pycache__"))
+    before = set(launcher.rglob("*"))
+    preview = preview_resources(root, TaskLifecycleKey("demo", 0), package)
+    assert preview["finish_result_id"] == "finish:demo"
+    assert set(launcher.rglob("*")) == before
+
+
+def test_preview_excludes_caller_owned_and_distinguishes_missing_generation(tmp_path):
+    root, store, _, _ = fixture(tmp_path, ownership="caller_owned")
+    registered = preview_resources(root, TaskLifecycleKey("demo", 0))
+    assert registered["ownership"] == "registered" and registered["resources"] == []
+    missing = TaskLifecycleKey("demo", 1)
+    absent = preview_resources(root, missing)
+    assert absent["ownership"] == "resource_ownership_missing" and absent["resources"] == []
+    assert store.read(missing) is None
+    git(root, "branch", "caller")
+    store.establish_current(missing, binding_revision=0, branch_name="caller",
+                            branch_ownership="caller_owned", worktree_ownership="not_applicable")
+    current = preview_resources(root, missing)
+    assert current["ownership"] == "registered" and current["finish_result_id"] is None
+    assert current["resources"] == []
+
+
+@pytest.fixture
+def preview_repository(tmp_path):
+    root = tmp_path / "repo"
+    checkout = tmp_path / "linked checkout"
+    remote = tmp_path / "github.com/example/repo.git"
+    git(tmp_path, "init", "-qb", "main", str(root))
+    git(root, "config", "user.name", "Test")
+    git(root, "config", "user.email", "test@example.invalid")
+    (root / "tracked").write_text("base")
+    git(root, "add", "tracked")
+    git(root, "commit", "-qm", "base")
+    head = git(root, "rev-parse", "HEAD")
+    git(root, "worktree", "add", "-qb", "codex/demo", str(checkout), head)
+    git(root, "init", "-q", "--bare", str(remote))
+    git(root, "remote", "add", "origin", str(remote))
+    ref = "refs/heads/codex/demo"
+    git(root, "push", "-q", "origin", ref)
+    store = ResourceLedgerStore(inspect_repository(root))
+    key = TaskLifecycleKey("demo", 2)
+    store.establish_current(key, binding_revision=0, branch_name="codex/demo",
+                            branch_ownership="guru_owned", worktree_ownership="guru_owned")
+    store.record_remote_delivery(key, expected_revision=0, remote_name="origin", repository_ref="example/repo",
+                                 branch_ref=ref, ownership="guru_owned", expected_cleanup_head=head)
+
+    return root, checkout, remote, ref, head, store, key
+
+
+@pytest.mark.parametrize("failure", ["different_repository", "unreachable"])
+def test_preview_remote_failure_is_not_an_absent_branch(preview_repository, failure):
+    root, _, remote, _, _, _, key = preview_repository
+    if failure == "different_repository":
+        other = remote.with_name("other.git")
+        git(root, "init", "-q", "--bare", str(other))
+        git(root, "remote", "set-url", "origin", str(other))
+    else:
+        remote.rename(remote.with_name("offline.git"))
+    result = preview_command(root, key)
+    assert result.returncode == 3, (result.stdout, result.stderr)
+    error = json.loads(result.stdout)
+    assert (error["code"], error["field_path"]) == ("stale_identity", "remote")
+
+
+def test_preview_live_resources_before_and_after_sealing_without_writes(tmp_path, preview_repository):
+    root, checkout, _, ref, head, store, key = preview_repository
+
+    def snapshot():
+        return {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+
+    # The same content with a new inode makes a normal git status refresh the index.
+    (checkout / "replacement").write_text("base")
+    (checkout / "replacement").replace(checkout / "tracked")
+    before = snapshot()
+    preview = preview_resources(checkout, key)
+    assert snapshot() == before
+    assert preview["finish_result_id"] is None
+    rows = {item["kind"]: item for item in preview["resources"]}
+    assert set(rows) == {"linked_worktree", "local_branch", "remote_branch"}
+    assert all(row["state"] == "current" for row in rows.values())
+    assert all(row["present"] and row["live_head"] == head and row["ref"] == ref for row in rows.values())
+    assert rows["linked_worktree"]["checkout_path"] == str(checkout.resolve())
+    assert rows["linked_worktree"]["dirty"] is False
+    assert rows["local_branch"]["checked_out"] is True
+    assert rows["remote_branch"]["remote_name"] == "origin"
+    assert rows["remote_branch"]["repository_ref"] == "example/repo"
+
+    git(checkout, "commit", "-q", "--allow-empty", "-m", "bookkeeping")
+    sealed = git(checkout, "rev-parse", "HEAD")
+    store.seal_for_finish(key, finish_result_id="finish:demo", finish_head=sealed)
+    (checkout / "new-work").write_text("keep")
+    before = snapshot()
+    after = preview_resources(root, key)
+    assert snapshot() == before
+    assert after["finish_result_id"] == "finish:demo"
+    rows = {item["kind"]: item for item in after["resources"]}
+    assert all(row["state"] == "cleanup_pending" for row in rows.values())
+    assert all(row["expected_cleanup_head"] == sealed for row in rows.values())
+    assert rows["local_branch"]["live_head"] == sealed
+    assert rows["linked_worktree"]["dirty"] is True
+    assert rows["remote_branch"]["live_head"] == head
+    git(root, "push", "-q", "origin", ":" + ref)
+    missing = next(row for row in preview_resources(root, key)["resources"] if row["kind"] == "remote_branch")
+    assert missing["present"] is False and missing["live_head"] is None
 
 
 def test_normal_cleanup_deletes_worktree_branch_and_remote_in_order(tmp_path, monkeypatch):
