@@ -1,0 +1,661 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-24-1053-confirmation-boundaries",
+  "id": "1053-confirmation-boundaries",
+  "name": "1053-confirmation-boundaries",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1053,
+    "disposition": "exact_source"
+  },
+  "title": "收敛隔离提交与收尾确认边界",
+  "description": "在隔离工作树直接执行预审提交，一次确认完成归档记账及受管清理。",
+  "dev_type": null,
+  "scope": "工作流、三个技能、测试及受管投影",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-24",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+    "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+  },
+  "deliveries": [
+    {
+      "id": "c3a35e5f-d5f1-4866-8966-9b64ea3bec3d",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+          "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+        },
+        "anchors": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4"
+        ]
+      },
+      "planning_root": "deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+        "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+      },
+      "candidate": {
+        "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+        "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+        "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+          ".agents/skills/guru-create-task-commit/SKILL.md",
+          ".agents/skills/guru-create-task-commit/references/contract.md",
+          ".agents/skills/guru-finish-task/SKILL.md",
+          ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+          ".claude/skills/guru-create-task-commit/SKILL.md",
+          ".claude/skills/guru-create-task-commit/references/contract.md",
+          ".claude/skills/guru-finish-task/SKILL.md",
+          ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+          ".cursor/skills/guru-create-task-commit/SKILL.md",
+          ".cursor/skills/guru-create-task-commit/references/contract.md",
+          ".cursor/skills/guru-finish-task/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+          ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+          ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+          ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+          ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+          ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+          ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+          ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+          ".trellis/spec/workflow/companion-scripts.md",
+          ".trellis/spec/workflow/quality-guidelines.md",
+          ".trellis/spec/workflow/workflow-contract.md",
+          ".trellis/workflow.md",
+          "docs/design/current/completion-closure.md",
+          "docs/design/current/task-delivery-lifecycle.md",
+          "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+          "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+          "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+          "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+          "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+          "docs/requirements/current/completion-closure.md",
+          "docs/requirements/current/task-delivery-lifecycle.md",
+          "docs/test/current/completion-closure.md",
+          "docs/test/current/task-delivery-lifecycle.md",
+          "trellis/guru-team-extension.json",
+          "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+          "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+          "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+          "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+          "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+          "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+          "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+          "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+          "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+          "trellis/workflows/guru-team/workflow.md"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:1881852b-7bd6-41c2-955d-ba79193bc034",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+              "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+            "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/prd.md",
+              "revision": "sha256:79bd47a8c7c262e167bb114398bcc5e1b630aae2e26895820b59b3a5f4a89a21"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+              "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/implement.md",
+              "revision": "sha256:71cea94ae60c41f2e84b73b90dc78541cb4ddda79e211e125598f3733c365f18"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:ba8dbd9e6ca2bbf356340a64be777bb26ee82838a1c2e02348b5ff66da55010f",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+              "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+            "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+          },
+          "candidate": {
+            "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+            "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+            "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+              ".agents/skills/guru-create-task-commit/SKILL.md",
+              ".agents/skills/guru-create-task-commit/references/contract.md",
+              ".agents/skills/guru-finish-task/SKILL.md",
+              ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+              ".claude/skills/guru-create-task-commit/SKILL.md",
+              ".claude/skills/guru-create-task-commit/references/contract.md",
+              ".claude/skills/guru-finish-task/SKILL.md",
+              ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/references/contract.md",
+              ".cursor/skills/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              ".trellis/spec/workflow/companion-scripts.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/design/current/completion-closure.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+              "docs/requirements/current/completion-closure.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/completion-closure.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/guru-team-extension.json",
+              "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:1881852b-7bd6-41c2-955d-ba79193bc034",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/implement.md",
+              "revision": "sha256:71cea94ae60c41f2e84b73b90dc78541cb4ddda79e211e125598f3733c365f18"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:ba8dbd9e6ca2bbf356340a64be777bb26ee82838a1c2e02348b5ff66da55010f",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+              "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+            "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+          },
+          "candidate": {
+            "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+            "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+            "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+              ".agents/skills/guru-create-task-commit/SKILL.md",
+              ".agents/skills/guru-create-task-commit/references/contract.md",
+              ".agents/skills/guru-finish-task/SKILL.md",
+              ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+              ".claude/skills/guru-create-task-commit/SKILL.md",
+              ".claude/skills/guru-create-task-commit/references/contract.md",
+              ".claude/skills/guru-finish-task/SKILL.md",
+              ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/references/contract.md",
+              ".cursor/skills/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              ".trellis/spec/workflow/companion-scripts.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/design/current/completion-closure.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+              "docs/requirements/current/completion-closure.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/completion-closure.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/guru-team-extension.json",
+              "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "check:ba8dbd9e6ca2bbf356340a64be777bb26ee82838a1c2e02348b5ff66da55010f",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/implement.md",
+              "revision": "sha256:71cea94ae60c41f2e84b73b90dc78541cb4ddda79e211e125598f3733c365f18"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:b7d96b73db92160f21ae08c161cd95925f6a295bbfbf4d88fabd88dc0be9c3bb",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+              "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/design.md",
+            "revision": "sha256:96d5065f20735e6f658a18aa9a2bd8ac790d8f075fdb789e91d9bfbf42aec673"
+          },
+          "candidate": {
+            "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+            "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+            "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+              ".agents/skills/guru-create-task-commit/SKILL.md",
+              ".agents/skills/guru-create-task-commit/references/contract.md",
+              ".agents/skills/guru-finish-task/SKILL.md",
+              ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+              ".claude/skills/guru-create-task-commit/SKILL.md",
+              ".claude/skills/guru-create-task-commit/references/contract.md",
+              ".claude/skills/guru-finish-task/SKILL.md",
+              ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/SKILL.md",
+              ".cursor/skills/guru-create-task-commit/references/contract.md",
+              ".cursor/skills/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+              ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+              ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+              ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+              ".trellis/spec/workflow/companion-scripts.md",
+              ".trellis/spec/workflow/quality-guidelines.md",
+              ".trellis/spec/workflow/workflow-contract.md",
+              ".trellis/workflow.md",
+              "docs/design/current/completion-closure.md",
+              "docs/design/current/task-delivery-lifecycle.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+              "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+              "docs/requirements/current/completion-closure.md",
+              "docs/requirements/current/task-delivery-lifecycle.md",
+              "docs/test/current/completion-closure.md",
+              "docs/test/current/task-delivery-lifecycle.md",
+              "trellis/guru-team-extension.json",
+              "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+              "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+              "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+              "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+              "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+              "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+              "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+              "trellis/workflows/guru-team/workflow.md"
+            ]
+          },
+          "predecessor_result_id": "full-review:ba8dbd9e6ca2bbf356340a64be777bb26ee82838a1c2e02348b5ff66da55010f",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/deliveries/c3a35e5f-d5f1-4866-8966-9b64ea3bec3d/implement.md",
+              "revision": "sha256:71cea94ae60c41f2e84b73b90dc78541cb4ddda79e211e125598f3733c365f18"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:38c0d4aef9db4ef8a4e1ee06c804947fd5e747f23513ffe8a6b42753c66c7ed3",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1054",
+            "revision": "sha256:635709e41cbfe107d8e0781ff97c9df772a0886000d3745fd995fb28fb4065ce"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+          "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+          "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+            ".agents/skills/guru-create-task-commit/SKILL.md",
+            ".agents/skills/guru-create-task-commit/references/contract.md",
+            ".agents/skills/guru-finish-task/SKILL.md",
+            ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+            ".claude/skills/guru-create-task-commit/SKILL.md",
+            ".claude/skills/guru-create-task-commit/references/contract.md",
+            ".claude/skills/guru-finish-task/SKILL.md",
+            ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+            ".cursor/skills/guru-create-task-commit/SKILL.md",
+            ".cursor/skills/guru-create-task-commit/references/contract.md",
+            ".cursor/skills/guru-finish-task/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+            ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+            ".trellis/spec/workflow/companion-scripts.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "docs/design/current/completion-closure.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+            "docs/requirements/current/completion-closure.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/completion-closure.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/guru-team-extension.json",
+            "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+            "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1054,
+        "reviewed_head": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1054",
+          "revision": "sha256:635709e41cbfe107d8e0781ff97c9df772a0886000d3745fd995fb28fb4065ce"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:83b85359b7f45bdfddb9958b6fb1f92f79eae205",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1054",
+            "revision": "83b85359b7f45bdfddb9958b6fb1f92f79eae205"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "a2e3756b386221e48cac9f9fe52188965b4f3b33",
+          "content_ref": "sha256:b69deb578ec7c474aeb2f36f4f7f4fefec7f8ae9d5c42fe724adf36348d0df6a",
+          "head_ref": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-cleanup-task-resources/SKILL.md",
+            ".agents/skills/guru-create-task-commit/SKILL.md",
+            ".agents/skills/guru-create-task-commit/references/contract.md",
+            ".agents/skills/guru-finish-task/SKILL.md",
+            ".claude/skills/guru-cleanup-task-resources/SKILL.md",
+            ".claude/skills/guru-create-task-commit/SKILL.md",
+            ".claude/skills/guru-create-task-commit/references/contract.md",
+            ".claude/skills/guru-finish-task/SKILL.md",
+            ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
+            ".cursor/skills/guru-create-task-commit/SKILL.md",
+            ".cursor/skills/guru-create-task-commit/references/contract.md",
+            ".cursor/skills/guru-finish-task/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/commands.json",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/interface.json",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/check.py",
+            ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/commands.json",
+            ".trellis/guru-team/skills/packages/guru-create-task-commit/references/contract.md",
+            ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-finish-task/commands.json",
+            ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
+            ".trellis/spec/workflow/companion-scripts.md",
+            ".trellis/spec/workflow/quality-guidelines.md",
+            ".trellis/spec/workflow/workflow-contract.md",
+            ".trellis/workflow.md",
+            "docs/design/current/completion-closure.md",
+            "docs/design/current/task-delivery-lifecycle.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/design.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/manifest.yaml",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/requirements.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/test.md",
+            "docs/requirements-design-test-contributions/1053-confirmation-boundaries/traceability.md",
+            "docs/requirements/current/completion-closure.md",
+            "docs/requirements/current/task-delivery-lifecycle.md",
+            "docs/test/current/completion-closure.md",
+            "docs/test/current/task-delivery-lifecycle.md",
+            "trellis/guru-team-extension.json",
+            "trellis/presets/guru-team/spec/workflow/companion-scripts.md",
+            "trellis/presets/guru-team/spec/workflow/quality-guidelines.md",
+            "trellis/presets/guru-team/spec/workflow/workflow-contract.md",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/commands.json",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/interface.json",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/check.py",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
+            "trellis/skills/guru-team/packages/guru-cleanup-task-resources/tests/test_cleanup_contract.py",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/commands.json",
+            "trellis/skills/guru-team/packages/guru-create-task-commit/references/contract.md",
+            "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-finish-task/commands.json",
+            "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_adopt_merged_pr_journey.py",
+            "trellis/skills/guru-team/packages/guru-finish-task/tests/test_finish_contract.py",
+            "trellis/workflows/guru-team/workflow.md"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1054,
+        "reviewed_head": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f",
+        "merge_commit": "83b85359b7f45bdfddb9958b6fb1f92f79eae205",
+        "target_ref": "main"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:1053-83b85359b7f45bdfddb9958b6fb1f92f79eae205",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1054",
+          "revision": "83b85359b7f45bdfddb9958b6fb1f92f79eae205"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/51601605196",
+          "revision": "07c9b57e957669868f7117c0b4e8f2b6b5eb052f"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/prd.md",
+        "revision": "sha256:6ad69fb2974f026ba2ab19c2b50ac5f7b50d7a7005c2249ea7cf6cb590a9656e"
+      },
+      "delivery_result_ids": [
+        "delivery:83b85359b7f45bdfddb9958b6fb1f92f79eae205"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:1a98db65eab19ad495ab7b0c",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1053",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-24-1053-confirmation-boundaries/closeout/closure/Y2xvc3VyZToxYTk4ZGI2NWVhYjE5YWQ0OTVhYjdiMGM.json",
+          "revision": "sha256:bb29f1c806040d8892abad1d77dff4e01f5a3d0b9889b1064bb4a767ecff0c8e"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:1053-83b85359b7f45bdfddb9958b6fb1f92f79eae205",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1053",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
