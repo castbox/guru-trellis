@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -277,15 +278,34 @@ def test_failed_deletion_keeps_ledger_pending_until_retry(tmp_path, monkeypatch)
     assert store.read(TaskLifecycleKey("demo", 0)).resources[0].state == "resolved"
 
 
-def preview_resources(root, key):
-    result = subprocess.run([
-        str(PACKAGE / "scripts/preview-task-cleanup-resources.sh"), "--root", str(root),
+def preview_command(root, key, package=PACKAGE):
+    return subprocess.run([
+        str(package / "scripts/preview-task-cleanup-resources.sh"), "--root", str(root),
         "--task-id", key.task_id, "--lifecycle-generation", str(key.lifecycle_generation), "--json",
     ], text=True, capture_output=True)
+
+
+def preview_resources(root, key, package=PACKAGE):
+    result = preview_command(root, key, package)
     assert result.returncode == 0, (result.stdout, result.stderr)
     receipt = json.loads(result.stdout)
     assert receipt["formal_exit"] is False
     return receipt["result"]
+
+
+def test_preview_cold_launcher_leaves_its_own_checkout_unchanged(tmp_path, monkeypatch):
+    monkeypatch.delenv("GURU_TEAM_SKIP_SELECTION_HINT_WRITE", raising=False)
+    root, _, _, _ = fixture(tmp_path)
+    launcher = tmp_path / "launcher"
+    skills = launcher / "trellis/skills/guru-team"
+    package = skills / "packages" / PACKAGE.name
+    for source in (ROOT / "runtime", ROOT / "schemas", PACKAGE):
+        shutil.copytree(source, skills / source.relative_to(ROOT),
+                        ignore=shutil.ignore_patterns("tests", "__pycache__"))
+    before = set(launcher.rglob("*"))
+    preview = preview_resources(root, TaskLifecycleKey("demo", 0), package)
+    assert preview["finish_result_id"] == "finish:demo"
+    assert set(launcher.rglob("*")) == before
 
 
 def test_preview_excludes_caller_owned_and_distinguishes_missing_generation(tmp_path):
@@ -296,9 +316,16 @@ def test_preview_excludes_caller_owned_and_distinguishes_missing_generation(tmp_
     absent = preview_resources(root, missing)
     assert absent["ownership"] == "resource_ownership_missing" and absent["resources"] == []
     assert store.read(missing) is None
+    git(root, "branch", "caller")
+    store.establish_current(missing, binding_revision=0, branch_name="caller",
+                            branch_ownership="caller_owned", worktree_ownership="not_applicable")
+    current = preview_resources(root, missing)
+    assert current["ownership"] == "registered" and current["finish_result_id"] is None
+    assert current["resources"] == []
 
 
-def test_preview_live_resources_before_and_after_sealing_without_writes(tmp_path):
+@pytest.fixture
+def preview_repository(tmp_path):
     root = tmp_path / "repo"
     checkout = tmp_path / "linked checkout"
     remote = tmp_path / "github.com/example/repo.git"
@@ -320,6 +347,27 @@ def test_preview_live_resources_before_and_after_sealing_without_writes(tmp_path
                             branch_ownership="guru_owned", worktree_ownership="guru_owned")
     store.record_remote_delivery(key, expected_revision=0, remote_name="origin", repository_ref="example/repo",
                                  branch_ref=ref, ownership="guru_owned", expected_cleanup_head=head)
+
+    return root, checkout, remote, ref, head, store, key
+
+
+@pytest.mark.parametrize("failure", ["different_repository", "unreachable"])
+def test_preview_remote_failure_is_not_an_absent_branch(preview_repository, failure):
+    root, _, remote, _, _, _, key = preview_repository
+    if failure == "different_repository":
+        other = remote.with_name("other.git")
+        git(root, "init", "-q", "--bare", str(other))
+        git(root, "remote", "set-url", "origin", str(other))
+    else:
+        remote.rename(remote.with_name("offline.git"))
+    result = preview_command(root, key)
+    assert result.returncode == 3, (result.stdout, result.stderr)
+    error = json.loads(result.stdout)
+    assert (error["code"], error["field_path"]) == ("stale_identity", "remote")
+
+
+def test_preview_live_resources_before_and_after_sealing_without_writes(tmp_path, preview_repository):
+    root, checkout, _, ref, head, store, key = preview_repository
 
     def snapshot():
         return {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}

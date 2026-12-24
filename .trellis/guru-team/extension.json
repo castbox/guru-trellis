@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-24T13:27:12Z",
+  "installed_at": "2026-12-24T13:52:49Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "02fa41d37ed24e5adc7cbd6d737850f4977c6a96",
-    "commit": "02fa41d37ed24e5adc7cbd6d737850f4977c6a96",
+    "ref": "c7ba5f2a32a57abaed2a73c328f908d342f69712",
+    "commit": "c7ba5f2a32a57abaed2a73c328f908d342f69712",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1399,7 +1399,7 @@
       {
         "id": "guru-cleanup-task-resources",
         "interface_sha256": "6937edd4b8090a3b29f997b5c34990af84b851c3a8fb51d040e09afe47ab742e",
-        "tree_sha256": "cb68497f3f23d997c6cd0b65f64ecfe3ff306b92be845cf0587356ee95a6754f"
+        "tree_sha256": "dc0c0eef9aec9f6c02807effdac21ad8234a5c80f7d2e82f6f3f85d67ec589a5"
       },
       {
         "id": "guru-complete-task-closure",
@@ -6520,7 +6520,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/scripts/preview-task-cleanup-resources.sh",
-        "sha256": "d2bd72c6f0b8a00d1b95cfb893be8614ea275ea269615df12da0289f293c7846",
+        "sha256": "1bb86e4d9faca349db7dfb5950cc25a05e89c4895c5386d637a57f2056dc742d",
         "executable": true,
         "action": "installed"
       },
