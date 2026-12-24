@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "id": "release-v0-7-0-guru-17",
+  "name": "release-v0-7-0-guru-17",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1049,
+    "disposition": "reference_only"
+  },
+  "title": "发布 Guru Trellis v0.7.0-guru.17（阶段一准备）",
+  "description": "按仓库发版合同完成 v0.7.0-guru.17 阶段一准备（D1 源码与公开文档更新，D2 source_locked 本地安装采用），引用 #1049",
+  "dev_type": null,
+  "scope": "castbox/guru-trellis 阶段一发版准备（D1 版本清单、公开说明与完整源码；D2 合入后 source_locked 实际安装收敛），均以 reference_only 引用 #1049",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-24",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/prd.md",
+    "revision": "sha256:a3097b22566d8f9c0652828de65ffa05f6701fdcdbb5ca27db2ee5e96c7215ce"
+  },
+  "deliveries": [
+    {
+      "id": "2bcd8746-1489-43bc-8925-4dd12bdb9b6f",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/prd.md",
+          "revision": "sha256:a3097b22566d8f9c0652828de65ffa05f6701fdcdbb5ca27db2ee5e96c7215ce"
+        },
+        "anchors": [
+          "REQ-01",
+          "REQ-02",
+          "REQ-03",
+          "REQ-04",
+          "REQ-05",
+          "AC-01",
+          "AC-02",
+          "AC-04"
+        ]
+      },
+      "planning_root": "deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f/design.md",
+        "revision": "sha256:18718581b0c6b23ea6acf176aa4e9dda278577d72895d8049943744a0410bc7c"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:979bb50f-99c7-499e-a4b7-70e666758a8b",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/prd.md",
+              "revision": "sha256:a3097b22566d8f9c0652828de65ffa05f6701fdcdbb5ca27db2ee5e96c7215ce"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "REQ-04",
+              "REQ-05",
+              "AC-01",
+              "AC-02",
+              "AC-04"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f/design.md",
+            "revision": "sha256:18718581b0c6b23ea6acf176aa4e9dda278577d72895d8049943744a0410bc7c"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f/prd.md",
+              "revision": "sha256:ae8bec39be22ee9e618f5f599592ea216723e1dfa66cd37fc13045204e7c49c1"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f/design.md",
+              "revision": "sha256:18718581b0c6b23ea6acf176aa4e9dda278577d72895d8049943744a0410bc7c"
+            },
+            {
+              "locator": ".trellis/tasks/12-24-release-v0-7-0-guru-17/deliveries/2bcd8746-1489-43bc-8925-4dd12bdb9b6f/implement.md",
+              "revision": "sha256:a2ef1b2e31ddb57dc7f8f889972fad530bd07c4388668e750546024660534b25"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
