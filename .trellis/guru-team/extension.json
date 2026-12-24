@@ -4,7 +4,7 @@
     "schema_version": "1.0",
     "extension_id": "guru-team",
     "name": "Guru Team Trellis Extension",
-    "version": "0.7.0-guru.16",
+    "version": "0.7.0-guru.17",
     "workflow_template_id": "guru-team",
     "marketplace_index_schema_version": 1,
     "target_trellis_cli": "0.7.0-castbox.6",
@@ -1191,12 +1191,12 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-23T12:03:43Z",
+  "installed_at": "2026-12-24T06:22:30Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "fe8e466d6671f4e1207d3581fb0e2c643358349e",
-    "commit": "fe8e466d6671f4e1207d3581fb0e2c643358349e",
-    "tree_state": "dirty",
+    "ref": "84199970812360b768476cbbce71820c585c95b9",
+    "commit": "84199970812360b768476cbbce71820c585c95b9",
+    "tree_state": "clean",
     "is_mutable_ref": false
   },
   "install": {
@@ -1553,7 +1553,7 @@
       {
         "id": "guru-upgrade-installation",
         "interface_sha256": "95025b92403dc5ad8eb79e06f77652a757b13c08b7ebdd7f80558262c9dad07d",
-        "tree_sha256": "497f0828883cbc54d01cac15b7d1402f1957e167326f55ca278a18c300ac47c4"
+        "tree_sha256": "345800167aa43a3999f2f26a0a0e994183287073c7dcb80700b297587f6d7d0b"
       },
       {
         "id": "guru-upgrade-tools",
@@ -1927,7 +1927,7 @@
       {
         "path": ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
         "source": "trellis/skills/guru-team/consumers/stop/production/upgrade-installation-upgraded.schema.json",
-        "sha256": "1b3a6711abdb55931d61fa3fc8357553aee85d1c5e160bb457144a0c36682207",
+        "sha256": "9af3ce3e5a1761d5b6c70b4674bf47471f4ac45141d04a462a8982ac9cba1667",
         "executable": false,
         "action": "installed"
       },
@@ -19168,7 +19168,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
-        "sha256": "1b3a6711abdb55931d61fa3fc8357553aee85d1c5e160bb457144a0c36682207",
+        "sha256": "9af3ce3e5a1761d5b6c70b4674bf47471f4ac45141d04a462a8982ac9cba1667",
         "executable": false,
         "action": "installed"
       },
@@ -19259,7 +19259,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
-        "sha256": "100eea239b490484920373414ea6395fe1f7774faf32c79e238abf5a644297ff",
+        "sha256": "65c867f9f269d3ff2be29ed27f219e8add2c0e7587063a687ffa79c161cb1428",
         "executable": false,
         "action": "installed"
       },
@@ -19322,7 +19322,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/runtime/owner.py",
-        "sha256": "b0ce2db06673f0b8daad0a7a1dfc262376c575f249162565aae5a49a8da6bccc",
+        "sha256": "84c63ee2261d406eb6430ea77f736c222a12765157464737b6128ee9bdc03728",
         "executable": false,
         "action": "installed"
       },
@@ -19441,7 +19441,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json",
         "source": "trellis/skills/guru-team/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json",
-        "sha256": "9f1858343d90e1b7d8fcc9630ea14a6c0ea665511db8b93eb02c06f4bc161b04",
+        "sha256": "2043afe6ce3c1f4be210bb5d50920d5fb9d9511d622bf2f835ea86ba836e1b5a",
         "executable": false,
         "action": "installed"
       },

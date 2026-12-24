@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "清晰技术写作规范"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "跨技术栈清洁设计与反防御规范"}
+{"file": ".agents/skills/release-guru-trellis-version/references/contract.md", "reason": "仓库两阶段发版合同"}
+{"file": ".agents/skills/guru-upgrade-tools/references/contract.md", "reason": "source_locked 工具维护合同"}
+{"file": ".trellis/guru-team/extension.json", "reason": "目标工作树已安装扩展清单"}
+{"file": ".trellis/.version", "reason": "目标工作树 CLI 版本文件"}
