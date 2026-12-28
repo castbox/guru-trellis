@@ -94,7 +94,7 @@ DAG 只暂停真正依赖障碍的工作，按原 failure policy 继续合法独
 
 实施前刷新采用历史的入口、provider、版本、终点、原约束及首失当处置；提供可移植去敏说明，不能只给本机聊天链接。确证缺陷保留首失当/修复后对照；不复现或历史缺项时诚实说明。源码/package、实际受管投影和真实 Agent 行为分别报告；关键词、parity或案例存在不替行为，无法运行记未验证。
 
-保留显式调用、仅 codex 投影、双宿主发现、instruction_only、原调度/身份/资源/各仓单集成 owner/gate/确认/public exits。按原安装 owner 同步并核定向回归、reapply/drift、mode/sidecar，报告实际平台与mode边界。普通本项不承担完整Release/Upgrade矩阵，不接管原业务会话、操作生产或发布版本，不新增脚本调度器、授权记录、持久协调台账或固定审批链。
+保持 `codex` 平台目标投影（在包含 `codex` 的默认共享 `.agents/skills` 安装下供双宿主发现；单独仅选非 `codex` 平台时不投影）。保留显式调用、instruction_only、原调度/身份/资源/各仓单集成 owner/gate/确认/public exits。按原安装 owner 同步并核定向回归、reapply/drift、mode/sidecar，报告实际平台与mode边界。普通本项不承担完整Release/Upgrade矩阵，不接管原业务会话、操作生产或发布版本，不新增脚本调度器、授权记录、持久协调台账或固定审批链。
 
 
 ## 来源与适用边界

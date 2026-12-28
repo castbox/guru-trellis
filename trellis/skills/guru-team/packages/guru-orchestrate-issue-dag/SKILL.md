@@ -44,7 +44,7 @@ uncertain or changed ranges from that provider before continuing.
 | Trigger | Section in shared appendix unless marked local |
 | --- | --- |
 | Missing checkout, project, trust or setup | `### Environment Readiness` |
-| Step anomaly, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
+| Step anomaly, stale worktree registration, converged Issue body revision, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
 | Resuming a legacy timer run | `### Migration From Timer-Based Supervision` |
 | `contract_dependencies` or equivalent live contract need | Local `### Contract Readiness And Mock Development` |
 | Real integration or acceptance preparation | Local `### Target Business Readiness` |

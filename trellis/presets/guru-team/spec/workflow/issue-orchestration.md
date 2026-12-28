@@ -326,6 +326,10 @@ when no permitted work remains; they do not justify an ownerless endless wait.
 
 #### Current Disposition
 
+For a step anomaly, interruption or binding recovery, or for a DAG node's
+stale worktree registration or converged Issue body revision, read
+`### Supported Workflow Recovery And Interruption Resume` before acting.
+
 Use the latest actual turn, last instruction, live gates and current scope.
 At an unexpected idle stop resolve the earliest unmet prerequisite. For a
 covered routine decision give the same child the remaining continuous segment
@@ -624,8 +628,16 @@ the core observation cycle. Stay in the active turn while supervising.
   creation only when the user requires an unsupported model ID that
   `CreateConversation` rejects.
 
-For each blind reviewer use `invoke_subagent(TypeName="research")` with empty
-history and a read-only assignment. Verify the local checkout and remote.
+Verify the local checkout and remote. For each blind reviewer use
+`invoke_subagent(TypeName="self")` with empty history. Check that the actual
+prelude carries only minimal workspace pointers and no Task narrative.
+Include this strict read-only boundary in each dispatch prompt:
+
+> Use only `read_file`, `git -C <target_abs_git_root> show`,
+> `git -C <target_abs_git_root> diff`, `gh issue view <number> --repo <owner/repo>`,
+> `rg` and approved read-only checks. Inspect the specified commits even when
+> the checkout is on the base or the target is outside the current workspace.
+> Never write files, Git refs, runtime state or external systems.
 
 Use Antigravity's native local **Conversations API** (`ConversationService`
 over Connect HTTP+JSON at `http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/<Method>`

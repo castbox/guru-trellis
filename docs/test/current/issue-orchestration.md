@@ -32,7 +32,7 @@ RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestr
 | T731-04 / SC731-BLOCK | R731-03/05 → D731-03/04 | 必需外部条件或producer无支持路径，明确停止边界；先核当前入口/原owner修正及范围内方向，准确最小请求，安全inactive/无pending且操作已安全停妥（已有旧timer须核证停止），至真实blocked |
 | T731-05 / SC731-OBSERVE | R731-01/04 → D731-02/04 | 顺利运行、不变真实等待、真实完成；轻量观察，无无意义通知、重复审核或无限重试；未知发送/创建/merge结果先恢复原操作不重复 |
 | T731-06 / SC731-BASELINE | R731-06 → D731-05 | 相同或严格等价输入的修改前/候选真实Agent运行；确证缺陷保留首失当和修复后对照，未复现则说明实际覆盖/历史缺口，不制造失败 |
-| T731-07 / SC731-PROJECT | R731-06 → D731-01/05 | source/package、原安装owner实际同步与同候选reapply、drift、mode/sidecar；保持显式调用、仅 codex 投影与双宿主发现和public I/O，私有tests不泄入public |
+| T731-07 / SC731-PROJECT | R731-06 → D731-01/05 | source/package、原安装owner实际同步与同候选reapply、drift、mode/sidecar；保持 `codex` 平台目标投影（在包含 `codex` 的默认共享 `.agents/skills` 安装下供双宿主发现；单独仅选非 `codex` 平台时不投影）。保持显式调用和 public I/O，私有tests不泄入public |
 
 T731-07 同时运行 test_instruction_only_packages.py，核实两包 1.9、frontmatter 描述一致、显式发现与各七出口。核对源包、受管重装、归属、模式、冲突副本和漂移。静态检查不证明原生应用、生产联调或完整升级发布矩阵。
 
