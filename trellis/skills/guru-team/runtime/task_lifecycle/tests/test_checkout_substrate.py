@@ -949,6 +949,7 @@ class CheckoutSubstrateTests(unittest.TestCase):
         with spy:
             wrong = select_or_specify(request, explicit_target=foreign_a)
         self.assertEqual((wrong.kind, wrong.reason_code), ("authority_conflict", "wrong_repository"))
+        self.assertEqual([row[0] for row in calls].count("worktree"), 3)
         self.assertEqual([row[0] for row in calls].count("status"), 0)
         rev_parse_cwds = [row[1] for row in calls if row[0] == "rev-parse"]
         self.assertIn(foreign_a.resolve(), rev_parse_cwds)
@@ -1011,7 +1012,42 @@ class CheckoutSubstrateTests(unittest.TestCase):
             self.fixture.head,
         )
         self.assertEqual([row[1] for row in rollback_calls if row[0] == "status"], [target.resolve()])
+        self.assertEqual([row[0] for row in rollback_calls].count("worktree"), 2)
         self.assertFalse(any(row[3][:2] == ("worktree", "remove") for row in rollback_calls))
+
+    def test_explicit_local_target_reuses_registrations_and_populates_dirty_only_for_matching_branch(self) -> None:
+        unrelated, _ = self._populate_dirty_background_worktrees()
+        self.fixture.branch("task-explicit-local")
+        target = self.fixture.linked(self.root, "task-explicit-local").resolve()
+        request = self.request("task-explicit-local", head=self.fixture.head)
+
+        calls_mismatch, spy_mismatch = self._capture_git_calls()
+        with spy_mismatch:
+            mismatch = select_or_specify(request, explicit_target=unrelated[0])
+        self.assertEqual((mismatch.kind, mismatch.reason_code), ("selection_required", "branch_mismatch"))
+        self.assertEqual([row[0] for row in calls_mismatch].count("worktree"), 2)
+        self.assertEqual([row[1] for row in calls_mismatch if row[0] == "status"], [target])
+
+        calls_clean, spy_clean = self._capture_git_calls()
+        with spy_clean:
+            clean_explicit = select_or_specify(request, explicit_target=target)
+        self.assertEqual((clean_explicit.kind, clean_explicit.reason_code), ("checkout_resolved", "selected_target_revalidated"))
+        self.assertEqual(clean_explicit.selected.facts.path, target)
+        self.assertEqual([row[0] for row in calls_clean].count("worktree"), 3)
+        self.assertEqual([row[1] for row in calls_clean if row[0] == "status"], [target, target, target])
+
+        (target / "README.md").write_text("dirty-explicit\n", encoding="utf-8")
+        (target / "explicit-untracked.txt").write_text("dirty\n", encoding="utf-8")
+        calls_dirty, spy_dirty = self._capture_git_calls()
+        with spy_dirty:
+            dirty_explicit = select_or_specify(request, explicit_target=target)
+        self.assertEqual((dirty_explicit.kind, dirty_explicit.reason_code), ("selection_required", "dirty_checkout"))
+        self.assertEqual([row[0] for row in calls_dirty].count("worktree"), 2)
+        self.assertEqual([row[1] for row in calls_dirty if row[0] == "status"], [target, target])
+        explicit_candidate = dirty_explicit.candidates[-1]
+        self.assertEqual((explicit_candidate.status, explicit_candidate.reason_code), ("invalid_candidate", "dirty_checkout"))
+        self.assertTrue(any("README.md" in item for item in explicit_candidate.reason_refs))
+        self.assertTrue(any("explicit-untracked.txt" in item for item in explicit_candidate.reason_refs))
 
 
 if __name__ == "__main__":

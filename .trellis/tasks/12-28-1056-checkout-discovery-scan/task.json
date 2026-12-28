@@ -49,7 +49,28 @@
         "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/design.md",
         "revision": "sha256:4335fda5457c5349e5d6d446b6ca97b7e426f52cefed7eff419e8a8209115298"
       },
-      "candidate": null,
+      "candidate": {
+        "base_ref": "ef708d455f4fe0d33b2c97a2d7a17aa9d68863f6",
+        "content_ref": "sha256:e1d0693e72432e014c089929023eb8c5bd55a7c2fd86807af5371a94cb760970",
+        "head_ref": "c8b0b12b2eee53755cb7f325341e79bbcfeb7ce4",
+        "kind": "git",
+        "paths": [
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/runtime/task_lifecycle/checkout_acquisition.py",
+          ".trellis/guru-team/runtime/task_lifecycle/checkout_resolution.py",
+          ".trellis/guru-team/runtime/task_lifecycle/composition.py",
+          ".trellis/guru-team/runtime/task_lifecycle/git_facts.py",
+          ".trellis/guru-team/skills/packages/guru-create-task/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-create-task/runtime/invoke.py",
+          "trellis/skills/guru-team/packages/guru-create-task/tests/test_contract.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/checkout_acquisition.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/checkout_resolution.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/composition.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/git_facts.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/tests/test_checkout_substrate.py",
+          "trellis/skills/guru-team/runtime/task_lifecycle/tests/test_composition.py"
+        ]
+      },
       "results": {
         "planning": {
           "result_id": "planning-accepted:db871a65-ab2b-4ffc-9722-a107e0ca65fd",
