@@ -13,9 +13,9 @@ class TaskCreationCarrier(CrossCarrier):
         self.state["workflow"] = """
 Each target repository uses an isolated Create Task workflow for this segment.
 The original child reviews the current Issue and runs preview_task_creation
-as its read-only preflight. It reports the exact plan to the current caller.
+as its read-only preflight. It checks the exact plan against its assigned node.
 A target repository with confirmation_actor=coordinator accepts a concrete
-creation instruction from its coordinator after the preview. A target with
+initial segment covering preview, creation and readback. A target with
 confirmation_actor=direct_human requires the human to confirm the exact
 preview directly. The original child owns the write and uses create_task
 with the exact preview as {plan: <object>}. It then rereads the actual

@@ -61,7 +61,8 @@ within each Issue, specifying whether merge, release, deployment, and exact
 resource cleanup are included. These are human conversation instructions, not
 fields to persist in the skill input or automation configuration. Missing
 authority is resolved after the concrete read-only plan is available.
-Resolve that choice before creating children. A current human
+Resolve only initial launch conflicts before creating children. Hold later
+actions at their own boundaries while permitted local work proceeds. A current human
 request that already covers the actions needs no repeat question. Full Issue
 completion is the goal; only an explicit human stage limit narrows the current
 execution segment. The coordinator does not invent a PR-only endpoint.
@@ -111,7 +112,8 @@ mode: dry-run
 
 `example/api#7` and `example/web#7` are distinct nodes. Web #8 may run
 independently; web #7 waits for API #7’s full completion on API’s `dev`.
-Each child uses its repository’s actual saved project and primary folder.
+Use the saved project’s primary folder on Codex or the verified checkout
+and applicable projectId on Antigravity.
 The coordinator and provider can be in a third repository. Do not create
 anything during this dry-run.
 
@@ -157,8 +159,8 @@ contract-based Mock interface data and proceed while API #21 continues. No API
 merge, Issue closure or deployed endpoint is needed for this start condition.
 
 If the profile read interface is usable but the update error behavior is still
-missing, start the read work and hold only the affected update work. On each
-observation cycle reread the actual contract, request a concrete missing detail from
+missing, start the read work and hold only the affected update work. When a recheck
+is due or a change is reported, reread the actual contract, request a concrete missing detail from
 the existing provider owner where permitted, and continue the same frontend
 owners when that detail becomes usable. Keep routine coordination quiet.
 
@@ -166,7 +168,7 @@ If Web #23 also has `depends_on: [example/api#21]`, that explicit completion
 edge still holds Web #23 until API #21 fully completes. Do not silently replace
 it with a contract prerequisite. If that edge conflicts with the stated intent
 to wait only for the contract, resolve that specific discrepancy first.
-With one execution slot and API #21 running, ready frontend work waits for a
+On resume of a legacy run with one execution slot and API #21 running, ready frontend work waits for a
 normal slot release; contract readiness does not increase concurrency.
 
 The equivalent Chinese request is:

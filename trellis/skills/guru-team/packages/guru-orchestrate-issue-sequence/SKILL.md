@@ -1,84 +1,85 @@
 ---
 name: guru-orchestrate-issue-sequence
-description: Explicitly coordinate an ordered GitHub Issue chain across separate Codex chats and worktrees. Invoke by name when each Issue must fully finish before the next begins, with native observation and live completion proof. Do not use implicitly or for unordered parallel work. Discussing the Skill or requesting a dry-run does not launch execution.
+description: Explicitly coordinate an ordered GitHub Issue chain across separate Codex or Antigravity conversations and isolated worktrees. Invoke by name when each Issue must fully finish before the next begins, with native observation and live completion proof. Do not use implicitly or for unordered parallel work. Discussing the Skill or requesting a dry-run does not launch execution.
 ---
 
 # Guru Issue Sequence Orchestrator
 
-`judgment_mode=semantic`. This standalone Codex Skill owns one repository's
-strictly ordered Issue chain. Keep at most one current Issue child, including
-pending creation. Complete and verify that Issue before creating or adopting
-the next. Full Issue completion remains the goal; explicit human stage limits
-only bound the current execution segment. The coordinator judges progress and
-completion proof; it does not implement Issues or replace their repository workflow.
+`judgment_mode=semantic`. Explicit standalone invocation only.
+Keep strict `complete-before-next` order in one repository.
+The coordinator decides scope, progress and release from independent evidence.
+Native host tools, Git, GitHub and original target owners execute operations.
+Each Issue runs in a visible top-level conversation and dedicated worktree.
+The coordinator never implements a node or creates a Task or status store.
 
-## Load The Same-Provider Contracts
+**Before merge, dispatch three distinct empty-history read-only subagents**
+inside the coordinator session for Architecture first, then business coverage
+and test effectiveness. Follow the shared independent review method. These
+reviewers never replace an Issue conversation or formal Branch Review.
 
-Resolve the complete Guru source or installation providing this Skill. Before
-substantive output, fully read its `clear-technical-writing.md`. The source spec
-root is `trellis/presets/guru-team/spec/workflow`; the installed root is
-`.trellis/spec/workflow`. Until loading succeeds, give only a short progress or
-missing-file diagnostic. After recovery, load it and continue without new approval.
+## Read By Heading
 
-Before preflight, live execution, each observation cycle or recovery, have that same
-provider's `issue-orchestration.md` and this package's
-[complete chain contract](references/chain-contract.md) fully loaded. Package-local references
-come from `trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence` in
-source or `.trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence`
-after installation. A discovery projection is only an entry locator. Do not
-mix providers or use a historical personal copy. The target repository may be
-elsewhere and need not install these orchestration Skills.
+Resolve this entry to one complete provider, even through a projection or
+symlink. Use `trellis/presets/guru-team/spec/workflow` with
+`trellis/skills/guru-team/packages` in source, or `.trellis/spec/workflow`
+with `.trellis/guru-team/skills/packages` when installed. The target may be
+elsewhere. Before substantive output fully read `clear-technical-writing.md`.
+Until available give only short progress or the missing path, then resume.
 
-Keep both complete current contracts available before judgment. Reuse already
-read or fully injected text while it remains complete and current. Reread when
-the provider version changes, text is lost or truncated, or recovery leaves
-its identity or completeness uncertain; a new observation cycle alone does not
-require another file read.
+Before preflight read only the following ranges of the orchestration contracts.
+Locate exact heading lines first and request bounded ranges. Stop **before**
+the boundary heading. For a selected subsection stop before the next heading
+of equal or higher rank or at EOF. Never inject whole files to filter later.
 
-The shared method exclusively defines selected-base continuity, endpoint
-interpretation, current-dialogue authority, overall completion responsibility, active unblocking, child operation,
-native waiting, quiet notifications, continuation, merge/completion proof and supported recovery. Apply
-it at startup, resume and child continuation alike.
-The local contract owns exact order, dependency compatibility, serial
-advancement, earlier-stage disposition and this Skill's public I/O.
+- Shared `issue-orchestration.md` up to `## Conditional Reference Appendix`.
+- Local [chain contract](references/chain-contract.md) up to
+  `## Conditional Chain Rules`.
+- Only the active shared `### Codex Host Adapter` or
+  `### Antigravity Host Adapter` section.
 
-Operate quietly by default under the shared method's `Quiet Notifications`
-section. Keep routine progress inside active tool observation and continuation;
-do not end supervision with a progress-only final response. Apply the shared
-`Conversation Recovery Inputs` and `Observation After An Interruption` sections
-when bindings change and whenever supervision resumes.
+Load additional sections only at these triggers, before the affected decision.
+Reuse complete current ranges across cycles. Recover missing, truncated,
+uncertain or changed ranges from that provider before continuing.
 
-## Execute The Sequence
+| Trigger | Section in shared appendix unless marked local |
+| --- | --- |
+| Missing checkout, project, trust or setup | `### Environment Readiness` |
+| Step anomaly, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
+| Resuming a legacy timer run | `### Migration From Timer-Based Supervision` |
+| Explicit earlier endpoint | Local `### Earlier Endpoint Compatibility` |
 
-1. Resolve the conversation inputs from the local contract. Preserve the exact
-   nonempty Issue order; identify current hard dependencies from live sources.
-2. Perform the shared read-only preflight and AI Gate for the whole chain.
-   Resolve the selected base and actual human execution limits before launch.
-   Keep full completion as the goal and strict complete-before-next advancement.
-   A dry-run returns its one ready/blocked result and stops; auto/live consume ready preflight internally.
-3. Establish the shared native-wait observation loop in this current chat.
-   Create only the current Issue child, or recover its exact existing
-   owner. Preserve pending creation; immediately observe each newly formal child.
-4. Apply the shared progress and active-unblocking method to that same child
-   each cycle, following owner actions to actual results and rechecking real
-   wait conditions. A phase transition, failed transaction, supported recovery,
-   merge or temporary capacity error does not release the current position.
-5. Prove the current Issue fully complete through the shared method, including
-   required closeout and accepted overrides. Only then advance to the next
-   Issue. An earlier-stage result never satisfies this advancement gate.
-6. Recheck semantic sufficiency and current live facts. Settle using the local
-   contract and native child/operation/observation validation, then return exactly
-   one declared exit. Tool status never substitutes for AI judgment.
+## Execute The Shared Core Execution Spine
 
-## Exits
+Check hard prerequisites against the entire supplied order. Reserve only
+the earliest unfinished Issue, including pending creation. Keep that position
+through waits, rework, slices and closeout. Never create or adopt the next
+child on a stage result. Only full proof permits advancement.
 
-The [public conversation contract](references/chain-contract.md#public-conversation-contract)
-owns the minimal output and sole consumer for `dry_run_ready`,
-`dry_run_blocked`, `auto_started`, `progressing`, `chain_blocked`,
-`chain_stage_completed`, and `chain_completed`. Unknown or multiple exits stop.
+| Action | Boundary | Verified signal |
+| --- | --- | --- |
+| 1. Preflight the selection and actual human instructions | Read-only, dry-run stops here | Selected base OIDs, dependencies, isolated ownership and host binding agree |
+| 2. Send the four-part prompt once through the active adapter | Trim at explicit endpoint or uncovered action. Child reports only in plain text | Zero popup calls, safe idle and applicable tests, gates, Ready PR head and CI |
+| 3. Capture fork point to current head with same-provider `guru-review-change` and dispatch blind review | Findings return together to the same child and open PR. Review new range | Three sufficient perspectives, validated `reviewed`, zero actionable findings and Fresh Merge Gate |
+| 4. Send one expected-head merge and closeout segment | One integration owner per repository, direct-human exceptions remain | Original lifecycle results or next slice back to step 2 |
+| 5. Independently check terminal evidence | Respect earlier limits and preserve remaining obligations | All applicable facts below verified |
 
-Instruction-only execution creates no coordinator Task, script, status artifact,
-schema, authorization record or persistent checkpoint. Shared recovery requires
-an original-owner supported route; this Skill grants no general permission to
-bypass defective workflow machinery. Child evidence and semantic gates remain
-with the target repository's original owners.
+Use shared `issue-orchestration.md#quiet-notifications` behavior throughout.
+Observe every new formal child immediately. Keep bounded native observation
+active through waits. Recover unknown operations before any repeat.
+Recheck semantic sufficiency, obtain only necessary human decisions, validate
+objective results and return exactly one declared exit under the local
+[public conversation contract](references/chain-contract.md#public-conversation-contract).
+Unknown, multiple or unmapped exits stop.
+
+## Terminal Evidence
+
+For an earlier endpoint verify the original stage and safe settlement only.
+For full completion independently check each applicable item.
+
+- All PRs merged and actual results reachable on the selected base.
+- Issue completed or exact accepted exception verified.
+- Original reviews, validation limits and whole-Task Completion checked.
+- Remote Task archive present and active directory absent.
+- Dedicated worktree and local/remote branches removed or validly retained.
+- Overrides and required Release evidence verified.
+- All children safely idle at settlement, no pending operations or timers.

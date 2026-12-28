@@ -42,157 +42,10 @@ unsatisfied after launch, apply the runtime failure policy.
 Conflicting product or architecture authority needs a human decision. A stale
 child summary is a discovery hint, not a change to accepted Issue scope.
 
-## Contract Readiness And Mock Development
-
-For Mobile/Web work that needs an API contract, distinguish a usable contract
-from its provider Issue's complete implementation. When current authority
-requires only the contract to start, normalize that prerequisite separately
-from `depends_on`. Do not infer a full-completion edge from an API reference.
-Do not silently reinterpret an explicit completion edge or a live requirement
-to wait for backend completion; resolve that real discrepancy before affected
-admission.
-
-A node may declare `contract_dependencies`, a list of objects containing:
-
-- `provider`: the repository-qualified Issue supplying the contract;
-- `contract`: its live document/section locator, or the clearly identified
-  expected contract location while its production is pending;
-- `work`: the frontend work that consumes this contract.
-
-Equivalent natural-language input or an unambiguous live contract-only
-requirement may be normalized into that same form. Resolve the provider,
-contract and consuming work before dispatch; a related link alone adds no gate.
-The provider may be outside the selected nodes. Read its contract directly
-without adding that Issue to the run or requiring its full completion. These
-inputs identify ordinary prerequisites, not a readiness assertion or new state
-artifact. Omitting the field preserves existing explicit completion edges.
-
-At preflight and before first affected dispatch, use the applicable current
-contract and accepted clarifications. Reuse a verified revision for both
-consumers while it remains current. When a change or recovery calls its
-applicability into question, refresh only the affected evidence. The coordinator
-AI judges whether it describes the consuming work's request/response shape,
-field meaning, errors, authentication and state behavior where applicable well
-enough to implement against Mock data. A document's existence, a child saying
-"contract ready", or the provider Issue's status alone is insufficient. Do not
-require unrelated API details or deployment evidence for that judgment.
-
-When the accepted contract is usable, promptly dispatch or continue each affected
-App/Web owner, subject to slots, hard edges and actual exclusions. Give the owner
-the exact contract revision or locator, supported work and any local hold.
-Ask the owner to exercise the normal product entry through its actual client
-wiring and replace only the relevant network responses with contract-based Mock
-data. A standalone component, preview route or bypass of the real client does
-not prove that path. Do not wait for the backend Issue to close, merge, deploy
-or go live merely to begin this work. Reading an available provider-owned
-contract does not authorize consuming its unmerged implementation or changing
-the frontend's selected base.
-
-A partial contract gap holds only the work that needs the missing detail.
-Admit or continue the same frontend owner for independently supported work,
-with a precise hold on the affected part. If no permitted work can proceed,
-leave an unadmitted node waiting, or safely block an admitted owner under the
-normal slot rules. Request the concrete missing contract detail from its
-existing provider owner within current delegation; do not create another owner
-or widen the run. Pending contract production by a selected eligible provider
-is a schedulable wait, not by itself an invalid graph or a whole-run block.
-Identify the producer's expected result and when to recheck it. Ask the original
-owner to report the changed contract and its locator when it becomes available.
-A dry-run states the first ready set, pending contract work and recheck
-condition. If no supported producer or ready work can advance, use the existing
-preflight or runtime blocked route with the exact missing condition.
-
-If a contract changes or becomes unavailable, revalidate only the work that
-uses the changed or missing part. Preserve completed work and keep unaffected
-work moving under the failure policy. Provider implementation failure, reopening
-or an incomplete deployment does not invalidate an independently usable
-contract. Conversely, provider completion does not prove contract sufficiency.
-Contract readiness and Mock progress never release a completion edge or prove
-real integration, joint acceptance or Issue completion. Current accepted scope
-still owns acceptance, integration-test and control-Issue responsibilities.
-
-## Target Business Readiness And Acceptance Preparation
-
-For a required real integration segment, use the accepted target environment
-and the original owner's evidence that the relevant business operation works
-there with the required identity, route, sample and business result. A merge,
-deployment, health check, anonymous authentication response or technical smoke
-does not establish this. Do not infer readiness for another operation from one
-successful call. When the evidence is current and applicable, promptly dispatch
-or continue the affected segment on its existing owner and within existing
-slot and authority limits. Do not wait for provider Issue closure unless a
-hard edge requires it. Readiness starts integration; only actual accepted
-end-to-end evidence can establish joint acceptance.
-
-If the target or tested operation materially changes, reassess only the
-affected real integration. Keep unaffected results and Mock work. Have the
-original owner report the next bounded recheck condition when readiness is missing.
-
-At startup, identify from accepted scope the actual target environment and
-access path, release owner, normal entry and build, and any required account,
-sample or effective-time input. Give each unresolved item to its existing
-responsible owner for preparation in parallel with independent work. Keep only
-the affected work, missing condition, owner and next observable result in the
-conversation. Do not copy credentials. This preparation is not a launch gate
-or an extra acceptance obligation. Hold only the segment that needs a missing
-input; a target business-path failure does not hold contract Mock or unrelated
-work. Deployment, environment writes and other effects keep their existing
-authorization. In a dry-run, report preparation needs without dispatching them.
-
-## DAG Observation
-
-Use the active host's native observation bounds and timer migration from the
-shared method. On **Codex**, use compact native `wait_threads` batches with
-each child's host and cursor, make an immediate snapshot for each new formal
-binding, reuse the current batch's coverage before a disposition (snapshotting
-only uncovered targets), and rotate batches fairly when the platform limit is
-smaller than the active set. On **Antigravity**, inspect each separate child
-conversation via `ConversationService/GetConversation` (`state.runState` and
-`state.updateTime`), read updated/idle outputs from
-`$ANTIGRAVITY_APP_DATA_DIR/brain/<conversationId>/.system_generated/logs/transcript.jsonl`,
-and schedule a bounded one-shot wakeup with `schedule` (never a tight polling
-loop or shell `sleep`) while any child remains `RUN_STATE_RUNNING` or an owned
-external wait is active.
-
-Treat a timeout as no event, not as a changed child or a new dispatch condition.
-On an unchanged batch or wakeup, continue bounded observation without reopening chat
-history, Issue bodies, contracts or resolved dispositions. Check an owned
-external condition when its recheck is due or a relevant change is reported,
-even if child text did not change. Respect the shared direct-confirmation
-profile and its independent-operation readback. A fixed timer, serial short
-polls and repeat snapshots do not supplement a covered native wait or reactive
-wakeup.
-
-Ask each DAG child to report its changed result, evidence locator, affected
-work and next condition with the shared minimal stop report. For a new fact
-that affects a decision, consume that owner's decision-relevant delta. Use a
-sufficient native result; otherwise read the smallest relevant turn or original
-fact. Leave raw logs and full evidence at their owner. Read further only to
-resolve a concrete gap, conflict, missed event, recovery or required gate.
-Unchanged idle output does not justify sending the same instruction again.
-Before a side effect or terminal result, preserve all shared fresh checks and
-exact-operation recovery. A changed child result is a reason to verify a gate,
-not a pass. Before instructing a merge, verify the required original-owner
-results for the exact current candidate under the shared fresh merge gate.
-After interruption, recover current binding and facts;
-reuse complete current contracts, and reload missing or uncertain text.
-
 ## Membership And Repository Bindings
 
 Accept an explicit selected node set or an explicit initiative authority locator.
-For an initiative, read its current formal member table/bindings, each member’s
-actual role, accepted requirements and completion gates. Follow necessary linked
-authority, but do not promote every related link to membership or every reference
-to a hard dependency. Preserve the selected set; explain a real membership or
-scope conflict before the affected admission.
-
-Distinguish product coordination from engineering delivery by actual duties,
-not repository names. For example, product requirements already being ready is
-an initial prerequisite fact; a product control Issue’s final acceptance may
-wait for the engineering Issues. An engineering reference to those requirements
-does not also require final product-Issue completion. Do not manufacture a cycle
-by conflating those two obligations. A genuinely contradictory authority returns
-to its original scope owner rather than being silently reordered.
+For `initiative`, resolve membership under the conditional section before normalization.
 
 Normalize every node, completion edge, contract prerequisite, exclusion and
 completion override before graph validation. Canonical Issue URLs and equivalent graph notation may become
@@ -200,22 +53,17 @@ completion override before graph validation. Canonical Issue URLs and equivalent
 repository context. Resolve conflicting repository/project/base choices before
 affected admission; never guess from the current checkout or a same-number node.
 
-Resolve each repository’s local binding (on Codex, its current saved local
-project and primary repository; on Antigravity, its verified local checkout
-path and `projectId` when applicable), remote and selected base through the shared method. Reuse that binding
-for its nodes. Retain per-node formal/pending child (`threadId`/`hostId`/cursor
-on Codex; `conversation.id` and `projectId`/tags on Antigravity), Task/Delivery
-and PR associations in this conversation. All observation, merge and completion proof
-uses the node’s repository and selected base. There is one global execution slot pool. Each repository has one integration
-owner for its selected base and original merge transaction. An unresolved
-transaction holds another merge in that same repository; it does not serialize
-an independent repository with passing gates and no dependency or actual shared
-resource constraint.
+Resolve each repository's remote, selected base and local binding through
+the active host adapter. Retain its per-node pending/formal child, Task,
+Delivery and PR associations in this conversation. Use one global slot pool
+and one `integration owner` per repository. An uncertain merge blocks another
+in that repository only. Independent repositories integrate concurrently
+within the actual dependencies, resource exclusions and slot limit.
 
 ## Preflight And Endpoint Compatibility
 
 Apply the same-provider `issue-orchestration.md` shared preflight and AI Gate.
-Check the requested `max_parallel` before creating or dispatching any child.
+Check `max_parallel >= 2` before creating or dispatching any child.
 An explicit setting of 1 fails the check. Recommend
 `guru-orchestrate-issue-sequence` when the user wants a strict Issue order in
 one repository and each Issue can finish before the next begins. For a
@@ -311,7 +159,7 @@ free = max_parallel - count(occupied)
 ```
 
 Work-scoped inputs are the applicable contract, target business readiness and
-acceptance preparation inputs described above. Work without such a prerequisite
+acceptance preparation inputs in the conditional sections. Work without such a prerequisite
 does not wait for it. A partial hold does not mark an otherwise actionable node
 blocked. Contract providers do not count as completion predecessors unless
 there is also a completion edge. Readiness does not reserve or free a slot.
@@ -349,14 +197,42 @@ For a fork A -> {B, C}, admit B and C when A completes and slots permit. For
 {B, C} -> D, admit D only after both complete. If B -> E and B completes first,
 E may start while C is still running. There is no whole-wave barrier.
 
+## DAG Observation
+
+Use the active adapter's bounded native waits. Reuse coverage from the current
+batch, snapshot only uncovered targets, and rotate fairly when targets exceed
+host limits. Verify each new formal binding immediately.
+
+Treat a timeout as no event, not as a changed child or a new dispatch condition.
+On an unchanged batch or wakeup, continue bounded observation without reopening chat
+history, Issue bodies, contracts or resolved dispositions. Check an owned
+external condition when its recheck is due or a relevant change is reported,
+even if child text did not change. Respect the shared direct-confirmation
+profile and its independent-operation readback. A fixed timer, serial short
+polls and repeat snapshots do not supplement a covered native wait or reactive
+wakeup.
+
+Ask each DAG child to report its changed result, evidence locator, affected
+work and next condition with the shared minimal stop report. For a new fact
+that affects a decision, consume that owner's decision-relevant delta. Use a
+sufficient native result; otherwise read the smallest relevant turn or original
+fact. Leave raw logs and full evidence at their owner. Read further only to
+resolve a concrete gap, conflict, missed event, recovery or required gate.
+Unchanged idle output does not justify sending the same instruction again.
+Before a side effect or terminal result, preserve all shared fresh checks and
+exact-operation recovery. A changed child result is a reason to verify a gate,
+not a pass. Before instructing a merge, verify the required original-owner
+results for the exact current candidate under the shared fresh merge gate.
+After interruption, recover current binding and facts;
+reuse complete current sections, and reload missing or uncertain text.
+
 ## Failure Propagation
 
 Temporary model capacity, ordinary gate rework, and an owned bounded external
 wait retain their existing owner; they are not permanent node failure.
 Use the shared active-unblocking and wait-validity judgments before accepting
 a node's block. A failed step or missing recommendation does not by itself
-establish a node block or a terminal DAG result. For action authorization,
-use `DAG Action Authorization And Handoff` in the same-provider shared method.
+establish a node block or a terminal DAG result.
 
 For a genuine block, identify the node, failed requirement, and transitive
 completion descendants. Those descendants cannot start. Apply work-scoped
@@ -418,9 +294,9 @@ The conversation accepts an ordered nonempty `nodes` set, or an explicit
 `initiative` authority locator whose formally bound members become that set.
 For multi-repository selection, provide `repositories`, keyed by canonical
 `owner/repo`; each value may provide `project_path` and `base_branch`. Resolve
-omitted paths from actual saved projects and omitted bases from that repository’s
+omitted paths from verified host bindings and omitted bases from that repository’s
 live default. Nodes contain `repository`, positive `issue`, and `depends_on`,
-and may add the work-scoped `contract_dependencies` defined above.
+and may add the work-scoped `contract_dependencies` defined below.
 Dependencies, `exclusive_groups` and per-node `completion_overrides` use
 `owner/repo#N` (or equivalent canonical Issue URLs). All graph references must
 resolve unambiguously. Included predecessors refer to selected identities;
@@ -435,10 +311,7 @@ removing it requires an explicit breaking change and caller migration.
 
 Both forms accept optional integer `max_parallel` of at least 2 (default 5), `mode`
 (dry-run/auto/live; default auto), host-supported `child_model`/`child_thinking`
-(structured Codex creation parameters, or Antigravity `CreateConversation`
-`model` field accepting exact model IDs or tier aliases), optional host-level execution mode hints such as
-`turbo` (honored within current-dialogue delegation and host policy without
-blocking when no per-conversation field exists),
+under the shared adapter, host mode hints such as `turbo`,
 `exclusive_groups`, `completion_overrides`, `failure_policy` (default
 continue_independent), and explicit same-run resume selection. Equivalent graph
 notation may be normalized in conversation. Carry each resolved repository/base
@@ -468,3 +341,118 @@ migration applies to existing old-run automations only.
 
 Unknown, multiple or unmapped exits stop here. Do not import `chain_*` outcomes
 or the sequence's one-child invariant.
+
+## Conditional DAG Capabilities
+
+### Contract Readiness And Mock Development
+
+For Mobile/Web work that needs an API contract, distinguish a usable contract
+from its provider Issue's complete implementation. When current authority
+requires only the contract to start, normalize that prerequisite separately
+from `depends_on`. Do not infer a full-completion edge from an API reference.
+Do not silently reinterpret an explicit completion edge or a live requirement
+to wait for backend completion; resolve that real discrepancy before affected
+admission.
+
+A node may declare `contract_dependencies`, a list of objects containing:
+
+- `provider`: the repository-qualified Issue supplying the contract;
+- `contract`: its live document/section locator, or the clearly identified
+  expected contract location while its production is pending;
+- `work`: the frontend work that consumes this contract.
+
+Equivalent natural-language input or an unambiguous live contract-only
+requirement may be normalized into that same form. Resolve the provider,
+contract and consuming work before dispatch; a related link alone adds no gate.
+The provider may be outside the selected nodes. Read its contract directly
+without adding that Issue to the run or requiring its full completion. These
+inputs identify ordinary prerequisites, not a readiness assertion or new state
+artifact. Omitting the field preserves existing explicit completion edges.
+
+At preflight and before first affected dispatch, use the applicable current
+contract and accepted clarifications. Reuse a verified revision for both
+consumers while it remains current. When a change or recovery calls its
+applicability into question, refresh only the affected evidence. The coordinator
+AI judges whether it describes the consuming work's request/response shape,
+field meaning, errors, authentication and state behavior where applicable well
+enough to implement against Mock data. A document's existence, a child saying
+"contract ready", or the provider Issue's status alone is insufficient. Do not
+require unrelated API details or deployment evidence for that judgment.
+
+When the accepted contract is usable, promptly dispatch or continue each affected
+App/Web owner, subject to slots, hard edges and actual exclusions. Give the owner
+the exact contract revision or locator, supported work and any local hold.
+Ask the owner to exercise the normal product entry through its actual client
+wiring and replace only the relevant network responses with contract-based Mock
+data. A standalone component, preview route or bypass of the real client does
+not prove that path. Do not wait for the backend Issue to close, merge, deploy
+or go live merely to begin this work. Reading an available provider-owned
+contract does not authorize consuming its unmerged implementation or changing
+the frontend's selected base.
+
+A partial contract gap holds only the work that needs the missing detail.
+Admit or continue the same frontend owner for independently supported work,
+with a precise hold on the affected part. If no permitted work can proceed,
+leave an unadmitted node waiting, or safely block an admitted owner under the
+normal slot rules. Request the concrete missing contract detail from its
+existing provider owner within current delegation; do not create another owner
+or widen the run. Pending contract production by a selected eligible provider
+is a schedulable wait, not by itself an invalid graph or a whole-run block.
+Identify the producer's expected result and when to recheck it. Ask the original
+owner to report the changed contract and its locator when it becomes available.
+A dry-run states the first ready set, pending contract work and recheck
+condition. If no supported producer or ready work can advance, use the existing
+preflight or runtime blocked route with the exact missing condition.
+
+If a contract changes or becomes unavailable, revalidate only the work that
+uses the changed or missing part. Preserve completed work and keep unaffected
+work moving under the failure policy. Provider implementation failure, reopening
+or an incomplete deployment does not invalidate an independently usable
+contract. Conversely, provider completion does not prove contract sufficiency.
+Contract readiness and Mock progress never release a completion edge or prove
+real integration, joint acceptance or Issue completion. Current accepted scope
+still owns acceptance, integration-test and control-Issue responsibilities.
+
+### Target Business Readiness
+
+For a required real integration segment, use the accepted target environment
+and the original owner's evidence that the relevant business operation works
+there with the required identity, route, sample and business result. A merge,
+deployment, health check, anonymous authentication response or technical smoke
+does not establish this. Do not infer readiness for another operation from one
+successful call. When the evidence is current and applicable, promptly dispatch
+or continue the affected segment on its existing owner and within existing
+slot and authority limits. Do not wait for provider Issue closure unless a
+hard edge requires it. Readiness starts integration; only actual accepted
+end-to-end evidence can establish joint acceptance.
+
+If the target or tested operation materially changes, reassess only the
+affected real integration. Keep unaffected results and Mock work. Have the
+original owner report the next bounded recheck condition when readiness is missing.
+
+At startup, identify from accepted scope the actual target environment and
+access path, release owner, normal entry and build, and any required account,
+sample or effective-time input. Give each unresolved item to its existing
+responsible owner for preparation in parallel with independent work. Keep only
+the affected work, missing condition, owner and next observable result in the
+conversation. Do not copy credentials. This preparation is not a launch gate
+or an extra acceptance obligation. Hold only the segment that needs a missing
+input; a target business-path failure does not hold contract Mock or unrelated
+work. Deployment, environment writes and other effects keep their existing
+authorization. In a dry-run, report preparation needs without dispatching them.
+
+### Initiative Membership Resolution
+
+For an initiative, read its current formal member table/bindings, each member’s
+actual role, accepted requirements and completion gates. Follow necessary linked
+authority, but do not promote every related link to membership or every reference
+to a hard dependency. Preserve the selected set; explain a real membership or
+scope conflict before the affected admission.
+
+Distinguish product coordination from engineering delivery by actual duties,
+not repository names. For example, product requirements already being ready is
+an initial prerequisite fact; a product control Issue’s final acceptance may
+wait for the engineering Issues. An engineering reference to those requirements
+does not also require final product-Issue completion. Do not manufacture a cycle
+by conflating those two obligations. A genuinely contradictory authority returns
+to its original scope owner rather than being silently reordered.

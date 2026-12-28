@@ -1,0 +1,8 @@
+task: 1057-orchestration
+source: https://github.com/castbox/guru-trellis/issues/1057
+base: f52e54e75f1e20b60f1b83ef8832f69b4ed112d3
+status: proposed
+targets:
+  requirements.md: docs/requirements/current/issue-orchestration.md
+  design.md: docs/design/current/issue-orchestration.md
+  test.md: docs/test/current/issue-orchestration.md

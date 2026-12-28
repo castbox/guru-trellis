@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-24T13:52:49Z",
+  "installed_at": "2026-12-28T08:46:44Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "c7ba5f2a32a57abaed2a73c328f908d342f69712",
-    "commit": "c7ba5f2a32a57abaed2a73c328f908d342f69712",
+    "ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+    "commit": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1280,7 +1280,7 @@
       ".trellis/spec/workflow/clear-technical-writing.md": "4ae36dc55db0e7df41f982df061a480234f21b80e46de3fdf15b43124f3293f8",
       ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md": "293e02342450b2044f3da44939a73ab546e5d7bebc5da1413382eb81e45ed309",
       ".trellis/spec/workflow/review-sufficiency.md": "52581d40f12c6b171bcfdaead3683f2f3b88958d3bc1929b93132a8e54e37e7b",
-      ".trellis/spec/workflow/issue-orchestration.md": "e5fbd40e61d15b963e6933d7d42ac817081d8ff01ead9bc4e43a4e47cb14851d",
+      ".trellis/spec/workflow/issue-orchestration.md": "e1517625da09716cd2d1bf02eaf1d2f8f1777e22721143d738c2613cfe2f89d7",
       ".trellis/spec/workflow/bootstrap-repository-ssot.md": "1986906accbd3fb6bee7a025d4ae5e7a875d97c7d0f1be24b1493d94d1391653",
       ".trellis/spec/workflow/task-delivery-migration.md": "aa63f94fee3e6b67ef3dce7859b3e6b00ab448c783f7badcbf02e72388a118f9",
       ".trellis/spec/workflow/task-delivery-early-draft-migration.md": "fdad191ca9e429836b03e2900924cb56c84c5f5e8caa4cb73822d8ee8277c03f",
@@ -1479,12 +1479,12 @@
       {
         "id": "guru-orchestrate-issue-dag",
         "interface_sha256": "5365eb55258410809fde5e4787d942ef47c7a998729c6c586868d0b56c558da2",
-        "tree_sha256": "70eb60ae90ad2ec328ea0d4a057383678afb4a9c683839652105092951c86938"
+        "tree_sha256": "9fe9e17b762ef993647a6b293475c029962edec5d1570a96fc8af629fa4198ad"
       },
       {
         "id": "guru-orchestrate-issue-sequence",
-        "interface_sha256": "8c585c7100bc9bec67ca0fb8f75ad92c849b08d9604ae3b981ded60bc4f86c28",
-        "tree_sha256": "887947e28cb00650a651b26f29178536085898df2708094a16964664fef25dbf"
+        "interface_sha256": "c78762d82fbde141e38a4b329762167ae198d97e235fc4560e4dbc0b089597f6",
+        "tree_sha256": "b83bee83c53660fc8c0f7bbd00de27a08afe852ab655dc83d741e2d3f764466f"
       },
       {
         "id": "guru-publish-task-delivery",
@@ -12330,7 +12330,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "410a6dd68e46c31d6d4c2577dc485c2a205d20d70b2c857946424fa7f778a232",
+        "sha256": "9ee3cc2ba2b7ad8c2af50703d24cbc640ea8b33e988030b1d8641bb4c8341352",
         "executable": false,
         "action": "installed"
       },
@@ -12351,21 +12351,21 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
-        "sha256": "24df8fe1781a3d739026b9df74476aa299a7267045b00e65e988b016160302d5",
+        "sha256": "6b3f52c017c7285cfef05d216843e8b45add320b098fc9c912c5ec60c7618912",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
-        "sha256": "59531d3040e8ab22198acab2d0ad3df18e20adf34f08c47501d57e195ea3ed64",
+        "sha256": "707b546f1b5e943d0a1377a4b3d7844c8af5fc1f0671d2141d856edb896dcad3",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "dc09f2f903c9505b42e6495d834b95d3cdd0325534e25bd579c10868b82c8c7c",
+        "sha256": "aee9983df4adcaea629fd21903915d863ce588f69e637665073a7278fa992ae7",
         "executable": false,
         "action": "installed"
       },
@@ -12379,14 +12379,14 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
-        "sha256": "8c585c7100bc9bec67ca0fb8f75ad92c849b08d9604ae3b981ded60bc4f86c28",
+        "sha256": "c78762d82fbde141e38a4b329762167ae198d97e235fc4560e4dbc0b089597f6",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
-        "sha256": "dd279087c55d96ab7982c5ac8a8318accd39b663cf22c79ff6ef275b5c5bdf19",
+        "sha256": "5a29753de311e02de488cd29093b6d809e1c0d5b6e366338ea25a42f44ae271c",
         "executable": false,
         "action": "installed"
       },
@@ -22298,7 +22298,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "410a6dd68e46c31d6d4c2577dc485c2a205d20d70b2c857946424fa7f778a232",
+        "sha256": "9ee3cc2ba2b7ad8c2af50703d24cbc640ea8b33e988030b1d8641bb4c8341352",
         "executable": false,
         "action": "installed"
       },
@@ -22312,21 +22312,21 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
-        "sha256": "24df8fe1781a3d739026b9df74476aa299a7267045b00e65e988b016160302d5",
+        "sha256": "6b3f52c017c7285cfef05d216843e8b45add320b098fc9c912c5ec60c7618912",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
-        "sha256": "59531d3040e8ab22198acab2d0ad3df18e20adf34f08c47501d57e195ea3ed64",
+        "sha256": "707b546f1b5e943d0a1377a4b3d7844c8af5fc1f0671d2141d856edb896dcad3",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "dc09f2f903c9505b42e6495d834b95d3cdd0325534e25bd579c10868b82c8c7c",
+        "sha256": "aee9983df4adcaea629fd21903915d863ce588f69e637665073a7278fa992ae7",
         "executable": false,
         "action": "installed"
       },
@@ -22340,7 +22340,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
-        "sha256": "dd279087c55d96ab7982c5ac8a8318accd39b663cf22c79ff6ef275b5c5bdf19",
+        "sha256": "5a29753de311e02de488cd29093b6d809e1c0d5b6e366338ea25a42f44ae271c",
         "executable": false,
         "action": "installed"
       },
