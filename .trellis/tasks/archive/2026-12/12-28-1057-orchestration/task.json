@@ -1,0 +1,524 @@
+{
+  "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-28-1057-orchestration",
+  "id": "1057-orchestration",
+  "name": "1057-orchestration",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1057,
+    "disposition": "exact_source"
+  },
+  "title": "统一 DAG 与串行编排的两段交付和合并前盲审",
+  "description": "按 #1057 重排双宿主编排主干、条件附录与基线。",
+  "dev_type": null,
+  "scope": "workflow",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-28",
+  "base_branch": "dev",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+    "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+  },
+  "deliveries": [
+    {
+      "id": "0f520bc7-1a38-4f13-b2b4-71bab7de404b",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+          "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b",
+      "profile": "pull_request",
+      "phase": "delivered",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+        "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+      },
+      "candidate": {
+        "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+        "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+        "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+        "kind": "git",
+        "paths": [
+          ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+          ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+          ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+          ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+          ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+          ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+          ".trellis/spec/workflow/issue-orchestration.md",
+          "docs/architecture/03-domains/dag-local-dispositions.md",
+          "docs/architecture/adr/dag-local-dispositions.md",
+          "docs/architecture/contributions/1057-orchestration.md",
+          "docs/design/current/issue-orchestration.md",
+          "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+          "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+          "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+          "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+          "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+          "docs/requirements/current/issue-orchestration.md",
+          "docs/test/current/issue-orchestration.md",
+          "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+          "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+          "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+        ]
+      },
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:94338a73-1195-413f-bf5c-940cbe107845",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+              "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+            "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/prd.md",
+              "revision": "sha256:47232576bbff0e641bbb9f1a0c6b9e77827653c085d218e6da0a77226549ee9c"
+            },
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+              "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+            },
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/implement.md",
+              "revision": "sha256:2f2daceccb9aac7fbf5b42d11ab3c89eab53a8ab87be420228ca124305d35ed0"
+            }
+          ]
+        },
+        "check": {
+          "result_id": "check:83c182b52f28ac314c3e83fb78849385422c3dcf19c58501427cdb35ef29d272",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+              "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+            "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+          },
+          "candidate": {
+            "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+            "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+            "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/spec/workflow/issue-orchestration.md",
+              "docs/architecture/03-domains/dag-local-dispositions.md",
+              "docs/architecture/adr/dag-local-dispositions.md",
+              "docs/architecture/contributions/1057-orchestration.md",
+              "docs/design/current/issue-orchestration.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+              "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+              "docs/requirements/current/issue-orchestration.md",
+              "docs/test/current/issue-orchestration.md",
+              "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+              "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:94338a73-1195-413f-bf5c-940cbe107845",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/implement.md",
+              "revision": "sha256:2f2daceccb9aac7fbf5b42d11ab3c89eab53a8ab87be420228ca124305d35ed0"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:83c182b52f28ac314c3e83fb78849385422c3dcf19c58501427cdb35ef29d272",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+              "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+            "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+          },
+          "candidate": {
+            "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+            "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+            "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/spec/workflow/issue-orchestration.md",
+              "docs/architecture/03-domains/dag-local-dispositions.md",
+              "docs/architecture/adr/dag-local-dispositions.md",
+              "docs/architecture/contributions/1057-orchestration.md",
+              "docs/design/current/issue-orchestration.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+              "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+              "docs/requirements/current/issue-orchestration.md",
+              "docs/test/current/issue-orchestration.md",
+              "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+              "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+            ]
+          },
+          "predecessor_result_id": "check:83c182b52f28ac314c3e83fb78849385422c3dcf19c58501427cdb35ef29d272",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/implement.md",
+              "revision": "sha256:2f2daceccb9aac7fbf5b42d11ab3c89eab53a8ab87be420228ca124305d35ed0"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:d293833553681f0af9dad265629a028455782b214d415559f412099d3c8ddd5d",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+              "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/design.md",
+            "revision": "sha256:c5c0a6804b6addb1505979e785e431279e1885c7e6e04cf747cf0ce5c3a7860e"
+          },
+          "candidate": {
+            "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+            "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+            "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+            "kind": "git",
+            "paths": [
+              ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+              ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+              ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              ".trellis/spec/workflow/issue-orchestration.md",
+              "docs/architecture/03-domains/dag-local-dispositions.md",
+              "docs/architecture/adr/dag-local-dispositions.md",
+              "docs/architecture/contributions/1057-orchestration.md",
+              "docs/design/current/issue-orchestration.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+              "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+              "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+              "docs/requirements/current/issue-orchestration.md",
+              "docs/test/current/issue-orchestration.md",
+              "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+              "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+              "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+            ]
+          },
+          "predecessor_result_id": "full-review:83c182b52f28ac314c3e83fb78849385422c3dcf19c58501427cdb35ef29d272",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-28-1057-orchestration/deliveries/0f520bc7-1a38-4f13-b2b4-71bab7de404b/implement.md",
+              "revision": "sha256:2f2daceccb9aac7fbf5b42d11ab3c89eab53a8ab87be420228ca124305d35ed0"
+            }
+          ]
+        }
+      },
+      "publication_result": {
+        "result_id": "publication:2faffade4ccf80f004faae5f260de29ee0312189064777c5a78d3b7d5aedf328",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1058",
+            "revision": "sha256:d3a73a22ce590553236b6c4efe147b508bb2693ccec238738d764fa6a176e5af"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+          "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+          "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+            ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+            ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+            ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+            ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            ".trellis/spec/workflow/issue-orchestration.md",
+            "docs/architecture/03-domains/dag-local-dispositions.md",
+            "docs/architecture/adr/dag-local-dispositions.md",
+            "docs/architecture/contributions/1057-orchestration.md",
+            "docs/design/current/issue-orchestration.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+            "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+            "docs/requirements/current/issue-orchestration.md",
+            "docs/test/current/issue-orchestration.md",
+            "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+            "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1058,
+        "reviewed_head": "59614b4d9da19809d65082da94a67d27a065a683",
+        "target_ref": "dev",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1058",
+          "revision": "sha256:d3a73a22ce590553236b6c4efe147b508bb2693ccec238738d764fa6a176e5af"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:ca5dd3f38ee795160a0c7b6f4a46576286997ba8",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1058",
+            "revision": "ca5dd3f38ee795160a0c7b6f4a46576286997ba8"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "f52e54e75f1e20b60f1b83ef8832f69b4ed112d3",
+          "content_ref": "sha256:96d0d13919465978eeb74a36f98ff97897d46e95487b5ba0c984ed1117270860",
+          "head_ref": "59614b4d9da19809d65082da94a67d27a065a683",
+          "kind": "git",
+          "paths": [
+            ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
+            ".agents/skills/guru-orchestrate-issue-dag/references/dag-contract.md",
+            ".agents/skills/guru-orchestrate-issue-dag/references/examples.md",
+            ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
+            ".agents/skills/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/references/examples.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/interface.json",
+            ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            ".trellis/spec/workflow/issue-orchestration.md",
+            "docs/architecture/03-domains/dag-local-dispositions.md",
+            "docs/architecture/adr/dag-local-dispositions.md",
+            "docs/architecture/contributions/1057-orchestration.md",
+            "docs/design/current/issue-orchestration.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/design.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/manifest.yaml",
+            "docs/requirements-design-test-contributions/1057-orchestration/requirements.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/test.md",
+            "docs/requirements-design-test-contributions/1057-orchestration/traceability.md",
+            "docs/requirements/current/issue-orchestration.md",
+            "docs/test/current/issue-orchestration.md",
+            "trellis/presets/guru-team/spec/workflow/issue-orchestration.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/dag-contract.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/references/examples.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/forward-cases.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native-orchestration.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/tests/native_task_creation.py",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/interface.json",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/references/chain-contract.md",
+            "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/tests/forward-cases.md",
+            "trellis/skills/guru-team/tests/test_instruction_only_packages.py"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1058,
+        "reviewed_head": "59614b4d9da19809d65082da94a67d27a065a683",
+        "merge_commit": "ca5dd3f38ee795160a0c7b6f4a46576286997ba8",
+        "target_ref": "dev"
+      },
+      "stop_result": null
+    }
+  ],
+  "completion_results": [
+    {
+      "result_id": "completion:1057-orchestration:0:ca5dd3f38ee795160a0c7b6f4a46576286997ba8",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1058",
+          "revision": "ca5dd3f38ee795160a0c7b6f4a46576286997ba8"
+        },
+        {
+          "locator": "https://github.com/castbox/guru-trellis/actions/runs/52293858290",
+          "revision": "59614b4d9da19809d65082da94a67d27a065a683"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-28-1057-orchestration/prd.md",
+        "revision": "sha256:a1f19f09cd5d22f6c87c08a996c848c2d705bcedea39b7b0ddfc671826d33137"
+      },
+      "delivery_result_ids": [
+        "delivery:ca5dd3f38ee795160a0c7b6f4a46576286997ba8"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:3dd5f731ef3cd7aba33c72c6",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": "https://github.com/castbox/guru-trellis/issues/1057",
+          "revision": "CLOSED"
+        },
+        {
+          "locator": ".trellis/tasks/12-28-1057-orchestration/closeout/closure/Y2xvc3VyZTozZGQ1ZjczMWVmM2NkN2FiYTMzYzcyYzY.json",
+          "revision": "sha256:38aafa6e3d9d253ef074d8b29f7564366c6e6433c4b45dcdfbe5a17edd1573df"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:1057-orchestration:0:ca5dd3f38ee795160a0c7b6f4a46576286997ba8",
+      "disposition": "source_closed",
+      "source_result": {
+        "locator": "https://github.com/castbox/guru-trellis/issues/1057",
+        "revision": "CLOSED"
+      }
+    }
+  ]
+}
