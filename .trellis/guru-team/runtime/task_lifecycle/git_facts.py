@@ -4,7 +4,7 @@ import subprocess
 import json
 import stat
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -106,9 +106,17 @@ def _absolute_git_path(checkout: Path, value: str) -> Path:
 
 def inspect_repository(context_path: Path | str) -> RepositoryFacts:
     context = Path(context_path).resolve()
-    top = _git(["rev-parse", "--show-toplevel"], cwd=context).stdout.strip()
-    git_dir = _git(["rev-parse", "--absolute-git-dir"], cwd=context).stdout.strip()
-    common = _git(["rev-parse", "--git-common-dir"], cwd=context).stdout.strip()
+    rows = _git(
+        ["rev-parse", "--show-toplevel", "--absolute-git-dir", "--git-common-dir"],
+        cwd=context,
+    ).stdout.splitlines()
+    if len(rows) != 3 or not all(rows):
+        raise LifecycleContractError(
+            "git_fact_unavailable",
+            "git",
+            "Restore a readable Git repository and repeat the live fact inspection.",
+        )
+    top, git_dir, common = rows
     return RepositoryFacts(
         context_path=Path(top).resolve(),
         common_dir=_absolute_git_path(context, common),
@@ -177,21 +185,45 @@ def inspect_registered_worktree(
 ) -> WorktreeFacts:
     discovered_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     try:
-        local = inspect_repository(registration.path)
-        head = _git(["rev-parse", "--verify", "HEAD^{commit}"], cwd=registration.path).stdout.strip()
-        symbolic = _git(["symbolic-ref", "-q", "HEAD"], cwd=registration.path, check=False)
-        branch_ref = symbolic.stdout.strip() if symbolic.returncode == 0 else None
+        rows = _git(
+            [
+                "rev-parse",
+                "--show-toplevel",
+                "--absolute-git-dir",
+                "--git-common-dir",
+                "HEAD^{commit}",
+                "--symbolic-full-name",
+                "HEAD",
+                "--",
+            ],
+            cwd=registration.path,
+        ).stdout.splitlines()
+        if len(rows) != 6 or rows[5] != "--" or not all(rows[:5]):
+            raise LifecycleContractError(
+                "git_fact_unavailable",
+                "git",
+                "Restore a readable Git repository and repeat the live fact inspection.",
+            )
+        top, git_dir, common, head, symbolic, _ = rows
+        resolved_path = registration.path.resolve()
+        if Path(top).resolve() != resolved_path:
+            raise LifecycleContractError(
+                "git_fact_unavailable",
+                "git",
+                "Restore a readable Git repository and repeat the live fact inspection.",
+            )
+        branch_ref = None if symbolic == "HEAD" else symbolic
         if registrations is None:
             registrations = list_worktree_registrations(repository)
-        primary_path = registrations[0].path if registrations else registration.path
+        primary_path = registrations[0].path if registrations else resolved_path
         return WorktreeFacts(
-            path=registration.path,
-            common_dir=local.common_dir,
-            git_dir=local.git_dir,
+            path=resolved_path,
+            common_dir=_absolute_git_path(resolved_path, common),
+            git_dir=Path(git_dir).resolve(),
             head=head,
             branch_ref=branch_ref,
-            topology="primary" if registration.path == primary_path else "linked",
-            dirty_paths=_dirty_paths(registration.path) if include_dirty else (),
+            topology="primary" if resolved_path == primary_path else "linked",
+            dirty_paths=_dirty_paths(resolved_path) if include_dirty else (),
             discovered_at=discovered_at,
             registration=registration,
         )
@@ -212,9 +244,43 @@ def inspect_registered_worktree(
         )
 
 
-def discover_worktree_facts(repository: RepositoryFacts) -> tuple[WorktreeFacts, ...]:
+def populate_worktree_dirty_paths(facts: WorktreeFacts) -> WorktreeFacts:
+    if facts.inspection_error is not None:
+        return facts
+    try:
+        return replace(facts, dirty_paths=_dirty_paths(facts.path))
+    except LifecycleContractError as exc:
+        if exc.code != "git_fact_unavailable":
+            raise
+        return WorktreeFacts(
+            path=facts.path,
+            common_dir=None,
+            git_dir=None,
+            head=None,
+            branch_ref=None,
+            topology="registered",
+            dirty_paths=(),
+            discovered_at=facts.discovered_at,
+            registration=facts.registration,
+            inspection_error=exc.code,
+        )
+
+
+def discover_worktree_facts(
+    repository: RepositoryFacts,
+    *,
+    include_dirty: bool = True,
+) -> tuple[WorktreeFacts, ...]:
     registrations = list_worktree_registrations(repository)
-    return tuple(inspect_registered_worktree(repository, row) for row in registrations)
+    return tuple(
+        inspect_registered_worktree(
+            repository,
+            row,
+            registrations=registrations,
+            include_dirty=include_dirty,
+        )
+        for row in registrations
+    )
 
 
 def find_registration(repository: RepositoryFacts, path: Path | str) -> WorktreeRegistration | None:
@@ -649,6 +715,7 @@ __all__ = [
     "list_local_branch_refs",
     "list_worktree_registrations",
     "local_branch_head",
+    "populate_worktree_dirty_paths",
     "run_checkout_git",
     "run_common_git",
 ]

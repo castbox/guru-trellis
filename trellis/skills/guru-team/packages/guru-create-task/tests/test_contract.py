@@ -19,6 +19,7 @@ from runtime.schema import validate_json
 from runtime.delivery_projection.tests.upstream_fixture import scripts_source, public_task
 from runtime.delivery_projection.tests.test_installed_projection import DECLARATION
 from runtime.task_lifecycle.session_adapter import bind_session, resolve_session
+import runtime.task_lifecycle.git_facts as git_facts_module
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -657,6 +658,129 @@ class CreateTaskTests(unittest.TestCase):
         self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
         self.assertEqual(recovered, created)
         self.assertEqual((target / self.ref / "task.json").read_bytes(), task_bytes)
+
+    def test_multi_worktree_create_and_recovery_skip_unrelated_dirty_scans(self) -> None:
+        background_paths: set[Path] = set()
+        for index in range(3):
+            wt = Path(self.temporary.name) / f"unrelated-dirty-{index}"
+            subprocess.run(
+                ["git", "worktree", "add", "-q", "-b", f"unrelated/dirty-{index}", str(wt), self.head],
+                cwd=self.primary,
+                check=True,
+            )
+            (wt / "README.md").write_text(f"modified-{index}\n", encoding="utf-8")
+            (wt / f"untracked-{index}.txt").write_text("dirty\n", encoding="utf-8")
+            background_paths.add(wt.resolve())
+        for index in range(2):
+            wt = Path(self.temporary.name) / f"detached-dirty-{index}"
+            subprocess.run(
+                ["git", "worktree", "add", "-q", "--detach", str(wt), self.head],
+                cwd=self.primary,
+                check=True,
+            )
+            (wt / f"detached-{index}.txt").write_text("dirty\n", encoding="utf-8")
+            background_paths.add(wt.resolve())
+
+        real_git = git_facts_module._git
+
+        def invoke_with_git_spy(payload: dict):
+            calls: list[tuple[str, Path | None, tuple[str, ...]]] = []
+
+            def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+                subcmd = next((item for item in args if not str(item).startswith("-")), str(args[0]))
+                resolved_cwd = Path(cwd).resolve() if cwd is not None else None
+                calls.append((subcmd, resolved_cwd, tuple(args)))
+                return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+
+            with patch.object(git_facts_module, "_git", side_effect=wrapped):
+                output = self.invoke(payload)
+            return output, calls
+
+        prefix = Path(self.ref).name[:5]
+
+        # 1. adopt_invocation_checkout + read-only recovery
+        adopted_out, adopt_calls = invoke_with_git_spy(self.payload)
+        self.assertEqual(adopted_out["exit_id"], "created")
+        self.assertEqual([cwd for cmd, cwd, _ in adopt_calls if cmd == "status"], [self.root.resolve()])
+        self.assertEqual([cmd for cmd, _, _ in adopt_calls].count("symbolic-ref"), 0)
+        self.assertTrue(background_paths.isdisjoint({cwd for cmd, cwd, _ in adopt_calls if cmd == "status"}))
+
+        adopt_rec, adopt_rec_calls = invoke_with_git_spy({**self.payload, "action": "recover_created_task_result"})
+        self.assertEqual(adopt_rec, adopted_out)
+        self.assertEqual([cmd for cmd, _, _ in adopt_rec_calls].count("status"), 0)
+        self.assertEqual([cmd for cmd, _, _ in adopt_rec_calls].count("symbolic-ref"), 0)
+        self.assertEqual([cmd for cmd, _, _ in adopt_rec_calls].count("worktree"), 2)
+
+        # 2. provision_linked_worktree (new_branch) + read-only recovery
+        self.root = self.primary
+        new_target = (Path(self.temporary.name) / "provision-new").resolve()
+        new_payload = json.loads(json.dumps(self.payload))
+        new_payload["creation"]["task_id"] = "multi-new-task"
+        new_payload["creation"]["task_ref"] = f".trellis/tasks/{prefix}-multi-new-task"
+        new_payload["acquisition"] = {
+            "route": "provision_linked_worktree",
+            "branch_ref": "codex/multi-new-task",
+            "decision_head": self.head,
+            "transaction_id": "acquisition:multi-new",
+            "result_id": "checkout:multi-new",
+            "provision_disposition": "new_branch",
+            "checkout_root": str(new_target),
+        }
+        new_out, new_calls = invoke_with_git_spy(new_payload)
+        self.assertEqual(new_out["exit_id"], "created")
+        add_index = next(i for i, (_, _, args) in enumerate(new_calls) if args[:2] == ("worktree", "add"))
+        self.assertEqual([cmd for cmd, _, _ in new_calls[:add_index]].count("status"), 0)
+        self.assertEqual([cwd for cmd, cwd, _ in new_calls if cmd == "status"], [new_target])
+        self.assertEqual([cmd for cmd, _, _ in new_calls].count("symbolic-ref"), 0)
+
+        new_rec, new_rec_calls = invoke_with_git_spy({**new_payload, "action": "recover_created_task_result"})
+        self.assertEqual(new_rec, new_out)
+        self.assertEqual([cmd for cmd, _, _ in new_rec_calls].count("status"), 0)
+        self.assertEqual([cmd for cmd, _, _ in new_rec_calls].count("worktree"), 2)
+
+        # 3. provision_linked_worktree (existing_branch)
+        subprocess.run(["git", "branch", "codex/multi-existing-branch", self.head], cwd=self.primary, check=True)
+        existing_branch_target = (Path(self.temporary.name) / "provision-existing-branch").resolve()
+        existing_branch_payload = json.loads(json.dumps(self.payload))
+        existing_branch_payload["creation"]["task_id"] = "multi-existing-branch"
+        existing_branch_payload["creation"]["task_ref"] = f".trellis/tasks/{prefix}-multi-existing-branch"
+        existing_branch_payload["acquisition"] = {
+            "route": "provision_linked_worktree",
+            "branch_ref": "codex/multi-existing-branch",
+            "decision_head": self.head,
+            "transaction_id": "acquisition:multi-existing-branch",
+            "result_id": "checkout:multi-existing-branch",
+            "provision_disposition": "existing_branch",
+            "checkout_root": str(existing_branch_target),
+        }
+        eb_out, eb_calls = invoke_with_git_spy(existing_branch_payload)
+        self.assertEqual(eb_out["exit_id"], "created")
+        self.assertEqual([cwd for cmd, cwd, _ in eb_calls if cmd == "status"], [existing_branch_target])
+        self.assertEqual([cmd for cmd, _, _ in eb_calls].count("symbolic-ref"), 0)
+
+        # 4. provision_linked_worktree (existing_checkout)
+        existing_checkout_target = (Path(self.temporary.name) / "provision-existing-checkout").resolve()
+        subprocess.run(
+            ["git", "worktree", "add", "-q", "-b", "codex/multi-existing-checkout", str(existing_checkout_target), self.head],
+            cwd=self.primary,
+            check=True,
+        )
+        existing_checkout_payload = json.loads(json.dumps(self.payload))
+        existing_checkout_payload["creation"]["task_id"] = "multi-existing-checkout"
+        existing_checkout_payload["creation"]["task_ref"] = f".trellis/tasks/{prefix}-multi-existing-checkout"
+        existing_checkout_payload["acquisition"] = {
+            "route": "provision_linked_worktree",
+            "branch_ref": "codex/multi-existing-checkout",
+            "decision_head": self.head,
+            "transaction_id": "acquisition:multi-existing-checkout",
+            "result_id": "checkout:multi-existing-checkout",
+            "provision_disposition": "existing_checkout",
+            "checkout_root": str(existing_checkout_target),
+        }
+        ec_out, ec_calls = invoke_with_git_spy(existing_checkout_payload)
+        self.assertEqual(ec_out["exit_id"], "created")
+        self.assertEqual([cwd for cmd, cwd, _ in ec_calls if cmd == "status"], [existing_checkout_target])
+        self.assertEqual([cmd for cmd, _, _ in ec_calls].count("symbolic-ref"), 0)
 
 
 if __name__ == "__main__":

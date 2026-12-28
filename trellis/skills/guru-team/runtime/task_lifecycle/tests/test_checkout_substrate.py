@@ -24,13 +24,18 @@ from runtime.task_lifecycle.checkout_resolution import (
     canonical_head_ref,
     discover_validate_classify,
     select_or_specify,
+    validate_candidate,
 )
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import (
+    WorktreeFacts,
+    discover_worktree_facts,
     inspect_registered_worktree,
     inspect_repository,
     list_worktree_registrations,
+    populate_worktree_dirty_paths,
 )
+import runtime.task_lifecycle.git_facts as git_facts_module
 
 
 TASK_ID = "454-task-lifecycle-state-model"
@@ -722,6 +727,327 @@ class CheckoutSubstrateTests(unittest.TestCase):
             for fragment in fragments:
                 with self.subTest(name=name, fragment=fragment):
                     self.assertNotIn(fragment, content)
+
+    @staticmethod
+    def _git_subcommand(args) -> str:
+        return next((item for item in args if not str(item).startswith("-")), str(args[0]))
+
+    def _capture_git_calls(self):
+        real_git = git_facts_module._git
+        calls: list[tuple[str, Path | None, Path | None, tuple[str, ...]]] = []
+
+        def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+            resolved_cwd = Path(cwd).resolve() if cwd is not None else None
+            resolved_common = Path(common_dir).resolve() if common_dir is not None else None
+            calls.append((self._git_subcommand(args), resolved_cwd, resolved_common, tuple(args)))
+            return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+
+        return calls, patch.object(git_facts_module, "_git", side_effect=wrapped)
+
+    def _populate_dirty_background_worktrees(self) -> tuple[list[Path], list[Path]]:
+        unrelated: list[Path] = []
+        for index in range(3):
+            branch = f"bg-dirty-{index}"
+            self.fixture.branch(branch)
+            path = self.fixture.linked(self.root, branch)
+            (path / "README.md").write_text(f"modified-{index}\n", encoding="utf-8")
+            (path / f"untracked-{index}.txt").write_text("dirty\n", encoding="utf-8")
+            unrelated.append(path.resolve())
+        detached: list[Path] = []
+        for index in range(2):
+            path = self.root / f"bg-detached-{index}"
+            self.fixture.git("worktree", "add", "--detach", str(path), self.fixture.head)
+            (path / f"detached-dirty-{index}.txt").write_text("dirty\n", encoding="utf-8")
+            detached.append(path.resolve())
+        return unrelated, detached
+
+    def test_discover_worktree_facts_reuses_registrations_and_gates_dirty_inspection(self) -> None:
+        unrelated, detached = self._populate_dirty_background_worktrees()
+        repository = inspect_repository(self.fixture.repo)
+        expected_count = 1 + len(unrelated) + len(detached)
+
+        calls, spy = self._capture_git_calls()
+        with spy:
+            lightweight = discover_worktree_facts(repository, include_dirty=False)
+        subcommands = [row[0] for row in calls]
+        self.assertEqual(len(lightweight), expected_count)
+        self.assertEqual(subcommands.count("worktree"), 1)
+        self.assertEqual(subcommands.count("rev-parse"), expected_count)
+        self.assertEqual(subcommands.count("status"), 0)
+        self.assertEqual(subcommands.count("symbolic-ref"), 0)
+        self.assertTrue(all(item.dirty_paths == () for item in lightweight))
+        self.assertEqual(lightweight[0].topology, "primary")
+        self.assertTrue(all(item.topology == "linked" for item in lightweight[1:]))
+        by_path = {item.path: item for item in lightweight}
+        for path in detached:
+            self.assertIsNone(by_path[path].branch_ref)
+
+        calls_full, spy_full = self._capture_git_calls()
+        with spy_full:
+            full = discover_worktree_facts(repository)
+        full_subcommands = [row[0] for row in calls_full]
+        self.assertEqual(full_subcommands.count("worktree"), 1)
+        self.assertEqual(full_subcommands.count("rev-parse"), expected_count)
+        self.assertEqual(full_subcommands.count("status"), expected_count)
+        self.assertEqual(full_subcommands.count("symbolic-ref"), 0)
+        full_by_path = {item.path: item for item in full}
+        for path in unrelated + detached:
+            self.assertFalse(full_by_path[path].clean)
+
+    def test_two_stage_discovery_skips_unrelated_dirty_worktrees_and_checks_only_matching_branch(self) -> None:
+        unrelated, detached = self._populate_dirty_background_worktrees()
+        self.fixture.branch("task-target")
+        target = self.fixture.linked(self.root, "task-target").resolve()
+        request = self.request("task-target", head=self.fixture.head)
+        expected_count = 1 + len(unrelated) + len(detached) + 1
+
+        calls_clean, spy_clean = self._capture_git_calls()
+        with spy_clean:
+            resolved = discover_validate_classify(request)
+        self.assertEqual((resolved.kind, resolved.selected.facts.path), ("checkout_resolved", target))
+        self.assertEqual(len(resolved.candidates), expected_count)
+        self.assertEqual([row[0] for row in calls_clean].count("worktree"), 1)
+        self.assertEqual([row[0] for row in calls_clean].count("rev-parse"), expected_count)
+        self.assertEqual([row[0] for row in calls_clean].count("symbolic-ref"), 0)
+        self.assertEqual([row[1] for row in calls_clean if row[0] == "status"], [target])
+
+        (target / "README.md").write_text("target-modified\n", encoding="utf-8")
+        (target / "target-untracked.txt").write_text("target-untracked\n", encoding="utf-8")
+        calls_dirty, spy_dirty = self._capture_git_calls()
+        with spy_dirty:
+            dirty_resolution = discover_validate_classify(request)
+        self.assertEqual((dirty_resolution.kind, dirty_resolution.reason_code), ("selection_required", "zero_validated_candidates"))
+        self.assertEqual([row[1] for row in calls_dirty if row[0] == "status"], [target])
+        target_candidate = next(row for row in dirty_resolution.candidates if row.facts.path == target)
+        self.assertEqual((target_candidate.status, target_candidate.reason_code), ("invalid_candidate", "dirty_checkout"))
+        self.assertTrue(any("README.md" in item for item in target_candidate.reason_refs))
+        self.assertTrue(any("target-untracked.txt" in item for item in target_candidate.reason_refs))
+
+        drift_request = self.request("task-target", head="a" * 40)
+        calls_drift, spy_drift = self._capture_git_calls()
+        with spy_drift:
+            drift_resolution = discover_validate_classify(drift_request)
+        self.assertEqual((drift_resolution.kind, drift_resolution.reason_code), ("authority_conflict", "head_drift"))
+        self.assertEqual([row[0] for row in calls_drift].count("status"), 0)
+
+        pre_inspected = next(row for row in discover_worktree_facts(request.repository, include_dirty=False) if row.path == target)
+        calls_pure, spy_pure = self._capture_git_calls()
+        with spy_pure:
+            pure_candidate = validate_candidate(request, pre_inspected)
+        self.assertEqual(calls_pure, [])
+        self.assertEqual(pure_candidate.status, "valid")
+
+    def test_stage_two_dirty_inspection_failure_blocks_as_authority_conflict_and_preserves_contract_errors(self) -> None:
+        self.fixture.git("config", "extensions.worktreeConfig", "true")
+        self.fixture.branch("task-broken-unrelated")
+        unrelated = self.fixture.linked(self.root, "task-broken-unrelated")
+        self.fixture.git("config", "--worktree", "status.showUntrackedFiles", "invalid", cwd=unrelated)
+
+        self.fixture.branch("task-broken-target")
+        target = self.fixture.linked(self.root, "task-broken-target")
+        request = self.request("task-broken-target", head=self.fixture.head)
+
+        healthy = discover_validate_classify(request)
+        self.assertEqual((healthy.kind, healthy.selected.facts.path), ("checkout_resolved", target.resolve()))
+
+        self.fixture.git("config", "--worktree", "status.showUntrackedFiles", "invalid", cwd=target)
+        conflict = discover_validate_classify(request)
+        self.assertEqual((conflict.kind, conflict.reason_code), ("authority_conflict", "git_fact_unavailable"))
+        target_candidate = next(row for row in conflict.candidates if row.facts.path == target.resolve())
+        self.assertEqual(
+            (target_candidate.status, target_candidate.reason_code, target_candidate.facts.inspection_error),
+            ("authority_conflict", "git_fact_unavailable", "git_fact_unavailable"),
+        )
+
+        calls_noop, spy_noop = self._capture_git_calls()
+        with spy_noop:
+            unchanged = populate_worktree_dirty_paths(target_candidate.facts)
+        self.assertEqual(calls_noop, [])
+        self.assertEqual(unchanged, target_candidate.facts)
+
+        clean_facts = next(
+            row for row in discover_worktree_facts(request.repository, include_dirty=False)
+            if row.path == self.fixture.repo.resolve()
+        )
+        semantic_error = LifecycleContractError(
+            "invalid_worktree_porcelain",
+            "git.worktree_list",
+            "Repair the Git worktree registry before resolving a checkout.",
+        )
+        with patch.object(git_facts_module, "_dirty_paths", side_effect=semantic_error), self.assertRaisesRegex(
+            LifecycleContractError,
+            "invalid_worktree_porcelain",
+        ):
+            populate_worktree_dirty_paths(clean_facts)
+
+    def test_rev_parse_protocol_handles_head_file_spaced_paths_unborn_bare_and_nested_missing_git(self) -> None:
+        self.fixture.branch("task-spaced")
+        spaced_path = self.root / "  spaced worktree  "
+        self.fixture.git("worktree", "add", str(spaced_path), "task-spaced")
+        (spaced_path / "HEAD").write_text("collision\n", encoding="utf-8")
+        self.fixture.git("add", "HEAD", cwd=spaced_path)
+        self.fixture.git("commit", "-m", "file named HEAD", cwd=spaced_path)
+        spaced_head = self.fixture.git("rev-parse", "HEAD", cwd=spaced_path)
+
+        calls_repo, spy_repo = self._capture_git_calls()
+        with spy_repo:
+            spaced_repo = inspect_repository(spaced_path)
+        self.assertEqual([row[0] for row in calls_repo], ["rev-parse"])
+        self.assertEqual(spaced_repo.context_path, spaced_path.resolve())
+        spaced_resolution = discover_validate_classify(self.request("task-spaced", head=spaced_head))
+        self.assertEqual((spaced_resolution.kind, spaced_resolution.selected.facts.path), ("checkout_resolved", spaced_path.resolve()))
+
+        unborn = self.root / "unborn-repo"
+        unborn.mkdir()
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=unborn, check=True)
+        unborn_repo = inspect_repository(unborn)
+        self.assertEqual(unborn_repo.context_path, unborn.resolve())
+        unborn_registrations = list_worktree_registrations(unborn_repo)
+        unborn_facts = inspect_registered_worktree(
+            unborn_repo,
+            unborn_registrations[0],
+            registrations=unborn_registrations,
+            include_dirty=False,
+        )
+        self.assertEqual(unborn_facts.inspection_error, "git_fact_unavailable")
+
+        bare = self.root / "bare-repo.git"
+        bare.mkdir()
+        subprocess.run(["git", "init", "-q", "--bare"], cwd=bare, check=True)
+        with self.assertRaisesRegex(LifecycleContractError, "git_fact_unavailable"):
+            inspect_repository(bare)
+
+        self.fixture.branch("task-nested-other")
+        nested_other = self.fixture.repo / "nested-other"
+        self.fixture.git("worktree", "add", str(nested_other), "task-nested-other")
+        (nested_other / ".git").unlink()
+
+        self.fixture.branch("task-nested-target")
+        nested_target = self.fixture.repo / "nested-target"
+        self.fixture.git("worktree", "add", str(nested_target), "task-nested-target")
+        (nested_target / ".git").unlink()
+
+        other_resolution = discover_validate_classify(self.request("task-spaced", head=spaced_head))
+        self.assertEqual((other_resolution.kind, other_resolution.selected.facts.path), ("checkout_resolved", spaced_path.resolve()))
+        nested_other_candidate = next(row for row in other_resolution.candidates if row.facts.path == nested_other.resolve())
+        self.assertEqual((nested_other_candidate.status, nested_other_candidate.reason_code), ("invalid_candidate", "git_fact_unavailable"))
+
+        target_resolution = discover_validate_classify(self.request("task-nested-target", head=self.fixture.head))
+        self.assertEqual((target_resolution.kind, target_resolution.reason_code), ("authority_conflict", "git_fact_unavailable"))
+
+    def test_explicit_foreign_target_probes_single_registration_without_dirty_scan_and_stage_one_blocks_wrong_repo(self) -> None:
+        foreign = GitFixture(self.root, "foreign-multi")
+        foreign.branch("foreign-a")
+        foreign_a = foreign.linked(self.root, "foreign-a")
+        (foreign_a / "dirty-a.txt").write_text("dirty\n", encoding="utf-8")
+        foreign.branch("foreign-b")
+        foreign_b = foreign.linked(self.root, "foreign-b")
+        (foreign_b / "dirty-b.txt").write_text("dirty\n", encoding="utf-8")
+
+        request = self.request("foreign-a", head=self.fixture.head)
+        calls, spy = self._capture_git_calls()
+        with spy:
+            wrong = select_or_specify(request, explicit_target=foreign_a)
+        self.assertEqual((wrong.kind, wrong.reason_code), ("authority_conflict", "wrong_repository"))
+        self.assertEqual([row[0] for row in calls].count("worktree"), 3)
+        self.assertEqual([row[0] for row in calls].count("status"), 0)
+        rev_parse_cwds = [row[1] for row in calls if row[0] == "rev-parse"]
+        self.assertIn(foreign_a.resolve(), rev_parse_cwds)
+        self.assertNotIn(foreign_b.resolve(), rev_parse_cwds)
+        self.assertNotIn(foreign.repo.resolve(), rev_parse_cwds)
+
+        self.fixture.branch("hijacked-non-target")
+        hijacked = self.fixture.linked(self.root, "hijacked-non-target")
+        foreign_git_dir = Path(foreign.git("rev-parse", "--absolute-git-dir", cwd=foreign_b)).resolve()
+        shutil.rmtree(hijacked)
+        hijacked.mkdir()
+        (hijacked / ".git").write_text(f"gitdir: {foreign_git_dir}\n", encoding="utf-8")
+        foreign_worktree_gitdir = foreign_git_dir / "gitdir"
+        original_gitdir_text = foreign_worktree_gitdir.read_text(encoding="utf-8")
+        try:
+            foreign_worktree_gitdir.write_text(f"{hijacked.resolve() / '.git'}\n", encoding="utf-8")
+            calls_stage1, spy_stage1 = self._capture_git_calls()
+            with spy_stage1:
+                blocked = discover_validate_classify(self.request("unrelated-requested-branch", head=self.fixture.head))
+            self.assertEqual((blocked.kind, blocked.reason_code), ("authority_conflict", "wrong_repository"))
+            self.assertEqual([row[0] for row in calls_stage1].count("status"), 0)
+        finally:
+            foreign_worktree_gitdir.write_text(original_gitdir_text, encoding="utf-8")
+
+    def test_rollback_created_reuses_registrations_and_preserves_dirty_created_worktree(self) -> None:
+        target = self.root / "dirty-rollback-target"
+        plan = self.plan(
+            "provision_linked_worktree",
+            "task-dirty-rollback",
+            disposition="new_branch",
+            target=target,
+        )
+        rollback_calls: list[tuple[str, Path | None, Path | None, tuple[str, ...]]] = []
+        real_git = git_facts_module._git
+        capturing = False
+
+        def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+            if capturing:
+                resolved_cwd = Path(cwd).resolve() if cwd is not None else None
+                resolved_common = Path(common_dir).resolve() if common_dir is not None else None
+                rollback_calls.append((self._git_subcommand(args), resolved_cwd, resolved_common, tuple(args)))
+            return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+
+        def dirty_then_fail(result) -> None:
+            nonlocal capturing
+            (result.checkout.path / "uncommitted.txt").write_text("preserve me\n", encoding="utf-8")
+            capturing = True
+            raise RuntimeError("post_acquire failed after dirtying worktree")
+
+        with patch.object(git_facts_module, "_git", side_effect=wrapped), self.assertRaisesRegex(
+            RuntimeError,
+            "post_acquire failed after dirtying worktree",
+        ):
+            provision_linked_worktree(plan, post_acquire=dirty_then_fail)
+
+        self.assertTrue(target.is_dir())
+        self.assertEqual((target / "uncommitted.txt").read_text(encoding="utf-8"), "preserve me\n")
+        self.assertEqual(
+            self.fixture.git("rev-parse", "--verify", "refs/heads/task-dirty-rollback"),
+            self.fixture.head,
+        )
+        self.assertEqual([row[1] for row in rollback_calls if row[0] == "status"], [target.resolve()])
+        self.assertEqual([row[0] for row in rollback_calls].count("worktree"), 2)
+        self.assertFalse(any(row[3][:2] == ("worktree", "remove") for row in rollback_calls))
+
+    def test_explicit_local_target_reuses_registrations_and_populates_dirty_only_for_matching_branch(self) -> None:
+        unrelated, _ = self._populate_dirty_background_worktrees()
+        self.fixture.branch("task-explicit-local")
+        target = self.fixture.linked(self.root, "task-explicit-local").resolve()
+        request = self.request("task-explicit-local", head=self.fixture.head)
+
+        calls_mismatch, spy_mismatch = self._capture_git_calls()
+        with spy_mismatch:
+            mismatch = select_or_specify(request, explicit_target=unrelated[0])
+        self.assertEqual((mismatch.kind, mismatch.reason_code), ("selection_required", "branch_mismatch"))
+        self.assertEqual([row[0] for row in calls_mismatch].count("worktree"), 2)
+        self.assertEqual([row[1] for row in calls_mismatch if row[0] == "status"], [target])
+
+        calls_clean, spy_clean = self._capture_git_calls()
+        with spy_clean:
+            clean_explicit = select_or_specify(request, explicit_target=target)
+        self.assertEqual((clean_explicit.kind, clean_explicit.reason_code), ("checkout_resolved", "selected_target_revalidated"))
+        self.assertEqual(clean_explicit.selected.facts.path, target)
+        self.assertEqual([row[0] for row in calls_clean].count("worktree"), 3)
+        self.assertEqual([row[1] for row in calls_clean if row[0] == "status"], [target, target, target])
+
+        (target / "README.md").write_text("dirty-explicit\n", encoding="utf-8")
+        (target / "explicit-untracked.txt").write_text("dirty\n", encoding="utf-8")
+        calls_dirty, spy_dirty = self._capture_git_calls()
+        with spy_dirty:
+            dirty_explicit = select_or_specify(request, explicit_target=target)
+        self.assertEqual((dirty_explicit.kind, dirty_explicit.reason_code), ("selection_required", "dirty_checkout"))
+        self.assertEqual([row[0] for row in calls_dirty].count("worktree"), 2)
+        self.assertEqual([row[1] for row in calls_dirty if row[0] == "status"], [target, target])
+        explicit_candidate = dirty_explicit.candidates[-1]
+        self.assertEqual((explicit_candidate.status, explicit_candidate.reason_code), ("invalid_candidate", "dirty_checkout"))
+        self.assertTrue(any("README.md" in item for item in explicit_candidate.reason_refs))
+        self.assertTrue(any("explicit-untracked.txt" in item for item in explicit_candidate.reason_refs))
 
 
 if __name__ == "__main__":

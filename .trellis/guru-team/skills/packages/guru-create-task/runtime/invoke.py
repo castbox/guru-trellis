@@ -22,7 +22,7 @@ from runtime.task_lifecycle.composition import (
     normalize_creation_inputs, recover_created_control_state,
 )
 from runtime.task_lifecycle.errors import LifecycleContractError
-from runtime.task_lifecycle.git_facts import find_registration, inspect_registered_worktree, inspect_repository
+from runtime.task_lifecycle.git_facts import inspect_registered_worktree, inspect_repository, list_worktree_registrations
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.task_lifecycle.session_adapter import resolve_session
 from runtime.worktree_paths import resolve_worktree_paths
@@ -119,11 +119,22 @@ def _create_official_task(checkout: Path, inputs: Any, task: dict[str, Any]) -> 
 def _recover_acquired(plan: CheckoutAcquisitionPlan) -> CheckoutAcquisitionResult:
     expected = plan.invocation_checkout if plan.route == "adopt_invocation_checkout" else plan.target_path
     repository = inspect_repository(plan.repository_context)
-    registration = find_registration(repository, expected) if expected is not None else None
+    resolved_expected = Path(expected).resolve() if expected is not None else None
+    registrations = list_worktree_registrations(repository) if resolved_expected is not None else ()
+    registration = (
+        next((row for row in registrations if row.path == resolved_expected), None)
+        if resolved_expected is not None
+        else None
+    )
     if registration is None:
         field = "acquisition.invocation_checkout" if plan.route == "adopt_invocation_checkout" else "acquisition.checkout_root"
         raise LifecycleContractError("creation_result_mismatch", field, "Recover only the reviewed registered checkout path in the same repository.")
-    checkout = inspect_registered_worktree(repository, registration)
+    checkout = inspect_registered_worktree(
+        repository,
+        registration,
+        registrations=registrations,
+        include_dirty=False,
+    )
     if checkout.inspection_error or checkout.branch_ref != plan.request().branch_ref or checkout.head != plan.decision_head:
         raise LifecycleContractError("creation_result_mismatch", "checkout", "Recover only the reviewed branch and decision HEAD.")
     disposition = plan.provision_disposition

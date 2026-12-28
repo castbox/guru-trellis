@@ -11,7 +11,7 @@ from .checkout_acquisition import CheckoutAcquisitionPlan, CheckoutAcquisitionRe
 from .checkout_resolution import canonical_head_ref
 from .errors import LifecycleContractError
 from .git_facts import (
-    TaskObjectReader, find_registration, inspect_registered_worktree, inspect_repository,
+    TaskObjectReader, inspect_registered_worktree, inspect_repository,
     list_task_history_branch_refs, list_worktree_registrations, local_branch_head, ordinary_clean_checkout,
     run_common_git,
 )
@@ -80,10 +80,17 @@ def _created_checkout(inputs: CreationInputs, result: CheckoutAcquisitionResult)
         or result.checkout.head != plan.decision_head
     ):
         raise LifecycleContractError("creation_acquisition_mismatch", "checkout_result", "Use the exact reviewed acquisition result.")
-    registration = find_registration(repository, result.checkout.path)
+    resolved_checkout = result.checkout.path.resolve()
+    registrations = list_worktree_registrations(repository)
+    registration = next((row for row in registrations if row.path == resolved_checkout), None)
     if registration is None:
         raise LifecycleContractError("creation_checkout_stale", "checkout_result", "Resolve the acquired registered checkout.")
-    live = inspect_registered_worktree(repository, registration)
+    live = inspect_registered_worktree(
+        repository,
+        registration,
+        registrations=registrations,
+        include_dirty=False,
+    )
     if (
         live.inspection_error
         or live.git_dir != result.checkout.git_dir

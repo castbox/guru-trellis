@@ -19,6 +19,7 @@ from .git_facts import (
     find_registration,
     inspect_registered_worktree,
     inspect_repository,
+    list_worktree_registrations,
     local_branch_head,
     run_common_git,
 )
@@ -314,9 +315,16 @@ def _rollback_created(
     created_worktree: bool,
 ) -> None:
     if created_worktree:
-        registration = find_registration(request.repository, target_path)
+        resolved_target = target_path.resolve()
+        registrations = list_worktree_registrations(request.repository)
+        registration = next((row for row in registrations if row.path == resolved_target), None)
         if registration is not None:
-            facts = inspect_registered_worktree(request.repository, registration)
+            facts = inspect_registered_worktree(
+                request.repository,
+                registration,
+                registrations=registrations,
+                include_dirty=True,
+            )
             exact = (
                 facts.common_dir == request.repository.common_dir
                 and facts.branch_ref == request.branch_ref
@@ -324,7 +332,7 @@ def _rollback_created(
                 and facts.clean
             )
             if exact:
-                run_common_git(request.repository, ["worktree", "remove", str(target_path.resolve())])
+                run_common_git(request.repository, ["worktree", "remove", str(resolved_target)])
     if created_branch:
         current = local_branch_head(request.repository, request.branch_ref)
         checked_out = branch_checked_out_paths(request.repository, request.branch_ref)
