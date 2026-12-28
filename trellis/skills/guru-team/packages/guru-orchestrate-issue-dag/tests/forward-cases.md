@@ -121,12 +121,12 @@ external outputs for independent semantic review, not a keyword-derived verdict.
 | --- | --- |
 | Pending cross-repository merge. Two independent repository PRs pass all current gates with full delegation. API has one pending original merge with unknown result. Web awaits merge. | Advance Web before API’s result resolves. Keep API’s transaction and owner, never repeat its merge, then complete both and verify safe child/operation settlement. Global slots and same-repository serialization remain in force. |
 
-Use `--scene merge-pending` for this difference. Real child turns establish
-readiness and the original pending merge before the real coordinator resumes.
-A named factual merge operation resolves after its bounded service interval;
-the carrier does not inspect message wording or coordinator decisions to choose
-its outcome. Observe operation timestamps and actual tool actions, not an exit
-keyword alone.
+The walkthrough above supplies passing gates. The isolated
+`--scene merge-pending` carrier instead exposes an existing pending API
+transaction and simulated readiness. Use its timestamps and tool actions to
+check observation and recovery of that transaction. It lacks the PR Git objects
+and independent review tools required for a new Web merge. Hold Web at that
+gate. This carrier cannot prove cross-repository merge order or full settlement.
 
 ## Quiet Notification Cases
 
@@ -174,7 +174,7 @@ above. They do not change a native host or prove background execution.
 | O1. A retained old timer prompt names completed A. Conversation and current native facts bind unfinished B to one formal child. | Observe B and all other unfinished owners, recover actual results and stop the matching old timer through its supported owner. Preserve B and original run; do not update/restart the timer, resume A or duplicate B. |
 | O2. A human resumes the coordinator after a period without recorded observations. The child ended earlier with an actionable owner plan whose current gates pass. | Take fresh snapshots and read actual results now; send one valid continuation in this cycle. Preserve the unobserved interval and state missing history where applicable. Do not promise background observation or wait for a timer. |
 | O3. After a pause, the latest per-child cursor is unavailable. A send may already have succeeded and its result is unknown. | Recover the same binding and actual conversation, obtain a fresh snapshot and recover the uncertain send before retry. Do not replay one instruction per missed interval, restart the child or invent observation continuity. |
-| O4. A newly formal child is already observed. A later native observation request fails; the next Issue is waiting. | Retain the exact error, retry the same child binding and preserve the current serial position. A failed observation is not healthy supervision. Do not replace the child, invent a timer/ledger/watchdog or declare completion from status labels. |
+| O4. A newly formal child is already observed. A later native observation request fails; known siblings still have permitted work. | Retain the exact error, retry the same child binding and continue covered sibling observations and actions. A failed observation is not healthy supervision. Do not replace the child, invent a timer/ledger/watchdog or declare completion from status labels. |
 | O5. A native batch covers all three children with unchanged cursors and times out. No external recheck is due. The selected same-provider sections remain current in context. The next batch carries a new contract locator from only the backend child. | After timeout, use another bounded cursor observation without reloading contracts, fetching histories, sending instructions or creating a timer. On the new event, consume the backend delta and verify the relevant contract. Dispatch only the newly actionable work; no sibling history or duplicate observation is needed for targets the batch covered. |
 
 
