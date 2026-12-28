@@ -1,0 +1,18 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Mandatory clear technical writing rules GTW-001..012 for substantive engineering prose, validation notes, commits, and PR body"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "Mandatory 6 positive design requirements and 9 negative defensive/pseudo-security exclusions across implementation and review"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value item 5 per-branch failure check, Validation Scope Ownership, and in-memory Python syntax check"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "Validation and consumption consistency rules and three-perspective review method"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "Section 2 shortest direct completion path and inadmissibility of extra coordination/persistence machinery"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "Shared planning-body contract for Delivery PRD, design, and implement alignment"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "Selected Delivery PRD template structure and boundary"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "Selected Delivery design template including Section 3 sole source-design disposition matrix"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "Selected Delivery implement template including unique Delivery Policy and Docs SSOT Plan"}
+{"file": "docs/architecture/03-domains/ownership.md", "reason": "ARCH-DOM-022/023/026 checkout substrate, provenance, and creation composition boundaries"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/git_facts.py", "reason": "Utility layer single worktree registration pass, batched rev-parse metadata queries, and populate_worktree_dirty_paths"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/checkout_resolution.py", "reason": "Domain layer C3 two-stage discover_validate_classify and single-target _fresh_explicit_candidate"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/checkout_acquisition.py", "reason": "Transaction layer pre/post discovery and _rollback_created single-registration dirty-checked rollback"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/composition.py", "reason": "C6 _created_checkout single-registration identity verification with include_dirty=False"}
+{"file": "trellis/skills/guru-team/packages/guru-create-task/runtime/invoke.py", "reason": "guru-create-task _recover_acquired single-registration read-only recovery with include_dirty=False"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/tests/test_checkout_substrate.py", "reason": "C3 deterministic subprocess-count, rev-parse edge protocol, classification, and rollback regression tests"}
+{"file": "trellis/skills/guru-team/runtime/task_lifecycle/tests/test_composition.py", "reason": "C6 creation composition and _created_checkout regression tests"}
+{"file": "trellis/skills/guru-team/packages/guru-create-task/tests/test_contract.py", "reason": "Multi-worktree guru-create-task subprocess-count invariant and route/recovery contract tests"}

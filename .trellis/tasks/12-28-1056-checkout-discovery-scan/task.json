@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1056-checkout-discovery-scan",
+  "name": "1056-checkout-discovery-scan",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1056,
+    "disposition": "exact_source"
+  },
+  "title": "修复多工作树仓库中 guru-create-task 在筛选分支前逐个扫描完整工作区的问题",
+  "description": "收敛 git_facts、checkout_resolution、checkout_acquisition、composition 与 guru-create-task 的同轮工作树注册表复用、单次 rev-parse 元数据查询与两阶段按需脏状态读取，保持闭合候选分类、有界回滚及 Skill/架构基线零膨胀。",
+  "dev_type": null,
+  "scope": "task_lifecycle checkout 候选发现与获取链路优化、受管投影同步及多工作树确定性子进程计数与边界回归测试",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-28",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/prd.md",
+    "revision": "sha256:71d48537d6990df101be98300cb75279b87fea8ae02bcc8ab49b3ab097b3f916"
+  },
+  "deliveries": [
+    {
+      "id": "ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/prd.md",
+          "revision": "sha256:71d48537d6990df101be98300cb75279b87fea8ae02bcc8ab49b3ab097b3f916"
+        },
+        "anchors": [
+          "AC1",
+          "AC2",
+          "AC3"
+        ]
+      },
+      "planning_root": "deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/design.md",
+        "revision": "sha256:4335fda5457c5349e5d6d446b6ca97b7e426f52cefed7eff419e8a8209115298"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:db871a65-ab2b-4ffc-9722-a107e0ca65fd",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/prd.md",
+              "revision": "sha256:71d48537d6990df101be98300cb75279b87fea8ae02bcc8ab49b3ab097b3f916"
+            },
+            "anchors": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/design.md",
+            "revision": "sha256:4335fda5457c5349e5d6d446b6ca97b7e426f52cefed7eff419e8a8209115298"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/prd.md",
+              "revision": "sha256:b8668bf344888e9549a9b8e91ba19c884805d6727f9cfaf7a73abb3fdadc60bb"
+            },
+            {
+              "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/design.md",
+              "revision": "sha256:4335fda5457c5349e5d6d446b6ca97b7e426f52cefed7eff419e8a8209115298"
+            },
+            {
+              "locator": ".trellis/tasks/12-28-1056-checkout-discovery-scan/deliveries/ca2ce62c-76b1-4dcb-8178-1c9b112ebfe6/implement.md",
+              "revision": "sha256:5e27f383aee6691a2720505a9b103e06e9458c0b3a5bade225f21f11f56ca05a"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

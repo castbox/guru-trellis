@@ -12,9 +12,10 @@ from .git_facts import (
     RepositoryFacts,
     WorktreeFacts,
     discover_worktree_facts,
-    find_registration,
     inspect_registered_worktree,
     inspect_repository,
+    list_worktree_registrations,
+    populate_worktree_dirty_paths,
 )
 from .identity import normalize_generation, normalize_task_id, normalize_task_ref, task_resource_state
 from .source import normalize_branch_ref
@@ -141,9 +142,11 @@ def _artifact_facts(candidate: WorktreeFacts, request: CheckoutRequest) -> tuple
     return payload, None
 
 
-def _candidate(
+def _evaluate_candidate(
     request: CheckoutRequest,
     facts: WorktreeFacts,
+    *,
+    populate_dirty_on_demand: bool = False,
 ) -> CheckoutCandidate:
     candidate_identity = facts.git_dir or facts.registration.path
     candidate_id = f"checkout:{sha256(str(candidate_identity).encode('utf-8')).hexdigest()[:24]}"
@@ -166,9 +169,23 @@ def _candidate(
     if request.existing_implementation_state is not None:
         if capture_implementation_state(facts.path) != request.existing_implementation_state:
             return CheckoutCandidate(candidate_id, facts, "authority_conflict", "implementation_state_changed", (path_ref,))
-    elif not facts.clean:
-        return CheckoutCandidate(candidate_id, facts, "invalid_candidate", "dirty_checkout", (path_ref, *facts.dirty_paths))
+    else:
+        if populate_dirty_on_demand:
+            facts = populate_worktree_dirty_paths(facts)
+            if facts.inspection_error:
+                failed_identity = facts.git_dir or facts.registration.path
+                failed_id = f"checkout:{sha256(str(failed_identity).encode('utf-8')).hexdigest()[:24]}"
+                return CheckoutCandidate(failed_id, facts, "authority_conflict", facts.inspection_error, (path_ref,))
+        if not facts.clean:
+            return CheckoutCandidate(candidate_id, facts, "invalid_candidate", "dirty_checkout", (path_ref, *facts.dirty_paths))
     return CheckoutCandidate(candidate_id, facts, "valid", None, ())
+
+
+def _candidate(
+    request: CheckoutRequest,
+    facts: WorktreeFacts,
+) -> CheckoutCandidate:
+    return _evaluate_candidate(request, facts, populate_dirty_on_demand=False)
 
 
 def validate_candidate(
@@ -194,22 +211,34 @@ def classify_candidates(candidates: tuple[CheckoutCandidate, ...]) -> CheckoutRe
 
 
 def discover_validate_classify(request: CheckoutRequest) -> CheckoutResolution:
-    facts = discover_worktree_facts(request.repository)
-    candidates = tuple(_candidate(request, row) for row in facts)
+    facts = discover_worktree_facts(request.repository, include_dirty=False)
+    candidates = tuple(
+        _evaluate_candidate(request, row, populate_dirty_on_demand=True)
+        for row in facts
+    )
     return classify_candidates(candidates)
 
 
 def _fresh_explicit_candidate(request: CheckoutRequest, target_path: Path) -> CheckoutCandidate:
-    registration = find_registration(request.repository, target_path)
+    resolved_target = target_path.resolve()
+    registrations = list_worktree_registrations(request.repository)
+    registration = next((row for row in registrations if row.path == resolved_target), None)
     if registration is None:
         foreign_facts: WorktreeFacts | None = None
         try:
-            foreign = inspect_repository(target_path)
+            foreign = inspect_repository(resolved_target)
+            foreign_registrations = list_worktree_registrations(foreign)
             foreign_registration = next(
-                (row for row in discover_worktree_facts(foreign) if row.path == target_path.resolve()),
+                (row for row in foreign_registrations if row.path == resolved_target),
                 None,
             )
-            foreign_facts = foreign_registration
+            if foreign_registration is not None:
+                foreign_facts = inspect_registered_worktree(
+                    foreign,
+                    foreign_registration,
+                    registrations=foreign_registrations,
+                    include_dirty=False,
+                )
         except LifecycleContractError:
             pass
         if foreign_facts is not None:
@@ -218,14 +247,20 @@ def _fresh_explicit_candidate(request: CheckoutRequest, target_path: Path) -> Ch
                 foreign_facts,
                 "authority_conflict",
                 "wrong_repository",
-                (str(target_path.resolve()),),
+                (str(resolved_target),),
             )
         raise LifecycleContractError(
             "target_no_longer_present",
             "target_path",
             "Choose a checkout still registered in the current repository.",
         )
-    return _candidate(request, inspect_registered_worktree(request.repository, registration))
+    facts = inspect_registered_worktree(
+        request.repository,
+        registration,
+        registrations=registrations,
+        include_dirty=False,
+    )
+    return _evaluate_candidate(request, facts, populate_dirty_on_demand=True)
 
 
 def select_or_specify(

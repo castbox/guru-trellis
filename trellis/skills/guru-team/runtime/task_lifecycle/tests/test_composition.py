@@ -21,6 +21,7 @@ from runtime.task_lifecycle.composition import (
 )
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_repository
+import runtime.task_lifecycle.git_facts as git_facts_module
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.task_lifecycle.session_adapter import SessionAdapterResult
 from runtime.delivery_projection.tests.upstream_fixture import install_common, public_task
@@ -665,6 +666,52 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(failing.writes, 1)
         self.assertEqual(BranchBindingStore(inspect_repository(self.repo)).read(TaskLifecycleKey(TASK_ID, 0)), binding)
         self.assertIsNotNone(ResourceLedgerStore(inspect_repository(self.repo)).read(TaskLifecycleKey(TASK_ID, 0)))
+
+    def test_created_control_state_and_recovery_skip_git_status_and_reuse_registrations(self) -> None:
+        for index in range(2):
+            sibling = Path(self.temporary.name) / f"dirty-sibling-{index}"
+            self.git("worktree", "add", "-b", f"dirty-sibling-{index}", str(sibling))
+            (sibling / "README.md").write_text(f"dirty-{index}\n", encoding="utf-8")
+            (sibling / f"untracked-{index}.txt").write_text("dirty\n", encoding="utf-8")
+
+        plan = self.acquisition("provision_linked_worktree", "new_branch")
+        inputs = prepare_creation_inputs(self.repo, self.creation(), plan)
+        acquired = acquire_checkout(plan)
+        task = acquired.checkout.path / TASK_REF
+        task.mkdir(parents=True)
+        (task / "task.json").write_text(
+            json.dumps(self.task_metadata("planning", inputs.reviewed_source)),
+            encoding="utf-8",
+        )
+        (acquired.checkout.path / "local-scratch.tmp").write_text("untracked\n", encoding="utf-8")
+
+        real_git = git_facts_module._git
+
+        def run_with_spy(fn):
+            calls: list[str] = []
+
+            def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+                subcmd = next((item for item in args if not str(item).startswith("-")), str(args[0]))
+                calls.append(subcmd)
+                return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+
+            with patch.object(git_facts_module, "_git", side_effect=wrapped):
+                result = fn()
+            return result, calls
+
+        binding, establish_calls = run_with_spy(lambda: establish_created_control_state(inputs, acquired))
+        self.assertEqual(binding.binding_revision, 0)
+        self.assertEqual(establish_calls.count("worktree"), 1)
+        self.assertEqual(establish_calls.count("status"), 0)
+        self.assertEqual(establish_calls.count("symbolic-ref"), 0)
+
+        recovered, recover_calls = run_with_spy(
+            lambda: recover_created_control_state(inputs, acquired, expected_result_id=inputs.result_id)
+        )
+        self.assertEqual(recovered, binding)
+        self.assertEqual(recover_calls.count("worktree"), 1)
+        self.assertEqual(recover_calls.count("status"), 0)
+        self.assertEqual(recover_calls.count("symbolic-ref"), 0)
 
 
 if __name__ == "__main__":
