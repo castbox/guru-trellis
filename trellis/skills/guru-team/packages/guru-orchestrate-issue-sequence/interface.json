@@ -3,7 +3,7 @@
   "schema_version": "1.9",
   "id": "guru-orchestrate-issue-sequence",
   "name": "guru-orchestrate-issue-sequence",
-  "description": "Explicitly coordinate an ordered GitHub Issue chain across separate Codex chats and worktrees. Invoke by name when each Issue must fully finish before the next begins, with native observation and live completion proof. Do not use implicitly or for unordered parallel work. Discussing the Skill or requesting a dry-run does not launch execution.",
+  "description": "Explicitly coordinate an ordered GitHub Issue chain across separate Codex or Antigravity conversations and isolated worktrees. Invoke by name when each Issue must fully finish before the next begins, with native observation and live completion proof. Do not use implicitly or for unordered parallel work. Discussing the Skill or requesting a dry-run does not launch execution.",
   "state": "active",
   "judgment_mode": "semantic",
   "execution_kind": "instruction_only",
@@ -24,8 +24,8 @@
   "entry_preconditions": [
     {
       "id": "provider_and_tools",
-      "evidence": "The complete same-provider package and shared method, current native Codex capabilities and supported explicit child model/effort settings.",
-      "binding": "This instruction-only invocation and the exact saved target project.",
+      "evidence": "The complete same-provider package and shared method, current native Codex or Antigravity separate-conversation and observation capabilities (Codex project/chat/wait_threads, or Antigravity ConversationService/transcript/schedule), and host-supported child model/effort settings.",
+      "binding": "This instruction-only invocation and each exact target repository’s local binding (Codex saved project/primary folder, or Antigravity verified local checkout path and projectId).",
       "freshness": "Read current provider files and tool contracts before preflight; verify current native child observation and wait capabilities before dispatch."
     },
     {

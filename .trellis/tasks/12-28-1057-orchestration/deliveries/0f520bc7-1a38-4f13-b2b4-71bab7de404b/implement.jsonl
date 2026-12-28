@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "技术表述保真"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "检查职责与最小机制"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 第5项与验证范围"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "Validation and consumption 证据有效性"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "第2节核实机制必要性"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "核对来源和整体承诺"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "切片验收"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "来源设计处置"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "执行顺序与文档策略"}
+{"file": "trellis/presets/guru-team/spec/workflow/issue-orchestration.md", "reason": "共享编排执行契约"}
