@@ -1,0 +1,3 @@
+# 编排替代边界
+
+提案中的链接和 current 状态按目标路径生效。三层以 RDT-REQ-ISSUE-ORCHESTRATION、RDT-DES-ISSUE-ORCHESTRATION、RDT-TST-ISSUE-ORCHESTRATION 原位更新。逐项映射见 test.md。沿用 731、761、883、917、932、965 的稳定身份，932 退出常规预览再派发，965 扩至双包。1057-01 与 1057-02 分别承接停点审核和收尾。继承 ARCH-DOM-DAG-LOCAL-DISPOSITIONS 与 ADR-DAG-LOCAL-DISPOSITIONS。保留 Git 前驱和原场景证据边界。

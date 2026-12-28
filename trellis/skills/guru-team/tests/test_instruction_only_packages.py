@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -105,41 +106,59 @@ class InstructionOnlyPackageTests(unittest.TestCase):
             self.assertEqual(metadata.read_text(), edited)
             self.assertIn(metadata.relative_to(root).as_posix() + ".new", conflicted["sidecars"])
 
-    def test_dag_package_and_shared_spec_define_dual_host_and_startup_unblocking(self) -> None:
-        _, package, interface = self.package("guru-orchestrate-issue-dag")
-        skill_text = (package / "SKILL.md").read_text(encoding="utf-8")
-        dag_contract = (package / "references/dag-contract.md").read_text(encoding="utf-8")
-        shared_spec = (REPO / "trellis/presets/guru-team/spec/workflow/issue-orchestration.md").read_text(encoding="utf-8")
+    def test_startup_ranges_from_discovered_entries(self) -> None:
+        shared = (REPO / "trellis/presets/guru-team/spec/workflow/issue-orchestration.md").read_text()
+        for package_id in IDS:
+            with self.subTest(package=package_id):
+                _, package, interface = self.package(package_id)
+                public = discover(SKILLS, package_id)
+                entry = (package / public["invocation"]["entrypoint"]).read_text()
+                self.assertEqual(interface["schema_version"], "1.9")
+                self.assertIn("description: " + interface["description"], entry.splitlines())
+                self.assertIn("Codex or Antigravity", interface["description"])
+                self.assertEqual(len(interface["external_exits"]), 7)
+                local_path = public["input"]["contract"]
+                self.assertIn(f"({local_path})", entry)
+                local = (package / local_path).read_text()
 
-        self.assertEqual(interface["schema_version"], "1.9")
-        self.assertEqual(len(interface["external_exits"]), 7)
-        self.assertIn("Codex or Antigravity", interface["description"])
-        self.assertIn("ConversationService/CreateConversation", skill_text)
-        self.assertIn("ConversationService/GetConversation", skill_text)
-        self.assertNotIn("Codex-only", shared_spec)
-        for required_phrase in (
-            "### Codex Host Adapter",
-            "### Antigravity Host Adapter",
-            "ConversationService/CreateConversation",
-            "ConversationService/GetConversation",
-            "ConversationService/DeleteConversation",
-            "transcript.jsonl",
-            "transcript_full.jsonl",
-            "schedule",
-            "manage_task",
-            "invoke_subagent",
-            "turbo",
-        ):
-            self.assertIn(required_phrase, shared_spec)
-        self.assertNotIn("ai-chat-roleplay-backend", shared_spec)
-        for dag_phrase in (
-            "continue_independent",
-            "independent ready nodes may still launch and proceed",
-            "ConversationService/GetConversation",
-            "turbo",
-            "block launching permitted local work",
-        ):
-            self.assertIn(dag_phrase, dag_contract)
+                # Follow the actual heading selectors in the entry, including EOF sections.
+                shared_stop, local_stop = re.findall(r"`(## Conditional [^`]+)`", entry)
+                core, appendix = shared.split(f"\n{shared_stop}\n")
+                main, optional = local.split(f"\n{local_stop}\n")
+                self.assertIn("\n## Core Execution Spine\n", core)
+                self.assertIn("\n### Quiet Notifications\n", core)
+                exits = re.findall(r"^\| `([a-z_]+)` \|", main.split("## Public Conversation Contract")[1], re.M)
+                self.assertCountEqual(exits, [item["exit_id"] for item in public["outputs"]])
+                self.assertEqual(shared_stop, "## Conditional Reference Appendix")
+                self.assertEqual(local_stop, "## Conditional DAG Capabilities" if package_id == IDS[0]
+                                 else "## Conditional Chain Rules")
+                sections = {}
+                for body in (appendix, optional):
+                    for section in re.split(r"(?=^### )", body, flags=re.M):
+                        if section.strip():
+                            heading, content = section.split("\n", 1)
+                            self.assertTrue(content.strip(), heading)
+                            self.assertNotIn(heading, sections)
+                            sections[heading] = content
+                self.assertCountEqual(re.findall(r"`(### [^`]+)`", entry), sections.keys())
+                for heading in sections:
+                    self.assertNotIn(heading, (core + main).splitlines())
+                for host, required, excluded in (
+                    ("Codex", ("create_thread", "wait_threads", "spawn_agent"), "ConversationService/"),
+                    ("Antigravity", ("ConversationService/CreateConversation", "ConversationService/GetConversation",
+                                     "ConversationService/DeleteConversation", "transcript.jsonl",
+                                     "transcript_full.jsonl", "schedule", "manage_task", "invoke_subagent"), "wait_threads"),
+                ):
+                    startup = core + main + sections[f"### {host} Host Adapter"]
+                    for marker in (*required, "turbo", "#quiet-notifications"):
+                        self.assertIn(marker, startup)
+                    self.assertNotIn(excluded, startup)
+                    self.assertNotIn("Codex-only", startup)
+                    self.assertNotIn("ai-chat-roleplay-backend", startup)
+                if package_id == IDS[0]:
+                    for marker in ("continue_independent", "independent ready nodes may still launch and proceed",
+                                   "block launching permitted local work"):
+                        self.assertIn(marker, main)
 
 
 if __name__ == "__main__":

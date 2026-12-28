@@ -7,11 +7,11 @@ Normalize in the current conversation:
 | Input | Contract |
 | --- | --- |
 | `repository` | Exact GitHub `owner/repo`; one repository per run. |
-| `project_path` | Absolute path to its current saved local Codex project. |
+| `project_path` | Absolute path to the saved Codex project’s primary repository or the verified Antigravity local repository checkout. |
 | `base_branch` | Optional explicit integration base; use the live default only when omitted, under the shared selected-base rule. |
 | `issues` | Ordered nonempty list of unique positive Issue numbers; arbitrary length 1..N. |
 | `mode` | `dry-run`, `auto` or `live`; omitted means `auto`. |
-| `child_model`, `child_thinking` | Exact current supported settings, resolved before live effects under the shared method. |
+| `child_model`, `child_thinking` | Resolve before live effects through the active adapter. Apply host mode hints such as `turbo` under the shared policy. |
 | `completion_overrides` | Optional per-Issue accepted extra gates, such as exact published tag, Release, package or smoke. |
 | `coordinator_role` | `coordinator` in this chat; no extra coordinator chat is created. |
 | `resume` | Optional explicit recovery/adoption selection; fresh ownership and completion proof are required. |
@@ -50,34 +50,8 @@ different lists or ordering. Current context must prove ownership; a similar
 title alone is insufficient. An unrelated active Task is not a current conflict.
 On resume, recover the original child/Task/Delivery instead of creating a duplicate.
 
-## Earlier Endpoint Compatibility
-
-Full Issue completion remains the goal. Resolve any explicit human earlier-stage
-limit before launch using the shared method. A missing merge or other action
-permission is an action gap, not an earlier-stage selection. This Skill's strict
-complete-before-next rule remains in force for every step.
-An earlier-stage result, including a reviewed ready PR, does not release the
-next sequence position even when the Issues have no technical dependency.
-
-A requested earlier endpoint is compatible when every selected Issue before
-the last has already passed fresh full completion proof and the last selected
-Issue is the only remaining work item. A single-Issue chain is the simplest
-case. Verify the remaining Issue's requested stage and safe inactive disposition,
-then use `chain_stage_completed`; do not claim full Issue completion. This
-existing exit retains its segment-only meaning. Retain the last Issue's owner
-and unfinished completion obligations for same-chain resume when the limit ends.
-
-If the human asks for an earlier endpoint for multiple still-incomplete Issues,
-show the concrete conflict during preflight. For example, “publish PRs for A
-then B without merging A” cannot satisfy this strict serial contract. Ask only
-whether to change the endpoint/selection or explicitly choose an appropriate
-DAG run; do not silently switch Skills, weaken advancement or start A first
-while postponing the decision. Return `dry_run_blocked` while unresolved.
-
-If the human changes the endpoint during a live run, assess the remaining
-selection through the same rule. Hold affected mutations and report a genuine
-choice. Keep already admitted work safe and retain its owner; do not present
-completion of only a prefix as stage completion for the whole selected chain.
+Apply `complete-before-next`. For an explicit earlier endpoint, first read
+Earlier Endpoint Compatibility and check the whole remaining order.
 
 ## Serial Advancement And Failure
 
@@ -86,7 +60,7 @@ unblocking and wait validity. Follow dispositions through the current child's
 actual results; a failed step retains this position during supported recovery
 or a legal subsequent operation. Creation occupies the position before its
 tool call. An unresolved result never permits another creation. Bind the formal child and
-immediately snapshot it; later waits retain its own cursor.
+immediately snapshot it; later waits retain its native observation identity.
 
 Fresh full Issue completion proof is the sole advancement gate. Check its
 required Task closeout and every accepted override, including published-version
@@ -94,7 +68,7 @@ proof for a release Issue. Verify the platform's actual resulting commits for
 squash/rebase, rather than requiring the old feature HEAD to be an ancestor.
 Only after that proof may the coordinator create or adopt the next Issue child.
 
-When the remote selected base evolves, use the current child's original
+When base evolution triggers integration under the shared method, use the current child's original
 reconciliation owner and refresh affected gates. Verify actual merge-result
 reachability on that selected base; a run targeting `dev` does not require
 another branch's update or delivery unless accepted scope explicitly requires it.
@@ -151,3 +125,34 @@ migration applies to existing old-run automations only.
 
 Unknown, multiple or unmapped exits stop here. Do not import `dag_*` outcomes
 or allow DAG slot rules to weaken strict serial advancement.
+
+## Conditional Chain Rules
+
+### Earlier Endpoint Compatibility
+
+Full Issue completion remains the goal. Resolve any explicit human earlier-stage
+limit before launch using the shared method. A missing merge or other action
+permission is an action gap, not an earlier-stage selection. This Skill's strict
+complete-before-next rule remains in force for every step.
+An earlier-stage result, including a reviewed ready PR, does not release the
+next sequence position even when the Issues have no technical dependency.
+
+A requested earlier endpoint is compatible when every selected Issue before
+the last has already passed fresh full completion proof and the last selected
+Issue is the only remaining work item. A single-Issue chain is the simplest
+case. Verify the remaining Issue's requested stage and safe inactive disposition,
+then use `chain_stage_completed`; do not claim full Issue completion. This
+existing exit retains its segment-only meaning. Retain the last Issue's owner
+and unfinished completion obligations for same-chain resume when the limit ends.
+
+If the human asks for an earlier endpoint for multiple still-incomplete Issues,
+show the concrete conflict during preflight. For example, “publish PRs for A
+then B without merging A” cannot satisfy this strict serial contract. Ask only
+whether to change the endpoint/selection or explicitly choose an appropriate
+DAG run; do not silently switch Skills, weaken advancement or start A first
+while postponing the decision. Return `dry_run_blocked` while unresolved.
+
+If the human changes the endpoint during a live run, assess the remaining
+selection through the same rule. Hold affected mutations and report a genuine
+choice. Keep already admitted work safe and retain its owner; do not present
+completion of only a prefix as stage completion for the whole selected chain.
