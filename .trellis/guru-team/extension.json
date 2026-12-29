@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-29T16:52:35Z",
+  "installed_at": "2026-12-29T17:19:07Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "0539aa043d7f6f4750edbd6bc9da87f1f5082549",
-    "commit": "0539aa043d7f6f4750edbd6bc9da87f1f5082549",
+    "ref": "6e21750ca2198d0f2d5ba21de633a1369ef050c1",
+    "commit": "6e21750ca2198d0f2d5ba21de633a1369ef050c1",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -20457,7 +20457,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/composition.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/composition.py",
-        "sha256": "2125964903cc263ce36576f908b47d135faf37789444e4b4aa30ef520f866f09",
+        "sha256": "d2507cef2c9c0ee698d26ba1e1a447e846d6f451b49e71dae695aa2bbb7c014e",
         "executable": false,
         "action": "installed"
       },

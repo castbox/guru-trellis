@@ -18,7 +18,7 @@ from .git_facts import (
     list_worktree_registrations, local_branch_head, run_common_git,
 )
 from .identity import (
-    _read_reserved_task_id, check_task_store_links, normalize_task_id, normalize_task_ref,
+    _identity_reservations, _read_reserved_task_id, check_task_store_links, normalize_task_id, normalize_task_ref,
     resolve_task_ref, task_resource_state,
 )
 from .resource_ledger import ResourceLedgerStore
@@ -287,15 +287,43 @@ def _creation_inputs(
     return inputs, repository, roots
 
 
-def _check_store_links(roots: list[Path], error: Any = None) -> None:
-    # Stop at the first native failure. A later workspace cannot mask it.
-    for root in sorted(roots):
+def _preflight_error(repository: RepositoryFacts, inputs: CreationInputs, roots: list[Path],
+                     error: Any) -> LifecycleContractError:
+    """Locate the first Guru diagnostic only after the Fork has rejected creation."""
+    if error.workspace is None:
+        _check_store_links(roots)
+        return _creation_error(repository, error)
+    for root in roots:
+        reported = root == error.workspace
         try:
-            check_task_store_links(root, error.path if error and error.workspace == root else None)
+            # Git lists the primary first. Native path order may have stopped
+            # before it, or a later malformed record may hide an earlier ID.
+            if root > error.workspace or (reported and error.code == "invalid_task_metadata"):
+                if (root / inputs.task_ref).exists():
+                    check_task_store_links(root, inputs.task_ref)
+                    return _occupied(str(root / inputs.task_ref))
+                for task_id, ref in _identity_reservations(root):
+                    if task_id.casefold() == inputs.task_id.casefold():
+                        return _occupied(str(root / ref / "task.json"))
+            check_task_store_links(root, error.path if reported else None)
+        except LifecycleContractError as exc:
+            return LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation)
+        if reported:
+            break
+    return _creation_error(repository, error)
+
+
+def _occupied(locator: str) -> LifecycleContractError:
+    return LifecycleContractError("task_identity_already_exists", locator,
+                                  "Resolve the existing task or select an unused TaskId and TaskRef.")
+
+
+def _check_store_links(roots: list[Path]) -> None:
+    for root in roots:
+        try:
+            check_task_store_links(root)
         except LifecycleContractError as exc:
             raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
-        if error is not None and error.workspace == root:
-            break
 
 
 def _creation_error(repository: RepositoryFacts, error: Any) -> LifecycleContractError:
@@ -324,8 +352,7 @@ def _creation_error(repository: RepositoryFacts, error: Any) -> LifecycleContrac
             locator = f"{error.ref}:{path}"
         else:
             locator = str(error.workspace / path)
-        return LifecycleContractError("task_identity_already_exists", locator,
-                                      "Resolve the existing task or select an unused TaskId and TaskRef.")
+        return _occupied(locator)
     if error.code in {"unsafe_path", "invalid_task_ref"}:
         if error.workspace and path:
             return LifecycleContractError("invalid_task_ref", str(error.workspace / path),
@@ -361,8 +388,7 @@ def prepare_creation_inputs(
     try:
         api.preflight_task_creation(repository.context_path, inputs.task_id, task_ref=inputs.task_ref)
     except api.TaskCreationError as exc:
-        _check_store_links(roots, exc)
-        raise _creation_error(repository, exc) from exc
+        raise _preflight_error(repository, inputs, roots, exc) from exc
     _check_store_links(roots)
     _check_resources(repository, inputs.task_id)
     return inputs
@@ -386,8 +412,7 @@ def creation_context(
             except api.TaskCreationError as exc:
                 raise _creation_error(repository, exc) from exc
     except api.TaskCreationError as exc:
-        _check_store_links(roots, exc)
-        raise _creation_error(repository, exc) from exc
+        raise _preflight_error(repository, inputs, roots, exc) from exc
 
 
 __all__ = [

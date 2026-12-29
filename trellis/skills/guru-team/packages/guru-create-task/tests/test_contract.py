@@ -628,6 +628,34 @@ class CreateTaskTests(unittest.TestCase):
         self.assertIn("upgrade", error["diagnostic"]["remediation"])
         self.assertFalse(any(path.exists() for path in self.controls()))
 
+    def assert_plan_conflict(self, locator):
+        process, error = self.public_call(PACKAGE.parent, "guru-create-task", self.payload, validator="record_plan")
+        self.assertEqual((process.returncode, error["code"], error["field_path"]),
+                         (3, "stale_identity", str(locator)))
+        self.assertIn("task_identity_already_exists", error["remediation"])
+
+    def test_public_first_conflict_follows_git_worktree_order(self):
+        # The linked invocation sorts before the primary checkout on disk.
+        ref = ".trellis/tasks/01-01-earlier/task.json"
+        for checkout in (self.primary, self.root):
+            record = checkout / ref
+            record.parent.mkdir(parents=True)
+            record.write_text('{"id":"example-task"}')
+        first = self.primary.resolve() / ref
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
+    def test_public_first_conflict_precedes_later_incomplete_edit(self):
+        tasks = self.root.resolve() / ".trellis/tasks"
+        first = tasks / "01-01-earlier/task.json"
+        first.parent.mkdir(parents=True)
+        first.write_text('{"id":"EXAMPLE-TASK"}')
+        later = tasks / "02-01-later/task.json"
+        later.parent.mkdir()
+        later.touch()
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
     def test_public_plan_does_not_reserve_occupancy_before_creation(self):
         sibling = Path(self.temporary.name).resolve() / "detached"
         self.git("worktree", "add", "-q", "--detach", str(sibling))
@@ -654,6 +682,7 @@ class CreateTaskTests(unittest.TestCase):
                 self.git("update-ref", branch, head)
                 self.assert_creation_rejected(f"{branch}:{archived}")
                 self.git("update-ref", "-d", branch)
+        self.assert_plan_conflict(ledger)
         self.assert_creation_rejected(ledger)
         self.assertEqual(ledger.read_bytes(), snapshot)
         self.assertFalse(any(path.exists() for path in self.controls()))
