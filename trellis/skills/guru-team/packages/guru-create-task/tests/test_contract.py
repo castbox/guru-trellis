@@ -702,6 +702,29 @@ class CreateTaskTests(unittest.TestCase):
         self.assert_plan_conflict(first)
         self.assert_creation_rejected(first)
 
+    def test_public_history_orders_id_and_directory_only_target(self):
+        sibling = Path(self.temporary.name).resolve() / "previous"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        directory = sibling / self.ref
+        directory.mkdir(parents=True)
+        (directory / "prd.md").write_text("Draft")
+        earlier = self.ref.removesuffix("example-task") + "aaa/task.json"
+        self.git("-C", str(sibling), "add", self.ref)
+        self.git("-C", str(sibling), "commit", "-qm", "directory only")
+        draft = self.git("-C", str(sibling), "rev-parse", "HEAD")
+        record = sibling / earlier
+        record.parent.mkdir()
+        record.write_text('{"id":"example-task"}')
+        self.git("-C", str(sibling), "add", earlier)
+        self.git("-C", str(sibling), "commit", "-qm", "earlier identity")
+        both = self.git("-C", str(sibling), "rev-parse", "HEAD")
+        self.git("worktree", "remove", str(sibling))
+        for head, locator in ((draft, self.ref), (both, earlier)):
+            self.git("update-ref", "refs/heads/previous", head)
+            first = f"refs/heads/previous:{locator}"
+            self.assert_plan_conflict(first)
+            self.assert_creation_rejected(first)
+
     def test_public_target_record_in_history_and_missing_checkout(self):
         sibling = Path(self.temporary.name).resolve() / "detached"
         self.git("worktree", "add", "-q", "--detach", str(sibling))

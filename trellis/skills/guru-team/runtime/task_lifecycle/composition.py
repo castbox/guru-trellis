@@ -322,16 +322,12 @@ def _history_target_error(repository: RepositoryFacts, inputs: CreationInputs, e
     from ..delivery_projection.adapter import official_creation_port
 
     target = error.path + "/task.json"
-    raw = commit_path_bytes(repository, error.ref, target)
-    if raw is None:
-        return _occupied(f"{error.ref}:{error.path}")
-
     root = repository.context_path
     api = official_creation_port(root)
     try:
         earlier = {}
         for path, entry in api.git_objects.read_tree(root, error.ref, ".trellis/tasks").items():
-            if path == target:
+            if path == error.path:
                 break
             if entry.kind == "blob" and re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path):
                 earlier[path] = entry.oid
@@ -346,6 +342,9 @@ def _history_target_error(repository: RepositoryFacts, inputs: CreationInputs, e
     for path, oid in earlier.items():
         if ids[oid] == inputs.task_id.casefold():
             return _occupied(f"{error.ref}:{path}")
+    raw = commit_path_bytes(repository, error.ref, target)
+    if raw is None:
+        return _occupied(f"{error.ref}:{error.path}")
     try:
         record = json.loads(raw)
     except ValueError:

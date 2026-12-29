@@ -54,3 +54,5 @@ run_creation_sample . "$work/new" "$work/after"
 ## 历史分支首错修订
 
 同一未检出分支中，前一条任务占用 ID，后一条占用目标路径。先观察到计划报告后一条，修订后正式计划与创建均报告前一条。仅在原生历史目标拒绝后按该分支中目标之前的记录补定位。成功路径未变，沿用上节两次性能观察。按 V2 复测创建 46 项、生命周期 196 项通过，原始结果见 creation-history.txt 和 runtime-history.txt。
+
+历史目标仅有 prd.md 时也以该目录在 Git 树中的顺序为界。修订前先复现目录掩盖更早 ID，修订后计划与创建均在单独占位时定位目录，在已有更早 ID 时定位其 task.json。正式创建套件 47 项、生命周期 196 项通过，见 creation-directory.txt 和 runtime-directory.txt。此次只调整同一拒绝分支，成功路径性能证据仍适用。
