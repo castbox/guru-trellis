@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-29T02:36:54Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "12-28-1056-checkout-discovery-scan",
+    "title": "修复多工作树仓库中 guru-create-task 在筛选分支前逐个扫描完整工作区的问题",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/12-28-1056-checkout-discovery-scan",
+    "archive_dir": ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "fix/1056-checkout-discovery-scan",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "修复多工作树仓库中 guru-create-task 在筛选分支前逐个扫描完整工作区的问题",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan",
+          ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/finish-summary.json",
+          ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/prd.md",
+          ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1056"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "fix/1056-checkout-discovery-scan"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan",
+        ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/finish-summary.json",
+        ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/prd.md",
+        ".trellis/tasks/archive/2026-12/12-28-1056-checkout-discovery-scan/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "修复多工作树仓库中 guru-create-task 在筛选分支前逐个扫描完整工作区的问题；#1056；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
