@@ -5,6 +5,8 @@ from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime
 import json
+import re
+import subprocess
 from pathlib import Path
 from typing import Any, Iterator
 from zoneinfo import ZoneInfo
@@ -292,6 +294,8 @@ def _preflight_error(repository: RepositoryFacts, inputs: CreationInputs, roots:
     """Locate the first Guru diagnostic only after the Fork has rejected creation."""
     if error.workspace is None:
         _check_store_links(roots)
+        if error.source == "history" and error.code == "task_ref_occupied":
+            return _history_target_error(repository, inputs, error)
         return _creation_error(repository, error)
     for root in roots:
         reported = root == error.workspace
@@ -311,6 +315,45 @@ def _preflight_error(repository: RepositoryFacts, inputs: CreationInputs, roots:
         if reported:
             break
     return _creation_error(repository, error)
+
+
+def _history_target_error(repository: RepositoryFacts, inputs: CreationInputs, error: Any) -> LifecycleContractError:
+    """Native history checks target names first. Restore Git order on the rejected ref only."""
+    from ..delivery_projection.adapter import official_creation_port
+
+    target = error.path + "/task.json"
+    raw = commit_path_bytes(repository, error.ref, target)
+    if raw is None:
+        return _occupied(f"{error.ref}:{error.path}")
+
+    root = repository.context_path
+    api = official_creation_port(root)
+    try:
+        earlier = {}
+        for path, entry in api.git_objects.read_tree(root, error.ref, ".trellis/tasks").items():
+            if path == target:
+                break
+            if entry.kind == "blob" and re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path):
+                earlier[path] = entry.oid
+        ids = api.git_objects.read_blob_facts(
+            root, list(earlier.values()),
+            lambda stream, size: api.task_utils.task_blob_reservation(stream.read(size)).historical_id,
+            stream_only=True,
+        )
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise LifecycleContractError("git_fact_unavailable", "git",
+                                      "Restore a readable Git repository and repeat the live fact inspection.") from exc
+    for path, oid in earlier.items():
+        if ids[oid] == inputs.task_id.casefold():
+            return _occupied(f"{error.ref}:{path}")
+    try:
+        record = json.loads(raw)
+    except ValueError:
+        record = None
+    if not isinstance(record, dict):
+        return LifecycleContractError("invalid_task_identity", f"{error.ref}:{target}",
+                                      "Resolve the task artifact on the local branch.")
+    return _occupied(f"{error.ref}:{target}")
 
 
 def _occupied(locator: str) -> LifecycleContractError:
@@ -337,18 +380,6 @@ def _creation_error(repository: RepositoryFacts, error: Any) -> LifecycleContrac
         return LifecycleContractError("invalid_task_metadata", str(error.workspace / path), "Repair the task metadata JSON.")
     if error.code in {"task_id_collision", "task_ref_occupied"}:
         if error.source == "history":
-            if error.code == "task_ref_occupied":
-                # A reserved directory can contain a malformed target record.
-                raw = commit_path_bytes(repository, error.ref, path + "/task.json")
-                if raw is not None:
-                    path += "/task.json"
-                    try:
-                        record = json.loads(raw)
-                    except ValueError:
-                        record = None
-                    if not isinstance(record, dict):
-                        return LifecycleContractError("invalid_task_identity", f"{error.ref}:{path}",
-                                                      "Resolve the task artifact on the local branch.")
             locator = f"{error.ref}:{path}"
         else:
             locator = str(error.workspace / path)

@@ -687,6 +687,21 @@ class CreateTaskTests(unittest.TestCase):
         self.assertEqual(ledger.read_bytes(), snapshot)
         self.assertFalse(any(path.exists() for path in self.controls()))
 
+    def test_public_history_reports_first_id_before_later_target(self):
+        sibling = Path(self.temporary.name).resolve() / "previous"
+        self.git("worktree", "add", "-q", "-b", "previous", str(sibling))
+        earlier = self.ref.removesuffix("example-task") + "aaa/task.json"
+        for path, task_id in ((earlier, "example-task"), (self.ref + "/task.json", "other-task")):
+            record = sibling / path
+            record.parent.mkdir(parents=True)
+            record.write_text(json.dumps({"id": task_id}))
+        self.git("-C", str(sibling), "add", ".trellis/tasks")
+        self.git("-C", str(sibling), "commit", "-qm", "two historical tasks")
+        self.git("worktree", "remove", str(sibling))
+        first = f"refs/heads/previous:{earlier}"
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
     def test_public_target_record_in_history_and_missing_checkout(self):
         sibling = Path(self.temporary.name).resolve() / "detached"
         self.git("worktree", "add", "-q", "--detach", str(sibling))
