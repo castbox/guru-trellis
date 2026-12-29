@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1067-single-preflight",
+  "name": "1067-single-preflight",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1067,
+    "disposition": "exact_source"
+  },
+  "title": "让 guru-create-task 在预检和写入之间只执行一次完整身份查重",
+  "description": "在目标安装内复用上游查重和写入上下文，保留 Guru 事务与恢复。",
+  "dev_type": null,
+  "scope": "交付 #1067 的运行时、回归、性能对照、Skill 和架构投影。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-30",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-30-1067-single-preflight/prd.md",
+    "revision": "sha256:1920281fb4aaa6fbdeebd6113c3ade693b642cefcdc4184cbc15e88d4377cfcd"
+  },
+  "deliveries": [
+    {
+      "id": "6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-30-1067-single-preflight/prd.md",
+          "revision": "sha256:1920281fb4aaa6fbdeebd6113c3ade693b642cefcdc4184cbc15e88d4377cfcd"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-30-1067-single-preflight/deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c/design.md",
+        "revision": "sha256:03525f041a07348a8dbe19c62cd63be1877d48ecefd8920909cd8b53fe414789"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:a3fc4350-643d-4e31-88ce-941da9be25ac",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-30-1067-single-preflight/prd.md",
+              "revision": "sha256:1920281fb4aaa6fbdeebd6113c3ade693b642cefcdc4184cbc15e88d4377cfcd"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-30-1067-single-preflight/deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c/design.md",
+            "revision": "sha256:03525f041a07348a8dbe19c62cd63be1877d48ecefd8920909cd8b53fe414789"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-30-1067-single-preflight/deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c/prd.md",
+              "revision": "sha256:3b095224ccf584ec01db27c3b4bf1a3ffa7258cf2de019b08ab3ea476d1859fa"
+            },
+            {
+              "locator": ".trellis/tasks/12-30-1067-single-preflight/deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c/design.md",
+              "revision": "sha256:03525f041a07348a8dbe19c62cd63be1877d48ecefd8920909cd8b53fe414789"
+            },
+            {
+              "locator": ".trellis/tasks/12-30-1067-single-preflight/deliveries/6c0f9ca2-4bf2-49e2-84b4-a0e0205d004c/implement.md",
+              "revision": "sha256:7ba9b86bd3d3a8510268bc35c1cfb52fcc045ac4e0f860671793cf28eefde52d"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

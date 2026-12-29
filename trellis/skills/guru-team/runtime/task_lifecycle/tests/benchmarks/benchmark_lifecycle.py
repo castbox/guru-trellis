@@ -279,7 +279,7 @@ for sample in range(a.repeats):
         if a.measurement == 'rss':
             row['wrapper_invocation_maxrss_bytes'] = {q.name: [int(x) for x in re.findall('(\\d+)\\s+maximum resident set size', q.read_text())] for q in directory.glob('*.rss') if q.name != 'git.rss'}
             row['git_individual_maxrss_bytes'] = max((int(x) for x in re.findall('(\\d+)\\s+maximum resident set size', (directory / 'git.rss').read_text())))
-            row['rss_scope'] = 'BSDtime max individual process RSS per real public-wrapper invocation (official writer subprocess retained) and per Git command; not simultaneous sum or pure-parent-Python RSS; Python parent/writer not separately attributed'
+            row['rss_scope'] = 'BSDtime max individual process RSS per real public-wrapper invocation (including a writer child when present) and per Git command; not simultaneous sum or pure-parent-Python RSS; Python parent/writer not separately attributed'
         begin = trace.stat().st_size
         recovered = call(case, *recover[:2], 99, directory, env, recover[2], recovery=True)
         end = trace.stat().st_size
@@ -297,6 +297,6 @@ for sample in range(a.repeats):
         raise
     else:
         case.doCleanups()
-report = {'entry': a.entry, 'count': a.count, 'pass': a.measurement, 'repeats': a.repeats, 'source_head': git(a.source, 'rev-parse', 'HEAD'), 'fork_head': git(a.fork, 'rev-parse', 'HEAD'), 'source': str(a.source), 'fork': str(a.fork), 'interpreter': sys.executable, 'python_version': sys.version, 'median_seconds': statistics.median((x['seconds'] for x in samples)), 'samples': samples, 'scope': 'new equivalent fixture per measured initial operation; actual public wrappers and original task.py writer retained; recoveries separate; semantic/context fixture not native AI or live GitHub proof; analyses/size probes outside complete timer'}
+report = {'entry': a.entry, 'count': a.count, 'pass': a.measurement, 'repeats': a.repeats, 'source_head': git(a.source, 'rev-parse', 'HEAD'), 'fork_head': git(a.fork, 'rev-parse', 'HEAD'), 'source': str(a.source), 'fork': str(a.fork), 'interpreter': sys.executable, 'python_version': sys.version, 'median_seconds': statistics.median((x['seconds'] for x in samples)), 'samples': samples, 'scope': 'new equivalent fixture per measured initial operation; actual public wrappers and selected native writer; recoveries separate; semantic/context fixture not native AI or live GitHub proof; analyses/size probes outside complete timer'}
 (a.output / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps({'summary': str(a.output / 'summary.json'), 'median_seconds': report['median_seconds']}), flush=True)

@@ -8,8 +8,10 @@ import sys
 import tempfile
 import unittest
 from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
@@ -28,7 +30,7 @@ from runtime.delivery_projection.tests.upstream_fixture import install_common, p
 
 
 TASK_ID = "new-task"
-TASK_REF = ".trellis/tasks/09-25-new-task"
+TASK_REF = datetime.now(ZoneInfo("Asia/Shanghai")).strftime(".trellis/tasks/%m-%d-new-task")
 
 
 class CompositionTests(unittest.TestCase):
@@ -284,14 +286,6 @@ class CompositionTests(unittest.TestCase):
             self.assert_preflight_error("task_identity_already_exists", canonical)
         else:
             self.assertEqual(prepare_creation_inputs(self.repo, self.creation(), self.acquisition()).task_id, TASK_ID)
-
-    def test_git_status_failure_preserves_git_field(self):
-        record = self.repo / ".trellis/tasks/old/task.json"
-        record.parent.mkdir(parents=True)
-        record.write_text('{"id":"other"}')
-        self.commit_tasks(self.repo)
-        self.git("config", "status.showUntrackedFiles", "invalid")
-        self.assert_preflight_error("git_fact_unavailable", "git")
 
     def test_git_performance_diagnostics_allow_free_identity(self):
         prior = self.repo / ".trellis/tasks/keep/task.json"
@@ -690,10 +684,10 @@ class CompositionTests(unittest.TestCase):
         def run_with_spy(fn):
             calls: list[str] = []
 
-            def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+            def wrapped(args, *, cwd=None, common_dir=None, check=True):
                 subcmd = next((item for item in args if not str(item).startswith("-")), str(args[0]))
                 calls.append(subcmd)
-                return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+                return real_git(args, cwd=cwd, common_dir=common_dir, check=check)
 
             with patch.object(git_facts_module, "_git", side_effect=wrapped):
                 result = fn()

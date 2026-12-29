@@ -27,6 +27,7 @@ class CreateDeliveryChainTests(unittest.TestCase):
     def run_chain(self, context):
         environment = {k: v for k, v in os.environ.items()
                        if not k.startswith(('TRELLIS_', 'CODEX_', 'CLAUDE_', 'CURSOR_', 'GIT_'))}
+        environment["GURU_UPSTREAM_DELIVERY_SCRIPTS"] = str(creation.scripts_source())
         if context:
             environment['TRELLIS_CONTEXT_ID'] = context
         with patch.dict(os.environ, environment, clear=True):
@@ -142,8 +143,8 @@ class CreateDeliveryChainTests(unittest.TestCase):
                 'architecture_assessment': {k: candidate[k] for k in ('planning_purpose','baseline_identity','constitution_identity','impact_kind','impact_reason')}},
                 {'exit_id': 'plan_ready', 'task_ref': ref, 'delivery_key': chain.key})
             self.assertEqual(planned['exit_id'], 'plan_ready')
-            self.assertEqual(chain.wording()['exit_id'], 'pass')
             final = chain.architecture()
+            self.assertEqual(final['planning_purpose'], 'final_plan')
             approved = chain.approve(final)
             self.assertEqual(approved['exit_id'], 'approved', approved)
             activation = {'profile': 'delivery_activation', 'mode': 'workflow', 'task_ref': ref, 'delivery_key': chain.key,

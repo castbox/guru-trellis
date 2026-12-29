@@ -26,13 +26,13 @@ Identity：`RDT-DES-RUNTIME-LOCATION`；状态：current。承接[完整需求](
 
 来源 variant 由 canonical Interface/schema 独占字段版本；新来源不能伪填 decision/local/remote 三个角色。原 Sync/read 与实际同步迁移仍由[MIGRATION-718](../../../trellis/presets/guru-team/MIGRATION-718.md)拥有。Creation 当前迁移由[MIGRATION-813](../../../trellis/presets/guru-team/MIGRATION-813.md)拥有：package input 2.0 引用 shared task-creation-input 3.0，必填 `reviewed_base_source={kind,selected_ref,commit}`，移除 current `reviewed_base_head`。
 
-AI 从实际 ready.transition.base 薄投影：git_object 原样复制三字段；synced 来源将 selected_base 归入 selected_ref、decision_head 归入 commit。`selected_base_ref` 独立选定 Task integration branch，传官方 task.py --base-branch 并限定非 base/non-target checkout；delivery_target 保留未来交付职责。归一化层用 exact `git cat-file -t` 确认对象为 commit，核同 common-dir 和 acquisition.decision_head，不追读较新的同名 ref。只有 synced_branch 的新建路径比较所选本地 branch 与 commit；git_object 不要求 primary main 同步。
+AI 从实际 ready.transition.base 薄投影：git_object 原样复制三字段；synced 来源将 selected_base 归入 selected_ref、decision_head 归入 commit。`selected_base_ref` 独立选定 Task integration branch，传入原生 writer 的 `base_branch` 并限定非 base/non-target checkout；delivery_target 保留未来交付职责。归一化层用 exact `git cat-file -t` 确认对象为 commit，核同 common-dir 和 acquisition.decision_head，不追读较新的同名 ref。只有 synced_branch 的新建路径比较所选本地 branch 与 commit；git_object 不要求 primary main 同步。
 
 ## D718-05 / CON718-CONSUMER：真实读取与链路
 
 Discovery读取固定tree的Docs/code/tests/blob/archive index，复核实际source对象；草案工作区独立绑定。公开source读取事实命令只服务该owner/Agent查看真实内容。保留current-state→history→语义gate顺序。base来源通过五阶段transition及Clarify回程、Wording、Readiness和CreateIssue/Task的薄projection承接。每consumer只读其必要字段，不读上游private artifact。
 
-Creation 创建、检查与恢复复用 `normalize_creation_inputs`，保持 exact source、仓库/common-dir、Task/generation、branch binding、位置与 ownership 条件。`prepare_creation_inputs` 另核新建专属 linked/non-primary 资格、synced branch freshness 与 precreation uniqueness，再由原 acquisition/官方 Task/C4/C5/session owners 执行。错误字段经原 optional diagnostic 指向原 owner，不用异常文字改写掩盖失败。
+创建、检查和恢复复用 `normalize_creation_inputs`，核对来源、仓库与 common-dir、Task 与代际、分支绑定、位置和资源归属。新建另核关联工作树资格、上海日期、同步基线和已登记目录。计划独立调用 Fork 只读预检。正式创建用目标安装的 `task_creation` 完整查重一次，再核未解决资源并获取工作树。回调复核日期，由原生 writer 定向核对并写入任务，随后建立 C4/C5。失败恢复控制态和本次创建的资源。退出上下文后才绑定会话。结构化错误经原诊断字段传递给责任方，缺少匹配接口时提示升级。创建入口变更见 [#1067](https://github.com/castbox/guru-trellis/issues/1067) 与 [ADR-SINGLE-PREFLIGHT](../../architecture/adr/single-preflight.md)。
 
 结果恢复仅核原 source/acquisition、Task、binding 和 resources；不重复新建、不再执行新建唯一性或后来的 local branch freshness。旧 completed primary 结果保留原只读恢复，不重新开放新建 primary 采用。同 Task/generation/ref session 不改，缺 record 可由原 session owner attach；不同或无效 current route 阻塞，缺 context 以 explicit-task 续接。正式 committed Review 和 remote 发布约束保持；无 Task/外部 worktree/dirty draft 读审不建立正式 gate。错基线和普通候选变化仍回原纠正/刷新路径。
 

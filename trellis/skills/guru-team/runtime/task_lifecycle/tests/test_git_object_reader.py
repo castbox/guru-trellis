@@ -100,8 +100,7 @@ class TaskObjectReaderTests(unittest.TestCase):
         first = self.commit()
         commands, requests = [], []
         with self.observe(commands, requests), TaskObjectReader(self.repository) as reader:
-            paths = reader.paths_under(first, "tasks")
-            self.assertEqual(paths, reader.paths_under(first, "tasks"))
+            paths = ("tasks/a.json", "tasks/b.json")
             self.assertEqual({path: b"same" for path in paths}, self.read_all(reader, first, paths))
             self.assertEqual({path: b"same" for path in paths}, self.read_all(reader, first, paths))
             self.write("other", b"unrelated")

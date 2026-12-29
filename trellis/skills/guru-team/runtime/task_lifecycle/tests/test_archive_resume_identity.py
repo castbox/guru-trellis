@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from runtime.delivery_projection.tests.test_installed_projection import DECLARATION
 from runtime.delivery_projection.tests.upstream_fixture import install_common
 from runtime.task_lifecycle.errors import LifecycleContractError
-from runtime.task_lifecycle.identity import resolve_task_id, resolve_task_ref, task_identity_reservation
+from runtime.delivery_projection.adapter import official_creation_port
+from runtime.task_lifecycle.identity import resolve_task_id, resolve_task_ref
 from runtime.task_lifecycle.tests.archive_resume_fixture import finish_resumed_archive, resume_manual_archive
 
 
@@ -44,7 +45,10 @@ class ArchiveResumeIdentityTests(unittest.TestCase):
                 self.assertEqual(identity.lifecycle_state, "archived")
         self.assertEqual((self.repo / resumed["archive_ref"] / "task.json").read_bytes(), resumed["source_bytes"])
         self.assertEqual((self.repo / archive_ref / "migration/source-task.json").read_bytes(), resumed["source_bytes"])
-        self.assertIsNotNone(task_identity_reservation(self.repo, resumed["key"]["task_id"], ".trellis/tasks/new"))
+        api = official_creation_port(self.repo)
+        with self.assertRaises(api.TaskCreationError) as error:
+            api.preflight_task_creation(self.repo, resumed["key"]["task_id"], task_ref=".trellis/tasks/new")
+        self.assertEqual(error.exception.code, "task_id_collision")
         with self.assertRaisesRegex(LifecycleContractError, "unsupported_legacy_task"):
             resolve_task_ref(self.repo, resumed["archive_ref"])
 

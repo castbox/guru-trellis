@@ -1,4 +1,4 @@
-"""Independent cProfile pass; actual official Task writer command is unchanged."""
+"""Independent cProfile pass; observe the selected source without replacing its writer."""
 import atexit, cProfile, json, os, pstats, runpy, subprocess, sys, time
 from pathlib import Path
 output = Path(sys.argv[1])
@@ -24,10 +24,10 @@ profile.enable()
 def finish():
     profile.disable()
     rows = []
-    names = {'prepare_creation_inputs', '_create_official_task', 'establish_created_control_state', 'discover_branch_candidates', 'resolve_establishment', 'commit_path_bytes', 'resolve_task_id', 'task_identity_reservation', 'discover_worktree_facts', 'capture_checkout_state', 'establish_branch_binding', 'validate_candidate'}
+    names = {'creation_context', 'preflight_task_creation', '_write_task', 'prepare_creation_inputs', '_create_official_task', 'establish_created_control_state', 'discover_branch_candidates', 'resolve_establishment', 'commit_path_bytes', 'resolve_task_id', 'task_identity_reservation', 'discover_worktree_facts', 'capture_checkout_state', 'establish_branch_binding', 'validate_candidate'}
     for (file, line, name), (_, calls, self_time, cumulative, _) in pstats.Stats(profile).stats.items():
         if name in names:
             rows.append({'file': file, 'function': name, 'calls': calls, 'self_seconds': self_time, 'cumulative_seconds': cumulative})
-    output.write_text(json.dumps({'dispatcher_seconds': time.perf_counter() - start, 'interpreter': sys.executable, 'python_version': sys.version, 'functions': rows, 'official_writer_subprocesses': writer, 'scope': 'independent pure cProfile; real dispatcher and unchanged official writer subprocess; cumulative stages can overlap, do not sum nested rows or subtract across passes'}, indent=2) + '\n')
+    output.write_text(json.dumps({'dispatcher_seconds': time.perf_counter() - start, 'interpreter': sys.executable, 'python_version': sys.version, 'functions': rows, 'official_writer_subprocesses': writer, 'scope': 'independent pure cProfile; real dispatcher with the selected native writer; cumulative stages can overlap, do not sum nested rows or subtract across passes'}, indent=2) + '\n')
 atexit.register(finish)
 runpy.run_module('runtime.command', run_name='__main__')
