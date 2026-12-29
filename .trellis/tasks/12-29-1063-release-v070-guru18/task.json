@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1063-release-v070-guru18",
+  "name": "1063-release-v070-guru18",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1063,
+    "disposition": "reference_only"
+  },
+  "title": "准备 Guru Trellis v0.7.0-guru.18 发布",
+  "description": "先交付可分发源码与 Fork 来源锁，再从合入源码完成本仓受管工具升级。",
+  "dev_type": null,
+  "scope": "release",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-29",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/prd.md",
+    "revision": "sha256:749f29a189fe5c3e25ae6521026b311d002055e2d282ecaa5b8da8c9f2cff5a2"
+  },
+  "deliveries": [
+    {
+      "id": "46dacc08-f149-4bc4-b815-2b8cab0cb40a",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/prd.md",
+          "revision": "sha256:749f29a189fe5c3e25ae6521026b311d002055e2d282ecaa5b8da8c9f2cff5a2"
+        },
+        "anchors": [
+          "R1",
+          "R3",
+          "AC1"
+        ]
+      },
+      "planning_root": "deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a/design.md",
+        "revision": "sha256:a72de49fbacd678203c133660b68ef68c528f479a66b9f22d0a73f586f02ce5f"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:19ecdde6-cdaf-4b18-bcc1-d5e8ca734d3f",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/prd.md",
+              "revision": "sha256:749f29a189fe5c3e25ae6521026b311d002055e2d282ecaa5b8da8c9f2cff5a2"
+            },
+            "anchors": [
+              "R1",
+              "R3",
+              "AC1"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a/design.md",
+            "revision": "sha256:a72de49fbacd678203c133660b68ef68c528f479a66b9f22d0a73f586f02ce5f"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a/prd.md",
+              "revision": "sha256:0757f82b0dd6e13e603f766dafd19028b5e00ef80c01a23c3dca50810c4fa547"
+            },
+            {
+              "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a/design.md",
+              "revision": "sha256:a72de49fbacd678203c133660b68ef68c528f479a66b9f22d0a73f586f02ce5f"
+            },
+            {
+              "locator": ".trellis/tasks/12-29-1063-release-v070-guru18/deliveries/46dacc08-f149-4bc4-b815-2b8cab0cb40a/implement.md",
+              "revision": "sha256:a906018c6dd186eb85b38996b019c8893780ec1d4b04bfea28ab42e662662ad5"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
