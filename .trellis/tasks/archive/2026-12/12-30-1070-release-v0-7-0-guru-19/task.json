@@ -1,5 +1,6 @@
 {
   "schema_version": "2.0",
+  "artifact_origin": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19",
   "id": "1070-release-v0-7-0-guru-19",
   "name": "1070-release-v0-7-0-guru-19",
   "lifecycle_generation": 0,
@@ -331,12 +332,25 @@
       },
       "planning_root": "deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb",
       "profile": "pull_request",
-      "phase": "implementing",
+      "phase": "delivered",
       "plan_ref": {
         "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/design.md",
         "revision": "sha256:0c0b37119846e647d9c2ed51a9628eb17ff609a1ac1c80204c939f8fab3907fd"
       },
-      "candidate": null,
+      "candidate": {
+        "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+        "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+        "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+        "kind": "git",
+        "paths": [
+          ".trellis/guru-team/extension.json",
+          ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+          ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+          ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+          ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+          ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+        ]
+      },
       "results": {
         "planning": {
           "result_id": "planning-accepted:4f0b2bf1-5c0a-48f2-8a1a-428ce8f0c9ad",
@@ -376,15 +390,246 @@
             }
           ]
         },
-        "check": null,
-        "full_review": null,
-        "readiness": null
+        "check": {
+          "result_id": "check:50fe7bdcdd4447f1ced6516dc909cf37d22b2876e3f54c8fa98d37d09a506de8",
+          "owner_role": "check",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+              "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+            },
+            "anchors": [
+              "R2",
+              "R3",
+              "AC2"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/design.md",
+            "revision": "sha256:0c0b37119846e647d9c2ed51a9628eb17ff609a1ac1c80204c939f8fab3907fd"
+          },
+          "candidate": {
+            "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+            "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+            "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+            ]
+          },
+          "predecessor_result_id": "planning-accepted:4f0b2bf1-5c0a-48f2-8a1a-428ce8f0c9ad",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/implement.md",
+              "revision": "sha256:b5a1af86b79dbcc776bddee0b7de8d47ed6f07f56e1f187c1c53c7342959b2dc"
+            }
+          ]
+        },
+        "full_review": {
+          "result_id": "full-review:50fe7bdcdd4447f1ced6516dc909cf37d22b2876e3f54c8fa98d37d09a506de8",
+          "owner_role": "full_review",
+          "owner_id": "guru-review-branch",
+          "outcome": "passed",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+              "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+            },
+            "anchors": [
+              "R2",
+              "R3",
+              "AC2"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/design.md",
+            "revision": "sha256:0c0b37119846e647d9c2ed51a9628eb17ff609a1ac1c80204c939f8fab3907fd"
+          },
+          "candidate": {
+            "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+            "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+            "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+            ]
+          },
+          "predecessor_result_id": "check:50fe7bdcdd4447f1ced6516dc909cf37d22b2876e3f54c8fa98d37d09a506de8",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/implement.md",
+              "revision": "sha256:b5a1af86b79dbcc776bddee0b7de8d47ed6f07f56e1f187c1c53c7342959b2dc"
+            }
+          ]
+        },
+        "readiness": {
+          "result_id": "readiness:e16b8b23e12344b25f84a2d94cfa6909b1d982b6dcba2bc050d38269edefd23b",
+          "owner_role": "readiness",
+          "owner_id": "guru-publish-task-delivery",
+          "outcome": "ready",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+              "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+            },
+            "anchors": [
+              "R2",
+              "R3",
+              "AC2"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/design.md",
+            "revision": "sha256:0c0b37119846e647d9c2ed51a9628eb17ff609a1ac1c80204c939f8fab3907fd"
+          },
+          "candidate": {
+            "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+            "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+            "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+            "kind": "git",
+            "paths": [
+              ".trellis/guru-team/extension.json",
+              ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+              ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+            ]
+          },
+          "predecessor_result_id": "full-review:50fe7bdcdd4447f1ced6516dc909cf37d22b2876e3f54c8fa98d37d09a506de8",
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/a8c3e6ce-2ff3-47ba-8dc0-5dc187fecbeb/implement.md",
+              "revision": "sha256:b5a1af86b79dbcc776bddee0b7de8d47ed6f07f56e1f187c1c53c7342959b2dc"
+            }
+          ]
+        }
       },
-      "publication_result": null,
-      "delivery_result": null,
+      "publication_result": {
+        "result_id": "publication:66a48b82a391a6ca28d521803e76e028c9bed7261d333a79efb02b29ea2f88bd",
+        "owner_id": "guru-publish-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1072",
+            "revision": "sha256:385d76e4e942060e277d49910819632f7586945730acc4dbf1e1ee8952de2c0f"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+          "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+          "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1072,
+        "reviewed_head": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+        "target_ref": "main",
+        "publication_ref": {
+          "locator": "https://github.com/castbox/guru-trellis/pull/1072",
+          "revision": "sha256:385d76e4e942060e277d49910819632f7586945730acc4dbf1e1ee8952de2c0f"
+        }
+      },
+      "delivery_result": {
+        "result_id": "delivery:9eef295ddc5e5c792c535ea9f60d2c4b72a0ae38",
+        "owner_id": "guru-merge-task-delivery",
+        "evidence": [
+          {
+            "locator": "https://github.com/castbox/guru-trellis/pull/1072",
+            "revision": "9eef295ddc5e5c792c535ea9f60d2c4b72a0ae38"
+          }
+        ],
+        "profile": "pull_request",
+        "candidate": {
+          "base_ref": "ba3ffa84c00d8456f642d2e9f218c300b3c215f3",
+          "content_ref": "sha256:39b7f55502af408db14544c70bee9b8b5c69dc64678fc4283170ad77e0229686",
+          "head_ref": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+          "kind": "git",
+          "paths": [
+            ".trellis/guru-team/extension.json",
+            ".trellis/guru-team/skills/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/consumers/stop/production/upgrade-installation-upgraded.schema.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/examples/public-upgraded-output.json",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/runtime/owner.py",
+            ".trellis/guru-team/skills/packages/guru-upgrade-installation/schemas/public-upgraded-output.schema.json"
+          ]
+        },
+        "repo_ref": "castbox/guru-trellis",
+        "pr_number": 1072,
+        "reviewed_head": "bfe5c6b8ac9d1dc625f32d3f5c4662e2701e1104",
+        "merge_commit": "9eef295ddc5e5c792c535ea9f60d2c4b72a0ae38",
+        "target_ref": "main"
+      },
       "stop_result": null
     }
   ],
-  "completion_results": [],
-  "closure_results": []
+  "completion_results": [
+    {
+      "result_id": "completion:1070-stage1-complete",
+      "owner_id": "guru-review-task-completion",
+      "evidence": [
+        {
+          "locator": "github:castbox/guru-trellis#1071",
+          "revision": "delivery:537f64969523e6e584d3a2c2ef4d7e602c3fef28"
+        },
+        {
+          "locator": "github:castbox/guru-trellis#1072",
+          "revision": "delivery:9eef295ddc5e5c792c535ea9f60d2c4b72a0ae38"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "accepted_scope": {
+        "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+        "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+      },
+      "delivery_result_ids": [
+        "delivery:537f64969523e6e584d3a2c2ef4d7e602c3fef28",
+        "delivery:9eef295ddc5e5c792c535ea9f60d2c4b72a0ae38"
+      ],
+      "outcome": "completed"
+    }
+  ],
+  "closure_results": [
+    {
+      "result_id": "closure:f7bf79ab1dc46174ac607b36",
+      "owner_id": "guru-complete-task-closure",
+      "evidence": [
+        {
+          "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+          "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+        },
+        {
+          "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/closeout/closure/Y2xvc3VyZTpmN2JmNzlhYjFkYzQ2MTc0YWM2MDdiMzY.json",
+          "revision": "sha256:1789ed1e796d97c9556ed568be90341a76d85d00e59dab61cd5d0027fe42e3ae"
+        }
+      ],
+      "lifecycle_generation": 0,
+      "completion_result_id": "completion:1070-stage1-complete",
+      "disposition": "no_mutation",
+      "source_result": null
+    }
+  ]
 }
