@@ -26,7 +26,7 @@ from runtime.task_lifecycle.errors import LifecycleContractError
 class CreateDeliveryChainTests(unittest.TestCase):
     def run_chain(self, context):
         environment = {k: v for k, v in os.environ.items()
-                       if not k.startswith(('TRELLIS_', 'CODEX_', 'CLAUDE_', 'CURSOR_', 'GIT_'))}
+                       if not k.startswith(creation.HOST_PREFIXES)}
         environment["GURU_UPSTREAM_DELIVERY_SCRIPTS"] = str(creation.scripts_source())
         if context:
             environment['TRELLIS_CONTEXT_ID'] = context

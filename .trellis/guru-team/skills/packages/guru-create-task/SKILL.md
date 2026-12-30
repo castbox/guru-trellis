@@ -49,7 +49,8 @@ into the reviewed Issue source. Copy all three `base_source` fields directly
 into `creation.reviewed_base_source`. Do not reconstruct `readiness_current`.
 
 For complete-chain readiness, project `ready.transition.base` to the same
-three fields. Copy a fixed Git object unchanged. For a synchronized branch,
+three fields. Copy a fixed git_object unchanged; do not invent synced_branch provenance for a read result.
+For a synchronized branch,
 use `synced_branch`, normalized `selected_base` and `decision_head`.
 
 For either route, require an available commit in this repository and

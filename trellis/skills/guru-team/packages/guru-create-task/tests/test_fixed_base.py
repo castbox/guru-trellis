@@ -105,7 +105,7 @@ class FixedBaseTests(unittest.TestCase):
         chain.setUp()
         self.addCleanup(chain.doCleanups)
         chain.environment = {k: v for k, v in chain.environment.items()
-                             if not k.startswith(('TRELLIS_', 'CODEX_', 'CLAUDE_', 'CURSOR_', 'GIT_'))}
+                             if not k.startswith(creation.HOST_PREFIXES)}
         # Install upstream public Task assets before the tested producer boundary.
         scripts = scripts_source()
         shutil.copytree(scripts, chain.worktree / '.trellis/scripts')

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 import importlib.util
 import io
 import json
@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -35,6 +36,10 @@ SPEC = importlib.util.spec_from_file_location("guru_create_task_candidate", PACK
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 SOURCE = PACKAGE.parents[4]
+HOST_PREFIXES = (
+    "TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_", "ANTIGRAVITY_", "DSH_", "SNOW_",
+    "GEMINI_", "QODER_", "KIRO_", "COPILOT_", "FACTORY_", "DROID_", "CODEBUDDY_",
+)
 
 
 def scripts_version(scripts: Path) -> str:
@@ -420,6 +425,26 @@ class CreateTaskTests(unittest.TestCase):
         self.assert_single_preflight(self.provision())
 
     def assert_single_preflight(self, checkout):
+        sibling = self.mixed_sibling()
+        reads = []
+        phase = "preflight"
+        open_path = Path.open
+        api = official_creation_port(self.root)
+        task_creation = api.task_creation
+
+        def observe_open(path, *args, **kwargs):
+            if path == sibling:
+                reads.append(phase)
+            return open_path(path, *args, **kwargs)
+
+        @contextmanager
+        def observe_creation(*args, **kwargs):
+            nonlocal phase
+            with task_creation(*args, **kwargs) as writer:
+                phase = "write"
+                yield writer
+                phase = "session"
+
         before = self.git("show-ref"), self.git("worktree", "list", "--porcelain")
         calls = []
         original = subprocess.run
@@ -431,7 +456,14 @@ class CreateTaskTests(unittest.TestCase):
                     calls.append(argv)
             return original(argv, *args, **options)
 
-        with patch.dict(os.environ, {"TZ": "UTC"}), patch.object(subprocess, "run", observe):
+        shanghai = datetime.now(ZoneInfo("Asia/Shanghai"))
+        zone = "Etc/GMT+12" if shanghai.hour < 18 else "Pacific/Kiritimati"
+        self.assertNotEqual(shanghai.date(), shanghai.astimezone(ZoneInfo(zone)).date())
+        with patch.dict(os.environ, {"TZ": zone}), patch.object(subprocess, "run", observe):
+            if hasattr(time, "tzset"):
+                self.addCleanup(time.tzset)
+                time.tzset()
+                self.assertNotEqual(datetime.now().date(), shanghai.date())
             plan = self.dispatch(entry="record-task-plan")["result"]
             self.assertEqual(plan["status"], "ready")
             self.assertEqual(len(calls), 1)
@@ -439,8 +471,12 @@ class CreateTaskTests(unittest.TestCase):
             self.assertFalse(any(path.exists() for path in self.controls()))
             self.assertEqual((self.git("show-ref"), self.git("worktree", "list", "--porcelain")), before)
             calls.clear()
-            result = self.dispatch()
+            with patch.object(api, "task_creation", observe_creation), patch.object(Path, "open", observe_open):
+                result = self.dispatch()
             self.assertEqual(result["exit_id"], "created", result)
+            self.assertEqual(phase, "session")
+            self.assertIn("preflight", reads)
+            self.assertNotIn("write", reads)
             self.assertEqual(len(calls), 1)
             calls.clear()
             self.assertEqual(self.dispatch("recover_created_task_result"), result)
@@ -454,7 +490,7 @@ class CreateTaskTests(unittest.TestCase):
     def assert_public_creation_and_recovery(self, source: dict) -> None:
         # Real public launchers, the official writer, and the production source reader.
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_"))}
+               if not key.startswith(HOST_PREFIXES)}
 
         def public(package: Path, payload: dict) -> dict:
             completed = subprocess.run(
@@ -485,7 +521,7 @@ class CreateTaskTests(unittest.TestCase):
 
     def public_call(self, packages: Path, skill: str, payload: dict, *, validator: str | None = None, root: Path | None = None):
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_"))}
+               if not key.startswith(HOST_PREFIXES)}
         env["TRELLIS_CONTEXT_ID"] = "mixed-task-fixture"
         if validator:
             wrapper = (SOURCE / "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh"
@@ -628,11 +664,44 @@ class CreateTaskTests(unittest.TestCase):
         self.assertIn("upgrade", error["diagnostic"]["remediation"])
         self.assertFalse(any(path.exists() for path in self.controls()))
 
-    def assert_plan_conflict(self, locator):
+    def assert_plan_conflict(self, locator, code="task_identity_already_exists"):
         process, error = self.public_call(PACKAGE.parent, "guru-create-task", self.payload, validator="record_plan")
         self.assertEqual((process.returncode, error["code"], error["field_path"]),
                          (3, "stale_identity", str(locator)))
-        self.assertIn("task_identity_already_exists", error["remediation"])
+        self.assertIn(code, error["remediation"])
+
+    def assert_link_rejected(self, path):
+        self.assert_plan_conflict(path, "invalid_task_ref")
+        self.assert_creation_rejected(path, "invalid_task_ref", "blocked")
+
+    def test_public_link_precedes_history_conflict(self):
+        record = self.mixed_sibling()
+        sibling = record.parents[3]
+        record.write_text('{"id":"example-task"}')
+        self.git("-C", str(sibling), "add", ".trellis/tasks")
+        self.git("-C", str(sibling), "commit", "-qm", "historical identity")
+        self.git("worktree", "remove", str(sibling))
+        link = self.root.resolve() / ".trellis/tasks/alias"
+        link.parent.mkdir(parents=True)
+        link.symlink_to("missing", target_is_directory=True)
+        self.assert_link_rejected(link)
+
+    def test_public_primary_target_precedes_linked_identity(self):
+        record = self.root / ".trellis/tasks/another/task.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"example-task"}')
+        target = self.primary.resolve() / self.ref
+        target.mkdir(parents=True)
+        self.assert_plan_conflict(target)
+        self.assert_creation_rejected(target)
+        (target / "task.json").symlink_to("missing")
+        self.assert_link_rejected(target)
+
+    def test_public_linked_trellis_root_is_rejected(self):
+        store = self.primary.resolve() / ".trellis"
+        store.rename(store.with_name("storage"))
+        store.symlink_to("storage", target_is_directory=True)
+        self.assert_link_rejected(store)
 
     def test_public_first_conflict_follows_git_worktree_order(self):
         # The linked invocation sorts before the primary checkout on disk.

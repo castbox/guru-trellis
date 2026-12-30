@@ -29,7 +29,7 @@
 | `ARCH-DOM-023` | checkout acquisition provenance | acquisition transaction独占transaction-created worktree marker写入，output-loss recovery是唯一只读consumer，direct handoff独占retirement；marker不成为task/session/branch/workspace/resource authority，replacement resource不得继承Guru ownership |
 | `ARCH-DOM-024` | task branch association | C4 shared lifecycle runtime 独占 Git common-dir TaskBranchBinding、live candidate discovery、establishment/rebind transaction 与 lost-output recovery；C5 ownership owner只通过窄 port提供current/snapshot/restore/establish/rebind/unresolved-ref能力，不向C4暴露ledger representation；已恢复工作区的显式关联准入见下文“C4/C5 同身份恢复关联”；E434独占planned package activation |
 | `ARCH-DOM-025` | session and resource control | Fixed Fork official schema-2 session store 独占持久化；C5 adapter 独占 path-free TaskId/generation 投影，缺 context key 不写 session。C5 resource ledger 独占 Git common-dir incarnation/ownership、active conservative recovery、remote HEAD advance、Finish seal 与 Cleanup resolution；C4 只消费 `OwnershipPort`，E434 独占 planned package/production activation |
-| `ARCH-DOM-026` | C6 组合 reviewed target 与 C2–C5。Fork 独占提议身份查重和原生写入。Guru 为 TaskId/generation 0 建立初始绑定、资源账本和可选无路径会话，只读恢复原结果。输入准备核规划与基线连续性。Issue 草稿、规划和激活仍归各自 owner。 |
+| `ARCH-DOM-026` | task creation and activation inputs | C6 组合 reviewed target 与 C2–C5。Fork 独占提议身份查重和原生写入。Guru 为 TaskId/generation 0 建立初始绑定、资源账本和可选无路径会话，只读恢复原结果。输入准备核规划与基线连续性。Issue 草稿、规划和激活仍归各自 owner。 |
 
 跨 domain 只使用 interface/schema/typed projection；不得读取对方 private checkpoint 作为 public contract。
 
@@ -106,7 +106,7 @@ handoff ref。session 仍只有一个当前焦点指针，可按 TaskId 切换�
 准确共享 Finish 历史判定资格，不以 cleaned receipt 为跨环境前置。任何 Git HEAD、Issue、checkout、developer 或 assignee
 均不构成 task identity 或 session binding authority。
 
-`ARCH-DOM-031`（#467、#1067）：Guru 轻量校验后调用目标 Fork。计划独立只读。正式创建在同一上下文中查重提议 TaskId/TaskRef，再由 Guru 核资源、获取工作树，调用原生 writer 定向写入。验证完整查重一次、无重复写入、失败只回滚本次资源。取舍见 [ADR-SINGLE-PREFLIGHT](../adr/single-preflight.md)。Architecture 与 RDT 各自串行晋升 shared current，发布编排只消费结果，版本状态与安装资产归属不变。
+`ARCH-DOM-031`（#467、#1067）：Guru 轻量校验后调用目标 Fork。计划独立只读。正式创建在同一上下文中查重提议 TaskId/TaskRef，再由 Guru 核资源、获取工作树，调用原生 writer 定向写入。验证完整查重一次、无重复写入、失败只回滚本次资源。上游 #567 允许存储根使用符号链接，Guru 要求规范任务路径无链接，因此保留不读 JSON、不启动 Git 的链接遍历，拒绝后按原序定位首错，双方链接规则统一后移除该遍历。取舍见 [ADR-SINGLE-PREFLIGHT](../adr/single-preflight.md)。Architecture 与 RDT 各自串行晋升 shared current，发布编排只消费结果，版本状态与安装资产归属不变。
 
 `ARCH-DOM-032`（#481 current）：official Fork 单写人员字段已删除的 task.json；
 Guru create-task 单写 reviewed 调用输入和既有 TaskId/generation 控制态，不再投影

@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from datetime import datetime
 import json
 import re
-import subprocess
 from pathlib import Path
 from typing import Any, Iterator
 from zoneinfo import ZoneInfo
@@ -16,7 +15,7 @@ from .checkout_acquisition import CheckoutAcquisitionPlan, CheckoutAcquisitionRe
 from .checkout_resolution import canonical_head_ref
 from .errors import LifecycleContractError
 from .git_facts import (
-    RepositoryFacts, commit_path_bytes, inspect_registered_worktree, inspect_repository,
+    RepositoryFacts, TaskObjectReader, commit_path_bytes, inspect_registered_worktree, inspect_repository,
     list_worktree_registrations, local_branch_head, run_common_git,
 )
 from .identity import (
@@ -319,29 +318,30 @@ def _preflight_error(repository: RepositoryFacts, inputs: CreationInputs, roots:
 
 def _history_target_error(repository: RepositoryFacts, inputs: CreationInputs, error: Any) -> LifecycleContractError:
     """Native history checks target names first. Restore Git order on the rejected ref only."""
-    from ..delivery_projection.adapter import official_creation_port
-
     target = error.path + "/task.json"
-    root = repository.context_path
-    api = official_creation_port(root)
-    try:
-        earlier = {}
-        for path, entry in api.git_objects.read_tree(root, error.ref, ".trellis/tasks").items():
-            if path == error.path:
-                break
-            if entry.kind == "blob" and re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path):
-                earlier[path] = entry.oid
-        ids = api.git_objects.read_blob_facts(
-            root, list(earlier.values()),
-            lambda stream, size: api.task_utils.task_blob_reservation(stream.read(size)).historical_id,
-            stream_only=True,
-        )
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        raise LifecycleContractError("git_fact_unavailable", "git",
-                                      "Restore a readable Git repository and repeat the live fact inspection.") from exc
-    for path, oid in earlier.items():
-        if ids[oid] == inputs.task_id.casefold():
-            return _occupied(f"{error.ref}:{path}")
+    # Include tree entries so even a directory without task.json stops the search.
+    tree = run_common_git(repository, ["ls-tree", "-rtz", error.ref, "--", ".trellis/tasks"])
+    earlier = []
+    for row in tree.stdout.split("\0"):
+        if not row:
+            continue
+        header, path = row.split("\t", 1)
+        if path == error.path:
+            break
+        if header.split()[1] == "blob" and re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path):
+            earlier.append(path)
+    with TaskObjectReader(repository) as reader:
+        commit = reader.prepare(error.ref, earlier)
+        for path in earlier:
+            data = reader.read_path(commit, path)
+            if data is None:
+                continue
+            try:
+                record = json.loads(data.decode("utf-8"))
+            except ValueError:
+                continue
+            if isinstance(record, dict) and str(record.get("id", "")).casefold() == inputs.task_id.casefold():
+                return _occupied(f"{error.ref}:{path}")
     raw = commit_path_bytes(repository, error.ref, target)
     if raw is None:
         return _occupied(f"{error.ref}:{error.path}")

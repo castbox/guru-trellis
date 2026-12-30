@@ -143,7 +143,10 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True)
     for key in list(os.environ):
-        if key.startswith(("GIT_", "GURU_", "TRELLIS_", "CLAUDE_", "CURSOR_", "CODEX_")):
+        if key.startswith((
+            "GIT_", "GURU_", "TRELLIS_", "CLAUDE_", "CURSOR_", "CODEX_", "ANTIGRAVITY_", "DSH_",
+            "SNOW_", "GEMINI_", "QODER_", "KIRO_", "COPILOT_", "FACTORY_", "DROID_", "CODEBUDDY_",
+        )):
             del os.environ[key]
     os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                       TRELLIS_FIXED_FORK_SOURCE=str(args.fork.resolve()),
