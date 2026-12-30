@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1070-release-v0-7-0-guru-19",
+  "name": "1070-release-v0-7-0-guru-19",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1070,
+    "disposition": "reference_only"
+  },
+  "title": "发布 Guru Trellis v0.7.0-guru.19（阶段一准备与本仓采用）",
+  "description": "按两阶段发版合同完成 0.7.0-guru.19 可分发源码更新（D1）与本仓 source_locked 工具采用（D2），保持 Fork 来源锁 93f0a849 与 CLI 0.7.0-castbox.6 不变，reference_only 关联 #1070。",
+  "dev_type": null,
+  "scope": "Stage 1 preparation for Guru Trellis 0.7.0-guru.19 (D1 distributable source + D2 source_locked dogfood adoption) referencing #1070 without closing it.",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2026-12-30",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+    "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+  },
+  "deliveries": [
+    {
+      "id": "b96d9bb9-c8df-4118-b196-7e713fb8f1de",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+          "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+        },
+        "anchors": [
+          "R1",
+          "R3",
+          "AC1"
+        ]
+      },
+      "planning_root": "deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de/design.md",
+        "revision": "sha256:5a7f8791dd8de85fc946fa5c1f48b9d20cd8b5d2b365d6854cc17bedb18564d1"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:a6afe746-497c-43ab-a16b-9efd7f6dfa0f",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/prd.md",
+              "revision": "sha256:548cb4fb86acb7f1b3f7c9a45a01b6162be333f7dc4ed42b167a47801cc87a71"
+            },
+            "anchors": [
+              "R1",
+              "R3",
+              "AC1"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de/design.md",
+            "revision": "sha256:5a7f8791dd8de85fc946fa5c1f48b9d20cd8b5d2b365d6854cc17bedb18564d1"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de/prd.md",
+              "revision": "sha256:aa326f30deffbf361d01d0dbd13418247d32af03724f04387e43f80a556fce85"
+            },
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de/design.md",
+              "revision": "sha256:5a7f8791dd8de85fc946fa5c1f48b9d20cd8b5d2b365d6854cc17bedb18564d1"
+            },
+            {
+              "locator": ".trellis/tasks/12-30-1070-release-v0-7-0-guru-19/deliveries/b96d9bb9-c8df-4118-b196-7e713fb8f1de/implement.md",
+              "revision": "sha256:3ef2a68ac472df5e9332e71170158a30d472e1f6c947bd595a23b99a5880c991"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

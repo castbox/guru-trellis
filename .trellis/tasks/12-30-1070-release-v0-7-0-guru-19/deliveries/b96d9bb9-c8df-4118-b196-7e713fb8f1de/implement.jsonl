@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "Clear technical writing standard"}
+{"file": ".trellis/spec/docs/public-docs.md", "reason": "Public docs version and evidence rules"}
+{"file": ".trellis/spec/preset/installer.md", "reason": "Extension version manifest and installer contract"}
+{"file": "trellis/guru-team-extension.json", "reason": "Canonical extension manifest"}
+{"file": "trellis/presets/guru-team/source/trellis-source.json", "reason": "Canonical Trellis Fork source lock"}
