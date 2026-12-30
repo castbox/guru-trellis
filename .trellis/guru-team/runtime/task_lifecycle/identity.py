@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -15,7 +16,6 @@ from .source import normalize_repo_ref, normalize_source
 TASK_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ACTIVE_TASK_REF = re.compile(r"^\.trellis/tasks/(?!archive(?:/|$))[^/]+$")
 ARCHIVE_TASK_REF = re.compile(r"^\.trellis/tasks/archive/[0-9]{4}-[0-9]{2}/[^/]+$")
-HISTORY_METADATA = re.compile(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json")
 LEGACY_URL_ISSUE_HINT = re.compile(r"^GitHub issue: https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/issues/([1-9][0-9]*)$")
 _MISSING = object()
 _CURRENT_TASK_FIELDS = frozenset({
@@ -104,55 +104,70 @@ def lifecycle_generation(metadata: dict[str, Any], *, field_path: str = "task.li
     return normalize_generation(metadata.get("lifecycle_generation", _MISSING), field_path=field_path)
 
 
-def _task_refs(repo_root: Path) -> Iterator[str]:
-    """Discover metadata-backed tasks, leaving historical evidence directories alone."""
+def _task_directories(repo_root: Path) -> Iterator[os.DirEntry]:
+    """Enumerate canonical task directories, rejecting links before following them."""
+    tasks = repo_root / ".trellis/tasks"
 
-    tasks = repo_root / ".trellis" / "tasks"
+    def children(parent: Path, *, months: bool = False) -> Iterator[os.DirEntry]:
+        if not parent.is_dir():
+            return
+        with os.scandir(parent) as entries:
+            for entry in sorted(entries, key=lambda row: row.name):
+                if parent == tasks and entry.name == "archive":
+                    continue
+                if months and not re.fullmatch(r"[0-9]{4}-[0-9]{2}", entry.name):
+                    continue
+                if entry.is_symlink():
+                    raise LifecycleContractError(
+                        "invalid_task_ref", Path(entry.path).relative_to(repo_root).as_posix(),
+                        ("Keep canonical archive locators free of symlink-backed components." if months else
+                         "Keep canonical task artifacts free of symlink-backed components."),
+                    )
+                if entry.is_dir():
+                    yield entry
+
     if tasks.is_symlink():
         raise LifecycleContractError(
             "invalid_task_ref", ".trellis/tasks", "Keep the canonical task store free of symlink-backed components."
         )
-    if not tasks.is_dir():
-        return
-    for candidate in sorted(tasks.iterdir(), key=lambda item: item.name):
-        if candidate.name == "archive":
-            continue
-        if candidate.is_symlink():
-            raise LifecycleContractError(
-                "invalid_task_ref", candidate.relative_to(repo_root).as_posix(),
-                "Keep canonical task artifacts free of symlink-backed components.",
-            )
-        metadata = candidate / "task.json"
-        if not candidate.is_dir() or not (metadata.exists() or metadata.is_symlink()):
-            continue
-        yield candidate.relative_to(repo_root).as_posix()
+    yield from children(tasks)
     archive = tasks / "archive"
     if archive.is_symlink():
         raise LifecycleContractError(
             "invalid_task_ref", ".trellis/tasks/archive", "Keep the canonical task archive free of symlink-backed components."
         )
-    if not archive.is_dir():
+    for month in children(archive, months=True):
+        yield from children(Path(month.path))
+
+
+def _task_refs(repo_root: Path) -> Iterator[str]:
+    """Discover metadata-backed tasks, leaving historical evidence directories alone."""
+    for entry in _task_directories(repo_root):
+        if os.path.lexists(os.path.join(entry.path, "task.json")):
+            yield Path(entry.path).relative_to(repo_root).as_posix()
+
+
+def check_task_store_links(root: Path, through: str | None = None) -> None:
+    """Guru requires canonical components even where native storage permits aliases."""
+    if (root / ".trellis").is_symlink():
+        raise LifecycleContractError("invalid_task_ref", ".trellis",
+                                      "Keep canonical task artifacts free of symlink-backed components.")
+    if through and ACTIVE_TASK_REF.fullmatch(through):
+        # The native target check precedes unrelated records in the same store.
+        for path in (".trellis/tasks", through, through + "/task.json"):
+            if (root / path).is_symlink():
+                raise LifecycleContractError("invalid_task_ref", path.removesuffix("/task.json"),
+                                              "Keep canonical task artifacts free of symlink-backed components.")
         return
-    for month in sorted(archive.iterdir(), key=lambda item: item.name):
-        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}", month.name):
-            continue
-        if month.is_symlink():
+    stop = str(root / through.removesuffix("/task.json")) if through else None
+    for entry in _task_directories(root):
+        if os.path.islink(os.path.join(entry.path, "task.json")):
             raise LifecycleContractError(
-                "invalid_task_ref", month.relative_to(repo_root).as_posix(),
-                "Keep canonical archive locators free of symlink-backed components.",
+                "invalid_task_ref", Path(entry.path).relative_to(root).as_posix(),
+                "Keep canonical task artifacts free of symlink-backed components.",
             )
-        if not month.is_dir():
-            continue
-        for candidate in sorted(month.iterdir(), key=lambda item: item.name):
-            if candidate.is_symlink():
-                raise LifecycleContractError(
-                    "invalid_task_ref", candidate.relative_to(repo_root).as_posix(),
-                    "Keep canonical task artifacts free of symlink-backed components.",
-                )
-            metadata = candidate / "task.json"
-            if not candidate.is_dir() or not (metadata.exists() or metadata.is_symlink()):
-                continue
-            yield candidate.relative_to(repo_root).as_posix()
+        if entry.path == stop:
+            return
 
 
 def _read_task_metadata(repo_root: Path, task_ref: str) -> dict[str, Any]:
@@ -279,121 +294,6 @@ def _identity_reservations(repo_root: Path) -> Iterator[tuple[str, str]]:
             }:
                 continue
             raise
-
-
-def task_target_exists(root: Path, ref: str) -> bool:
-    """Even an empty directory reserves the locator. Never follow task links."""
-    current = root
-    for part in PurePosixPath(ref).parts:
-        current /= part
-        if current.is_symlink():
-            raise LifecycleContractError("invalid_task_ref", current.relative_to(root).as_posix(),
-                                         "Keep canonical task artifacts free of symlink-backed components.")
-    if (current / "task.json").is_symlink():
-        raise LifecycleContractError("invalid_task_ref", ref,
-                                     "Keep canonical task artifacts free of symlink-backed components.")
-    return current.exists()
-
-
-def task_identity_reservation(repo_root: Path, task_id: str, task_ref: str) -> str | None:
-    """Locate an occupied id/ref without interpreting unrelated lifecycle fields."""
-    key = task_id_key(task_id)
-    ref = normalize_task_ref(task_ref)
-    root = repo_root.resolve()
-    if task_target_exists(root, ref):
-        return ref
-    for existing_id, existing_ref in _identity_reservations(root):
-        if existing_id.casefold() == key:
-            return f"{existing_ref}/task.json"
-    return None
-
-
-class TaskTreeIdentities:
-    """Share decoded blob identities, never a path or source-specific verdict."""
-
-    def __init__(self, reader: TaskObjectReader, task_id: str, task_ref: str):
-        self.reader = reader
-        self.key = task_id_key(task_id)
-        self.target = task_ref
-        self.decoded: dict[str, tuple[object, bool]] = {}
-
-    def _identity(self, head: str, path: str) -> tuple[object, bool]:
-        oid = self.reader.blob_oid(head, path)
-        if oid is not None and oid in self.decoded:
-            return self.decoded[oid]
-        raw = self.reader.read_path(head, path)
-        # Non-UTF-8 JSON and BOMs can have different meanings for the byte
-        # decoder (history) and the text file reader (checkout).
-        utf8 = raw is not None and not raw.startswith(b"\xef\xbb\xbf") and b"\0" not in raw[:4]
-        try:
-            data = json.loads(raw) if raw is not None else None
-        except UnicodeDecodeError:
-            utf8 = False
-            data = None
-        except json.JSONDecodeError:
-            data = None
-        result = (data.get("id", "") if isinstance(data, dict) else _MISSING, utf8)
-        if oid is not None and raw is not None:
-            self.decoded[oid] = result
-        return result
-
-    def checkout(self, head: str, root: Path) -> tuple[str | None, bool]:
-        """Return the occupied locator and whether the tree alone established it."""
-        paths = []
-        for path in self.reader.paths_under(head, ".trellis/tasks"):
-            # Only the checkout can tell whether a differently cased name
-            # resolves to the canonical metadata file or archive directory.
-            folded = path.casefold()
-            if (folded.endswith("/task.json") and not path.endswith("/task.json")
-                    or "/task.json/" in folded
-                    or folded.startswith(".trellis/tasks/archive/") and not path.startswith(".trellis/tasks/archive/")):
-                return task_identity_reservation(root, self.key, self.target), False
-            ref = path.removesuffix("/task.json")
-            metadata = ref != path and (ACTIVE_TASK_REF.fullmatch(ref) or ARCHIVE_TASK_REF.fullmatch(ref))
-            if self.reader.is_special_tree_entry(head, path) and (
-                metadata or ACTIVE_TASK_REF.fullmatch(path) or ARCHIVE_TASK_REF.fullmatch(path)
-                or re.fullmatch(r"\.trellis/tasks/archive(?:/[0-9]{4}-[0-9]{2})?", path)
-            ):
-                # A link or submodule needs the actual
-                # filesystem component checks in their original order.
-                return task_identity_reservation(root, self.key, self.target), False
-            if metadata:
-                paths.append(path)
-        self.reader.prepare(head, paths)
-        # Git's byte order puts archive among active names and compares "/" as
-        # part of each path. The filesystem reader sorts directory names first.
-        for path in sorted(paths, key=lambda name: (name.startswith(".trellis/tasks/archive/"), name.split("/"))):
-            ref = normalize_task_ref(path.removesuffix("/task.json"))
-            value, utf8 = self._identity(head, path)
-            if not utf8:
-                return task_identity_reservation(root, self.key, self.target), False
-            try:
-                if value is _MISSING:
-                    raise LifecycleContractError("invalid_task_metadata", path, "Use one task metadata object.")
-                key = task_id_key(value, field_path=f"{path}.id")
-            except LifecycleContractError:
-                if ARCHIVE_TASK_REF.fullmatch(ref):
-                    continue
-                raise
-            if key == self.key:
-                return path, True
-        return None, True
-
-    def history(self, head: str) -> str | None:
-        paths = [path for path in self.reader.paths_under(head, ".trellis/tasks")
-                 if HISTORY_METADATA.fullmatch(path)]
-        self.reader.prepare(head, paths)
-        for path in paths:
-            value, _ = self._identity(head, path)
-            target = path.removesuffix("/task.json") == self.target
-            if value is _MISSING:
-                if target:
-                    raise LifecycleContractError("invalid_task_identity", path,
-                                                 "Resolve the task artifact on the local branch.")
-                continue
-            if target or str(value).casefold() == self.key:
-                return path
-        return None
 
 
 def _archived_lifecycle_candidates(repo_root: Path, matches: list[tuple[str, str]]) -> list[tuple[str, str]]:

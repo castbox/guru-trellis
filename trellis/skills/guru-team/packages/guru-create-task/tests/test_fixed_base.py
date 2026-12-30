@@ -105,11 +105,11 @@ class FixedBaseTests(unittest.TestCase):
         chain.setUp()
         self.addCleanup(chain.doCleanups)
         chain.environment = {k: v for k, v in chain.environment.items()
-                             if not k.startswith(('TRELLIS_', 'CODEX_', 'CLAUDE_', 'CURSOR_', 'GIT_'))}
+                             if not k.startswith(creation.HOST_PREFIXES)}
         # Install upstream public Task assets before the tested producer boundary.
         scripts = scripts_source()
         shutil.copytree(scripts, chain.worktree / '.trellis/scripts')
-        (chain.worktree / '.trellis/.version').write_bytes((scripts.parent / '.version').read_bytes())
+        (chain.worktree / '.trellis/.version').write_text(creation.scripts_version(scripts) + '\n')
         (chain.worktree / '.trellis/workflow.md').write_bytes((creation.SOURCE / 'trellis/workflows/guru-team/workflow.md').read_bytes())
         (chain.worktree / 'docs/requirements.md').write_text(chain.files['docs/requirements.md'])
         chain.git('add', '.trellis', 'docs/requirements.md', cwd=chain.worktree)
@@ -130,8 +130,7 @@ class FixedBaseTests(unittest.TestCase):
         baseline = chain.baseline('origin/main', chain.commit)
         context, _ = chain.context(baseline)
         clear = chain.clarify(context)
-        wording = chain.wording(clear)
-        ready, _ = chain.readiness(wording, target_kind='standalone_request')
+        ready, _ = chain.readiness(clear, target_kind='standalone_request')
         self.assertEqual(ready['exit_id'], 'ready')
         self.assertEqual(ready['transition']['target']['kind'], 'standalone_request')
         base = ready['transition']['base']

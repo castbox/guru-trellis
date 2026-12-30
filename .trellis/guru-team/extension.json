@@ -1192,12 +1192,12 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2026-12-29T10:09:11Z",
+  "installed_at": "2026-12-30T03:24:27Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "42a504c000686f01e64eafe316a5da9f247a86a8",
-    "commit": "42a504c000686f01e64eafe316a5da9f247a86a8",
-    "tree_state": "clean",
+    "ref": "446e5994f7f2c03e6ccb9cfef37e5c48c5e01a6e",
+    "commit": "446e5994f7f2c03e6ccb9cfef37e5c48c5e01a6e",
+    "tree_state": "dirty",
     "is_mutable_ref": false
   },
   "install": {
@@ -1296,7 +1296,7 @@
       ".trellis/spec/workflow/quality-guidelines-historical.md": "61b7ed80cbccf7ebab268864e7a910dcbd57a9be3c6c5fcb5a22d6e397cce40d",
       ".trellis/guru-team/MIGRATION-900.md": "e286c81326af78adb99c756b0a7cbbc0c24407efdd815682671363a6d0eb74d9",
       ".trellis/guru-team/MIGRATION-850.md": "56fd584605ac6f36184a743edeeb5ed89666246f639d4637678b31d0e31ec6a4",
-      ".trellis/guru-team/trellis-source.json": "12400db025d07b7e884b2f31d677210b290353953c968dc62fc96aa58345161f",
+      ".trellis/guru-team/trellis-source.json": "6db1d9fb7bd0bed13b4a5120aac582abc5f3feed5992364462c9947bf91a3b57",
       ".trellis/guru-team/MIGRATION-794.md": "11c48a8339cae40fd155ba5e4d412ab6c3da8ec3e37fc1190afe3421a2a86262",
       ".trellis/guru-team/MIGRATION-812.md": "917035990f3d5ed74b48069f8c4fe873a536a2ed7d6651a95ddd354bff7b5f0e",
       ".trellis/guru-team/MIGRATION-811.md": "56aef7e7be7e8c32c8ac4ca0c3bca1835daeb6f9d4c9f30a6802a7887c5794ab"
@@ -1419,7 +1419,7 @@
       {
         "id": "guru-create-task",
         "interface_sha256": "cf327085d408bf55ff5ae1d850e806720b5dd61ab3e76b2357f5d10470bba59e",
-        "tree_sha256": "6819c2b619d1a20668e68155da3d0941d421e6e2a438ea2bc0001d7fb0ee0c40"
+        "tree_sha256": "c47ee11aa92344d5e5e4a2264ded71dba218bccfced223f1a572f001bd6affaa"
       },
       {
         "id": "guru-create-task-commit",
@@ -7227,7 +7227,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-create-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task/SKILL.md",
-        "sha256": "f81e6ebabacc13a28ebee54c3f7f8c18858641569b8b5695559e11db9ec71d37",
+        "sha256": "8bb71913a4f12e1f7b780847461941ded4218b77b4a425e97fa2d5789bdab5a0",
         "executable": false,
         "action": "installed"
       },
@@ -7339,7 +7339,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-create-task/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-create-task/runtime/invoke.py",
-        "sha256": "673dbf3413903ee8b1566ed28a8a00122d4c70778455a5e08e41b0d36f0d406e",
+        "sha256": "1e5ae0766cb278c909bd4c3771e0cb9883dbd3211b7a404ef7b094a355a5ffe0",
         "executable": false,
         "action": "installed"
       },
@@ -20359,7 +20359,7 @@
       {
         "path": ".trellis/guru-team/runtime/delivery_projection/adapter.py",
         "source": "trellis/skills/guru-team/runtime/delivery_projection/adapter.py",
-        "sha256": "24640d26025168b4805650644e3ba6321022d393ed706d2b3e01f0841c399510",
+        "sha256": "02cfd8dc502774368a92e853389d42368109975059b1421c9403a9b9a4887ed6",
         "executable": false,
         "action": "installed"
       },
@@ -20457,7 +20457,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/composition.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/composition.py",
-        "sha256": "a9cf9b5626242a6b38252dd986bc893c69a8c1bd85c44e986955bd9cc9639872",
+        "sha256": "8419e4be07ad570c66cee0289227a13498d835dc6766899720e2d5be10e4bd13",
         "executable": false,
         "action": "installed"
       },
@@ -20471,7 +20471,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/git_facts.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/git_facts.py",
-        "sha256": "3c75536a1b1f957704b70787e516a76ab1826af58ad9f88e50d801f9acc0172e",
+        "sha256": "2b23dccf83da74c38cc7978a6f12db1dfbcc6637f0a713500b7f02060d769823",
         "executable": false,
         "action": "installed"
       },
@@ -20485,7 +20485,7 @@
       {
         "path": ".trellis/guru-team/runtime/task_lifecycle/identity.py",
         "source": "trellis/skills/guru-team/runtime/task_lifecycle/identity.py",
-        "sha256": "4d48f699b802910225e7744bb9ff6eca18ec441ea7af28f3b866379c6c0a3efb",
+        "sha256": "65cfca2d963c4dcb7c100fef560d74cfd9be048c6a418808aacbe804f7177bff",
         "executable": false,
         "action": "installed"
       },
@@ -21500,7 +21500,7 @@
       {
         "path": ".agents/skills/guru-create-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task/SKILL.md",
-        "sha256": "f81e6ebabacc13a28ebee54c3f7f8c18858641569b8b5695559e11db9ec71d37",
+        "sha256": "8bb71913a4f12e1f7b780847461941ded4218b77b4a425e97fa2d5789bdab5a0",
         "executable": false,
         "action": "installed"
       },
@@ -21514,7 +21514,7 @@
       {
         "path": ".claude/skills/guru-create-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task/SKILL.md",
-        "sha256": "f81e6ebabacc13a28ebee54c3f7f8c18858641569b8b5695559e11db9ec71d37",
+        "sha256": "8bb71913a4f12e1f7b780847461941ded4218b77b4a425e97fa2d5789bdab5a0",
         "executable": false,
         "action": "installed"
       },
@@ -21528,7 +21528,7 @@
       {
         "path": ".cursor/skills/guru-create-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-create-task/SKILL.md",
-        "sha256": "f81e6ebabacc13a28ebee54c3f7f8c18858641569b8b5695559e11db9ec71d37",
+        "sha256": "8bb71913a4f12e1f7b780847461941ded4218b77b4a425e97fa2d5789bdab5a0",
         "executable": false,
         "action": "installed"
       },

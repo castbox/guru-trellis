@@ -736,11 +736,11 @@ class CheckoutSubstrateTests(unittest.TestCase):
         real_git = git_facts_module._git
         calls: list[tuple[str, Path | None, Path | None, tuple[str, ...]]] = []
 
-        def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+        def wrapped(args, *, cwd=None, common_dir=None, check=True):
             resolved_cwd = Path(cwd).resolve() if cwd is not None else None
             resolved_common = Path(common_dir).resolve() if common_dir is not None else None
             calls.append((self._git_subcommand(args), resolved_cwd, resolved_common, tuple(args)))
-            return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+            return real_git(args, cwd=cwd, common_dir=common_dir, check=check)
 
         return calls, patch.object(git_facts_module, "_git", side_effect=wrapped)
 
@@ -986,12 +986,12 @@ class CheckoutSubstrateTests(unittest.TestCase):
         real_git = git_facts_module._git
         capturing = False
 
-        def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+        def wrapped(args, *, cwd=None, common_dir=None, check=True):
             if capturing:
                 resolved_cwd = Path(cwd).resolve() if cwd is not None else None
                 resolved_common = Path(common_dir).resolve() if common_dir is not None else None
                 rollback_calls.append((self._git_subcommand(args), resolved_cwd, resolved_common, tuple(args)))
-            return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+            return real_git(args, cwd=cwd, common_dir=common_dir, check=check)
 
         def dirty_then_fail(result) -> None:
             nonlocal capturing

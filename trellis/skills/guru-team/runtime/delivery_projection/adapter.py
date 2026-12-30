@@ -47,6 +47,21 @@ def upstream_modules(root: Path | str) -> SimpleNamespace:
     return _installed_modules(root, ("delivery_schema", "delivery_operations", "delivery_store", "delivery_session", "runtime_contract"))
 
 
+def official_creation_port(root: Path | str) -> Any:
+    """Resolve the public creation contract in the invocation checkout only."""
+    try:
+        common = _installed_modules(root, ("task_preflight", "task_store")).common
+        if (callable(common.preflight_task_creation) and callable(common.task_creation)
+                and issubclass(common.TaskCreationError, Exception)):
+            return common
+    except (LifecycleContractError, AttributeError, ImportError, TypeError):
+        pass
+    raise LifecycleContractError(
+        "official_task_store_missing", "upstream.task_creation",
+        "Install or upgrade to the matching Fixed Fork with the public task creation API.",
+    )
+
+
 def official_session_port(root: Path | str) -> SimpleNamespace:
     """Share the installed public session API between Identity and Bind."""
     api = _installed_modules(root, ("session_storage",))

@@ -332,9 +332,10 @@ historical roots.
 
 The installed task-creation verification uses the exact built, source-locked
 Fork and the active `guru-create-task` wrapper in clean and historical-data
-fixtures. It proves official `task.py create --no-start` creates a task without
-`creator` or `assignee` input or `task.json` fields, establishes the current
-TaskId/branch/resource binding, and leaves historical identity bytes exact.
+fixtures. Verify that the Fork’s single-use `task_creation` writer receives
+`no_start=True` and creates a task without
+`creator` or `assignee` input or `task.json` fields. Verify that Guru establishes the
+TaskId/branch/resource binding and leaves historical identity bytes exact.
 Old personnel-bearing archives are limited to TaskId non-reuse and bounded
 read-only rejection diagnosis, never current lifecycle recovery.
 

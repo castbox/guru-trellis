@@ -66,7 +66,6 @@ def _git(
     cwd: Path | None = None,
     common_dir: Path | None = None,
     check: bool = True,
-    stdin: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     command = ["git"]
     if common_dir is not None:
@@ -76,7 +75,6 @@ def _git(
         completed = subprocess.run(
             command,
             cwd=cwd,
-            input=stdin,
             check=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -297,12 +295,12 @@ def local_branch_head(repository: RepositoryFacts, branch_ref: str) -> str | Non
     return completed.stdout.strip() if completed.returncode == 0 else None
 
 
-def _list_branch_refs(repository: RepositoryFacts, *namespaces: str) -> tuple[tuple[str, str], ...]:
+def list_local_branch_refs(repository: RepositoryFacts) -> tuple[tuple[str, str], ...]:
     payload = _git(
         [
             "for-each-ref",
             "--format=%(refname)%00%(objectname)%00",
-            *namespaces,
+            "refs/heads",
         ],
         common_dir=repository.common_dir,
     ).stdout
@@ -314,29 +312,6 @@ def _list_branch_refs(repository: RepositoryFacts, *namespaces: str) -> tuple[tu
         if branch_ref and head:
             rows.append((branch_ref, head))
     return tuple(sorted(rows))
-
-
-def list_local_branch_refs(repository: RepositoryFacts) -> tuple[tuple[str, str], ...]:
-    return _list_branch_refs(repository, "refs/heads")
-
-
-def list_task_history_branch_refs(repository: RepositoryFacts) -> tuple[tuple[str, str], ...]:
-    return _list_branch_refs(repository, "refs/heads", "refs/remotes")
-
-
-def ordinary_clean_checkout(path: Path, prefix: str) -> bool:
-    """Only reuse HEAD when the checked-out files under prefix represent its blobs."""
-    status = _git(["--no-optional-locks", "status", "--porcelain=v1", "--no-renames",
-                   "--untracked-files=all", "--ignored", "--", prefix], cwd=path)
-    if status.stdout:
-        return False
-    # Status omits empty directories and can hide index flags.
-    index = _git_bytes(path, ["ls-files", "-vz", "--cached", "--others", "--directory",
-                              "--", prefix])
-    if re.search(rb"(?:^|\0)[^H\0] ", index):
-        return False
-    ordinary = f":(exclude,attr:!filter !working-tree-encoding !ident){prefix}"
-    return not _git_bytes(path, ["ls-files", "-z", "--", prefix, ordinary])
 
 
 def commit_path_bytes(repository: RepositoryFacts, commit: str, path: str) -> bytes | None:
@@ -369,9 +344,6 @@ class TaskObjectReader:
         self.repository = repository
         self.objects = GitObjectBatch(repository.context_path, git_dir=repository.common_dir)
         self._paths = {}
-        self.subtrees = {}
-        self._tree_heads = {}
-        self._prefix_heads = {}
         self.fallback_paths = set()
         self.failed_objects = set()
 
@@ -391,10 +363,8 @@ class TaskObjectReader:
                                          "Use one live commit identity from the selected repository.")
         return result.stdout.strip()
 
-    def _tree(self, commit, paths, *, recursive=False):
+    def _tree(self, commit, paths):
         command = ["git", f"--git-dir={self.repository.common_dir}", "ls-tree", "-z"]
-        if recursive:
-            command.append("-r")
         result = subprocess.run([*command, commit, "--", *paths], capture_output=True)
         if result.returncode:
             return None
@@ -406,52 +376,7 @@ class TaskObjectReader:
             mode, kind, oid = metadata.decode("ascii").split()
             locator = path.decode("utf-8")
             rows[locator] = (mode, kind, oid)
-            self._paths[commit, locator] = rows[locator]
         return rows
-
-    def subtree_heads(self, heads: Iterable[str], prefix: str) -> dict[str, str | None]:
-        """Map each immutable head to the first commit with the same subtree."""
-        selected = self._prefix_heads.setdefault(prefix, {})
-        pending = list(dict.fromkeys(head for head in heads if head not in selected))
-        if not pending:
-            return selected
-        request = "".join(f"{head}\n{head}:{prefix}\n" for head in pending)
-        result = _git(["cat-file", "--batch-check=%(objectname) %(objecttype)"],
-                      common_dir=self.repository.common_dir, stdin=request)
-        rows = result.stdout.splitlines()
-        if len(rows) != 2 * len(pending):
-            raise LifecycleContractError("git_fact_unavailable", prefix, "Restore readable Git task trees.")
-        for index, head in enumerate(pending):
-            row = rows[2 * index + 1]
-            if rows[2 * index] != f"{head} commit":
-                raise LifecycleContractError("git_fact_unavailable", "commit", "Restore a readable branch head.")
-            if row == f"{head}:{prefix} missing" or row.endswith((" blob", " commit")):
-                selected[head] = None
-            elif row.endswith(" tree"):
-                oid = row.split()[0]
-                selected[head] = self._tree_heads.setdefault((prefix, oid), head)
-            else:
-                raise LifecycleContractError("git_fact_unavailable", prefix, "Restore a readable Git task tree.")
-        return selected
-
-    def paths_under(self, commit, prefix):
-        commit = self._commit(commit)
-        key = (commit, prefix)
-        if key not in self.subtrees:
-            rows = self._tree(commit, [prefix], recursive=True)
-            if rows is None:
-                raise LifecycleContractError("git_fact_unavailable", prefix, "Restore a readable Git task tree.")
-            self.subtrees[key] = tuple(rows)
-        return self.subtrees[key]
-
-    def blob_oid(self, commit: str, path: str) -> str | None:
-        """Return the blob identity for a path enumerated by paths_under."""
-        _, kind, oid = self._paths[commit, path]
-        return oid if kind == "blob" else None
-
-    def is_special_tree_entry(self, commit: str, path: str) -> bool:
-        """Identify symlinks and gitlinks in an enumerated tree."""
-        return self._paths[commit, path][0] in {"120000", "160000"}
 
     def prepare(self, commit, paths):
         """Prepare only immutable metadata and offsets, never a batch of bytes."""

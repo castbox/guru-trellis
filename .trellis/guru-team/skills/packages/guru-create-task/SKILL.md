@@ -26,7 +26,8 @@ reviewed disposition through official creation and result recovery.
 `reference_only` does not grant source-Issue closure; `follow_up | parent` remain
 unsupported creation inputs.
 
-The current input is `.trellis/guru-team/skills/packages/guru-create-task/schemas/public-delivery-task-creation-input-2.0.schema.json`.
+## Prepare the reviewed input
+
 Before authoring `creation`, read both installed contracts from the repository root:
 `.trellis/guru-team/skills/packages/guru-create-task/schemas/public-delivery-task-creation-input-2.0.schema.json`
 and `.trellis/guru-team/skills/contracts/task-lifecycle/task-creation-input-3.0.schema.json`.
@@ -43,25 +44,31 @@ reviewed `repo_ref` and `branch_ref`. Replace sample facts with the actual
 upstream ready/acquisition output and current Task date; examples supply no
 semantic review or creation authority.
 
-Project the actual upstream base into `reviewed_base_source={kind,selected_ref,commit}`.
-For `ready.transition.base.kind=git_object`, copy those three values unchanged.
-Its selected_ref locates the adopted source; do not resolve a later ref value or
-compare local main with that fixed commit. The exact object must be available
-as a commit in the same repository and equal acquisition.decision_head.
-For an actual synchronized base, set kind=synced_branch, normalize its
-selected_base into selected_ref, and copy decision_head into commit. Do not
-invent synchronized provenance for a read result. Before new creation, the
-synchronized source branch must match selected_base_ref and its local HEAD
-must equal commit. Result recovery validates the original source/acquisition;
-later branch advancement does not invalidate an already completed result.
+For independent Issue readiness, copy `issue.repo_ref` and `issue.number`
+into the reviewed Issue source. Copy all three `base_source` fields directly
+into `creation.reviewed_base_source`. Do not reconstruct `readiness_current`.
+
+For complete-chain readiness, project `ready.transition.base` to the same
+three fields. Copy a fixed git_object unchanged; do not invent synced_branch provenance for a read result.
+For a synchronized branch,
+use `synced_branch`, normalized `selected_base` and `decision_head`.
+
+For either route, require an available commit in this repository and
+`acquisition.decision_head=reviewed_base_source.commit`. Keep a fixed object
+even if its ref advances. For synced sources require normalized branch
+equality with `selected_base_ref`. Only new creation checks the current
+local branch HEAD against the synchronized commit. Recovery verifies the
+original source and acquisition even after branch advancement.
 
 Choose `selected_base_ref` independently as the reviewed Task integration
-branch. It supplies official task.py --base-branch and non-base/non-target
+branch. It supplies the native writer’s `base_branch` and non-base/non-target
 checkout eligibility. `delivery_target` retains its future delivery role.
-A fixed-object read does not choose either branch or require primary clean.
+Choose neither branch from source `selected_ref`. A fixed object requires no clean primary.
 The current input removes reviewed_base_head; see
 [MIGRATION-813](../../../../presets/guru-team/MIGRATION-813.md) for the matching
 consumer cutover and fixed-old-provider result recovery.
+
+## Select the checkout and review side effects
 
 Review the exact TaskId, date-prefixed TaskRef, title, ordinary scope, selected
 base and delivery target. Choose one checkout acquisition route:
@@ -125,12 +132,26 @@ the closed Delivery schema rejects them before acquisition. The reviewed deliver
 target remains call-local and is never added to official `task.json`. The
 official creator receives the slug body without its date prefix.
 
-Use `record-task-plan` for objective preconditions, `create-task` for the
-official Fixed Fork `task.py create --schema-version 2.0 --no-start` followed by TaskId/source
-materialization and C4/C5 control-state establishment, then
-`check-task-creation-result`. Task retains overall scope and completion responsibility without a development
-status. `created` enters the current workflow and `guru-create-delivery` before
-any D1 Planning. A context key binds through the public schema-3 Task session
+## Execute and verify creation
+
+- **Action.** Run `record-task-plan` for an independent read-only preflight.
+  `create-task` opens the target Fork's `task_creation` context. It checks
+  TaskId/TaskRef once, checks unresolved resources, then acquires the
+  checkout. The callback rechecks the Shanghai date, calls the
+  native writer once with the checkout, date prefix, scope, reviewed source,
+  schema 2.0 and `no_start=True`, then establishes C4/C5.
+- **Boundary.** Require the matching Fork API. If missing, stop and report
+  the upgrade needed. The writer checks the target locally. On failure restore
+  control state and release only resources created by this attempt. Bind the
+  session after leaving the context.
+- **Signal.** Use `check-task-creation-result` to verify the same Task,
+  binding and ownership. Task retains overall scope and completion responsibility
+  without a development status. Route `created` through whole-Task scope
+  acceptance and `guru-create-delivery` before D1 Planning.
+
+## Recover the same result
+
+A context key binds through the public schema-3 Task session
 with no selected Delivery; without one continue in explicit-task mode. Session failure after
 creation does not erase a durable task. If output was lost, use only
 `recover-created-task-result`; it rereads the task, branch binding and
@@ -141,7 +162,9 @@ without overwriting it. Return to `guru-bind-task-session` for an explicit
 task switch or rebind. Recovery returns `created` only after the same binding,
 a completed missing-record attach, or explicit-task mode is current.
 
-Return exactly one exit: `created -> guru-task-created`, `refresh_review ->
+## Return exactly one exit
+
+`created -> guru-task-created`, `refresh_review ->
 guru-sync-base` for changed base authority or a stale creation date, `blocked ->
 task-creation-blocked`, or `invalid_task_state -> invalid-task-state`.
 An unchanged base with invocation branch HEAD mismatch is blocked; a changed
@@ -158,17 +181,3 @@ convert, or delete the record. Old minimal blocked/invalid outputs remain valid.
 
 Read `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for receipts and `result` projection.
 Only the declared public invocation emits a formal exit; follow its consumer and positive-exit conditions.
-
-## Existing-Issue ready projection
-
-For the independent Issue ready result, copy issue into reviewed_source's
-kind=issue/repo_ref/number; this owner reviews disposition as exact_source or
-reference_only. Copy all three base_source fields unchanged into
-creation.reviewed_base_source. Do not reconstruct readiness_current. Independently
-review creation.selected_base_ref as the Task integration branch and delivery_target
-as the future delivery repository/branch. Neither comes from source selected_ref.
-Current public profile 2.0 and shared Creation 3.0 remain selected. Preserve
-acquisition.decision_head=reviewed_base_source.commit, original checkout/resource
-conditions and same-result recovery. For synced_branch preserve normalized source
-branch equality; only a new creation additionally checks its current branch HEAD.
-A fixed git_object source does not require primary clean or latest same-name ref.

@@ -1,23 +1,26 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
+from datetime import datetime
 import json
+import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+from zoneinfo import ZoneInfo
 
 from .branch_store import BranchBinding, BranchBindingStore, TaskLifecycleKey
 from .checkout_acquisition import CheckoutAcquisitionPlan, CheckoutAcquisitionResult
 from .checkout_resolution import canonical_head_ref
 from .errors import LifecycleContractError
 from .git_facts import (
-    TaskObjectReader, inspect_registered_worktree, inspect_repository,
-    list_task_history_branch_refs, list_worktree_registrations, local_branch_head, ordinary_clean_checkout,
-    run_common_git,
+    RepositoryFacts, TaskObjectReader, commit_path_bytes, inspect_registered_worktree, inspect_repository,
+    list_worktree_registrations, local_branch_head, run_common_git,
 )
 from .identity import (
-    TaskTreeIdentities, normalize_task_id, normalize_task_ref, resolve_task_ref,
-    task_identity_reservation, task_resource_state, task_target_exists,
+    _identity_reservations, _read_reserved_task_id, check_task_store_links, normalize_task_id, normalize_task_ref,
+    resolve_task_ref, task_resource_state,
 )
 from .resource_ledger import ResourceLedgerStore
 from .schema import load_contract, validate_dto
@@ -252,13 +255,20 @@ def normalize_creation_inputs(
     )
 
 
-def prepare_creation_inputs(
+def _task_date_prefix() -> str:
+    return datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%m-%d")
+
+
+def require_current_task_date(task_ref: str) -> None:
+    if Path(task_ref).name[:5] != _task_date_prefix():
+        raise LifecycleContractError("creation_date_stale", "task_ref", "Review a TaskRef for the current Shanghai business date.")
+
+
+def _creation_inputs(
     repo_root: Path | str,
     payload: dict[str, Any],
     acquisition: CheckoutAcquisitionPlan,
-) -> CreationInputs:
-    """Check new-creation freshness and identity availability before mutation."""
-
+) -> tuple[CreationInputs, RepositoryFacts, list[Path]]:
     inputs = normalize_creation_inputs(repo_root, payload, acquisition)
     repository = inspect_repository(repo_root)
     if acquisition.route == "adopt_invocation_checkout":
@@ -268,70 +278,174 @@ def prepare_creation_inputs(
                 "primary_checkout_requires_isolation", "acquisition.invocation_checkout",
                 "Review a clean linked non-base checkout for adoption or provision a linked worktree before creating the task.",
             )
+    require_current_task_date(inputs.task_ref)
     if (payload["reviewed_base_source"]["kind"] == "synced_branch"
             and local_branch_head(repository, inputs.selected_base_ref) != inputs.reviewed_base_head):
         raise LifecycleContractError("creation_base_stale", "reviewed_base_source.commit", "Refresh the synchronized base through the original Sync owner.")
-    task_id, task_ref = inputs.task_id, inputs.task_ref
-    with TaskObjectReader(repository) as reader:
-        identities = TaskTreeIdentities(reader, task_id, task_ref)
-        registrations = [row for row in list_worktree_registrations(repository) if not row.bare]
-        heads = reader.subtree_heads(
-            (row.registered_head for row in registrations if row.registered_head.strip("0")), ".trellis/tasks",
-        )
-        checked = set()
-        for registration in registrations:
-            root = registration.path
-            if not root.is_dir():
-                raise LifecycleContractError("creation_checkout_stale", "git.worktree_list", "Resolve registered task checkouts before creation.")
-            try:
-                head = heads.get(registration.registered_head)
-                if task_target_exists(root, task_ref):
-                    occupied = task_ref
-                elif not (root / ".trellis/tasks").is_dir():
-                    continue
-                elif head is None or not ordinary_clean_checkout(root, ".trellis/tasks"):
-                    occupied = task_identity_reservation(root, task_id, task_ref)
-                elif head in checked:
-                    continue
-                else:
-                    occupied, tree_only = identities.checkout(head, root)
-                    if tree_only:
-                        checked.add(head)
-            except LifecycleContractError as exc:
-                if exc.code == "git_fact_unavailable":
-                    raise
-                raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
-            if occupied is not None:
-                raise LifecycleContractError("task_identity_already_exists", str(root / occupied),
-                                             "Resolve the existing task or select an unused TaskId and TaskRef.")
+    roots = [row.path for row in list_worktree_registrations(repository) if not row.bare]
+    if any(not root.is_dir() for root in roots):
+        raise LifecycleContractError("creation_checkout_stale", "git.worktree_list", "Resolve registered task checkouts before creation.")
+    return inputs, repository, roots
 
-        branches = list_task_history_branch_refs(repository)
-        heads = reader.subtree_heads((head for _, head in branches), ".trellis/tasks")
-        history = set()
-        for branch, commit in branches:
-            head = heads[commit]
-            if head is None or head in history:
+
+def _preflight_error(repository: RepositoryFacts, inputs: CreationInputs, roots: list[Path],
+                     error: Any) -> LifecycleContractError:
+    """Locate the first Guru diagnostic only after the Fork has rejected creation."""
+    if error.workspace is None:
+        _check_store_links(roots)
+        if error.source == "history" and error.code == "task_ref_occupied":
+            return _history_target_error(repository, inputs, error)
+        return _creation_error(repository, error)
+    for root in roots:
+        reported = root == error.workspace
+        try:
+            # Git lists the primary first. Native path order may have stopped
+            # before it, or a later malformed record may hide an earlier ID.
+            if root > error.workspace or (reported and error.code == "invalid_task_metadata"):
+                if (root / inputs.task_ref).exists():
+                    check_task_store_links(root, inputs.task_ref)
+                    return _occupied(str(root / inputs.task_ref))
+                for task_id, ref in _identity_reservations(root):
+                    if task_id.casefold() == inputs.task_id.casefold():
+                        return _occupied(str(root / ref / "task.json"))
+            check_task_store_links(root, error.path if reported else None)
+        except LifecycleContractError as exc:
+            return LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation)
+        if reported:
+            break
+    return _creation_error(repository, error)
+
+
+def _history_target_error(repository: RepositoryFacts, inputs: CreationInputs, error: Any) -> LifecycleContractError:
+    """Native history checks target names first. Restore Git order on the rejected ref only."""
+    target = error.path + "/task.json"
+    # Include tree entries so even a directory without task.json stops the search.
+    tree = run_common_git(repository, ["ls-tree", "-rtz", error.ref, "--", ".trellis/tasks"])
+    earlier = []
+    for row in tree.stdout.split("\0"):
+        if not row:
+            continue
+        header, path = row.split("\t", 1)
+        if path == error.path:
+            break
+        if header.split()[1] == "blob" and re.fullmatch(r"\.trellis/tasks/(?:archive/.+/)?[^/]+/task\.json", path):
+            earlier.append(path)
+    with TaskObjectReader(repository) as reader:
+        commit = reader.prepare(error.ref, earlier)
+        for path in earlier:
+            data = reader.read_path(commit, path)
+            if data is None:
                 continue
-            history.add(head)
             try:
-                occupied = identities.history(head)
-            except LifecycleContractError as exc:
-                if exc.code == "git_fact_unavailable":
-                    raise
-                raise LifecycleContractError(exc.code, f"{branch}:{exc.field_path}", exc.remediation) from exc
-            if occupied is not None:
-                raise LifecycleContractError("task_identity_already_exists", f"{branch}:{occupied}",
-                                             "Resolve the existing task or select an unused TaskId and TaskRef.")
-    for ledger in ResourceLedgerStore(repository).iter_ledgers(task_id=task_id):
+                record = json.loads(data.decode("utf-8"))
+            except ValueError:
+                continue
+            if isinstance(record, dict) and str(record.get("id", "")).casefold() == inputs.task_id.casefold():
+                return _occupied(f"{error.ref}:{path}")
+    raw = commit_path_bytes(repository, error.ref, target)
+    if raw is None:
+        return _occupied(f"{error.ref}:{error.path}")
+    try:
+        record = json.loads(raw)
+    except ValueError:
+        record = None
+    if not isinstance(record, dict):
+        return LifecycleContractError("invalid_task_identity", f"{error.ref}:{target}",
+                                      "Resolve the task artifact on the local branch.")
+    return _occupied(f"{error.ref}:{target}")
+
+
+def _occupied(locator: str) -> LifecycleContractError:
+    return LifecycleContractError("task_identity_already_exists", locator,
+                                  "Resolve the existing task or select an unused TaskId and TaskRef.")
+
+
+def _check_store_links(roots: list[Path]) -> None:
+    for root in roots:
+        try:
+            check_task_store_links(root)
+        except LifecycleContractError as exc:
+            raise LifecycleContractError(exc.code, str(root / exc.field_path), exc.remediation) from exc
+
+
+def _creation_error(repository: RepositoryFacts, error: Any) -> LifecycleContractError:
+    path = error.path
+    if error.code == "invalid_task_metadata" and error.workspace and path:
+        # Native metadata errors group file, JSON and identity failures together.
+        try:
+            _read_reserved_task_id(error.workspace, path.removesuffix("/task.json"))
+        except LifecycleContractError as exc:
+            return LifecycleContractError(exc.code, str(error.workspace / exc.field_path), exc.remediation)
+        return LifecycleContractError("invalid_task_metadata", str(error.workspace / path), "Repair the task metadata JSON.")
+    if error.code in {"task_id_collision", "task_ref_occupied"}:
+        if error.source == "history":
+            locator = f"{error.ref}:{path}"
+        else:
+            locator = str(error.workspace / path)
+        return _occupied(locator)
+    if error.code in {"unsafe_path", "invalid_task_ref"}:
+        if error.workspace and path:
+            return LifecycleContractError("invalid_task_ref", str(error.workspace / path),
+                                          "Keep the task artifact inside the selected repository.")
+        return LifecycleContractError("invalid_task_ref", "task_ref", "Use the official date-prefixed task locator.")
+    if error.code == "invalid_task_id":
+        return LifecycleContractError("invalid_task_id", "task_id", "Use an [A-Za-z0-9][A-Za-z0-9._-]* value.")
+    if error.code in {"history_unavailable", "invalid_workspace", "foreign_workspace"}:
+        return LifecycleContractError("git_fact_unavailable", "git",
+                                      "Restore a readable Git repository and repeat the live fact inspection.")
+    return LifecycleContractError("official_task_create_failed", "task.py create",
+                                  "Resolve the official task creation failure without forcing an existing task.")
+
+
+def _check_resources(repository: RepositoryFacts, task_id: str) -> None:
+    resources = ResourceLedgerStore(repository)
+    for ledger in resources.iter_ledgers(task_id=task_id):
         if ledger.task_id.casefold() == task_id.casefold() and any(row.state != "resolved" for row in ledger.resources):
             raise LifecycleContractError(
-                "task_identity_already_exists", str(ResourceLedgerStore(repository).path_for(TaskLifecycleKey(ledger.task_id, ledger.lifecycle_generation))),
+                "task_identity_already_exists", str(resources.path_for(TaskLifecycleKey(ledger.task_id, ledger.lifecycle_generation))),
                 "Resolve the existing task resource ledger before reusing its TaskId.",
             )
+
+
+def prepare_creation_inputs(
+    repo_root: Path | str, payload: dict[str, Any], acquisition: CheckoutAcquisitionPlan,
+) -> CreationInputs:
+    """Plan without acquiring resources or retaining the native preflight."""
+    from ..delivery_projection.adapter import official_creation_port
+
+    inputs, repository, roots = _creation_inputs(repo_root, payload, acquisition)
+    api = official_creation_port(repo_root)
+    try:
+        api.preflight_task_creation(repository.context_path, inputs.task_id, task_ref=inputs.task_ref)
+    except api.TaskCreationError as exc:
+        raise _preflight_error(repository, inputs, roots, exc) from exc
+    _check_store_links(roots)
+    _check_resources(repository, inputs.task_id)
     return inputs
 
 
+@contextmanager
+def creation_context(
+    repo_root: Path | str, payload: dict[str, Any], acquisition: CheckoutAcquisitionPlan,
+) -> Iterator[tuple[CreationInputs, Any]]:
+    """Keep the native writer alive only through checkout acquisition and its callback."""
+    from ..delivery_projection.adapter import official_creation_port
+
+    inputs, repository, roots = _creation_inputs(repo_root, payload, acquisition)
+    api = official_creation_port(repo_root)
+    try:
+        with api.task_creation(repository.context_path, inputs.task_id, task_ref=inputs.task_ref) as writer:
+            _check_store_links(roots)
+            _check_resources(repository, inputs.task_id)
+            try:
+                yield inputs, writer
+            except api.TaskCreationError as exc:
+                raise _creation_error(repository, exc) from exc
+    except api.TaskCreationError as exc:
+        raise _preflight_error(repository, inputs, roots, exc) from exc
+
+
 __all__ = [
-    "CreationInputs", "bind_created_session", "establish_created_control_state",
+    "CreationInputs", "bind_created_session", "creation_context", "require_current_task_date", "establish_created_control_state",
     "normalize_creation_inputs", "prepare_creation_inputs", "recover_created_control_state",
 ]

@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+from contextlib import contextmanager, redirect_stdout
 import importlib.util
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -15,7 +18,13 @@ from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from runtime import command
+from runtime.delivery_projection.adapter import official_creation_port
 from runtime.schema import validate_json
+from runtime.task_lifecycle import checkout_acquisition, composition
+from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycleKey
+from runtime.task_lifecycle.checkout_acquisition import PROVENANCE_MARKER_NAME
+from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.delivery_projection.tests.upstream_fixture import scripts_source, public_task
 from runtime.delivery_projection.tests.test_installed_projection import DECLARATION
 from runtime.task_lifecycle.session_adapter import bind_session, resolve_session
@@ -27,6 +36,17 @@ SPEC = importlib.util.spec_from_file_location("guru_create_task_candidate", PACK
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 SOURCE = PACKAGE.parents[4]
+HOST_PREFIXES = (
+    "TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_", "ANTIGRAVITY_", "DSH_", "SNOW_",
+    "GEMINI_", "QODER_", "KIRO_", "COPILOT_", "FACTORY_", "DROID_", "CODEBUDDY_",
+)
+
+
+def scripts_version(scripts: Path) -> str:
+    installed_version = scripts.parent / ".version"
+    if installed_version.is_file():
+        return installed_version.read_text().strip()
+    return json.loads((scripts.parents[3] / "package.json").read_text())["version"]
 
 
 class CreateTaskTests(unittest.TestCase):
@@ -48,15 +68,7 @@ class CreateTaskTests(unittest.TestCase):
         self.git("config", "user.email", "test@example.invalid")
         scripts = scripts_source()
         shutil.copytree(scripts, self.root / ".trellis/scripts")
-        installed_version = scripts.parent / ".version"
-        source_package = scripts.parents[3] / "package.json"
-        if installed_version.is_file():
-            version = installed_version.read_text().strip()
-        elif source_package.is_file():
-            version = json.loads(source_package.read_text())["version"]
-        else:
-            raise RuntimeError("Provide the selected upstream scripts with their installed .version or CLI package version.")
-        (self.root / ".trellis/.version").write_text(version + "\n")
+        (self.root / ".trellis/.version").write_text(scripts_version(scripts) + "\n")
         (self.root / ".trellis/workflow.md").write_text("[trellis-runtime-contract]\n"+json.dumps(DECLARATION)+"\n[/trellis-runtime-contract]\n")
         (self.root / "README.md").write_text("fixture\n", encoding="utf-8")
         self.git("add", ".")
@@ -225,39 +237,116 @@ class CreateTaskTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "input.json"
             path.write_text(json.dumps(stale), encoding="utf-8")
-            with self.assertRaises(MODULE.LifecycleContractError) as caught:
+            with self.assertRaises(MODULE.CommandError) as caught:
                 MODULE.run(PACKAGE, {"id": "record-task-plan"}, ["--root", str(self.root), "--input", str(path)])
-        self.assertEqual(caught.exception.code, "creation_date_stale")
+        self.assertEqual(caught.exception.code, "stale_identity")
+        self.assertIn("creation_date_stale", caught.exception.remediation)
         self.assertFalse((self.root / stale["creation"]["task_ref"]).exists())
 
     def test_created_result_remains_recoverable_on_later_date(self) -> None:
         result = self.invoke(self.payload)
         different_date = "01-01" if Path(self.ref).name[:5] != "01-01" else "01-02"
-        with patch.object(MODULE, "_task_date_prefix", return_value=different_date):
+        with patch.object(composition, "_task_date_prefix", return_value=different_date):
             self.assertEqual(self.invoke({**self.payload, "action": "recover_created_task_result"}), result)
 
-    def test_date_flip_during_official_create_leaves_no_task(self) -> None:
+    def dispatch(self, action="create_task", entry="invoke-guru-create-task"):
+        """Use the public dispatcher in-process for failure injection and process observation."""
+        output = io.StringIO()
+        with redirect_stdout(output), patch.dict(os.environ, {"TRELLIS_CONTEXT_ID": "single-preflight"}):
+            status = command.main(PACKAGE, [entry, "--root", str(self.root), "--input",
+                                            json.dumps({**self.payload, "action": action})])
+        self.assertEqual(status, 0, output.getvalue())
+        return json.loads(output.getvalue())
+
+    def provision(self):
+        target = Path(self.temporary.name).resolve() / "new"
+        acquisition = self.payload["acquisition"]
+        acquisition.pop("invocation_checkout")
+        acquisition.update(route="provision_linked_worktree", checkout_root=str(target),
+                           branch_ref="codex/new", provision_disposition="new_branch")
+        return target
+
+    def controls(self):
+        repository = git_facts_module.inspect_repository(self.root)
+        key = TaskLifecycleKey("example-task", 0)
+        return BranchBindingStore(repository).path_for(key), ResourceLedgerStore(repository).path_for(key)
+
+    def assert_rolled_back(self, target, before):
+        self.assertEqual((self.git("show-ref"), self.git("worktree", "list", "--porcelain")), before)
+        self.assertFalse(target.exists())
+        self.assertFalse(any(path.exists() for path in self.controls()))
+        self.assertFalse(list((self.primary / ".git/worktrees").rglob(PROVENANCE_MARKER_NAME)))
+
+    def test_date_flip_before_native_write_rolls_back_the_new_checkout(self):
         current = Path(self.ref).name[:5]
         next_prefix = "01-01" if current != "01-01" else "01-02"
-        original_run = subprocess.run
-        official_calls = []
+        before = self.git("show-ref"), self.git("worktree", "list", "--porcelain")
+        target = self.provision()
+        with patch.object(composition, "_task_date_prefix", side_effect=[current, next_prefix]):
+            self.assertEqual(self.dispatch(), {"exit_id": "refresh_review", "reason_code": "creation_date_stale"})
+        self.assert_rolled_back(target, before)
 
-        def run(command, *args, **kwargs):
-            if (isinstance(command, list) and len(command) > 2
-                    and command[0] == sys.executable and command[2] == "create"):
-                official_calls.append(command)
-                return subprocess.CompletedProcess(command, 1, "", "task date changed")
-            return original_run(command, *args, **kwargs)
+    def test_partial_native_write_and_control_failure_roll_back_provision(self):
+        target = self.provision()
+        before = self.git("show-ref"), self.git("worktree", "list", "--porcelain")
+        original = Path.write_text
 
-        with patch.object(MODULE, "_task_date_prefix", side_effect=[current, current, next_prefix]), \
-             patch.object(MODULE.subprocess, "run", side_effect=run):
-            self.assertEqual(self.invoke(self.payload),
-                             {"exit_id": "refresh_review", "reason_code": "creation_date_stale"})
-        self.assertEqual(len(official_calls), 1)
-        self.assertEqual(official_calls[0][official_calls[0].index("--slug") + 1], "example-task")
-        self.assertEqual(official_calls[0][official_calls[0].index("--task-id") + 1],
-                         self.payload["creation"]["task_id"])
-        self.assertFalse((self.root / self.ref).exists())
+        def fail_prd(path, *args, **kwargs):
+            if path == target / self.ref / "prd.md":
+                self.assertTrue((path.parent / "task.json").is_file())
+                raise OSError("cannot write PRD")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "write_text", fail_prd):
+            failed = self.dispatch()
+        self.assertEqual((failed["exit_id"], failed["reason_code"]), ("blocked", "official_task_create_failed"))
+        self.assert_rolled_back(target, before)
+
+        branch, ledger = self.controls()
+        replace = os.replace
+
+        def fail_resource(src, dst):
+            if Path(dst) == ledger:
+                self.assertTrue(branch.is_file())
+                self.assertTrue((target / self.ref / "prd.md").is_file())
+                raise OSError("cannot persist resource")
+            replace(src, dst)
+
+        with patch.object(os, "replace", fail_resource):
+            failed = self.dispatch()
+        self.assertEqual((failed["exit_id"], failed["reason_code"]), ("blocked", "resource_ledger_write_failed"))
+        self.assert_rolled_back(target, before)
+
+    def test_target_occupied_during_acquisition_is_preserved(self):
+        # An empty directory does not dirty the adopted checkout.
+        target = self.root.resolve() / self.ref
+        original = checkout_acquisition.adopt_invocation_checkout
+
+        def occupy(plan):
+            result = original(plan)
+            target.mkdir(parents=True)
+            return result
+
+        with patch.object(checkout_acquisition, "adopt_invocation_checkout", occupy):
+            result = self.dispatch()
+        self.assertEqual((result["exit_id"], result["reason_code"]), ("invalid_task_state", "task_identity_already_exists"))
+        self.assertEqual(result["diagnostic"]["field_path"], str(target))
+        self.assertEqual(list(target.iterdir()), [])
+        self.assertFalse(any(path.exists() for path in self.controls()))
+
+    def test_real_session_write_failure_retains_result_and_recovers(self):
+        api = official_creation_port(self.root)
+        with patch.object(api.session_storage, "write_record", side_effect=OSError("storage unavailable")):
+            self.assertEqual(self.dispatch(), {"exit_id": "blocked", "reason_code": "official_session_write_failed"})
+        paths = (*self.controls(), self.root / self.ref / "task.json", self.root / self.ref / "prd.md")
+        before = [path.read_bytes() for path in paths]
+        recovered = self.dispatch(entry="recover-created-task-result")["result"]
+        self.assertEqual(recovered, {"exit_id": "created", "task_id": "example-task", "lifecycle_generation": 0,
+                                     "task_ref": self.ref})
+        self.assertEqual(self.dispatch("recover_created_task_result"), recovered)
+        self.assertEqual(before, [path.read_bytes() for path in paths])
+        sessions = list((self.primary / ".git/trellis/sessions").glob("*.json"))
+        self.assertEqual([json.loads(path.read_text())["task_id"] for path in sessions], ["example-task"])
 
     def test_recovery_retries_incomplete_session_binding_before_created(self) -> None:
         class BrokenSessionPort:
@@ -329,32 +418,79 @@ class CreateTaskTests(unittest.TestCase):
         self.assertEqual(port.writes, 3)
         self.assertEqual(resolve_session(port, self.root).lifecycle.task_id, "another-task")
 
-    def test_merged_fixed_fork_official_store_and_session_port(self) -> None:
-        scripts_source()
-        real_run = subprocess.run
-        created = []
+    def test_official_single_preflight_for_adoption(self):
+        self.assert_single_preflight(self.root)
 
-        def capture_create(command, **options):
-            if len(command) > 1 and str(command[1]).endswith("/.trellis/scripts/task.py"):
-                self.assertEqual(options["env"]["TZ"], "Asia/Shanghai")
-                created.append(command)
-            return real_run(command, **options)
+    def test_official_single_preflight_for_provision(self):
+        self.assert_single_preflight(self.provision())
 
-        with patch.dict(os.environ, {"TZ": "UTC"}), patch.object(MODULE.subprocess, "run", side_effect=capture_create):
-            result = MODULE.invoke(self.root, self.payload)
-        self.assertEqual(result["exit_id"], "created")
-        self.assertEqual(len(created), 1)
-        source_index = created[0].index("--source-json")
-        self.assertEqual(json.loads(created[0][source_index + 1]), {"kind": "no_issue"})
-        self.assertEqual(MODULE.invoke(self.root, {**self.payload, "action": "recover_created_task_result"}), result)
-        data = json.loads((self.root / self.ref / "task.json").read_text())
+    def assert_single_preflight(self, checkout):
+        sibling = self.mixed_sibling()
+        reads = []
+        phase = "preflight"
+        open_path = Path.open
+        api = official_creation_port(self.root)
+        task_creation = api.task_creation
+
+        def observe_open(path, *args, **kwargs):
+            if path == sibling:
+                reads.append(phase)
+            return open_path(path, *args, **kwargs)
+
+        @contextmanager
+        def observe_creation(*args, **kwargs):
+            nonlocal phase
+            with task_creation(*args, **kwargs) as writer:
+                phase = "write"
+                yield writer
+                phase = "session"
+
+        before = self.git("show-ref"), self.git("worktree", "list", "--porcelain")
+        calls = []
+        original = subprocess.run
+
+        def observe(argv, *args, **options):
+            if isinstance(argv, (tuple, list)):
+                self.assertFalse(any(str(item).endswith("/task.py") for item in argv) and "create" in argv)
+                if "for-each-ref" in argv and "refs/remotes" in argv:
+                    calls.append(argv)
+            return original(argv, *args, **options)
+
+        shanghai = datetime.now(ZoneInfo("Asia/Shanghai"))
+        zone = "Etc/GMT+12" if shanghai.hour < 18 else "Pacific/Kiritimati"
+        self.assertNotEqual(shanghai.date(), shanghai.astimezone(ZoneInfo(zone)).date())
+        with patch.dict(os.environ, {"TZ": zone}), patch.object(subprocess, "run", observe):
+            if hasattr(time, "tzset"):
+                self.addCleanup(time.tzset)
+                time.tzset()
+                self.assertNotEqual(datetime.now().date(), shanghai.date())
+            plan = self.dispatch(entry="record-task-plan")["result"]
+            self.assertEqual(plan["status"], "ready")
+            self.assertEqual(len(calls), 1)
+            self.assertFalse((checkout / self.ref).exists())
+            self.assertFalse(any(path.exists() for path in self.controls()))
+            self.assertEqual((self.git("show-ref"), self.git("worktree", "list", "--porcelain")), before)
+            calls.clear()
+            with patch.object(api, "task_creation", observe_creation), patch.object(Path, "open", observe_open):
+                result = self.dispatch()
+            self.assertEqual(result["exit_id"], "created", result)
+            self.assertEqual(phase, "session")
+            self.assertIn("preflight", reads)
+            self.assertNotIn("write", reads)
+            self.assertEqual(len(calls), 1)
+            calls.clear()
+            self.assertEqual(self.dispatch("recover_created_task_result"), result)
+            self.assertEqual(calls, [])
+        data = json.loads((checkout / self.ref / "task.json").read_text())
         self.assertEqual((data["id"], data["source"], data["lifecycle_generation"]),
                          ("example-task", {"kind": "no_issue"}, 0))
+        self.assertEqual((data["name"], data["scope"], data["base_branch"]), ("example-task", "Reviewed scope", "main"))
+        self.assertIn(self.payload["task"]["title"], (checkout / self.ref / "prd.md").read_text())
 
     def assert_public_creation_and_recovery(self, source: dict) -> None:
         # Real public launchers, the official writer, and the production source reader.
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_"))}
+               if not key.startswith(HOST_PREFIXES)}
 
         def public(package: Path, payload: dict) -> dict:
             completed = subprocess.run(
@@ -385,7 +521,7 @@ class CreateTaskTests(unittest.TestCase):
 
     def public_call(self, packages: Path, skill: str, payload: dict, *, validator: str | None = None, root: Path | None = None):
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("TRELLIS_", "CODEX_", "CLAUDE_", "CURSOR_", "GIT_"))}
+               if not key.startswith(HOST_PREFIXES)}
         env["TRELLIS_CONTEXT_ID"] = "mixed-task-fixture"
         if validator:
             wrapper = (SOURCE / "trellis/workflows/guru-team/scripts/bash/run-skill-command.sh"
@@ -508,6 +644,183 @@ class CreateTaskTests(unittest.TestCase):
         self.assertEqual(error["code"], "stale_identity")
         self.assertIn(str(path), error["field_path"])
         self.assertIn("invalid_task_metadata", error["remediation"])
+
+    def assert_creation_rejected(self, locator, code="task_identity_already_exists", exit_id="invalid_task_state"):
+        process, error = self.public_call(PACKAGE.parent, "guru-create-task", self.payload)
+        self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+        self.assertEqual((error["exit_id"], error["reason_code"]), (exit_id, code))
+        self.assertEqual(error["diagnostic"]["field_path"], str(locator))
+        self.assertTrue(error["diagnostic"]["remediation"])
+        self.assertFalse((self.root / self.ref).exists())
+        return error
+
+    def test_public_plan_and_creation_require_the_selected_checkout_api(self):
+        # A complete peer installation must not mask an incomplete target installation.
+        (self.root / ".trellis/scripts/common/task_preflight.py").unlink()
+        process, error = self.public_call(PACKAGE.parent, "guru-create-task", self.payload, validator="record_plan")
+        self.assertEqual((process.returncode, error["code"], error["field_path"]),
+                         (3, "stale_identity", "upstream.task_creation"))
+        error = self.assert_creation_rejected("upstream.task_creation", "official_task_store_missing", "blocked")
+        self.assertIn("upgrade", error["diagnostic"]["remediation"])
+        self.assertFalse(any(path.exists() for path in self.controls()))
+
+    def assert_plan_conflict(self, locator, code="task_identity_already_exists"):
+        process, error = self.public_call(PACKAGE.parent, "guru-create-task", self.payload, validator="record_plan")
+        self.assertEqual((process.returncode, error["code"], error["field_path"]),
+                         (3, "stale_identity", str(locator)))
+        self.assertIn(code, error["remediation"])
+
+    def assert_link_rejected(self, path):
+        self.assert_plan_conflict(path, "invalid_task_ref")
+        self.assert_creation_rejected(path, "invalid_task_ref", "blocked")
+
+    def test_public_link_precedes_history_conflict(self):
+        record = self.mixed_sibling()
+        sibling = record.parents[3]
+        record.write_text('{"id":"example-task"}')
+        self.git("-C", str(sibling), "add", ".trellis/tasks")
+        self.git("-C", str(sibling), "commit", "-qm", "historical identity")
+        self.git("worktree", "remove", str(sibling))
+        link = self.root.resolve() / ".trellis/tasks/alias"
+        link.parent.mkdir(parents=True)
+        link.symlink_to("missing", target_is_directory=True)
+        self.assert_link_rejected(link)
+
+    def test_public_primary_target_precedes_linked_identity(self):
+        record = self.root / ".trellis/tasks/another/task.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"example-task"}')
+        target = self.primary.resolve() / self.ref
+        target.mkdir(parents=True)
+        self.assert_plan_conflict(target)
+        self.assert_creation_rejected(target)
+        (target / "task.json").symlink_to("missing")
+        self.assert_link_rejected(target)
+
+    def test_public_linked_trellis_root_is_rejected(self):
+        store = self.primary.resolve() / ".trellis"
+        store.rename(store.with_name("storage"))
+        store.symlink_to("storage", target_is_directory=True)
+        self.assert_link_rejected(store)
+
+    def test_public_first_conflict_follows_git_worktree_order(self):
+        # The linked invocation sorts before the primary checkout on disk.
+        ref = ".trellis/tasks/01-01-earlier/task.json"
+        for checkout in (self.primary, self.root):
+            record = checkout / ref
+            record.parent.mkdir(parents=True)
+            record.write_text('{"id":"example-task"}')
+        first = self.primary.resolve() / ref
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
+    def test_public_first_conflict_precedes_later_incomplete_edit(self):
+        tasks = self.root.resolve() / ".trellis/tasks"
+        first = tasks / "01-01-earlier/task.json"
+        first.parent.mkdir(parents=True)
+        first.write_text('{"id":"EXAMPLE-TASK"}')
+        later = tasks / "02-01-later/task.json"
+        later.parent.mkdir()
+        later.touch()
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
+    def test_public_plan_does_not_reserve_occupancy_before_creation(self):
+        sibling = Path(self.temporary.name).resolve() / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        process, plan = self.public_call(PACKAGE.parent, "guru-create-task", self.payload, validator="record_plan")
+        self.assertEqual((process.returncode, plan["status"]), (0, "ready"))
+        archived = ".trellis/tasks/archive/2026-02/02-11-prior/task.json"
+        record = sibling / archived
+        record.parent.mkdir(parents=True)
+        record.write_text('{"id":"EXAMPLE-TASK"}')
+        resources = ResourceLedgerStore(git_facts_module.inspect_repository(self.root))
+        key = TaskLifecycleKey("example-task", 1)
+        resources.establish_current(key, binding_revision=0, branch_name="main", branch_ownership="caller_owned",
+                                    worktree_ownership="not_applicable")
+        ledger = resources.path_for(key)
+        snapshot = ledger.read_bytes()
+        self.assert_creation_rejected(record)
+        self.git("-C", str(sibling), "add", archived)
+        self.git("-C", str(sibling), "commit", "-qm", "archived identity")
+        head = self.git("-C", str(sibling), "rev-parse", "HEAD")
+        self.assert_creation_rejected(record)
+        self.git("worktree", "remove", str(sibling))
+        for branch in ("refs/heads/prior", "refs/remotes/origin/prior"):
+            with self.subTest(branch=branch):
+                self.git("update-ref", branch, head)
+                self.assert_creation_rejected(f"{branch}:{archived}")
+                self.git("update-ref", "-d", branch)
+        self.assert_plan_conflict(ledger)
+        self.assert_creation_rejected(ledger)
+        self.assertEqual(ledger.read_bytes(), snapshot)
+        self.assertFalse(any(path.exists() for path in self.controls()))
+
+    def test_public_history_reports_first_id_before_later_target(self):
+        sibling = Path(self.temporary.name).resolve() / "previous"
+        self.git("worktree", "add", "-q", "-b", "previous", str(sibling))
+        earlier = self.ref.removesuffix("example-task") + "aaa/task.json"
+        for path, task_id in ((earlier, "example-task"), (self.ref + "/task.json", "other-task")):
+            record = sibling / path
+            record.parent.mkdir(parents=True)
+            record.write_text(json.dumps({"id": task_id}))
+        self.git("-C", str(sibling), "add", ".trellis/tasks")
+        self.git("-C", str(sibling), "commit", "-qm", "two historical tasks")
+        self.git("worktree", "remove", str(sibling))
+        first = f"refs/heads/previous:{earlier}"
+        self.assert_plan_conflict(first)
+        self.assert_creation_rejected(first)
+
+    def test_public_history_orders_id_and_directory_only_target(self):
+        sibling = Path(self.temporary.name).resolve() / "previous"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        directory = sibling / self.ref
+        directory.mkdir(parents=True)
+        (directory / "prd.md").write_text("Draft")
+        earlier = self.ref.removesuffix("example-task") + "aaa/task.json"
+        self.git("-C", str(sibling), "add", self.ref)
+        self.git("-C", str(sibling), "commit", "-qm", "directory only")
+        draft = self.git("-C", str(sibling), "rev-parse", "HEAD")
+        record = sibling / earlier
+        record.parent.mkdir()
+        record.write_text('{"id":"example-task"}')
+        self.git("-C", str(sibling), "add", earlier)
+        self.git("-C", str(sibling), "commit", "-qm", "earlier identity")
+        both = self.git("-C", str(sibling), "rev-parse", "HEAD")
+        self.git("worktree", "remove", str(sibling))
+        for head, locator in ((draft, self.ref), (both, earlier)):
+            self.git("update-ref", "refs/heads/previous", head)
+            first = f"refs/heads/previous:{locator}"
+            self.assert_plan_conflict(first)
+            self.assert_creation_rejected(first)
+
+    def test_public_target_record_in_history_and_missing_checkout(self):
+        sibling = Path(self.temporary.name).resolve() / "detached"
+        self.git("worktree", "add", "-q", "--detach", str(sibling))
+        path = sibling / self.ref / "task.json"
+        path.parent.mkdir(parents=True)
+        path.write_text("[]")
+        self.git("-C", str(sibling), "add", self.ref)
+        self.git("-C", str(sibling), "commit", "-qm", "occupied target")
+        self.git("branch", "prior", self.git("-C", str(sibling), "rev-parse", "HEAD"))
+        sibling.rename(sibling.with_name("moved"))
+        self.assert_creation_rejected("git.worktree_list", "creation_checkout_stale", "blocked")
+        self.git("worktree", "prune")
+        self.assert_creation_rejected(f"refs/heads/prior:{self.ref}/task.json", "invalid_task_identity")
+
+    def test_public_history_failure_preserves_git_field(self):
+        self.git("update-ref", "refs/remotes/origin/incomplete", self.git("rev-parse", "HEAD:README.md"))
+        self.assert_creation_rejected("git", "git_fact_unavailable", "blocked")
+
+    def test_public_invalid_store_components_keep_the_original_locator(self):
+        record = self.primary.resolve() / ".trellis/tasks/another/task.json"
+        record.mkdir(parents=True)
+        later = record.parents[1] / "later"
+        later.symlink_to("missing")
+        self.assert_creation_rejected(record.parent, "task_not_found", "blocked")
+        record.rmdir()
+        record.symlink_to("missing")
+        self.assert_creation_rejected(record.parent, "invalid_task_ref", "blocked")
 
     def test_public_occupied_target_directory_refuses_before_mutation(self):
         directory = self.root / self.ref
@@ -686,11 +999,11 @@ class CreateTaskTests(unittest.TestCase):
         def invoke_with_git_spy(payload: dict):
             calls: list[tuple[str, Path | None, tuple[str, ...]]] = []
 
-            def wrapped(args, *, cwd=None, common_dir=None, check=True, stdin=None):
+            def wrapped(args, *, cwd=None, common_dir=None, check=True):
                 subcmd = next((item for item in args if not str(item).startswith("-")), str(args[0]))
                 resolved_cwd = Path(cwd).resolve() if cwd is not None else None
                 calls.append((subcmd, resolved_cwd, tuple(args)))
-                return real_git(args, cwd=cwd, common_dir=common_dir, check=check, stdin=stdin)
+                return real_git(args, cwd=cwd, common_dir=common_dir, check=check)
 
             with patch.object(git_facts_module, "_git", side_effect=wrapped):
                 output = self.invoke(payload)

@@ -2,15 +2,10 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
-import json
-import os
 import shutil
-import subprocess
 import sys
-from datetime import datetime
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from runtime.io import CommandError, fail, read_json, write_json
@@ -19,7 +14,7 @@ from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycl
 from runtime.task_lifecycle.checkout_acquisition import CheckoutAcquisitionPlan, CheckoutAcquisitionResult, acquire_checkout
 from runtime.task_lifecycle.composition import (
     bind_created_session, establish_created_control_state, prepare_creation_inputs,
-    normalize_creation_inputs, recover_created_control_state,
+    creation_context, normalize_creation_inputs, recover_created_control_state, require_current_task_date,
 )
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_registered_worktree, inspect_repository, list_worktree_registrations
@@ -29,16 +24,6 @@ from runtime.worktree_paths import resolve_worktree_paths
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
-TASK_DATE_TIMEZONE = ZoneInfo("Asia/Shanghai")
-
-
-def _task_date_prefix() -> str:
-    return datetime.now(TASK_DATE_TIMEZONE).strftime("%m-%d")
-
-
-def _require_current_task_date(task_ref: str) -> None:
-    if Path(task_ref).name[:5] != _task_date_prefix():
-        raise LifecycleContractError("creation_date_stale", "task_ref", "Review a TaskRef for the current Shanghai business date.")
 
 
 def _plan(root: Path, data: dict[str, Any]) -> CheckoutAcquisitionPlan:
@@ -66,54 +51,6 @@ def _created_result(inputs: Any) -> dict[str, Any]:
         "exit_id": "created", "task_id": inputs.task_id,
         "task_ref": inputs.task_ref, "lifecycle_generation": 0,
     }
-
-
-def _create_official_task(checkout: Path, inputs: Any, task: dict[str, Any]) -> None:
-    task_path = checkout / inputs.task_ref
-    if task_path.exists():
-        raise LifecycleContractError("task_identity_already_exists", "task_ref", "Resolve the existing task before creation.")
-    directory = Path(inputs.task_ref).name
-    if len(directory) < 7 or directory[2:3] != "-" or directory[5:6] != "-":
-        raise LifecycleContractError("invalid_task_ref", "task_ref", "Use the official date-prefixed task locator.")
-    slug = directory[6:]
-    _require_current_task_date(inputs.task_ref)
-    script = checkout / ".trellis/scripts/task.py"
-    if not script.is_file():
-        raise LifecycleContractError("official_task_store_missing", "task.py", "Install the Fixed Fork task store in the selected checkout.")
-    command = [
-        sys.executable, str(script), "create", task["title"],
-        "--description", task["description"], "--slug", slug,
-        "--task-id", inputs.task_id,
-        "--source-json", json.dumps(inputs.reviewed_source, separators=(",", ":")),
-        "--base-branch", inputs.selected_base_ref.removeprefix("refs/heads/"),
-        "--schema-version", "2.0",
-        "--no-start",
-    ]
-    completed = subprocess.run(
-        command, cwd=checkout, text=True, capture_output=True, check=False,
-        env={**os.environ, "TZ": "Asia/Shanghai"},
-    )
-    if completed.returncode and _task_date_prefix() != directory[:5]:
-        raise LifecycleContractError("creation_date_stale", "task_ref", "Review a TaskRef for the current Shanghai business date.")
-    if completed.returncode or not (task_path / "task.json").is_file():
-        raise LifecycleContractError("official_task_create_failed", "task.py create", "Resolve the official task creation failure without forcing an existing task.")
-    metadata_path = task_path / "task.json"
-    try:
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        raise LifecycleContractError("official_task_create_failed", "task.json", "Read the new official task artifact.") from exc
-    if (metadata.get("schema_version") != "2.0" or metadata.get("name") != slug
-            or metadata.get("id") != inputs.task_id or metadata.get("source") != inputs.reviewed_source):
-        raise LifecycleContractError("official_task_create_failed", "task.json", "Use the exact new planning task.")
-    for legacy in (
-        "branch", "base_head", "entry_head", "workspace_slug",
-        "workspace_path", "workspace_mode", "source_checkout",
-        "issue", "issue_url", "source_issue_url", "close_issues", "related_issues",
-        "followup_issues", "archive_dir",
-    ):
-        metadata.pop(legacy, None)
-    metadata["scope"] = task["scope"]
-    metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def _recover_acquired(plan: CheckoutAcquisitionPlan) -> CheckoutAcquisitionResult:
@@ -187,36 +124,40 @@ def invoke(root: Path, data: dict[str, Any]) -> dict[str, Any]:
             elif current.status != "explicit_task_mode" or current.reason_code != "context_key_unavailable":
                 return {"exit_id": "blocked", "reason_code": current.reason_code or current.status}
         else:
-            _require_current_task_date(data["creation"]["task_ref"])
-            inputs = prepare_creation_inputs(root, data["creation"], plan)
-            acquired: CheckoutAcquisitionResult | None = None
-
-            def materialize(result: CheckoutAcquisitionResult) -> None:
-                nonlocal acquired
-                acquired = result
-                checkout = result.checkout.path
-                key = TaskLifecycleKey(inputs.task_id, 0)
-                repository = inspect_repository(root)
-                branches = BranchBindingStore(repository)
-                resources = ResourceLedgerStore(repository)
-                before_branch = branches.snapshot(key)
-                before_resources = resources.snapshot(key)
-                try:
-                    _create_official_task(checkout, inputs, data["task"])
-                    establish_created_control_state(inputs, result)
-                except Exception:
+            with creation_context(root, data["creation"], plan) as (inputs, writer):
+                def materialize(result: CheckoutAcquisitionResult) -> None:
+                    checkout = result.checkout.path
+                    key = TaskLifecycleKey(inputs.task_id, 0)
+                    repository = inspect_repository(root)
+                    branches = BranchBindingStore(repository)
+                    resources = ResourceLedgerStore(repository)
+                    before_branch = branches.snapshot(key)
+                    before_resources = resources.snapshot(key)
+                    directory = Path(inputs.task_ref).name
+                    task = data["task"]
+                    created = False
                     try:
-                        resources.restore(key, before_resources)
-                    finally:
-                        branches.restore(before_branch)
-                        task_path = checkout / inputs.task_ref
-                        if task_path.is_dir():
-                            shutil.rmtree(task_path)
-                    raise
+                        require_current_task_date(inputs.task_ref)
+                        writer.create(
+                            checkout, title=task["title"], description=task["description"],
+                            slug=directory[6:], task_id=inputs.task_id, source=inputs.reviewed_source,
+                            base_branch=inputs.selected_base_ref.removeprefix("refs/heads/"),
+                            schema_version="2.0", no_start=True, date_prefix=directory[:5], scope=task["scope"],
+                        )
+                        created = True
+                        establish_created_control_state(inputs, result)
+                    except Exception as exc:
+                        try:
+                            resources.restore(key, before_resources)
+                        finally:
+                            branches.restore(before_branch)
+                            # A target rejected during native validation belongs to its existing owner.
+                            task_path = checkout / inputs.task_ref
+                            if (created or getattr(exc, "code", None) == "write_failed") and task_path.is_dir():
+                                shutil.rmtree(task_path)
+                        raise
 
-            acquire_checkout(plan, post_acquire=materialize)
-            if acquired is None:
-                raise LifecycleContractError("creation_result_mismatch", "acquisition", "Complete the reviewed acquisition.")
+                acquired = acquire_checkout(plan, post_acquire=materialize)
             # Session binding follows the durable task/control transaction. A missing
             # context key is an explicit-task result; a session write failure is reported
             # without deleting the task that was already created.
@@ -231,7 +172,8 @@ def invoke(root: Path, data: dict[str, Any]) -> dict[str, Any]:
         if exc.code in {
             "task_identity_already_exists", "invalid_task_identity", "invalid_task_metadata",
             "invalid_task_id", "unsupported_legacy_task", "invalid_lifecycle_generation",
-            "invalid_task_ref", "task_not_found",
+            "invalid_task_ref", "task_not_found", "official_task_store_missing",
+            "creation_checkout_stale", "git_fact_unavailable", "official_task_create_failed",
             "primary_anchor_unavailable", "invalid_worktree_name", "invalid_worktree_root",
             "configured_checkout_mismatch", "worktree_config_conflict",
             "creation_base_source_mismatch", "creation_base_object_unavailable",
@@ -255,7 +197,6 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
         validate_json(data, package_root / "schemas/public-input-2.0.schema.json", "input")
         if data["action"] != "create_task":
             raise CommandError("invalid_arguments", "action", "Record only a fresh task creation plan.")
-        _require_current_task_date(data["creation"]["task_ref"])
         try:
             prepare_creation_inputs(Path(args.root).resolve(), data["creation"], _plan(Path(args.root).resolve(), data))
         except LifecycleContractError as exc:

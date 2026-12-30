@@ -66,7 +66,7 @@ an installed pure-profile result.
 - `create` changes existing official-writer-generated active Task count 10/100,
   holding refs=2 and worktrees=2. These are not archived or completed Tasks.
   The operation includes real creation followed by ensure, all validators,
-  and the unchanged official `task.py create` child. `binding` changes extra
+  and the selected Fork writer. `binding` changes extra
   no-target-Task branches 10/100, holding worktrees=1, unique heads=2, and the
   target Task content fixed. It preserves both normal first-invocation
   resolution scans and independently checks both results.
@@ -77,8 +77,8 @@ an installed pure-profile result.
   and there is no extra warmup. Match order, environment, dependencies, Task
   pool, workload and repeat policy before comparing results.
 - Profile is an independent pure cProfile pass of the original dispatcher,
-  bypassing its launcher. It retains the real official writer subprocess and
-  records its wall wait plus Trace2 offsets. Parent waiting is not official
+  bypassing its launcher. For older sources it also records the official
+  writer subprocess wall wait and Trace2 offsets. Parent waiting is not official
   writer CPU. `prepare_creation_inputs` and `discover_branch_candidates` are
   the D3 hotspots. Cumulative nested rows overlap: do not add their internal
   path-read/resolve/establish time or subtract time across independent passes.
@@ -93,8 +93,8 @@ an installed pure-profile result.
   the timer, object probes separate missing requests, successful blobs,
   unique OIDs, logical returned bytes, unique bytes, and largest blob.
   Returned bytes do not mean physical disk IO. A metadata/content batch may
-  preserve per-path checks while fetching unique content once; the original
-  official writer remains a distinct consumer and its cost must stay visible.
+  preserve per-path checks while fetching unique content once; use the single-preflight
+  comparison below for per-stage writer and live file costs.
 
 Each group retains `summary.json`, per-sample raw Trace2, inputs, stdout/stderr,
 and pass-specific profile/RSS/request files. Wrapper call ranges and official
@@ -116,3 +116,37 @@ Those originals remain the matched D3 after tools. This canonical copy joins
 only their duplicate source/installed plumbing behind `--installed`, preserves
 their control flow/values, and parameterizes machine-local runner paths; it does
 not replace already frozen evidence or introduce a second acceptance policy.
+
+## Single-preflight comparison
+
+Use the same candidate script from the source checkout for both runs.
+Select the Guru source tree (a Git archive containing
+`trellis/skills/guru-team` also works), matching Fork source with CLI package
+metadata and scripts, and a new output directory per run.
+
+```bash
+benchmark_dir=trellis/skills/guru-team/runtime/task_lifecycle/tests/benchmarks
+.trellis/guru-team/runtime/resolve-python.sh . .trellis/guru-team/runtime \
+  "$benchmark_dir/benchmark_creation.py" --source "$source_checkout" \
+  --fork "$fork_checkout" --output "$run_root/creation"
+```
+
+This measures the public `invoke-guru-create-task` dispatcher with a new
+linked checkout. It starts with 350 clean worktrees and 1,250 local plus
+1,250 remote-tracking branches at one commit. Each checkout has the same
+500 schema-2 fixture records. Compare the task tree OIDs in `summary.json`.
+The temporary repository and observer are removed automatically. Keep the
+summary, input, stdout, stderr, observer files and Git Trace2 in the output
+directory. A successful run verifies `created`, the new Task ID and its PRD.
+
+Times include Python startup, validation and instrumentation. Preflight ends
+at checkout acquisition, acquisition ends at callback entry, write includes
+control-state establishment, and finish covers the remaining work including
+session binding. The shell launcher and fixture setup are outside the timer.
+Trace2 start events count Git processes by stage. A temporary Python observer
+counts JSON decodes of the shared records by caller in the dispatcher and
+any original writer child. `identity.py:_identity` and
+`task_utils.py:task_blob_reservation` decode Git blobs. The installed
+`io.py:_read_json_object_checked` reads workspace files. These samples measure
+logical parses, including repeated reads across worktrees, and do not measure
+physical disk I/O or impose a time limit.

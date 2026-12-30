@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from runtime.delivery_projection.adapter import official_creation_port
 from runtime.delivery_projection.tests.upstream_fixture import install_common, public_task
 
 from runtime.task_lifecycle.errors import LifecycleContractError
@@ -20,7 +21,6 @@ from runtime.task_lifecycle.identity import (
     resolve_task_id,
     resolve_task_ref,
     task_inventory,
-    task_identity_reservation,
 )
 
 
@@ -30,6 +30,13 @@ class IdentityTests(unittest.TestCase):
         self.repo = Path(self.temporary.name)
         (self.repo / ".trellis/tasks/archive").mkdir(parents=True)
         install_common(self.repo)
+
+    def assert_reserved(self, task_id, ref, code="task_id_collision"):
+        api = official_creation_port(self.repo)
+        with self.assertRaises(api.TaskCreationError) as caught:
+            api.preflight_task_creation(self.repo, task_id, dir_name=Path(ref).name)
+        self.assertEqual(caught.exception.code, code)
+        return caught.exception.path
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -86,7 +93,7 @@ class IdentityTests(unittest.TestCase):
             "original_task_ref": ".trellis/tasks/original", "archive_commit": commit}))
         self.assertEqual(resolve_task_id(self.repo, "formal-task").task_ref, current_ref)
         self.assertEqual(resolve_task_ref(self.repo, current_ref).lifecycle_generation, 1)
-        self.assertIsNotNone(task_identity_reservation(self.repo, "formal-task", ".trellis/tasks/another"))
+        self.assert_reserved("formal-task", ".trellis/tasks/another")
 
     def test_task_id_and_task_ref_are_separate(self):
         old_ref = ".trellis/tasks/09-20-readable-name"
@@ -116,7 +123,7 @@ class IdentityTests(unittest.TestCase):
         before = original.read_bytes()
         self.assertEqual(resolve_task_id(self.repo, "same-task").task_ref, active)
         self.assertEqual(resolve_task_ref(self.repo, active).task_ref, active)
-        self.assertEqual(task_identity_reservation(self.repo, "same-task", ".trellis/tasks/new"), active + "/task.json")
+        self.assertEqual(self.assert_reserved("same-task", ".trellis/tasks/new"), active + "/task.json")
         with self.assertRaisesRegex(LifecycleContractError, "unsupported_legacy_task"):
             resolve_task_ref(self.repo, archive)
         self.assertEqual(original.read_bytes(), before)
@@ -194,8 +201,8 @@ class IdentityTests(unittest.TestCase):
             self.assertEqual(resolve_task_id(self.repo, "current-id").task_ref, current)
             self.assertEqual(resolve_task_ref(self.repo, current).task_id, "current-id")
             self.assertEqual([row.task_id for row in task_inventory(self.repo)], ["current-id"])
-            self.assertIsNotNone(task_identity_reservation(self.repo, payload["id"], ".trellis/tasks/10-06-new"))
-            self.assertIsNotNone(task_identity_reservation(self.repo, "new-id", old_ref))
+            self.assert_reserved(payload["id"], ".trellis/tasks/10-06-new")
+            self.assert_reserved("new-id", old_ref, "task_ref_occupied")
             for select in (lambda: resolve_task_id(self.repo, payload["id"]),
                            lambda: resolve_task_ref(self.repo, old_ref)):
                 with self.assertRaisesRegex(LifecycleContractError, "unsupported_legacy_task"):
@@ -224,8 +231,8 @@ class IdentityTests(unittest.TestCase):
                 path.write_text(json.dumps({**old, **changes}))
                 path.chmod(0o640)
                 before = (path.read_bytes(), path.stat().st_mode)
-                self.assertIsNone(task_identity_reservation(self.repo, "fresh-id", ".trellis/tasks/10-08-fresh"))
-                self.assertIsNotNone(task_identity_reservation(self.repo, "OLD-ID", ".trellis/tasks/10-08-fresh"))
+                official_creation_port(self.repo).preflight_task_creation(self.repo, "fresh-id", task_ref=".trellis/tasks/10-08-fresh")
+                self.assert_reserved("OLD-ID", ".trellis/tasks/10-08-fresh")
                 self.assertEqual(resolve_task_id(self.repo, "current-id").task_ref, current)
                 self.assertEqual(resolve_task_ref(self.repo, current).task_id, "current-id")
                 for select in (lambda: resolve_task_id(self.repo, "old-id"), lambda: resolve_task_ref(self.repo, ref)):
@@ -250,10 +257,11 @@ class IdentityTests(unittest.TestCase):
             with self.subTest(payload=payload):
                 path.write_text(payload if isinstance(payload, str) else json.dumps(payload))
                 for select in (lambda: resolve_task_id(self.repo, "current-id"),
-                               lambda: resolve_task_ref(self.repo, current),
-                               lambda: task_identity_reservation(self.repo, "new-id", ".trellis/tasks/10-08-new")):
+                               lambda: resolve_task_ref(self.repo, current)):
                     with self.assertRaises(LifecycleContractError):
                         select()
+
+                self.assert_reserved("new-id", ".trellis/tasks/10-08-new", "invalid_task_metadata")
 
     def test_evidence_only_directories_are_not_task_identities(self):
         current = ".trellis/tasks/10-06-current"
@@ -274,9 +282,9 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual([row.task_id for row in task_inventory(self.repo)], ["current-id"])
         self.assertEqual(resolve_task_id(self.repo, "current-id").task_ref, current)
         self.assertEqual(resolve_task_ref(self.repo, current).task_id, "current-id")
-        self.assertIsNone(task_identity_reservation(self.repo, "new-id", ".trellis/tasks/10-06-new"))
+        official_creation_port(self.repo).preflight_task_creation(self.repo, "new-id", task_ref=".trellis/tasks/10-06-new")
         for ref in evidence_refs:
-            self.assertIsNotNone(task_identity_reservation(self.repo, "new-id", ref))
+            self.assert_reserved("new-id", ref, "task_ref_occupied")
             with self.assertRaisesRegex(LifecycleContractError, "task_not_found"):
                 resolve_task_ref(self.repo, ref)
         self.assertEqual({path: path.read_bytes() for path in before}, before)

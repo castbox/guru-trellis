@@ -29,7 +29,7 @@
 | `ARCH-DOM-023` | checkout acquisition provenance | acquisition transaction独占transaction-created worktree marker写入，output-loss recovery是唯一只读consumer，direct handoff独占retirement；marker不成为task/session/branch/workspace/resource authority，replacement resource不得继承Guru ownership |
 | `ARCH-DOM-024` | task branch association | C4 shared lifecycle runtime 独占 Git common-dir TaskBranchBinding、live candidate discovery、establishment/rebind transaction 与 lost-output recovery；C5 ownership owner只通过窄 port提供current/snapshot/restore/establish/rebind/unresolved-ref能力，不向C4暴露ledger representation；已恢复工作区的显式关联准入见下文“C4/C5 同身份恢复关联”；E434独占planned package activation |
 | `ARCH-DOM-025` | session and resource control | Fixed Fork official schema-2 session store 独占持久化；C5 adapter 独占 path-free TaskId/generation 投影，缺 context key 不写 session。C5 resource ledger 独占 Git common-dir incarnation/ownership、active conservative recovery、remote HEAD advance、Finish seal 与 Cleanup resolution；C4 只消费 `OwnershipPort`，E434 独占 planned package/production activation |
-| `ARCH-DOM-026` | task creation and activation inputs | 独立 Issue owner 仍负责 draft Issue；C6 shared composition 消费 reviewed target 与 C2-C5 primitives，建立 TaskId/generation 0、初始 binding/ledger、optional path-free session，并只读恢复 exact creation result。未来 `guru-create-task` 与 `guru-activate-task` 在 E434 package/graph activation 才获得完整 semantic gate、status mutation 与 recovery；C6 input preparation 只校验 planning/current base 连续性，不越权执行 activation |
+| `ARCH-DOM-026` | task creation and activation inputs | C6 组合 reviewed target 与 C2–C5。Fork 独占提议身份查重和原生写入。Guru 为 TaskId/generation 0 建立初始绑定、资源账本和可选无路径会话，只读恢复原结果。输入准备核规划与基线连续性。Issue 草稿、规划和激活仍归各自 owner。 |
 
 跨 domain 只使用 interface/schema/typed projection；不得读取对方 private checkpoint 作为 public contract。
 
@@ -106,10 +106,7 @@ handoff ref。session 仍只有一个当前焦点指针，可按 TaskId 切换�
 准确共享 Finish 历史判定资格，不以 cleaned receipt 为跨环境前置。任何 Git HEAD、Issue、checkout、developer 或 assignee
 均不构成 task identity 或 session binding authority。
 
-`ARCH-DOM-031`（#467 current）：official Fork 仍是任务写入者；Guru 的既有
-`prepare_creation_inputs` 只检验提议 TaskId/TaskRef 与目标 resource ledger。
-Architecture 与 RDT 各自串行晋升 shared current，release 编排只消费其结果，
-不新增 task writer、版本状态 writer 或安装资产 owner。
+`ARCH-DOM-031`（#467、#1067）：Guru 轻量校验后调用目标 Fork。计划独立只读。正式创建在同一上下文中查重提议 TaskId/TaskRef，再由 Guru 核资源、获取工作树，调用原生 writer 定向写入。验证完整查重一次、无重复写入、失败只回滚本次资源。上游 #567 允许存储根使用符号链接，Guru 要求规范任务路径无链接，因此保留不读 JSON、不启动 Git 的链接遍历，拒绝后按原序定位首错，双方链接规则统一后移除该遍历。取舍见 [ADR-SINGLE-PREFLIGHT](../adr/single-preflight.md)。Architecture 与 RDT 各自串行晋升 shared current，发布编排只消费结果，版本状态与安装资产归属不变。
 
 `ARCH-DOM-032`（#481 current）：official Fork 单写人员字段已删除的 task.json；
 Guru create-task 单写 reviewed 调用输入和既有 TaskId/generation 控制态，不再投影
@@ -118,7 +115,7 @@ Guru create-task 单写 reviewed 调用输入和既有 TaskId/generation 控制�
 其余旧格式保留只读诊断或原独立维护路线，不进入普通 current 执行。session adapter、TaskBranchBinding、common-dir resource ledger 与 checkout
 继续各自单写，caller/guru 归属不从旧归档推断。#292 独占 Phase 1 author。
 
-`ARCH-DOM-033`（#490 current）：Guru creator 仍拥有 C6 正式输入/恢复，official task.py 仍单写 task.json；reference_only 是现有 source disposition，无新 writer/owner/public Skill，不能授予 Issue closure。Closure/session/branch/checkout/resource 的原 ownership 保留；follow_up/parent 不是新任务创建能力。Architecture/RDT 各自仅通过 expected-current `.70 -> .71` promotion 更新 shared authority。
+`ARCH-DOM-033`（#490、#1067）：Guru 拥有 C6 正式输入和恢复，Fork 单写 `task.json` 与 `prd.md`。保留 `exact_source` 和 `reference_only`，后者不授予 Issue 关闭权限。`follow_up` 与 `parent` 不用于创建。Closure、session、branch、checkout、resource 的职责不变。#490 的 Architecture/RDT expected-current `.70 → .71` 晋升为历史记录。
 
 `ARCH-DOM-034`（#495 reviewed）：AI migration owner 判断真实来源、定制/interface 协调与 task/delivery/recovery 处置；Fork 单写 core/task，Guru/preset 单写安装，current lifecycle owners 单写当前控制面。备份锚点不因 resume 吸收新工作；required Skill/overlay projection 与原 preimages 允许 canonical-only 回退，暂停新增工作阻塞覆盖。共享 RDT/Architecture 由 expected-current `.74→.75` 串行晋升；ADR-018 扩展来源，保留 ADR-017 owners/current-only/删除出口。
 
