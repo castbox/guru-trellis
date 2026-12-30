@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-30T04:02:04Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "12-30-1067-single-preflight",
+    "title": "让 guru-create-task 在预检和写入之间只执行一次完整身份查重",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/12-30-1067-single-preflight",
+    "archive_dir": ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "codex/1067-single-preflight",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "让 guru-create-task 在预检和写入之间只执行一次完整身份查重",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight",
+          ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/finish-summary.json",
+          ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/prd.md",
+          ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1067"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "codex/1067-single-preflight"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight",
+        ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/finish-summary.json",
+        ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/prd.md",
+        ".trellis/tasks/archive/2026-12/12-30-1067-single-preflight/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "让 guru-create-task 在预检和写入之间只执行一次完整身份查重；#1067；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
