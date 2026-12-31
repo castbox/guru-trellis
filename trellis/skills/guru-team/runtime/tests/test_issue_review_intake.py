@@ -89,15 +89,47 @@ print(result if isinstance(result,str) else json.dumps(result))
             validate_json(value,SKILLS/consumer['contract']['path'],'sync_consumer')
         return value['result'] if value.get('formal_exit') is False else value
 
-    def readiness(self,public,exit_id,focus="requirements"):
+    def readiness_envelope(self,public,exit_id,focus="requirements"):
         owner={'public_input':public,'typed_exit':exit_id,'result_summary':'Actual fixture review conclusion.','source_refs':[],'source_selection':[], 'dimensions':[{'id':x,'conclusion':'Reviewed within this original dimension.'} for x in DIMENSIONS],'ai_review_gate':{'status':'passed' if exit_id=='ready' else 'blocked' if exit_id=='blocked' else 'reroute','summary':'Fixture semantic authoring, not native AI evidence.'}}
         if exit_id.startswith('supplement_'):owner['gap']='The indicated coverage is missing.'
         if exit_id == 'supplement_requirements':owner['review_focus']=focus
-        e={'schema_version':'1.0','public_input':public,'owner_context':{'change_request':self.source},'owner_result':owner}
+        return {'schema_version':'1.0','public_input':public,'owner_context':{'change_request':self.source},'owner_result':owner}
+
+    def readiness(self,public,exit_id,focus="requirements"):
+        e = self.readiness_envelope(public, exit_id, focus)
         e['owner_result']=self.call(R,'record-change-request-review.sh',e)
         checked=self.call(R,'check-change-request-review.sh',e)
         e['validation_receipt']=checked['validation_receipt']
         return self.call(R,'invoke.sh',e)
+
+    def test_local_source_and_receipt_are_distinct_from_target_and_check_result(self):
+        envelope = self.readiness_envelope(self.public, "ready")
+
+        def run(script, expected):
+            result = subprocess.run(
+                [str(SKILLS / "packages" / R / "scripts" / script), "--root", ".", "--invocation", "-", "--json"],
+                cwd=REPO, env=self.env, input=json.dumps(envelope), capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+            return json.loads(result.stdout)
+
+        envelope["owner_context"]["change_request"] = {**self.source, "kind": "existing_issue"}
+        error = run("record-change-request-review.sh", 3)
+        self.assertEqual((error["code"], error["field_path"]), ("stale_identity", "owner_context.change_request"))
+
+        envelope["owner_context"]["change_request"] = self.source
+        recorded = run("record-change-request-review.sh", 0)
+        self.assertIs(recorded["formal_exit"], False)
+        self.assertEqual(recorded["result"], envelope["owner_result"])
+        envelope["owner_result"] = recorded["result"]
+        checked = run("check-change-request-review.sh", 0)
+        self.assertIs(checked["formal_exit"], False)
+        envelope["validation_receipt"] = checked["result"]
+        error = run("invoke.sh", 2)
+        self.assertEqual((error["code"], error["field_path"]),
+                         ("schema_mismatch", "invocation.validation_receipt.status"))
+        envelope["validation_receipt"] = checked["result"]["validation_receipt"]
+        self.assertEqual(run("invoke.sh", 0)["exit_id"], "ready")
 
     def test_ready_and_all_requested_routes_use_real_sync_source_without_chain_receipts(self):
         for route in ['ready','supplement_context','supplement_requirements','full_intake_required','refresh_issue_baseline','blocked']:

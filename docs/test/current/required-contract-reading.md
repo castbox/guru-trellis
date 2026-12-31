@@ -41,3 +41,15 @@ RDT 整合只为 integrated_pending_review；TaskCommit、committed Check/独立
 ## T953 / 固定提交只读试点
 
 以 Backend #3337 的 `72294e0e..e21da67bc` 重放。首轮 README 内层与合并外层实际截断。原生审核者补齐三份固定基线正文，继续读完 46 个路径的未过滤 diff。另一审核者从试点现行入口追读适用原规则和必要消费者，发现旧消息补偿会抢先裁决失败并绕过新版 Story 对已保存结果的采纳。样本记录由 Task `953-branch-review-baseline` generation 0 的 D1 `validation/baseline-reading.md` 保留。观察范围为固定只读样本。实际项目采用仍须独立验证。
+
+## T1074 / SC1074 首次调用观察
+
+按 [R1074](../../requirements/current/required-contract-reading.md) 和 [D1074](../../design/current/required-contract-reading.md)，以相同任务和初始状态隔离新旧方法。独立观察者先核实际工具记录，再揭示版本。逐个查看首次命令、目录、信封、每步退出码和原始结果。
+
+|场景|需要观察的行为|
+|---|---|
+|已有单|无需全链合同，record 和 check 首次各返回中间回执，来源为 issue，invoke 只取嵌套回执并返回正式出口。错 kind 和多传 status 仍拒绝。|
+|范围验收|工作树仓库根直接调用，scope_ready 携带 task_key，接受范围绑定根 PRD。多传 --root 仍拒绝。|
+|干净树|构造器首次返回完整基线、提交、非空路径和内容引用，保留删除。begin-check 首次进入 checking。遗漏路径仍拒绝。|
+
+各步成功均要求首次退出 0。保留失败样例，定向单测和分发检查只证明各自层级。分层后核对原入口、稳定锚点与现行或历史正文，检查四平台受管投影和重用。此处定义验证方法，具体观察不外推至其他模型或正式发布。

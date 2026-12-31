@@ -54,7 +54,8 @@ class CandidateCliTests(unittest.TestCase):
         argv = ["bash", str(WRAPPER), "--root", str(self.root), "--task", self.task_ref,
                 "--delivery-key", value, "--head", head]
         argv.extend(hint if hint is not None else ["--development-base", self.base])
-        argv.extend(["--paths", *paths])
+        if paths is not None:
+            argv.extend(["--paths", *paths])
         result = subprocess.run(argv, input=stdin, cwd=SOURCE, text=True, capture_output=True,
                                 env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
         self.assertTrue((result.stdout or result.stderr).lstrip().startswith("{"),
@@ -92,6 +93,10 @@ class CandidateCliTests(unittest.TestCase):
         self.assertEqual(invoked.returncode, 0, invoked.stderr)
         self.assertEqual(self.projection.resolve(self.key)["candidate"], candidate)
         self.assertEqual(self.projection.resolve(self.key)["phase"], "checking")
+
+    def test_committed_change_still_requires_explicit_paths(self):
+        result, error = self.construct(head=self.head, paths=None)
+        self.assertEqual((result.returncode, error["code"]), (2, "invalid_arguments"))
 
     def test_output_loss_repeats_same_read_and_supported_key_carriers(self):
         before = (self.task / "task.json").read_bytes()

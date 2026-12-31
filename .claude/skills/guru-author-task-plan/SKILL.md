@@ -13,6 +13,9 @@ any choice or confirmation, [the authoring contract](references/authoring.md),
 [the shared planning-body contract](references/planning-body.md), and the
 applicable templates in the [profile load table](references/authoring.md#profile-specific-body-loading)
 before any planning write (never treat links or seed files as completed prose).
+For a Delivery, read [fixed range selection](references/delivery-candidate-operations.md#fixed-delivery-range)
+before recording B. After TaskCommit, the implementation owner follows that
+same reference to construct the Candidate and enter `checking`.
 
 ## Core Planning Responsibility & Cross-Stack Design Iron Laws
 

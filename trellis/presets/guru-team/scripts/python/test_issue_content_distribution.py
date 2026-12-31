@@ -78,6 +78,27 @@ class IssueContentDistributionTest(unittest.TestCase):
                         self.assertTrue(expected, f"empty content asset: {relative}")
                         self.assertEqual((root / relative).read_bytes(), expected)
 
+                # Follow the entry links in the installed tree, including cross-package
+                # TaskCommit -> Author and Author -> Clarify references.
+                scope = Path(clarify) / "references/scope-continuation.md"
+                candidate = Path("guru-author-task-plan/references/delivery-candidate-operations.md")
+                for reader, target in (
+                    ("guru-review-change-request/SKILL.md", Path("guru-review-change-request/references/issue-intake.md")),
+                    ("guru-clarify-requirements/SKILL.md", scope),
+                    ("guru-clarify-requirements/references/contract.md", scope),
+                    ("guru-author-task-plan/references/authoring.md", scope),
+                    ("guru-author-task-plan/SKILL.md", candidate),
+                    ("guru-author-task-plan/references/authoring.md", candidate),
+                    ("guru-create-task-commit/SKILL.md", candidate),
+                    ("guru-create-task-commit/references/contract.md", candidate),
+                ):
+                    with self.subTest(projection=root, reader=reader, target=target):
+                        entry = root / reader
+                        links = re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", entry.read_text(encoding="utf-8"))
+                        resolved = {(entry.parent / link).resolve() for link in links}
+                        self.assertIn((root / target).resolve(), resolved)
+                        self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
+
                 readers = [root / relative for relative in platform_assets]
                 if root == runtime_root:
                     readers.extend(root / relative for relative in example_assets)

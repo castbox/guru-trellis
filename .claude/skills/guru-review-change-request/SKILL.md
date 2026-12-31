@@ -11,15 +11,23 @@ provider (`trellis/presets/guru-team/spec/workflow` in source, or
 `.trellis/spec/workflow` after installation; target projects need not install
 Trellis to receive external review). Before substantive output, read
 `.trellis/spec/workflow/clear-technical-writing.md` in full (using only brief
-progress or missing-path diagnostics until loaded). Load
-[references/contract.md](references/contract.md) and, for existing-Issue or
-standalone readiness profiles, [references/issue-intake.md](references/issue-intake.md).
+progress or missing-path diagnostics until loaded).
+
+Choose one review method in addition to the shared rules below.
+
+- `existing_issue_intake` after Sync and `issue_review_return` after a supplement
+  use only [Issue intake](references/issue-intake.md) and the local 2.0 result.
+- `standalone_issue_readiness` uses [independent readiness](references/issue-intake.md#independent-readiness-review)
+  and invokes once with the reviewed snapshot. Skip record and check.
+- Only `current_issue`, `proposed_draft` and `standalone_request` load the
+  [full-chain contract](references/contract.md) with the actual transition and
+  4.0 result. Load it on a later full-chain entry if the local route requires one.
 
 ## Core Readiness Gate & Cross-Stack Design Iron Laws
 
 `judgment_mode=semantic`. The current executing AI is this Skill's semantic owner:
 perform all ten readiness dimensions yourself before authoring `owner_result`
-and calling record, check, and invoke. `owner_not_yet_executed` is an internal
+and running the selected commands. `owner_not_yet_executed` is an internal
 state to continue this review, not a typed stop or missing external owner; do
 not wait for another agent, agent ID, subagent evidence, or a pre-existing owner
 result.
@@ -108,14 +116,29 @@ Pre-task and standalone execution is stdout-only and not self-contained or
 portable. Scripts validate closed JSON shape, hashes, linkage, freshness, and
 exit invariants only (see
 `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10`).
-For full-chain profiles, run from repository root with `--root . --invocation - --json`
-in order (`record-change-request-review.sh` -> `check-change-request-review.sh`
-replacing `owner_result` with record receipt `result` -> `invoke.sh` adding
-`validation_receipt`), following
-[Producer-Bound Draft Recipe](references/contract.md#producer-bound-draft-recipe)
-and [Same-Scope Authoring Recovery](references/contract.md#same-scope-authoring-recovery);
-`existing_issue_intake` / `issue_review_return` / `standalone_issue_readiness`
-follow `references/issue-intake.md`.
+For local Intake and supplement returns, send
+`{schema_version:"1.0", public_input, owner_context:{change_request:{kind:"issue", repo, number, title, body, updated_at}}, owner_result}`.
+Match `repo` and `number` to `public_input.issue.repo_ref` and `.number`.
+Omit `transition` and `target`. Full-chain reviews instead keep the original
+transition and their own target under the [full-chain recipe](references/contract.md#producer-bound-draft-recipe)
+and [recovery rules](references/contract.md#same-scope-authoring-recovery).
+
+For both 2.0 and 4.0, run each command from the repository root with the
+current envelope on stdin. Start without `validation_receipt`.
+
+1. `bash .trellis/guru-team/skills/packages/guru-review-change-request/scripts/record-change-request-review.sh --root . --invocation - --json`
+   returns `recorded`. For local 2.0, `recorded["result"] == owner_result`.
+2. Set `envelope["owner_result"] = recorded["result"]`. Still omit the receipt.
+   `bash .trellis/guru-team/skills/packages/guru-review-change-request/scripts/check-change-request-review.sh --root . --invocation - --json`
+   returns `checked`.
+3. Add only `envelope["validation_receipt"] = checked["result"]["validation_receipt"]`.
+   The enclosing `checked["result"]` includes `status` and is invalid here.
+   `bash .trellis/guru-team/skills/packages/guru-review-change-request/scripts/invoke.sh --root . --invocation - --json`
+   returns the formal `exit_id`.
+
+Require exit code 0 each time. Both intermediate outputs have `formal_exit=false`.
+Keep them local to this review. On error preserve the first diagnostic and stop
+the handoff. Only route the actual public invoke result.
 
 ## Pre-Invoke Semantic Self-Check
 
