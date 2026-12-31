@@ -100,7 +100,9 @@
 
 `ARCH-INT-054`（#599）：现有 managed-spec 映射将唯一清晰写作正文安装到 `.trellis/spec/workflow/clear-technical-writing.md`。有界 AGENTS、canonical workflow 的 Phase Index/continuation、公共 Guru Skills 及 22 个声明平台的 Guru finish 入口引用该正文；不修改官方 `trellis-*` 资产。已有安装通过匹配 workflow 更新和完整 preset reapply 采用，原用户区块与 `.new`/`.bak` 冲突机制保持。实际 Codex 加载、恢复、独立 child 及缺失后恢复与安装投影分别由[唯一 Test](../../requirements-design-test-contributions/599-clear-technical-writing/test.md)记录；不推定其他平台行为、业务安装或完整 Upgrade/Release 矩阵通过。
 
-`ARCH-INT-058`、`ARCH-INT-059`　四类规划正文资产、嵌套过程示例、Issue 共同正文和三个过程示例经递归 preset 进入已安装的 Author 和 Clarify 包。平台只分发白名单内文件。四个既有 Issue 入口按当前适用版本读取 [Issue 内容规范](../../../trellis/skills/guru-team/packages/guru-clarify-requirements/references/issue-content.md) 和原 Author 来源规则。保留语言规则、上游 seed/generator/hook/official agents、写入、freshness 和恢复职责。已有安装按匹配 workflow 与 preset/packages 更新并核用户文件、sidecar 和 reapply。
+`ARCH-INT-058`　preset 将四类规划正文资产和嵌套过程示例递归安装至 Author 运行时包。
+
+`ARCH-INT-059`　preset 将 Issue 共同正文与示例递归安装至 Clarify 运行时包。`guru-clarify-requirements`、`guru-review-change-request` 和 `guru-create-issue` 按各自职责读取同一份 [Issue 内容规范](../../../trellis/skills/guru-team/packages/guru-clarify-requirements/references/issue-content.md) 和原 Author 来源规则。Clarify 运行时包提供简略请求、详细缺陷、局部修订和验收边界四个过程示例（含 `acceptance-boundary`）。平台发现根只接收白名单文件，示例留在运行时包。保留语言规则、上游 seed/generator/hook/official agents、写入、freshness 和恢复职责。已有安装按匹配 workflow 与 preset/packages 更新并核用户文件、sidecar 和 reapply。
 
 ## #986 受管正负向规范与按需短参考分发一致性（关联 `ARCH-INT-039` / `ARCH-INT-054` / `ARCH-INT-058` / `ARCH-INT-059`）
 
@@ -246,7 +248,7 @@ canonical 仍经原 preset/工具 owner 投影 dogfood、installed 和声明平�
 | 原身份与别名 | 状态和后继 |
 | --- | --- |
 | [ARCH-INT-008、ARCH-INT-011、ARCH-INT-012、ARCH-INT-013、ARCH-INT-017、ARCH-INT-018](./distribution-history.md#closeout) | superseded · Finalizer、guru-restore-archived-task、closing keyword、ADR-010 / EVD-028。后继 ARCH-INT-020、051、063，wrapper 仍按 Interface 选择 |
-| [ARCH-INT-015、ARCH-INT-016、ARCH-INT-019、ARCH-INT-020、ARCH-INT-021、ARCH-INT-022](./distribution-history.md#closeout) | historical · #392/#408/#419 及 #435/#436/#443 激活前投影。后继 ARCH-INT-030、032、033 与 #900 |
+| [ARCH-INT-015、ARCH-INT-016、ARCH-INT-019、ARCH-INT-020、ARCH-INT-021、ARCH-INT-022](./distribution-history.md#closeout) | historical · #392 私有发布由 ARCH-INT-015 接续。#408/#419 原观察与 #435/#436/#443 激活前投影见历史，后继 ARCH-INT-016、019、030、032、033 与 #900 |
 | [ARCH-INT-023、ARCH-INT-024、ARCH-INT-025、ARCH-INT-027、ARCH-INT-028、ARCH-INT-029、ARCH-INT-030、ARCH-INT-031、ARCH-INT-032、ARCH-INT-033](./distribution-history.md#activation) | superseded · #452 默认集合与 #454 切片中的旧绑定（含 schema 2 会话）、祖先要求、未激活状态。后继 ARCH-INT-023、033、051 |
 | [ARCH-INT-034、ARCH-INT-035、ARCH-INT-036、ARCH-INT-037、#503、EVD-049、EVD-051、EVD-052](./distribution-history.md#versions) | historical · #467 至 #503 的固定来源与当时升级观察。后继 ARCH-INT-014、060 |
 | [ARCH-INT-038、ARCH-INT-039、ARCH-INT-040、ARCH-INT-041、ARCH-INT-042、ARCH-INT-043](./distribution-history.md#versions) | historical · #382/#383/#468/#453/#250/#521 计数、旧激活和测试。现行 ARCH-INT-044、046、048 |

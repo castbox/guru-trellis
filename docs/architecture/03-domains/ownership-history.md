@@ -35,6 +35,8 @@
 
 ### #419 Active-task continuation 归属
 
+`ARCH-DOM-016`　[ADR-011](../adr/011-active-task-continuation-authority.md) 已采纳 #419 的接续职责。以下为当时的恢复边界。
+
 - workflow只分类并调用原owner，不生成semantic pass或mutation success。
 - workspace created-result、activation、Phase 2与Task Commit的恢复分别留在原producer。
 - Branch Review与Publication成功checkpoint退休后，跨会话只允许fresh semantic review。
@@ -53,7 +55,7 @@
 
 ARCH-DOM-027 由 E434 接入生产图。
 
-前述 #435/#443 deferred 表述保留为 `.55/.57` predecessor history，不是 `.67` current。
+[ADR-016 第 7 项](../adr/016-task-delivery-lifecycle.md#decision) 将 #435/#436/#443 的 deferred 状态限定在 #434 激活前。原 `.55/.57` 观察只适用于对应前驱，`.67` 已切换。
 
 ## Planning
 

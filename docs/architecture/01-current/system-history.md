@@ -238,7 +238,7 @@ tree `31a83927ed215fb23c04f357e259b45a39c13b7b`，成功 main CI `36519692082`�
 
 `ARCH-CUR-054`（reviewed #468 contribution；promotion 后 fresh gates pending）：原 Planning approved 唯一 consumer 按 live lifecycle 承接首次 activate 或活动 resume_execution。原 guru-activate-task 独占 execution-result 与 identity-only recover_execution；TaskId/generation/branch/checkout/in_progress 不变，原 Check 在正式 current passed 后调用原 owner retirement。Direct Source/必要用途/重开语义归原 stage owners；无第二 source、authority、writer 或长期结果 store。正文由 canonical owners 拥有，证据仅由[唯一 Test](../../requirements-design-test-contributions/468-direct-source-replanning-compatibility/test.md)承接。
 
-旧#292 Task-root profiles、private4/scope_ready1、Task development-status activation/resume属于固定旧完整安装，不作为当前入口；精确历史见该单元Git前驱和[原贡献](../contributions/292-unique-planning-author.md)。
+`ARCH-CUR-058`　旧 #292 Task-root profiles、private4/scope_ready1、Task development-status activation/resume属于固定旧完整安装，不作为当前入口；精确历史见该单元Git前驱和[原贡献](../contributions/292-unique-planning-author.md)。
 
 `ARCH-CUR-060`（#531 reviewed candidate promotion）：Task 保留身份、来源、整体 accepted scope 与 Completion；公共上游 Task2/Delivery API1/Plan2 唯一拥有执行模型和转换。全部 Delivery（含D1）在首次 Planning 前取得公共identity，原Guru语义owners通过薄projection记录自身阶段，旧Task status/首次激活/后续resume分叉退出新schema2流程。当前registry38 packages/187 exits/114 commands，workflow36 invokes/180 exits；live registry/interface才是inventory authority。matching本地mixed CLI5aeeb81c/Core45bb受控installed、旧断点与正常恢复由[唯一Test](../../requirements-design-test-contributions/531-task-delivery-lifecycle/test.md)分层记录；不称正式source-lock、Release、业务安装或原会话已恢复。现有软件四轴、constitution和GAP状态保持。
 

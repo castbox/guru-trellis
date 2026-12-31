@@ -23,7 +23,7 @@ ARCH-INT-012 原先用 `restore-archived-task.sh` 说明公共 wrapper 不依赖
   anchors、base ancestry、candidate tree 与 affected paths，再把 current HEAD 投影给未放宽的 Publication
   reviewed-content gate；task content、scope 或 authority 变化仍回到 Phase 2 与完整 Branch Review。
 
-本条现行关系由 #808 私有消费者采用 #794 后承接；有效依据为当前 ARCH-DOM-053、ARCH-GOV-008/009、
+- `ARCH-INT-015`　私有发布编排由 #808 采用 #794 后接续。依据为 ARCH-DOM-053、ARCH-GOV-008/009、
   change-contract 与 MIGRATION-794。#392 的 pre/post 两轮和 expected `.47` 是其历史完整 provider 的流程，
   不再作为当前唯一顺序；旧合法在途操作仍按 MIGRATION-794 的完整 matching provider 恢复，不转换旧 pass。
   ADR-POSTCOMMIT-INDEPENDENT-REVIEW 已收敛为 accepted/current；本条与该决定、R900/D900 和 #900
@@ -82,7 +82,7 @@ ARCH-INT-012 原先用 `restore-archived-task.sh` 说明公共 wrapper 不依赖
 
 下列记录限 #452 与 #454 未激活阶段、#434 切换时的投影与验证。当前集合由 ARCH-INT-006/023 确定，固定内容由 ARCH-INT-051 接续，五字段绑定见 ARCH-INT-033。
 
-#452 建立了两层分发。其当时新装和 dogfood 默认采用 Claude、Codex、Cursor，OpenCode 保持
+`ARCH-INT-023`　#452 建立了两层分发。其当时新装和 dogfood 默认采用 Claude、Codex、Cursor，OpenCode 保持
   显式选择。本次默认集合与已有仓补装顺序见
   [ADR-ANTIGRAVITY-DEFAULT-PLATFORM](../adr/antigravity-default-platform.md)。
 
@@ -197,7 +197,7 @@ ARCH-INT-060　`7f050fa11ddd8569e5db4f728ea1b745b7500a98` 是#630当时采用的
 
 `ARCH-INT-058`（#154）：四类正文资产与嵌套过程示例沿既有 recursive preset 分发到 installed Author package 和声明平台；入口引用同一正文，不复制语言规范或模板规则。已有安装通过匹配 workflow/preset 采用并处理正常冲突；上游 seed/generator/hook/official agents 不变。代表性实际 Codex 写作、平台投影、reapply/drift、用户内容及安装边界分别由 [唯一 Test](../../requirements-design-test-contributions/154-planning-body-contract/test.md) 记录；不推定其他平台实际行为、软件发布或完整矩阵通过。
 
-`ARCH-INT-059`（#153）：共同正文、三个过程示例及四个既有入口沿原 recursive package/preset 分发至完整 installed 和声明平台投影。跨 package 引用指向同一 Clarify 正文及原 Author 来源规则，不复制内容或语言 authority，不改变 public I/O、scanner、mutation executor、freshness 或恢复协议。现有项目完整采用 matching preset/packages 后沿原 reapply、用户内容与 sidecar 机制验证；源码变化不证明旧安装采用。代表 Codex 实际写作/创建/修订及定向分发、目标安装分别由 [唯一 Test](../../requirements-design-test-contributions/153-issue-content-ssot/test.md) 记录；不推定其他平台实际行为、正式 source-lock、软件发布或完整矩阵通过。
+`ARCH-INT-059`　#153 当时的入口含旧 Wording，独立 Wording 后由 [#850 决定](../adr/850-default-wording-retirement.md)退役。当前入口与示例见 [ARCH-INT-059](./distribution.md#工作流和公开入口)。#153 的共同正文、三个过程示例及四个既有入口沿原 recursive package/preset 分发至完整 installed 和声明平台投影。跨 package 引用指向同一 Clarify 正文及原 Author 来源规则，不复制内容或语言 authority，不改变 public I/O、scanner、mutation executor、freshness 或恢复协议。现有项目完整采用 matching preset/packages 后沿原 reapply、用户内容与 sidecar 机制验证；源码变化不证明旧安装采用。代表 Codex 实际写作/创建/修订及定向分发、目标安装分别由 [唯一 Test](../../requirements-design-test-contributions/153-issue-content-ssot/test.md) 记录；不推定其他平台实际行为、正式 source-lock、软件发布或完整矩阵通过。
 
 本节（含第 1 代 Delivery D2 后继保义收敛）由原 Architecture owner 在 #986 `final_integration` 整合并读回（状态 `integrated_pending_review`，隔离贡献见 [986-design-iron-laws.md](../contributions/986-design-iron-laws.md) 与 [986-design-iron-laws-gen1.md](../contributions/986-design-iron-laws-gen1.md)）。#986 当时主文件行数 `2,777 <= 3,000`。其中 `test_review_sufficiency_distribution.py` 覆盖 `claude`/`codex`/`cursor` 三平台投影加项目共享 `.trellis/spec/workflow/` 受管规范哈希/reapply/`.new` 保护，`test_issue_content_distribution.py` 与 `test_planning_body_distribution.py` 覆盖 22 个声明平台真实 writer/reapply，本工作树 `guru-upgrade-tools`（`local_candidate`）同步 4 默认平台（`antigravity`/`claude`/`codex`/`cursor`）；实际观察与未验证边界唯一见 [#986 Test（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 Test（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md)。
 

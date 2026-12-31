@@ -210,6 +210,6 @@ AGENTS core/preset精确projection由正式Fork collector/installer拥有；migr
 | 身份与别名 | 状态和现行职责 |
 | --- | --- |
 | [ARCH-DOM-002、ARCH-DOM-009 Finalizer provenance、ARCH-DOM-012 archived-task recovery、ARCH-DOM-014 post-review base continuity、ARCH-DOM-015 Issue reference and closure ownership、ADR-010](./ownership-history.md#finalizer) | superseded · guru-finalize-task、guru-restore-archived-task、closing keyword。内容整合交 ARCH-DOM-048，发布与终态见 ARCH-DOM-029、044、060 |
-| [ARCH-DOM-016、ARCH-DOM-017、ARCH-DOM-018、ARCH-DOM-019、ARCH-DOM-021、ARCH-DOM-022、ARCH-DOM-024、ARCH-DOM-025、ARCH-DOM-027](./ownership-history.md#activation) | historical · #419、#435、#443 的 deferred 路线及 E434 激活前限定，后继 ARCH-DOM-029 和 ARCH-DOM-043 |
+| [ARCH-DOM-016、ARCH-DOM-017、ARCH-DOM-018、ARCH-DOM-019、ARCH-DOM-021、ARCH-DOM-022、ARCH-DOM-024、ARCH-DOM-025、ARCH-DOM-027](./ownership-history.md#activation) | historical · #419 已采纳的接续职责见 ARCH-DOM-016。#435/#436/#443 的 deferred 路线限 #434 激活前，后继 ARCH-DOM-029 和 ARCH-DOM-043 |
 | [ARCH-DOM-037、ARCH-DOM-039、ARCH-DOM-041、ADR-023](./ownership-history.md#planning) | superseded · #468 执行回程和旧 Task 状态，现行 ARCH-DOM-041、043、045 |
 | [ARCH-DOM-033、ARCH-DOM-034、ARCH-DOM-036、ARCH-DOM-037、ARCH-DOM-038、#986](./ownership-history.md#promotion) | historical · 原整合观察，后继 ARCH-DOM-053 |
