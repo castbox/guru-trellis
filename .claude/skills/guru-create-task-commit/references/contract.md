@@ -22,8 +22,12 @@ operation recovery; never relabel an old pass or import old private runtime.
 
 `pre_review_committed` contains only task_ref, delivery_key and
 branch_review_commit. Its sole consumer is guru-pre-review-commit-router. That
-router binds the real implementation Candidate and begin_check before the
-fixed complete independent Review. No Commit result enters Publication.
+router hands those exact facts to the implementation owner in the verified
+Task worktree root. Follow [Candidate construction and public operations](../../guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range)
+to bind the actual commit H and the same fixed B. Even on clean reentry, pass
+`--head` and a nonempty `--paths` list of reviewed content files, including
+deletions. Only after successful `begin_check` enters `checking` can the fixed
+complete independent Review proceed. No Commit result enters Publication.
 
 Clean reentry consumes regular JSON file locators through `scripts/invoke.sh
 --input <input.json> --owner-result <review.json>`. One object may use stdin `-`.

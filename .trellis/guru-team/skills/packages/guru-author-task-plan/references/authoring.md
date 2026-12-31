@@ -230,12 +230,12 @@ artifacts + repository API-policy checks as Step 1 and retain post-merge
 pinned-commit consumer notification).
 Full describes the selected current coverage; it does not automatically assign
 every future Task requirement to the current Delivery. Consume original
-Clarify's [scope allocation judgment](../../guru-clarify-requirements/references/contract.md#delivery-scope-revision)
+Clarify's [scope allocation judgment](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
 in the Delivery PRD and this unique Policy. When responsibility remains for a
 successor, use the existing partial/staged semantics to state the actual slice,
 remaining work and whole-Task Completion conditions. Changing the Policy label
 alone does not change the implementation or acceptance boundary.
-Apply the same [Delivery scope revision](../../guru-clarify-requirements/references/contract.md#delivery-scope-revision)
+Apply the same [Delivery scope revision](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
 boundary for independent-delivery proposals on a `checking`, `blocked`, or
 known-gap slice and for pre-existing gap disposition: do not silently expand an
 independently verifiable change into repairing pre-existing gaps, and do not
@@ -311,144 +311,11 @@ Phase 2/Completion owner unless actual planning authority changed.
 
 ## Fixed Delivery range
 
-Select the development baseline, Delivery content range and PR target separately.
-Author and the original implementation coordinator own range selection. Read
-this section before constructing or refreshing an implementation Candidate.
-Use the installed public entry; do not import Guru runtime modules or copy a
-content-identity algorithm:
-
-```bash
-bash .trellis/guru-team/scripts/bash/construct-delivery-candidate.sh \
-  --root . --task <actual-TaskRef> --delivery-key <actual-DeliveryKey-JSON> \
-  --development-base <selected-B> --head <actual-HEAD> \
-  --paths <owner-selected-content-paths...>
-```
-
-Replace every placeholder with the actual public identity or reviewed fact.
-`--delivery-key` accepts inline JSON, a regular UTF-8 JSON file, or `-` for
-stdin. `--paths` accepts one or more repository-relative file paths. Directories
-are not expanded recursively; enumerate the individual files in a changed
-directory. Include deleted file paths under the existing deletion contract;
-the selected files need not all exist in the current worktree. Include
-the actual dirty increment; the original constructor adds the complete B..HEAD
-committed paths under its existing metadata exclusions. Do not select
-Task/session/private-result files as content. `--head` must resolve to this
-checkout's actual HEAD and is emitted as a complete commit OID.
-
-This entry serves the current Git `pull_request` Delivery with its original
-Identity/Ensure-validated Git checkout, C4 binding and current selection.
-With context, missing or different selection returns to original Bind/Selection;
-without context, the exact explicit key still requires the original checkout
-and public relationship checks. Terminal and unsupported profiles stop.
-The existing upstream `delivery.py candidate --kind git_free` and its legal
-consumers retain their separate boundary; this bridge adds no Git-free Delivery.
-
-The constructor recovers the same Delivery's existing fixed B first. Otherwise
-it uses the unique greatest actual prior delivered head ancestral to current
-HEAD, then the explicitly selected development baseline or the unique merge
-base of one observed target commit. To use the latter input, replace
-`--development-base` with `--observed-target <one-locally-available-OID>`;
-the options are mutually exclusive. Both may be omitted when a same-Delivery
-or prior-delivery base is already available. Missing/incomparable facts return
-to this owner. No fetch, integration or state write occurs. Record B and its
-source in the existing Delivery design. Planning H0 is an observation, not the
-final implementation head. Do not repeat D1 in D2 or add a Task baseline field.
+For Delivery planning, read [fixed range and baseline selection](delivery-candidate-operations.md#fixed-delivery-range).
 
 ### Public implementation operations
 
-The constructor's stdout is the existing complete Candidate object:
-`{kind,content_ref,paths,head_ref,base_ref}`. Capture its original exit,
-stdout and stderr before consuming it. A nonzero exit supplies no Candidate;
-follow the reported field and original recovery owner. The output is a fact,
-not a semantic gate or formal Skill exit. Keep it call-local, or use one
-temporary regular UTF-8 JSON file until its direct consumer completes.
-
-After original knowledge integration/readback and exact local TaskCommit,
-the implementation owner checks the complete committed scope and genuine
-engineering results, then assemble the existing public `begin_check` operation:
-
-```json
-{
-  "api_version": "1.0",
-  "operation": "begin_check",
-  "key": {
-    "task_id": "example-task",
-    "lifecycle_generation": 0,
-    "delivery_id": "bb8fed1b-a4a1-4c30-bcd6-e0b5f19e9829"
-  },
-  "owner_role": "implementation",
-  "owner_id": "guru-delivery-implementation-projection",
-  "expected_phase": "implementing",
-  "candidate": {
-    "kind": "git",
-    "content_ref": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "paths": ["src/example.py"],
-    "head_ref": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "base_ref": "cccccccccccccccccccccccccccccccccccccccc"
-  }
-}
-```
-
-This illustrative object shows the complete public shape; its identities and
-content values are examples. Use the actual DeliveryKey, the implementation
-owner from the current workflow's public runtime declaration, and the
-constructor's unchanged Candidate object. Do not fill its digest or Git facts
-by hand.
-Run `python3 .trellis/scripts/delivery.py begin-check --task <TaskRef>
---input <operation.json>`. This command accepts complete inline JSON or a
-regular UTF-8 JSON file; it does **not** accept `-` as stdin. Its operation
-receipt is not semantic success. The independent merged Review owner judges
-the fixed committed candidate and records the real check/full_review results.
-
-For legal rework, read the shared Public Delivery rework input section at the
-repository-relative locator
-`.trellis/spec/workflow/companion-scripts.md#public-delivery-rework-input`.
-Use its common field and carrier instructions and public parameter sources.
-The current original stage owner retains the actual scope and dependency
-judgments; the specific implementation scope-revision duties below still apply.
-
-After original Clarify publishes a whole-scope revision during implementing,
-the implementation coordinator checks the reviewed slice anchors against the
-actual `accepted_scope` and consumes Clarify's allocation judgment before
-assigning current-slice work. For an independent capability left to successor
-responsibility, Author refreshes the current slice's necessary sources,
-boundaries, dependencies and unique Policy while preserving its actual
-implementation/acceptance boundary. Same-slice repairs and immediate
-replacement refresh the affected planning and reviews. An invalid old slice
-uses the original coordinator's legal rework or withdrawal/replanning; it
-cannot proceed to publication under superseded behavior. When the current slice
-is in `checking`, `blocked`, or has known gaps, apply Clarify's
-independent-delivery proposal and pre-existing gap disposition rules without
-silently folding old-gap repairs into an independent change or deferring a gap
-that blocks required acceptance. Creation establishes
-the next Delivery only when successor implementation is needed. Preserve the
-fixed range and actual predecessor facts described above in every route.
-
-For the existing current-slice scope-revision rework path, use
-`owner_role=implementation`, `expected_phase=implementing`,
-`target_role=planning`, `affected_results=[planning,check,full_review,readiness]`
-and the reviewed current `scope_ref`; `reason` is that current authority.
-After success, project only `mode/task_ref/delivery_key/source_selection/
-revision_refs` into Author `delivery_active_task_scope_change`. On output loss,
-first reread the explicit Delivery: matching planning scope and all four
-cleared results recover the same handoff without another rework or approval.
-Otherwise retain the actual mismatch and original owner.
-
-For whole-slice withdrawal during implementing, the same original coordinator
-reviews the scope decision, reason and evidence. Submit the existing
-`operation=stop` envelope with implementation owner, actual implementing phase
-and its reviewed `result={result_id,owner_id,reason,scope_decision,evidence}`;
-the three reference fields use the original public AuthorityRef/array shapes.
-Use `python3 .trellis/scripts/delivery.py stop --task <TaskRef>
---input <operation.json>`. The public store retains the exact stop result and
-releases its matching selections. Output loss retries this unchanged original
-operation/result, including an interrupted release, without a second stop or
-new result identity. A separate explicit release uses `delivery.py release`
-only after reading this session's exact retained terminal selection; it is
-not a mandatory second action. The returned operation key projects only
-TaskId/generation plus existing TaskRef to original Completion. Stopped is
-neither delivered nor completed. Planning and later-stage scope/withdrawal
-profiles retain their own original Skill owners.
+For implementation, read [Candidate construction and public operations](delivery-candidate-operations.md#fixed-delivery-range).
 
 ## Content and semantic preservation
 

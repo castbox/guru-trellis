@@ -4,7 +4,7 @@
 
 ## 1. 设计目标、需求承接与内容基线
 
-关联本批需求/场景/AC、Task 整体责任及本批目标。按原 [authoring 固定范围合同](../references/authoring.md#fixed-delivery-range) 写 development baseline B 及其来源，区分内容范围、Planning H0 和 PR 目标。定位阶段适用 Architecture authority/constitution/change contract 与真实候选结论，不预填最终实现结果。
+关联本批需求/场景/AC、Task 整体责任及本批目标。按原 [authoring 固定范围合同](../references/delivery-candidate-operations.md#fixed-delivery-range) 写 development baseline B 及其来源，区分内容范围、Planning H0 和 PR 目标。定位阶段适用 Architecture authority/constitution/change contract 与真实候选结论，不预填最终实现结果。
 
 ## 2. 当前系统、边界与目标差额
 

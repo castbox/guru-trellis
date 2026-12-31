@@ -652,7 +652,7 @@ for checking/reviewing/publication stages, invoke the actual current stage
 Skill's `delivery_scope_withdrawal` profile. In `implementing`, the current
 implementation step reviews the scope decision, reason and evidence, then
 uses its original public implementation operations in
-`.trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md#public-implementation-operations`
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#public-implementation-operations`
 to record stop/release and recover the same fact after output loss. The
 operation's TaskKey projection and existing
 TaskRef seed `guru-review-task-completion:delivery_completion`; author only
@@ -712,7 +712,7 @@ reconstruct created, or treat identity/public phase as semantic approval.
 
 Read the planning artifacts, curated specs, and live diff from that worktree.
 The original implementation coordinator must load the installed
-`.trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md#fixed-delivery-range` contract
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range` contract
 for complete public Candidate construction and original stage operations.
 Use its production entry and actual outputs after the local commit before entering committed review.
 Use the configured Trellis implement/check agents when available; their
@@ -847,10 +847,13 @@ target branches when every dirty path is reviewed or unrelated and preserved.
 Stop for the user's decision on a checkout mismatch, unreviewed or ambiguous
 paths, or a nonstandard commit. Independent Check/full_review remains pending.
 
-Consume only `pre_review_committed` through `guru-pre-review-commit-router`. The
-original implementation constructor preserves this Delivery fixed B and binds
-the complete actual committed H through the public begin_check operation. No
-second commit is created merely to recover stdout or lifecycle metadata.
+Consume only `pre_review_committed` through `guru-pre-review-commit-router`.
+Pass `task_ref`, `delivery_key` and `branch_review_commit` (H) unchanged.
+In the Task worktree root, the implementation owner follows
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range`
+to bind fixed B, actual H and reviewed paths even on a clean tree. Verify
+`begin_check` reached `checking` before independent Review. No second commit
+is created merely to recover stdout or lifecycle metadata.
 
 #### 3.5 Independent complete committed review
 
@@ -1533,7 +1536,7 @@ attribution and terminal recording. Completion owns the whole Task judgment.
 
 The original Author/implementation owner selects the fixed Delivery content
 range under its step-local contract at
-`.trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md#fixed-delivery-range`.
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range`.
 That owner uses the installed public Candidate constructor and original
 Delivery stage operations. The workflow preserves their ordering and Check
 handoff; it does not provide a private Python construction recipe. Development
@@ -1709,7 +1712,7 @@ its exact completed semantic gate. No stale downstream gate is an entry proof.
 For implementing, the existing guru-phase2-implementation-coordinator reviews
 the same scope disposition and follows its
 public implementation operations in
-`.trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md#public-implementation-operations`
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#public-implementation-operations`
 with the explicit key and actual reviewed scope_ref, then projects the same
 five handoff fields to Author delivery_active_task_scope_change. This remains
 within the original implementation step, without another Skill or stage owner.

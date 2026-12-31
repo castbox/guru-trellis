@@ -15,14 +15,49 @@ progress or missing-path diagnostics until loaded). Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before asking
 any choice or confirmation, `.trellis/spec/workflow/semantic-retrieval.md`
 before repository/duplicate searches (never infer absence from a single-language
-zero result), and [references/contract.md](references/contract.md) for the full
-closed-loop contract.
+zero result).
+
+## Choose the invocation
+
+Run from the repository root. For **every** profile, `invoke.sh` accepts
+`--invocation` (JSON file or `-` for stdin) and optional `--json` only.
+Never pass `--root`, `--input` or `--owner-result` to this command.
+
+```bash
+bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke.sh --invocation - --json
+```
+
+1. **Task scope, invoke directly.** Read [scope-continuation.md](references/scope-continuation.md).
+   Use the verified Task worktree root (`Path.cwd()`), not the Task directory.
+   Skip record/check. Send `{public_input, owner_result}` with identical inner
+   and outer `public_input`. Before Author, `delivery_active_task_scope_change`
+   and `delivery_task_scope_revision` omit `authority`. After Author,
+   `task_scope_requirements_acceptance` preserves `source_selection` and
+   `revision_refs`. Only for successful acceptance set `owner_result.authority` to
+   `{locator:"<task_ref>/prd.md", revision:"sha256:<raw-bytes-hex>"}`.
+   A `blocked` result may omit it. Check exit code 0 and `scope_ready` 2.0
+   for success. Only acceptance returns `task_key` and binds `accepted_scope`
+   to the reviewed root PRD.
+2. **Independent read-only review, invoke directly.** For
+   [standalone_issue_requirements](references/standalone-issue-review.md)
+   and [standalone_wording_review](references/wording-review.md), skip
+   record/check. Use the selected method's envelope. A completed review
+   returns `issue_reviewed` or `reviewed`, respectively.
+3. **Other current profiles, record → check → invoke.** Read the
+   [full contract](references/contract.md) and the profile rules below.
+   This includes `standalone_review` and `issue_readiness_supplement`.
+   Use the [three commands](#cli-wrappers--transport-plumbing) in order.
+   Only invoke returns a public exit.
+
+On a command failure, preserve the first diagnostic and stop the handoff.
+Follow the selected profile's recovery rules. Never infer success from a
+partial result or use a private receipt as a public exit.
 
 ## Core Semantic Responsibility & Cross-Stack Design Iron Laws
 
 `judgment_mode=semantic`. The current executing AI is this Skill's semantic owner:
 perform the complete requirements/scope review yourself before authoring the
-owner result and calling record, check, and invoke. `owner_not_yet_executed` is
+owner result and running the selected commands. `owner_not_yet_executed` is
 an internal state to continue this review, not a typed stop or missing external
 owner; do not wait for another agent, agent ID, subagent evidence, or a
 pre-existing owner result.
@@ -104,8 +139,8 @@ In read-only reviews, report gaps without editing.
   resolve only the named Readiness gap back to the same Issue/source/continuation.
 - **Current schema2 whole-Task & Delivery scope (`scope_ready` 2.0) & source
   topology**: Read
-  [planning-body.md](../guru-author-task-plan/references/planning-body.md) (and
-  `templates/task-prd.md` on acceptance). `delivery_active_task_scope_change`
+  [scope judgment and allocation](references/scope-continuation.md#delivery-scope-revision)
+  and its planning references. `delivery_active_task_scope_change`
   (with `DeliveryKey`) and `delivery_task_scope_revision` (with `TaskKey`,
   including initial post-`guru-create-task:created` scope) reread the task's
   single Direct Source (`source.repo_ref + number` or legal `no_issue`) and
@@ -123,7 +158,9 @@ In read-only reviews, report gaps without editing.
   so the current stage owner performs legal rework/stop, Creation, or Completion.
   (Historical pre-schema2 notes live in [historical-migrations.md](references/historical-migrations.md).)
 
-Apply `Questions And Convergence` in `references/contract.md`: resolve
+For clarification decisions apply
+[Questions And Convergence](references/contract.md#questions-and-convergence).
+Resolve
 repository-answerable gaps from evidence first. Record only clarification rounds
 and answers that actually occurred; unknown, unasked, or unanswered choices are
 not refused, deferred, or answered—express unobtainable required choices via
@@ -133,12 +170,17 @@ not refused, deferred, or answered—express unobtainable required choices via
 
 ## CLI Wrappers & Transport Plumbing
 
-Pre-task and standalone results are stdout-only. This package has no mutation
-executor, writes no tracked clarification artifact, and is not self-contained or
-portable. AI-owned GitHub writes require exact current payload confirmation and
+Pre-task and standalone results are stdout-only. Use the complete matching Guru
+preset and the same freshness requirements in both modes. This package
+has no mutation executor, writes no tracked clarification artifact, and
+is not self-contained or portable. AI-owned GitHub writes require exact current payload confirmation and
 live readback (`refresh_context`), never persisted authorization. Read
 `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for
-receipts; only `invoke.sh` emits a formal public DTO (never hand-write a blocked DTO):
+receipts. Only `invoke.sh` emits a formal public DTO. Never hand-write a blocked DTO.
+
+For **three-step profiles only**, run each command with its own input.
+Pass the recorded `result` to check in the profile's carrier. After check
+succeeds, use the unchanged recorded result in the invoke envelope.
 
 ```bash
 bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/record-requirements-clarification.sh --mode workflow --input - --json
@@ -146,11 +188,11 @@ bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/check-
 bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke.sh --invocation - --json
 ```
 
-Use `--mode standalone` for standalone recording (`Minimal Recorder Authoring`
-in `references/contract.md` covers 3.0 / confirmation 5.0 / private 6.0
-`owner_context.change_request`; schema2 scope profiles pass `{public_input, owner_result}`
-matching `.trellis/guru-team/skills/packages/guru-clarify-requirements/schemas/semantic-scope-continuation-2.0.schema.json` directly to
-`invoke.sh`, see `.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/task-scope-requirements-acceptance-invocation.json`).
+Use `--mode standalone` for standalone recording. Follow
+[Minimal Recorder Authoring](references/contract.md#minimal-recorder-authoring)
+and [Public Handoff](references/contract.md#interface-110-public-handoff)
+for 3.0 / confirmation 5.0 / private 6.0 `owner_context.change_request`.
+For `issue_readiness_supplement` use its [local shape](references/issue-readiness-supplement.md).
 
 ## Pre-Invoke Semantic Self-Check
 

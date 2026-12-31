@@ -1,0 +1,16 @@
+task_ref: 1074-first-call-guidance
+status: proposed
+applicable_git_revision: 89ab2408a253d0e5ffbb7ae8380748ccbca08c16
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements:
+    - docs/requirements/current/required-contract-reading.md
+  design:
+    - docs/design/current/required-contract-reading.md
+  test:
+    - docs/test/current/required-contract-reading.md

@@ -49,6 +49,11 @@ remain in force. Candidate4.0 and receipt3.0 are owner-private ignored state.
 Only the public invocation emits a formal exit. Return exactly one of
 `pre_review_committed`, `revision-required` or `blocked`. The first exit goes
 only to the fixed-candidate router, never directly to Publication.
+Hand `task_ref`, `delivery_key` and `branch_review_commit` to that router.
+The implementation owner follows
+[Candidate construction and public operations](../guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range)
+in the Task worktree root. Even a clean commit requires `--head` and
+`--paths` with at least one reviewed content file.
 
 Old final Check-bound and early Draft profiles are retired from current calls.
 Use MIGRATION-794 and the complete pinned old provider to recover actual old

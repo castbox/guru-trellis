@@ -116,7 +116,9 @@ it is not a typed exit and does not require an external owner, agent ID,
 subagent evidence, or pre-existing owner result. The restriction on runtime
 semantic judgment does not restrict the current AI from authoring that judgment.
 
-Read the complete contract, real Discovery public output, and current authority.
+For the three-step profiles read this contract, current authority and
+the actual upstream outputs required by the selected profile. For direct
+calls follow the [entry selection](../SKILL.md#choose-the-invocation) instead.
 You resolve repository-answerable questions from evidence, review duplicate
 disposition and scope, and ask only the real product choices required by this
 contract. Author the current clarification result and Gate before running
@@ -433,8 +435,8 @@ them and validates supplied schema and content bindings. The AI owns live
 GitHub/context reads; public invoke validates the current active task identity. Both are deterministic,
 perform no GitHub write, and cannot synthesize a semantic pass.
 
-- `scope_ready` -> the same workflow target `guru-requirements-clear-router`,
-  then its fixed active-task Author input projection;
+- `scope_ready` -> `guru-requirements-clear-router` under the
+  [current scope contract](scope-continuation.md#delivery-scope-revision);
 - `clear` -> workflow target `guru-requirements-clear-router`;
 - `needs_context` -> Skill `guru-discover-change-context`;
 - `refresh_context` -> Skill `guru-sync-base`;
@@ -535,7 +537,7 @@ not under an Agent discovery projection. Scripts use the managed interpreter;
 do not import an eval helper or run a package module with system Python.
 
 The clear router validates `invocation_context.resume_target` without making a
-new semantic decision: initial issue/draft uses `guru-review-change-request`, standalone uses `guru-standalone-caller`, scope_ready uses the fixed Author projection above, and a non-current active
+new semantic decision: initial issue/draft uses `guru-review-change-request`, standalone uses `guru-standalone-caller`, current scope_ready follows the separate scope contract above, and a non-current active
 classification uses the exact declared interrupted Phase 1/2/3/Branch Review
 target. Any kind/target mismatch fails closed.
 
@@ -662,162 +664,15 @@ replacement and current caller re-entry.
 
 ## Delivery scope revision
 
-Use delivery_active_task_scope_change with exact DeliveryKey, or
-delivery_task_scope_revision with TaskKey when whole-task scope changes and
-no current Delivery is needed. Initial whole-Task scope after public Task
-creation uses the latter profile with source_exit=created and the Creation
-resume target. Null accepted_scope is not approval. Review current source,
-whole-task authority and the affected Delivery plan when present. Return the
-original source_selection/revision_refs and scope_action (revised, no_change
-or withdrawal_required) to Author task_scope_requirements. This pre-Author
-judgment does not accept_scope or write PRD.
-
-When new requirements affect an existing Delivery, decide their allocation
-before adding implementation or acceptance work to that slice. Read the
-complete introduced source and compare it with the already accepted
-requirements, behavior and acceptance contract. Use that accepted contract as
-the baseline to separate defect repairs or equivalent wording corrections that
-restore the original contract (same-slice rework) from new capabilities beyond
-that contract (added-responsibility allocation), as well as requirements
-replacing old behavior. Do not classify a repair as a new requirement merely
-because observable behavior changes after the fix, and do not rewrite a new
-capability into an existing anchor to bypass allocation judgment. An
-instruction to continue the same Task does not require the same Delivery;
-preserve an explicit choice to deliver together in the current batch.
-
-Explain what the current candidate still lacks, how the new requirement
-depends on it, and whether postponement preserves a lawful independently
-deliverable slice. Apply these conditions through the existing owners:
-
-- Original-contract repairs, inseparable dependencies and requirements that
-  must replace behavior immediately follow same-slice rework and the affected
-  planning reviews.
-- An independently postponable capability whose source permits staged delivery
-  stays in the same Task's remaining responsibility. Author refreshes only the
-  current slice's necessary sources, boundaries, dependencies and Policy; the
-  added implementation and acceptance do not automatically enter that slice.
-  When successor implementation is needed, original Creation establishes the
-  next Delivery without creating a second current execution selection.
-- If the new requirement makes the old slice invalid, its current stage owner
-  performs legal rework or withdrawal/replanning. Old behavior that is no
-  longer accepted cannot be published under the old contract.
-
-When new input is confirmed as added responsibility for this Task, ask the
-requester to choose explicitly between the current Delivery and a successor
-Delivery, with no default assignment. Ask only for a real business-scope or
-delivery-timing choice under `.trellis/spec/workflow/workflow-contract.md#interaction-budget`,
-without adding a fixed question or approval round. A prior blanket instruction
-such as "do not ask me" or "use the preferred option" does not override genuine
-new-requirement ambiguity or scope-allocation choices; consume an explicit,
-concrete prior delegation only within its actual scope. If content is already
-mixed, judge its actual separability before selecting the route. Preserve the
-complete fixed B..HEAD and dirty content under the existing Candidate/base
-and Review contracts; a new Delivery identity, fewer selected paths or an
-undelivered commit presented as a delivered predecessor cannot narrow them.
-
-When the current Delivery is in `checking`, `blocked`, or carries known gaps,
-and a new change does not depend on fixing those gaps and can be independently
-verified, proactively propose delivering it as a separate slice. After
-requester confirmation, handle it through the existing Clarify, Author and
-Creation paths above without silently expanding the work to fix the
-pre-existing gaps.
-
-When implementation discovers a pre-existing gap, first explain its impact,
-estimated effort and whether it blocks the current Delivery, then ask the
-requester to choose among fixing it now, deferring it to a successor Delivery,
-or tracking it in a follow-up Issue. A gap that genuinely blocks required
-acceptance of the current Delivery cannot be bypassed through deferral wording.
-
-Clarify owns this allocation judgment. The current stage owner executes its
-legal rework/stop, Author writes the actual slice boundary and unique Policy,
-and Creation owns successor creation. Approval and the later Publication
-readiness/execute retain their current responsibility boundaries; the workflow
-only routes existing exits.
-Carry the result through the existing source_selection/revision_refs,
-scope_action, scope_ref and planning bodies without adding an allocation field,
-ledger or review step. Whole-Task acceptance still follows the Author and
-Clarify publication sequence below before affected-stage execution.
-
-Partial revision returns to the same Delivery's earliest affected owner after
-post-Author scope acceptance. Whole withdrawal returns to its current stage
-owner for legal public stop and automatic selection release: task_scope must
-not impersonate another role. Existing PR/history survives; PR closure/cleanup
-remain independent. No-current-Delivery closeout and evidence refresh do not
-create empty slices. Legacy active_task_scope_change requires the pinned old
-complete installation; it is not a current fallback or schema-2 writer.
+Use [scope judgment and allocation](scope-continuation.md#delivery-scope-revision).
 
 ## Whole-scope writer and publication migration (schema2)
 
-The single Author owns root whole requirements, while this same Clarify owner
-owns the initial source/scope judgment and the post-Author scope publication.
-New Delivery scope profiles emit scope_ready2.0 before authoring with original
-source_selection/revision_refs and scope_action; they perform no accept_scope.
-The task_scope_requirements_acceptance profile consumes the actual Author
-scope_requirements_ready requirements_locator plus the original current source
-selection. After fresh semantic review it binds the root PRD real revision and
-calls installed accept_scope using the declared task_scope owner. It returns
-scope_ready2.0 with TaskKey to Creation or affected-stage routing. Missing source
-selection refreshes Clarify; it is not recovered from PRD/metadata. Scope-only
-writing is not Task Planning and cannot reach Architecture/Approval/Activation.
+Use [the Author and Clarify sequence](scope-continuation.md#whole-scope-writer-and-publication-migration-schema2).
 
 ### Scope Acceptance Authoring
 
-The three current schema2 scope profiles use
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/schemas/semantic-scope-continuation-2.0.schema.json` for `owner_result`.
-Pass the reviewed result directly to `scripts/invoke.sh --invocation - --json`
-inside an envelope containing `public_input` and `owner_result`. The 3.0/4.0
-record/check sequence in Minimal Recorder Authoring does not apply to these
-profiles. Keep the exact current `public_input` in `owner_result.public_input`.
-
-For `task_scope_requirements_acceptance` with `typed_exit=scope_ready`, the
-current Clarify AI must author `owner_result.authority` after reviewing the
-actual Author root PRD. Author's public output supplies `task_ref` and
-`requirements_locator`; it does not supply this reference. Preserve the
-adjacent original `source_selection` and `revision_refs` in both inputs.
-Author the current `scope_action`, `reason`, and passed `ai_review_gate` from
-the actual review. A digest alone does not establish that review.
-
-`authority` uses the upstream public `AuthorityRef` `{locator, revision}` from
-`.trellis/delivery-contract.md`. For this profile, `locator` must be the actual
-Author `requirements_locator`, exactly `<task_ref>/prd.md` relative to the
-repository root. `revision` must be `sha256:` followed by the lowercase
-SHA256 of that file's raw bytes. Read the whole file, including its existing
-line endings and final newline; do not hash parsed text, JSON, an old accepted
-scope, or another owner's private result. The installed executor independently
-reads this file and checks equality with `owner_result.authority` before the
-public operation. The upstream reference remains opaque to this package's
-schema; the installed public parser/store owns its structural definition.
-
-From the verified repository root, this ordinary file-reading command returns
-the current digest and path (replace the example path with the actual locator):
-
-```bash
-shasum -a 256 .trellis/tasks/demo/prd.md
-```
-
-Set `revision` to `sha256:` followed by the command's first output value.
-The complete envelope example is
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/task-scope-requirements-acceptance-invocation.json`. Its digest binds
-the UTF-8 bytes of `Reviewed whole Task requirements.` followed by one LF.
-Replace its locator, digest, selected sources, revision references and review
-judgments with the current facts. Feed the complete adapted JSON through stdin
-to the invoke command above; the example file is an authoring shape, not a
-current result or a ready-to-replay acceptance.
-
-For `blocked`, retain the real blocked Gate and reason; `authority` may be
-omitted. The two pre-Author profiles `delivery_active_task_scope_change` and
-`delivery_task_scope_revision` omit `authority` and retain their existing
-`scope_ready` inputs. This condition documents the existing executor success
-domain: acceptance without the reviewed authority never succeeded. Such an
-ordinary omission now fails schema validation at `owner_result.authority`;
-after confirming the same PRD is still current, complete that field and invoke
-again. A changed PRD still requires fresh review and its new factual binding;
-do not update a digest to prolong an old judgment. Existing successful calls,
-same-authority retries and stale-content rejection retain their semantics.
-
-Legacy `active_task_scope_change` and missing-key gate results remain historical
-validation assets only (see [historical-migrations.md](historical-migrations.md));
-current installations re-enter the proper scope/Delivery owner afresh.
+Use [the direct scope invocation](scope-continuation.md#scope-acceptance-authoring).
 
 ## Direct independent Issue requirements review
 

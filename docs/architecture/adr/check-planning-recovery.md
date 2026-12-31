@@ -6,7 +6,7 @@ Identity：`ADR-CHECK-PLANNING-RECOVERY`。状态：accepted；change_path：tar
 
 适用before为Git `313d80215f65777fc70893a90c6d8dce8005d6dd` 中的Architecture Baseline、design-constitution及change-contract。该版本 `docs/architecture/04-integrations/distribution.md` 的“公开执行资料与原生产能力”把非空proposal_refs保留为旧分支，只为无scope_decisions的reapprove_plan提供Author actions。此决定仅替换该Check交接及其匹配迁移说明，并补同一原owner的已回退恢复；其他公开执行能力、原#710/#713观察和独立迁移边界继续有效。
 
-当前完整定义由 [分发集成单元](../04-integrations/distribution.md#公开执行资料与原生产能力)承载。精确profile、字段schema、命令与错误合同由原Check package单写；本文不复制第二接口。需求scope、规划正文和共享知识分别由原Clarify、Author、RDT及Architecture owners维护。
+当前完整定义由 [分发集成单元](../04-integrations/distribution.md#phase-2-recorder-输入退出的匹配分发)承载。精确profile、字段schema、命令与错误合同由原Check package单写；本文不复制第二接口。需求scope、规划正文和共享知识分别由原Clarify、Author、RDT及Architecture owners维护。
 
 ## 背景与约束
 

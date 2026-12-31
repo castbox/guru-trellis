@@ -43,3 +43,13 @@ producer JSON、recorder/checker receipt 和 typed exit 继续在原 owner 内�
 ## R953 / 正式 Branch Review 的固定基线读取
 
 正式审核者先应用共享长文读法，再读取精确 B 的架构材料。截断时从相同 B 补齐所需正文。确实无法补齐时报告固定提交、路径和缺失范围。项目已验证并采用适用范围的现行架构入口时，审核者完整读取该入口和适用 authority，含必要关系。其它项目继续读完整原入口。两种读法均保留设计宪法、变更合同、完整 B..H 和必要未改消费者。来源为 [#953](https://github.com/castbox/guru-trellis/issues/953)。
+
+## R1074 / BEH1074 入口与首次调用
+
+来源为 [#1074](https://github.com/castbox/guru-trellis/issues/1074) 的实施方案与验收。适用于完整匹配的 Guru Team 安装。在实际调用前，Agent 应能从本步方法获得生成动作、适用边界和成功信号。只加载对应分支，但仍须读完适用合同并完成原语义判断。
+
+- 已有 Issue 及补充返回使用局部十维审核，独立就绪直接核验。只有进入完整链路才加载全链字段。区分来源与目标、记录结果与检查回执。
+- 范围续接在 Task 工作树的仓库根执行。区分写作前判断与根需求验收，只有验收成功发布真实范围。
+- 本地提交后，实施者用固定基线、真实提交和已审文件构造候选。干净树仍需给出路径，包括已删文件。完整操作成功后才进入 checking。
+
+错误仍由原入口拒绝。不得用参数兼容、自动补值或重试消除首错。四平台按同一方法执行。设计与验证见 [D1074](../../design/current/required-contract-reading.md) 和 [T1074](../../test/current/required-contract-reading.md)。

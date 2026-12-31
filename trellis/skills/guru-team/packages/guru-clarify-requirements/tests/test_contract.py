@@ -38,6 +38,12 @@ class RequirementsClarificationPackageContractTests(unittest.TestCase):
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         self.assertEqual("input.source_content_sha256", json.loads(result.stdout)["field_path"])
 
+    def test_scope_invoke_rejects_root_from_neighboring_commands(self):
+        envelope = json.loads((self.package / "examples/task-scope-requirements-acceptance-invocation.json").read_text())
+        result = self.command("invoke.sh", envelope, "--root", ".", "--invocation", "-")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)["code"], "invalid_arguments")
+
     def test_scope_acceptance_schema_requires_the_reviewed_authority(self) -> None:
         from jsonschema import Draft202012Validator
 

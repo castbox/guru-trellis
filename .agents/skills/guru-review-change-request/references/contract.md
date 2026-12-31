@@ -247,9 +247,11 @@ The public target profiles remain `current_issue`, `proposed_draft`, and
 prerequisite pass. All commands receive one `--invocation -` envelope with
 `schema_version=1.0`, `public_input`, independent `transition`,
 `owner_context={change_request: source}`, and `owner_result`. Record consumes
-the completed AI review, check consumes record receipt `result`, and invoke consumes the
-same checked result plus `validation_receipt`. Receipt is forbidden in
-record/check and required in invoke. The package-local closed pre-receipt
+the completed AI review. Before check, replace
+`envelope["owner_result"] = recorded["result"]`. Only before invoke, add
+`envelope["validation_receipt"] = checked["result"]["validation_receipt"]`.
+Never send the containing `checked["result"]` with `status`. Receipt is
+forbidden in record/check and required in invoke. The package-local closed pre-receipt
 schema is `review-invocation.schema.json`; invoke reuses the existing shared
 semantic-owner schema. All inputs can remain in memory; no input files are
 created. A single envelope file locator is also supported by the same parser.

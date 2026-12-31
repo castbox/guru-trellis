@@ -606,7 +606,16 @@ Return the bounded result to the original Check/Branch Review applicability owne
 
 <!-- guru-workflow-target: {"id":"guru-pre-review-commit-router"} -->
 
-Consume original TaskCommit pre_review_committed task_ref/key/branch_review_commit. Original implementation constructor reads the same Delivery fixed B and complete actual committed H, then invokes public begin_check. Project unchanged Candidate base/head and exact TaskRef/key into original Review delivery_branch_review current input; author only mode and actual review_intent. Do not hand-fill content_ref, add a commit, push or synthesize Check. Missing/changed facts return to original implementation/commit owner.
+Consume TaskCommit `pre_review_committed` with its exact `task_ref`,
+`delivery_key` and `branch_review_commit` (H). In the Task worktree root,
+the original implementation owner uses
+`.trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md#fixed-delivery-range`
+for the same fixed B, complete H and reviewed content paths even on a clean
+tree. After `begin_check` reaches `checking`, project unchanged Candidate
+base/head and exact TaskRef/key into original Review `delivery_branch_review`.
+Author only mode and actual review_intent. Do not hand-fill content_ref, add
+a commit, push or synthesize Check. Missing or changed facts return to the
+original implementation or commit owner.
 
 ### guru-draft-feedback-router
 
@@ -725,6 +734,9 @@ Consume Completion additional_delivery_required's actual task_ref/task_key as th
 <!-- guru-workflow-target: {"id":"task-requirements-revision-router"} -->
 
 Consume Completion requirements_revision_required's actual task_ref/task_key/reason in original `guru-clarify-requirements:delivery_task_scope_revision`, with source_exit=requirements_revision_required and current mode/target_locator/resume_target/continuation_id; reason is call-local authority context. Follow actual scope_ready through guru-requirements-clear-router to Author task_scope_requirements, then scope_requirements_ready through guru-task-scope-requirements-ready-router to Clarify task_scope_requirements_acceptance. Only the published scope_ready returns to the clear-router for affected same-Delivery rework/withdrawal, explicit new Creation, or Completion without a Delivery, according to current obligations. Do not preselect old requirements_revision or create an empty slice.
+
+Run Clarify from the verified Task worktree root without `--root`. Follow
+`.trellis/guru-team/skills/packages/guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision`.
 
 ### task-closure-refresh-router
 
@@ -942,6 +954,9 @@ Thin-project Author task_ref/delivery_key/candidate into original Architecture d
 <!-- guru-workflow-target: {"id":"guru-task-scope-requirements-ready-router"} -->
 
 Project actual Author task_ref/requirements_locator into original Clarify task_scope_requirements_acceptance; add current mode and the adjacent source_selection/revision_refs. Lost source selection re-enters original Clarify; neither metadata nor root PRD reconstructs it.
+
+Run Clarify from the verified Task worktree root without `--root`. Follow
+`.trellis/guru-team/skills/packages/guru-clarify-requirements/references/scope-continuation.md#scope-acceptance-authoring`.
 
 ### guru-task-plan-ready-router
 
@@ -1212,7 +1227,10 @@ Consume actual baseline_ready or synced, preserving the full original transition
 call-locally. A qualification context_request return retains the existing
 Discovery projection. For the caller's already selected existing Issue (including
 an actual Create Issue result when work was requested), invoke original
-`guru-review-change-request:existing_issue_intake`. Copy handoff_mode and actual
+`guru-review-change-request:existing_issue_intake`. For this `public_input`
+and the local `issue_review_return` after supplementation follow
+`.trellis/guru-team/skills/packages/guru-review-change-request/references/issue-intake.md`.
+For `existing_issue_intake` copy handoff_mode and actual
 exit_id to mode/source_exit; preserve the caller's Issue and continuation_id.
 For read, copy transition.base.kind/selected_ref/commit to base_source. For real
 sync, set kind=synced_branch, selected_ref=the normalized selected_base, and
