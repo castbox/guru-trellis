@@ -28,7 +28,7 @@
 | `ARCH-DOM-022` | task checkout substrate | Guru shared lifecycle runtime 独占 call-local checkout plan/candidate/resolution/selection、common-dir live facts、adopt/provision transaction、bounded rollback 与 read-only recovery；machine path 不进入 durable task/session/branch/resource authority。`guru-ensure-task-checkout` 解析唯一检出 |
 | `ARCH-DOM-023` | checkout acquisition provenance | acquisition transaction独占transaction-created worktree marker写入，output-loss recovery是唯一只读consumer，direct handoff独占retirement；marker不成为task/session/branch/workspace/resource authority，replacement resource不得继承Guru ownership |
 | `ARCH-DOM-024` | task branch association | C4 shared lifecycle runtime 独占 Git common-dir TaskBranchBinding、live candidate discovery、establishment/rebind transaction 与 lost-output recovery；C5 ownership owner只通过窄 port提供current/snapshot/restore/establish/rebind/unresolved-ref能力，不向C4暴露ledger representation；已恢复工作区的显式关联准入见下文“C4/C5 同身份恢复关联” |
-| `ARCH-DOM-025` | session and resource control | Fixed Fork official schema-2 session store 独占持久化；C5 adapter 独占 path-free TaskId/generation 投影，缺 context key 不写 session。C5 resource ledger 独占 Git common-dir incarnation/ownership、active conservative recovery、remote HEAD advance、Finish seal 与 Cleanup resolution；C4 只消费 `OwnershipPort` |
+| `ARCH-DOM-025` | session and resource control | 官方会话存储独占 schema 3 绑定的持久化。C5 适配器只投影 TaskId/generation，不保存路径，缺 context key 不写会话。C5 resource ledger 独占 Git common-dir incarnation/ownership、active conservative recovery、remote HEAD advance、Finish seal 与 Cleanup resolution；C4 只消费 `OwnershipPort` |
 | `ARCH-DOM-026` | task creation and activation inputs | C6 组合 reviewed target 与 C2–C5。Fork 独占提议身份查重和原生写入。Guru 为 TaskId/generation 0 建立初始绑定、资源账本和可选无路径会话，只读恢复原结果。输入准备核规划与基线连续性。Issue 草稿、规划和激活仍归各自 owner。 |
 
 `ARCH-DOM-038`（#453 reviewed）：原 Skill 单写 semantic 判断、内部 owner/checkpoint 与 public exit，共享 dispatcher 单写声明驱动的 CLI transport；具名 caller 校验后投影 result，workflow 只消费真实 public invoke DTO。无新增授权状态、reviewer ledger 或业务 writer。
@@ -96,7 +96,7 @@ Readiness 拥有 Issue 来源信封、十维判断与中间结果提取。Clarif
 
 `ARCH-DOM-027`（#454 D443）：Bind 独占当前 session route 判断与官方 pointer 写入/校验。
 C2-C4 拥有 TaskId、live checkout、branch binding，C5 ledger 与 Fixed Fork adapter 分别拥有 resource
-ownership 和 schema-2 persistence。Bind 不从 TaskRef、路径、branch/HEAD 或旧 mapping 派生新 authority；
+ownership 和 schema 3 会话绑定的读写适配。Bind 不从 TaskRef、路径、branch/HEAD 或旧 mapping 派生新 authority；
 manual recovery 只补官方 pointer。
 
 `ARCH-DOM-030`（#454 generation 7 current）：official Fork task writer 独占

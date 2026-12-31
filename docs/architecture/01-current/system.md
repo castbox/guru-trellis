@@ -59,8 +59,8 @@ authority，不改变注册或生产图。
 
 `ARCH-CUR-039`　C4 负责本仓 TaskBranchBinding、建立分支和两条封闭 rebind 路由。持久绑定仅有 schema version、TaskId、generation、revision、branch name。本机路径、HEAD、会话和所有权载荷仅随调用传递。建立时核实 binding/ownership 四种组合，保留仍在的一侧。两侧均丢失时从 revision 0 建立。rebind 递增 revision 并校验已审 expected HEAD，不以候选标签代替实际内容。
 
-`ARCH-CUR-040`　C5 通过无路径适配器调用官方 schema-2 session store，后者独占会话写入。Guru adapter 只投影 TaskId/generation，缺 context key 返回 `explicit_task_mode`，
-session 写失败不回滚已建立的 lifecycle mutation。Ledger 以 TaskId/generation 保存 portable resource
+`ARCH-CUR-040`　C5 通过[无路径适配器](../../../trellis/skills/guru-team/runtime/task_lifecycle/session_adapter.py)调用官方会话存储，后者独占会话写入。Task 2.0 使用 [schema 3 会话绑定](../../../.trellis/delivery-contract.md#session-and-continuation)，包含 TaskId、generation 和可空的 `delivery_id`。绑定新 Task 时不选择 Delivery，重绑同一身份时保留既有选择。缺 context key 返回 `explicit_task_mode`，会话写入失败不回滚已完成的生命周期操作。
+Ledger 以 TaskId/generation 保存 portable resource
 incarnations 与 branch/revision，C4 只经既有 `OwnershipPort` 消费。唯一合法 candidate 自动选择，
 零/多个候选由用户选择，用户也可指定未发现 target；所有选择走同一 live validator。有效 current
 binding/ownership/incarnation 必须一致，但不把该检查升格为 strict selector。Active control loss

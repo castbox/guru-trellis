@@ -125,13 +125,13 @@ terminal cleaned receipt 仅供对应本机资源 consumer，不作为跨环境�
   `refs/heads/guru-task-lifecycle/*` control refs；same-checkout rebind只创建一个 absent ref并保持HEAD/index/worktree
   bytes，existing-target rebind只接受clean exact artifact与ancestor-compatible target。
 
-- `ARCH-INT-028`　官方 schema-2 session store 单写。C4 仅通过 `OwnershipPort` 读取 C5。校验已建立的 binding、ownership、incarnation 关系。自动选择唯一合法 candidate，零/多个由用户选择，显式未发现 target 仍经相同 live validator。
+- `ARCH-INT-028`　官方会话存储单写。当前 Task 2.0 的 Delivery 查询要求 schema 3 绑定，`delivery_id` 为空时返回 `no_current_delivery`。旧绑定由上游迁移后再执行。C4 仅通过 `OwnershipPort` 读取 C5。校验已建立的 binding、ownership、incarnation 关系。自动选择唯一合法 candidate，零/多个由用户选择，显式未发现 target 仍经相同 live validator。
   对 remote delivery 只按当前 incarnation 和 Git 祖先关系推进 HEAD，不引入 ledger-wide transaction token。
 
 - `ARCH-INT-029`　C6 组合创建与激活输入。`new_branch | existing_branch | existing_checkout` 分别投影实际新建或复用的 branch/
   worktree ownership，adopt route 不携带 provision disposition；context key 缺失仍完成 task lifecycle。Phase C 不读写旧 mapping/path。
 
-`ARCH-INT-030`　Bind 保留 `session_resumed`、`session_rebound`、`task_switched`、`reactivate_rebound`、`session_manually_recovered` 和 `binding_blocked` 的分流。另有 `explicit_task_mode`。成功只交最小 TaskLifecycleDTO，blocked 投影 ReasonDTO，直接消费者重新派生 TaskRef。
+`ARCH-INT-030`　Bind 的[五个成功出口](../../../trellis/skills/guru-team/packages/guru-bind-task-session/schemas/public-output.schema.json) `session_resumed`、`session_rebound`、`task_switched`、`reactivate_rebound`、`session_manually_recovered` 均交付 TaskLifecycleDTO（`task_id`、`lifecycle_generation`）和 `resume_target`。`explicit_task_mode` 只交付 TaskLifecycleDTO。直接消费者重新派生 TaskRef。`binding_blocked` 投影 ReasonDTO（`reason_code`、`reason_refs`）。
 
 `ARCH-INT-046`（#531、#752）：canonical workflow/Skill/registry、independent Delivery I/O/projection、installer managed spec 和 shared/Claude/Codex/Cursor 入口成套演进；22 平台声明由原 descriptor 管理，不覆盖 provider bundled 参考。matching Plan2 对同一 common-dir 的全部 eligible registered workspaces 保持完整 inventory，按原 binding 和 live checkout 选择唯一 authority；current-schema defer peer 经公共 V2 parser 与 authority 完整 parsed record 等价校验，保留原 bytes/modes 和业务元数据，不进入额外 lifecycle、session selection、Delivery 或 Guru private-owner conversion。source candidate、实际 installed 采用、同冻结计划 resume 和 rollback 分别提供证据；源码/CI 或同版本号不代替完整匹配 CLI/Core build 与目标 own installed runtime。旧冻结计划和 checkpoint 使用原 package pair 与原 anchors，不换包续跑。本轮 current-schema peer 的匹配 source、代表性多 workspace installed、恢复/回滚和未验证范围由[#752 唯一 Test](../../requirements-design-test-contributions/752-current-task-worktree-copies/test.md)拥有；新观察不改写 #531 截止点。旧 active/archived 公共数据仍归上游 Plan2，私有发布/收尾事实仍归原 Guru owner。
 
@@ -247,7 +247,7 @@ canonical 仍经原 preset/工具 owner 投影 dogfood、installed 和声明平�
 | --- | --- |
 | [ARCH-INT-008、ARCH-INT-011、ARCH-INT-012、ARCH-INT-013、ARCH-INT-017、ARCH-INT-018](./distribution-history.md#closeout) | superseded · Finalizer、guru-restore-archived-task、closing keyword、ADR-010 / EVD-028。后继 ARCH-INT-020、051、063，wrapper 仍按 Interface 选择 |
 | [ARCH-INT-015、ARCH-INT-016、ARCH-INT-019、ARCH-INT-020、ARCH-INT-021、ARCH-INT-022](./distribution-history.md#closeout) | historical · #392/#408/#419 及 #435/#436/#443 激活前投影。后继 ARCH-INT-030、032、033 与 #900 |
-| [ARCH-INT-023、ARCH-INT-024、ARCH-INT-025、ARCH-INT-027、ARCH-INT-028、ARCH-INT-029、ARCH-INT-030、ARCH-INT-031、ARCH-INT-032、ARCH-INT-033](./distribution-history.md#activation) | superseded · #452 默认集合与 #454 切片中的旧绑定、祖先要求、未激活状态。后继 ARCH-INT-023、033、051 |
+| [ARCH-INT-023、ARCH-INT-024、ARCH-INT-025、ARCH-INT-027、ARCH-INT-028、ARCH-INT-029、ARCH-INT-030、ARCH-INT-031、ARCH-INT-032、ARCH-INT-033](./distribution-history.md#activation) | superseded · #452 默认集合与 #454 切片中的旧绑定（含 schema 2 会话）、祖先要求、未激活状态。后继 ARCH-INT-023、033、051 |
 | [ARCH-INT-034、ARCH-INT-035、ARCH-INT-036、ARCH-INT-037、#503、EVD-049、EVD-051、EVD-052](./distribution-history.md#versions) | historical · #467 至 #503 的固定来源与当时升级观察。后继 ARCH-INT-014、060 |
 | [ARCH-INT-038、ARCH-INT-039、ARCH-INT-040、ARCH-INT-041、ARCH-INT-042、ARCH-INT-043](./distribution-history.md#versions) | historical · #382/#383/#468/#453/#250/#521 计数、旧激活和测试。现行 ARCH-INT-044、046、048 |
 | [ARCH-INT-044、ARCH-INT-045、ARCH-INT-046、ARCH-INT-055、ARCH-INT-058、ARCH-INT-059、ARCH-INT-060、#986](./distribution-history.md#adoption) | historical · #530、#531、旧 pin、示例投影与受管同步观察。现行 ARCH-INT-006、051、060 |
