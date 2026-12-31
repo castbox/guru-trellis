@@ -13,12 +13,12 @@ Read the [authority model](#authority-model), [knowledge boundaries](#complete-c
 [lifecycle](#stage-lifecycle), [project checks](#project-architecture-checks)
 and [routes](#stable-routes) for the current object. Apply
 [stage applicability](#stage-applicable-architecture-authority) throughout.
-Before acting, complete all sections triggered by the selected profile.
+Read all applicable rows. For nonplanning impact and promotion, also read [shared bindings](#nonplanning-impact-and-promotion).
 
 - Planning → [independent assessment](#independent-assessment-entry), [Planning](#planning-30) and [Delivery projection](#delivery-architecture-projection).
 - Other Delivery profiles → [Delivery projection](#delivery-architecture-projection).
   Implementation discovery and committed review also require [independent assessment](#independent-assessment-entry).
-- Promotion → [final integration and recovery](#final-integration-promotion-60--delivery-40).
+- Promotion, phase2 bootstrap and repair → [final integration and recovery](#final-integration-promotion-60--delivery-40).
 - Publication or acceptance → [downstream eligibility](#downstream-eligibility-entry).
   For archived sources also apply [read-only limits](#archived-read-only-sources).
 
@@ -773,20 +773,55 @@ fixed design or candidate even when a shared remote-tracking ref advances.
 Promotion still rereads live CURRENT and validates its own expected-current
 write boundary; it never grants or requires Task branch synchronization.
 
-## Final-integration promotion 6.0 / Delivery 4.0
-
-`promotion` selects `schema_version=6.0`; `delivery_promotion` selects
-`delivery-4.0`. Both require `stage=final_integration` and
-`sync_kind=promotion_required`. Nonplanning impact uses the matching `6.0 /
-delivery-4.0` input and owner-result schema; Planning, bootstrap, and repair
-retain their contracts (retired pre-6.0 / `MIGRATION-794` notes live in
-[historical-migrations.md](historical-migrations.md)).
+## Nonplanning impact and promotion
 
 For `baseline_current`, the owner result explicitly includes `baseline_identity`
 and `constitution_identity`, including no-impact work. Read both from the
 applicable authority: no-impact work retains the input baseline identity, and
-the constitution identity equals `constitution.identity`. Promotion's actual
-after-baseline identity follows the write boundary below.
+the constitution identity equals `constitution.identity`. For promotion, use the after identity defined below.
+
+Nonplanning impact and promotion use matching 6.0 / delivery-4.0 schemas. Supply both objects:
+
+- before_authority: git_revision, baseline_locator, constitution_locator and
+  change_contract_locator, with optional absent_locators. The absence list is a
+  unique subset of these three locator values. Omitted or empty means all three
+  files exist at git_revision. The validator reads that fixed Git tree: listed
+  paths must be absent and every unlisted path must be an existing readable
+  authority file. These facts locate the immutable before state for comparison.
+  When Planning/Bootstrap first establishes authority after that revision, the
+  owner reviews the complete new current files and their full candidate delta.
+  Declared absence never waives current authority, candidate or semantic gates. For committed Review, git_revision equals the fixed
+  committed_range.base_head. New CURRENT is a reviewed change and cannot prove
+  conformity to the original constraints.
+- candidate: head and content_identity, where content_identity is `sha256:`
+  followed by the guru-reviewed-content-1.0 digest. Capture it with
+  `bash .trellis/guru-team/skills/packages/guru-review-branch/scripts/reviewed-content-identity.sh --root . --include-worktree` at the checkout root.
+  This local consistency token proves neither semantic results nor authorization.
+  Existing metadata exclusions remain unchanged. The reviewer still reads the
+  complete tracked/untracked candidate and affected unchanged consumers.
+
+A current output exposes before_authority and the actual candidate only to the
+unique current-router consumer. That original owner uses the candidate to bind
+TaskCommit and implementation's committed candidate binding, or the matching current stage, and before_authority to retain the
+original comparison authority for committed Review and subsequent eligibility.
+Promotion projects post_candidate; impact projects its assessed candidate. Full
+review contents, target bytes, checks and recovery intent remain private.
+
+No-impact keeps no_change and adds no contribution, ADR, target intent or
+write. Later findings return to the earliest affected owner according to actual
+responsibility, behavior, compatibility and validation changes. Changed baseline
+or contribution statements require their matching correction and current
+Architecture result. An unchanged completed promotion is not repeated merely
+because HEAD changed. A changed candidate never borrows the old reviewed_promoted
+result; the original owner judges the needed assessment and checks afresh.
+
+## Final-integration promotion 6.0 / Delivery 4.0
+
+`promotion` selects `schema_version=6.0`; `delivery_promotion` selects
+`delivery-4.0`. Both require `stage=final_integration` and
+`sync_kind=promotion_required`.
+Planning, bootstrap and repair retain their contracts. See pre-6.0 / `MIGRATION-794` notes in
+[historical-migrations.md](historical-migrations.md).
 
 The public promotion input keeps Task/Delivery, mode/continuation, baseline,
 constitution, project contract, freshness and contribution sync target. Its
@@ -821,26 +856,6 @@ and necessary relationship/navigation. Preserve unaffected units and still-valid
 conditions from intervening promotions. Reconcile the whole combination before
 writing. Requirement-premise changes return to scope/Planning; changed
 implementation, interfaces or validation duties return to their original owners.
-
-Both current impact and promotion additionally supply:
-
-- before_authority: git_revision, baseline_locator, constitution_locator and
-  change_contract_locator, with optional absent_locators. The absence list is a
-  unique subset of these three locator values. Omitted or empty means all three
-  files exist at git_revision. The validator reads that fixed Git tree: listed
-  paths must be absent and every unlisted path must be an existing readable
-  authority file. These facts locate the immutable before state for comparison.
-  When Planning/Bootstrap first establishes authority after that revision, the
-  owner reviews the complete new current files and their full candidate delta.
-  Declared absence never waives current authority, candidate or semantic gates. For committed Review, git_revision equals the fixed
-  committed_range.base_head. New CURRENT is a reviewed change and cannot prove
-  conformity to the original constraints.
-- candidate: head and content_identity, where content_identity is `sha256:`
-  followed by the existing guru-reviewed-content-1.0 digest. Capture it through
-  the existing public reviewed-content identity command with --include-worktree;
-  this is a local consistency token, not semantic evidence or authorization.
-  Existing metadata exclusions remain unchanged. The reviewer still reads the
-  complete tracked/untracked candidate and affected unchanged consumers.
 
 The maintenance owner reads the complete candidate and all proposed target
 contents, then rereads expected-current and writes through ordinary file tools.
@@ -882,21 +897,6 @@ The current invocation uses no checkpoint. If a separate recovery situation
 needs a short-lived same-owner intent, retain only its non-reconstructible
 target contents under existing ignored-runtime ownership and delete it when
 its direct recovery consumer finishes. Never pass it downstream.
-
-A current output exposes before_authority and the actual candidate only to the
-unique current-router consumer. That original owner uses the candidate to bind
-TaskCommit and implementation's committed candidate binding, or the matching current stage, and before_authority to retain the
-original comparison authority for committed Review and subsequent eligibility.
-Promotion projects post_candidate; impact projects its assessed candidate. Full
-review contents, target bytes, checks and recovery intent remain private.
-
-No-impact keeps no_change and adds no contribution, ADR, target intent or
-write. Later findings return to the earliest affected owner according to actual
-responsibility, behavior, compatibility and validation changes. Changed baseline
-or contribution statements require their matching correction and current
-Architecture result. An unchanged completed promotion is not repeated merely
-because HEAD changed. A changed candidate never borrows the old reviewed_promoted
-result; the original owner judges the needed assessment and checks afresh.
 
 Bootstrap `bootstrap_foundation` and `delivery_bootstrap_foundation` accept
 `stage=planning|phase2`. The phase2 input is the existing maintenance projection

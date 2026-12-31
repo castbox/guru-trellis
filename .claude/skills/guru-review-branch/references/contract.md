@@ -223,8 +223,8 @@ candidate still binds a classified ref; an empty set cannot carry such a row.
 
 ### Archived Review
 
-The independent `delivery_archived_review` reads the exact archive, actual
-current-generation Completion/Closure and selected Delivery planning_root.
+For `delivery_archived_review`, bind the archive Task, delivery_key, HEAD and live PR payload snapshot.
+Read the exact archive, current-generation Completion/Closure and selected Delivery planning_root.
 It requires committed plans/summary, completely clean checkout, exact registered
 branch, selected local/live base, one current Open Ready PR and current payload
 snapshot. It does not consume current Check or write active Delivery gates.
@@ -238,10 +238,10 @@ authored semantic result. Its only outcomes are `archived_review_passed` and
 preserves actual open findings or proposals instead of relabeling them as
 external failures, and never routes to restoration or implementation.
 Existing recorder/check/invoke commands validate this new variant and retire
-it on either successfully projected exit. Ordinary schema 7.0 remains exact
+it on either successfully projected exit. Ordinary schema 8.0 remains exact
 and does not accept this new variant or change its blocked semantics.
 
-The `archived_review_passed` DTO contains task_ref, branch_review_commit A,
+The `archived_review_passed` DTO contains task_ref, delivery_key, branch_review_commit A,
 pr_payload_snapshot_sha256 and reviewed_base_head B, plus exit_id. Its sole
 current consumer is the `legacy-archived-review-disposition-required` stop.
 It is read-only historical evidence, not a seed for Delivery, Completion or
