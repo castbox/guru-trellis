@@ -43,9 +43,13 @@ class InstalledEntryLocationTests(unittest.TestCase):
                     self.assertIn(name, text)
                 self.assertTrue((package / "scripts" / name).is_file())
                 self.assertTrue(os.access(package / "scripts" / name, os.X_OK))
-        for relative in set(re.findall(r"(?:schemas|examples)/[A-Za-z0-9_.-]+\.json", text)):
-            with self.subTest(skill=skill, asset=relative, discovery=discovery):
-                self.assertTrue((package / relative).is_file(), relative)
+        for reader in [discovery / "SKILL.md", *(discovery / "references").glob("*.md")]:
+            # A schema $id URL names a contract, not a package file.
+            local = re.sub(r"https?://[^\s`]+", "", reader.read_text(encoding="utf-8"))
+            assets = re.findall(r"(?:schemas|examples)/[A-Za-z0-9_.-]+\.json", local)
+            for relative in set(assets):
+                with self.subTest(reader=reader, asset=relative):
+                    self.assertTrue((package / relative).is_file(), relative)
 
     def test_canonical_contracts_resolve_to_real_package_assets(self) -> None:
         for skill in ENTRIES:

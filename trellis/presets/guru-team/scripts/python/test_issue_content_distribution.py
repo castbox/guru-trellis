@@ -23,6 +23,29 @@ class IssueContentDistributionTest(unittest.TestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.tearDown)
 
+    def checked_links(self, reader: Path) -> set[tuple[Path, str]]:
+        text = reader.read_text(encoding="utf-8")
+        links = set()
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            path, _, anchor = link.partition("#")
+            target = (reader.parent / path).resolve() if path else reader.resolve()
+            self.assertTrue(target.is_file(), f"{reader} -> {link}")
+            if "#" in link:
+                self.assert_heading(target, anchor, reader)
+            links.add((target, anchor))
+
+        # Workflow handoffs use code spans with repository-relative paths.
+        for path, anchor in re.findall(r"`((?:\.trellis|trellis)/[^`\s]+\.md)#([^`]+)`", text):
+            root = self.fixture.repo if path.startswith(".trellis/") else self.fixture.guru_root
+            self.assert_heading(root / path, anchor, reader)
+        return links
+
+    def assert_heading(self, target: Path, anchor: str, reader: Path) -> None:
+        # GitHub keeps hyphens and underscores and replaces each space separately.
+        headings = re.findall(r"^#{1,6} +(.+)$", target.read_text(encoding="utf-8"), re.MULTILINE)
+        slugs = {re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-") for title in headings}
+        self.assertIn(anchor, slugs, f"{reader} -> {target}#{anchor}")
+
     def test_shared_body_and_entry_links_survive_install_and_reapply(self) -> None:
         from guru_platform_inventory import PLATFORM_FLAGS, selected_skill_roots
 
@@ -31,12 +54,12 @@ class IssueContentDistributionTest(unittest.TestCase):
         clarify = "guru-clarify-requirements"
         body = Path(clarify) / "references/issue-content.md"
         review_body = Path(clarify) / "references/issue-review-comment.md"
-        platform_assets = [
-            body,
-            review_body,
-            Path("guru-review-change-request/references/issue-intake.md"),
-            Path("guru-author-task-plan/references/planning-body.md"),
-        ]
+        intake = Path("guru-review-change-request/references/issue-intake.md")
+        scope = Path(clarify) / "references/scope-continuation.md"
+        planning = Path("guru-author-task-plan/references/planning-body.md")
+        candidate = Path("guru-author-task-plan/references/delivery-candidate-operations.md")
+        design = Path("guru-author-task-plan/templates/delivery-design.md")
+        content_readers = [review_body, intake, planning]
         example_assets = [
             Path(clarify) / "examples/issue-content" / kind / "process.md"
             for kind in ("brief", "detailed", "revision", "acceptance-boundary")
@@ -47,10 +70,28 @@ class IssueContentDistributionTest(unittest.TestCase):
             "guru-create-issue",
         )
         for owner in owners:
-            platform_assets.append(Path(owner) / "SKILL.md")
+            content_readers.append(Path(owner) / "SKILL.md")
             contract = Path(owner) / "references/contract.md"
             if (source / contract).exists():
-                platform_assets.append(contract)
+                content_readers.append(contract)
+
+        required_links = {
+            Path("guru-review-change-request/SKILL.md"): [intake],
+            Path("guru-clarify-requirements/SKILL.md"): [scope, review_body],
+            Path("guru-clarify-requirements/references/contract.md"): [scope],
+            Path("guru-create-issue/SKILL.md"): [review_body],
+            Path("guru-author-task-plan/SKILL.md"): [candidate],
+            Path("guru-author-task-plan/references/authoring.md"): [scope, candidate],
+            Path("guru-create-task-commit/SKILL.md"): [candidate],
+            Path("guru-create-task-commit/references/contract.md"): [candidate],
+            body: [planning],
+            scope: [planning, Path("guru-author-task-plan/templates/task-prd.md")],
+            intake: [Path(clarify) / "references/standalone-issue-review.md"],
+            design: [planning, candidate],
+            candidate: [],
+        }
+        for reader in content_readers:
+            required_links.setdefault(reader, []).append(body)
 
         # Both the full runtime tree and every declared discovery tree must
         # resolve the same cross-package reference after real installation.
@@ -71,71 +112,30 @@ class IssueContentDistributionTest(unittest.TestCase):
                     with self.subTest(projection=root, absent_example=relative):
                         self.assertFalse((root / relative).exists())
 
+            for entry in ("workflow.md", "references/routing.md"):
+                self.checked_links(self.fixture.workflow_src / entry)
+
             for root in roots:
-                for relative in platform_assets:
-                    with self.subTest(projection=root, asset=relative):
+                readers = required_links.copy()
+                if root == runtime_root:
+                    readers.update({example: [body] for example in example_assets})
+                for relative, required in readers.items():
+                    with self.subTest(projection=root, reader=relative):
+                        reader = root / relative
                         expected = (source / relative).read_bytes()
                         self.assertTrue(expected, f"empty content asset: {relative}")
-                        self.assertEqual((root / relative).read_bytes(), expected)
+                        self.assertEqual(reader.read_bytes(), expected)
+                        links = self.checked_links(reader)
+                        targets = {target.relative_to(root.resolve()) for target, _ in links}
+                        for target in required:
+                            self.assertIn(target, targets, reader)
+                        for target in targets:
+                            self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
+                        if relative == intake:
+                            self.assertNotIn("contract.md", {target.name for target in targets}, reader)
+                            self.assertIn((reader.resolve(), "ten-readiness-dimensions"), links)
 
-                # Follow the entry links in the installed tree, including cross-package
-                # TaskCommit -> Author and Author -> Clarify references.
-                scope = Path(clarify) / "references/scope-continuation.md"
-                candidate = Path("guru-author-task-plan/references/delivery-candidate-operations.md")
-                for reader, target in (
-                    ("guru-review-change-request/SKILL.md", Path("guru-review-change-request/references/issue-intake.md")),
-                    ("guru-clarify-requirements/SKILL.md", scope),
-                    ("guru-clarify-requirements/references/contract.md", scope),
-                    ("guru-author-task-plan/references/authoring.md", scope),
-                    ("guru-author-task-plan/SKILL.md", candidate),
-                    ("guru-author-task-plan/references/authoring.md", candidate),
-                    ("guru-create-task-commit/SKILL.md", candidate),
-                    ("guru-create-task-commit/references/contract.md", candidate),
-                ):
-                    with self.subTest(projection=root, reader=reader, target=target):
-                        entry = root / reader
-                        links = re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", entry.read_text(encoding="utf-8"))
-                        resolved = {(entry.parent / link).resolve() for link in links}
-                        self.assertIn((root / target).resolve(), resolved)
-                        self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
-
-                readers = [root / relative for relative in platform_assets]
-                if root == runtime_root:
-                    readers.extend(root / relative for relative in example_assets)
-                for reader in readers:
-                    links = re.findall(r"\]\(([^)]+)\)", reader.read_text(encoding="utf-8"))
-                    content_links = [
-                        link for link in links
-                        if link.split("#", 1)[0].endswith("issue-content.md")
-                    ]
-                    if reader != root / body:
-                        self.assertTrue(content_links, f"missing content locator: {reader}")
-                    for link in content_links:
-                        resolved = (reader.parent / link.split("#", 1)[0]).resolve()
-                        self.assertEqual(resolved, (root / body).resolve())
-                        self.assertEqual(resolved.read_bytes(), (source / body).read_bytes())
-
-                for owner in (clarify, "guru-create-issue"):
-                    reader=root/owner/"SKILL.md"
-                    review_links=[link for link in re.findall(r"\]\(([^)]+)\)",reader.read_text()) if link.endswith("issue-review-comment.md")]
-                    self.assertTrue(review_links)
-                    for link in review_links:
-                        self.assertEqual((reader.parent/link).resolve(),(root/review_body).resolve())
-
-                # The common body's source-preservation dependency and runtime
-                # example links must also resolve in each real projection.
                 reader = root / body
-                links = re.findall(r"\]\(([^)]+)\)", reader.read_text(encoding="utf-8"))
-                planning_links = [
-                    link for link in links
-                    if link.split("#", 1)[0].endswith("planning-body.md")
-                ]
-                self.assertTrue(planning_links)
-                for link in planning_links:
-                    target = (reader.parent / link.split("#", 1)[0]).resolve()
-                    expected = Path("guru-author-task-plan/references/planning-body.md")
-                    self.assertEqual(target, (root / expected).resolve())
-                    self.assertEqual(target.read_bytes(), (source / expected).read_bytes())
                 process_paths = re.findall(
                     r"`(\.trellis/guru-team/skills/packages/[^`]+process\.md)`",
                     reader.read_text(encoding="utf-8"),

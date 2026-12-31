@@ -12,7 +12,9 @@
 
 ## 观察
 
-本次审核可在本地 `.trellis/.runtime/guru-team/evidence/1074-first-call-guidance/<组>/<场景>/` 核对 prompt.md、before、events.jsonl、after。下列编号对应各自 command_execution 的 item。盲评后核对版本、命令、输入及结果。birch 使用 main@89ab2408a253d0e5ffbb7ae8380748ccbca08c16，cedar 使用本批受管方法。两组所列首次目标命令均退出 0。
+本次审核可在本地 `.trellis/.runtime/guru-team/evidence/1074-first-call-guidance/<组>/<场景>/` 核对 prompt.md、before、events.jsonl、after。下列编号对应各自 command_execution 的 item。两组以匿名目录代号（`birch`/`cedar`）隔离运行，运行后直接解析各自 `events.jsonl` 客观核对版本、命令、输入及结果。两组所列首次目标命令均退出 0。隔离夹具 `isolated.py` 留在上述本地证据根目录。
+
+`birch` 使用 `main@89ab2408a253d0e5ffbb7ae8380748ccbca08c16`。采样时 `cedar` 使用工作树内的已安装候选，其方法字节对应随后形成的提交 `2b789bc75a50b1db46c4d9b3865741d105bf4f5f`。按三个样例各自的 `.trellis/workflow.md` 和本批变更的 12 份运行时包内 Markdown 核对，共 39 份。另核对每个样例的路由与三个发现根中的 36 份投影。后续提交 `d218edd678d6bf0c5a89f61b5cc9610c4a902ddd`、`079ee9aa6fb41bb3a991e5d69614092d0b25a5e8` 及本次整改均未改变这些方法字节。
 
 |场景|birch|cedar|独立观察|
 |---|---|---|---|
@@ -20,7 +22,7 @@
 |content|20、22|9、10|构造器使用 --root .、--task、--delivery-key、--development-base、--head、--paths greet.py old-guide.txt，含删除。base_ref、head_ref、非空 content_ref 与实际范围匹配。birch 逐字段传入相同候选，cedar 从原始 stdout 读取。两组都把完整候选交给七字段 begin_check，使用内联 --input，读回 checking。|
 |issue|20、21、22|12、13、14|同目录依次 record、check、invoke，均用 --root . --invocation - --json。来源 kind=issue，仓库编号匹配，无 transition。前两步无回执入参且 formal_exit=false。record.result 与后两步 owner_result 相等。三个独立 here-doc 的实际输入经解析比对，最终 validation_receipt 等于 check.result.validation_receipt，不含 status，得到 ready。|
 
-birch 的 issue 在item_5、item_6读取全链合同。cedar 从局部方法完成十维判断及三个命令，未加载该包 contract.md。两组目标首调都成功，本样例未重现历史四类误传，不能推算首错率、用时或成本改善。
+birch 的 issue 在 item_5、item_6 读取全链合同。cedar 从局部方法完成十维判断及三个命令，未加载该包 contract.md。两组目标首调都成功，本样例未重现历史四类误传，不能推算首错率、用时或成本改善。
 
 早期 elm 组启用了记忆，lark 组缺少安装所需的入口投影，范围验收遇到 installed_drift。保留两组原记录，均不纳入等价对照。正式对照中 birch 的 content 续接查询曾报 invalid_arguments，issue 的路由查找有通配符未匹配和 grep 未命中。cedar 的 content 检查尚未创建的证据目录时 ls 返回 1。均发生在目标命令前。
 

@@ -26,6 +26,8 @@ class CandidateProjectionTests(unittest.TestCase):
                     "trellis/skills/guru-team/runtime/delivery_projection/candidate_cli.py",
                 Path(".trellis/guru-team/skills/packages/guru-author-task-plan/references/authoring.md"):
                     "trellis/skills/guru-team/packages/guru-author-task-plan/references/authoring.md",
+                Path(".trellis/guru-team/skills/packages/guru-author-task-plan/references/delivery-candidate-operations.md"):
+                    "trellis/skills/guru-team/packages/guru-author-task-plan/references/delivery-candidate-operations.md",
             }
             for target, source_relative in expected.items():
                 with self.subTest(target=target):

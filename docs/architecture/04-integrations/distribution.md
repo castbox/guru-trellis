@@ -100,7 +100,7 @@
 
 `ARCH-INT-054`（#599）：现有 managed-spec 映射将唯一清晰写作正文安装到 `.trellis/spec/workflow/clear-technical-writing.md`。有界 AGENTS、canonical workflow 的 Phase Index/continuation、公共 Guru Skills 及 22 个声明平台的 Guru finish 入口引用该正文；不修改官方 `trellis-*` 资产。已有安装通过匹配 workflow 更新和完整 preset reapply 采用，原用户区块与 `.new`/`.bak` 冲突机制保持。实际 Codex 加载、恢复、独立 child 及缺失后恢复与安装投影分别由[唯一 Test](../../requirements-design-test-contributions/599-clear-technical-writing/test.md)记录；不推定其他平台行为、业务安装或完整 Upgrade/Release 矩阵通过。
 
-`ARCH-INT-058`　preset 将四类规划正文资产和嵌套过程示例递归安装至 Author 运行时包。
+`ARCH-INT-058`　preset 将 `guru-author-task-plan` 的共享正文 `references/planning-body.md`、四类规划模板 `templates/{task-prd,delivery-prd,delivery-design,delivery-implement}.md` 和嵌套过程示例 `examples/planning-body/**` 递归安装至 Author 运行时包。所选平台发现根按白名单接收共享正文和四份模板，示例仅留在运行时包。规划写作和范围入口引用同一正文，不复制语言规范或模板规则。分发不修改上游 seed、generator、hook 或官方 Agent。已有项目通过匹配的 workflow 和 preset 更新，保留用户本地修改与 `.new`、`.bak` 冲突处理机制。
 
 `ARCH-INT-059`　preset 将 Issue 共同正文与示例递归安装至 Clarify 运行时包。`guru-clarify-requirements`、`guru-review-change-request` 和 `guru-create-issue` 按各自职责读取同一份 [Issue 内容规范](../../../trellis/skills/guru-team/packages/guru-clarify-requirements/references/issue-content.md) 和原 Author 来源规则。Clarify 运行时包提供简略请求、详细缺陷、局部修订和验收边界四个过程示例（含 `acceptance-boundary`）。平台发现根只接收白名单文件，示例留在运行时包。保留语言规则、上游 seed/generator/hook/official agents、写入、freshness 和恢复职责。已有安装按匹配 workflow 与 preset/packages 更新并核用户文件、sidecar 和 reapply。
 
