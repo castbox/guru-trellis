@@ -1,13 +1,15 @@
 # Design Constitution
 
-Authority identity：`guru-trellis-design-constitution-v1`；状态：`current`；适用范围：Guru Team Trellis extension repository。本文是五项设计原则正文与解释的唯一项目 authority；公共 Skill、schema、fixture、task artifact 与 `.trellis/spec` 只可引用 identity/short name，不得复制本文或把它转成机械评分表。
+Authority identity：`guru-trellis-design-constitution-v2`；状态：`current`；适用范围：Guru Team Trellis extension repository。本文是五项设计原则正文与解释的唯一项目 authority；公共 Skill、schema、fixture、task artifact 与 `.trellis/spec` 只可引用 identity/short name，不得复制本文或把它转成机械评分表。
+
+**先按消费者与演进轴确定职责，再审机制。** Agent 负责理解、规划和决策。专业工具负责精确执行。独立、可复现的证据决定是否满足当前合同。五项原则共同适用。
 
 | Identity | Short name | Current principle |
 | --- | --- | --- |
 | `mature-practice-applicability` | 成熟实践与适用性 | 优先采用官方、成熟、可维护的扩展面与工程实践，但每次必须结合当前 task 的真实边界、风险和证据判断适用性；不因惯例本身制造无 consumer 的机制。 |
 | `concept-semantic-completeness` | 概念与语义完整性 | 每个进入公共合同的概念必须有唯一 identity、owner、状态、边界、关系与生命周期；缺失适用语义时 fail closed，不以 optional 空字段或脚本默认值冒充判断。 |
 | `cohesion-change-isolation` | 职责内聚与变化隔离 | 语义判断、确定性执行、项目 authority 与 task-local contribution 各归唯一 owner；跨边界只交换最小 typed projection，并行 task 不直接竞争 shared current。 |
-| `minimum-necessary-complexity` | 最小必要复杂度 | 只实现当前已批准 Requirement 与 Acceptance 必需的最小充分能力；全部新增能力都须有当前、可追踪且可验证的必要性，不为假设中的未来需求预留。真实当前职责与兼容边界按本 authority 的解释保留；未来需求出现后通过新 requirement/task 演进。 |
+| `non-speculative-low-coupling` | 无投机机制与低耦合 | 只引入当前有效需求与验收可追踪、可验证的必要机制。按独立演进的场景分开上层入口和契约，仅下沉没有上层语义的共用能力。保留当前真实职责和兼容边界。未发生的需求留待新任务处理。 |
 | `debt-one-way-convergence` | 技术债务单向收敛 | 新能力优先 `target_native`；保留 legacy 时必须选择可审查的局部收敛路径、明确 owner/GAP/退出与删除条件，禁止新增第二 authority、扩大无退出双写或让旧路径重新成为默认。 |
 
 使用这些原则时，Architecture semantic owner 只记录与当前 task 真实冲突、权衡、例外或不足相关的 identity 和 evidence。未命中的原则不创建空白 verdict；no-impact/current-conforming task 不创建 contribution 或 ADR。
@@ -22,7 +24,9 @@ Authority identity：`guru-trellis-design-constitution-v1`；状态：`current`�
 
 设计与 Review 的具体必要性、替代比较及结论承接方法，由原 Architecture owner 的 Adopted-mechanism review 唯一拥有。使用现有设计、贡献及审核结果，不新增逐字段审批表、公共字段或永久台账。
 
-## 最小必要复杂度的适用范围
+## 无投机机制与低耦合的适用范围
+
+按[跨栈规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md)划分领域与契约。用依赖检查、契约校验和受影响包的实际结果核对隔离性。清退前用只读工具核实存量与消费者。减少文件、接口或 Issue 数量不能证明独立场景应共享上层职责。
 
 新增字段或公共 DTO 属性、状态/转换/枚举值、API/typed exit/callback/plugin point/公共接口、配置/feature switch/策略入口、持久化/缓存/锁/双读写/compatibility layer、metadata/extensions/reserved 等通用扩展容器，以及 wrapper/抽象层/规则引擎/通用机制，都按同一原则审查。
 
@@ -54,3 +58,7 @@ Planning、Phase 2 与完整 Branch Review 各自读取当前 authority、适用
 | C466-04 边界中的 future candidate | 当前无 plugin consumer，只在 limitation/follow-up candidate 说明以后出现真实第三方场景再另开 requirement/task；当前 Schema、API、配置和实现均无预留。对照：从这段备注自动生成 reserved 字段和空分支。 | 边界记录可成立，不产生实现 obligation；自动生成的机制返回修订。 |
 | C466-05 被投机内容污染的 Requirement | 已批准 PRD 写入“为未知未来 provider 预留多个状态”，当前 provider/触发/consumer/Acceptance 均不存在；功能实现全绿。对照：已批准分阶段 Initiative 的当前阶段确实需要已确定的迁移状态，具名后继阶段已消费且有当前 Acceptance。 | 前者产生 requirement-authority 冲突，经 Architecture -> Planning/澄清修订，取得新 current 后重审，不能执行者删 scope 或继续 pass；后者依据当前阶段合同审查，批准本身不是唯一证据。 |
 | C466-06 必要抽象与未来抽象 | 当前合同要求语义 judgment 与 deterministic execution 由不同 owner 承担，两个已存在 caller 共用同一职责；职责隔离与维护边界已有依据。删除整个抽象及职责虽可能使一组功能测试仍绿，却违反当前 owner 合同；以更薄实现替换仍须承担职责。对照：无第二 caller 的新规则引擎只预测未知未来规则。 | 有当前职责依据的抽象可成立，替代实现接受独立机制审查；未来引擎返回 remove/replace。功能绿测不能代替全合同判断。 |
+
+## 历史适用范围
+
+固定前驱 `59148972329ad1cb6016cc3ac91dba0dcca9284e` 的同路径为 `guru-trellis-design-constitution-v1`。历史贡献与归档中的 `minimum-necessary-complexity` / 最小必要复杂度只读保留。旧项目与在途任务的适用及退出条件见[独立演进决定](../adr/independent-evolution.md)。

@@ -2,7 +2,7 @@
 
 `guru-trellis-architecture` · `evidence_bound`。按[根入口](../README.md)选定阶段适用的完整 Git revision 和本页相对路径。原 Architecture owner 通过 [change contract](../06-governance/change-contract.md) 整合，依据限于各 `ARCH-CUR-*` 单元的 source、Test 或 Release 对象。知识生效、门禁结果和软件发布分别判断。
 
-**跨技术栈清洁设计与注意力机制置顶不变量**：所有受管工作流规范、权威文档以及需求、规划、架构评估、规划审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review 和 Task-free 的各责任方统一执行 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 四层边界（未经业务目标要求的 9 类防御/伪安全机制当轮剔除；用户显式确认的核心业务交付物按真实必要性设计且不泛化为技术理由豁免；真实认证、服务端权限/归属过滤、敏感信息脱敏与标准密码哈希保留；传输协议固有 `timeout/cancel` 与既有有界 LLM 调用重试按原合同保留），并采用“通用原则置顶（Primacy）、机械接口居中、按阶段/profile/出口限定的终检置尾（Recency）、历史批次说明置底或按需分文件”布局。
+**按演进轴划分职责。** 需求、规划、架构评估、审批、实施与自检、分支审核和 Task-free 各责任方均按[跨栈规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md)生成方案，核对十类约束与四层适用边界，以独立工具结果验证。受管规范与权威文档将通用原则和职责置顶，机械接口居中。按阶段、场景与出口加载完整适用方法并在调用前终检。沿革置底或分文件读取。
 
 ## 运行拓扑
 
@@ -114,11 +114,11 @@ TaskId/generation、session/branch binding 和资源归属；旧格式保留 Tas
 
 `ARCH-CUR-011`　标准 Task 在 Planning、符合条件的 implementation discovery、实施与整合、提交后的完整区间 Review、Publication 和 Acceptance/Finish 按阶段重读基线、宪法与项目变更合同。只消费稳定 typed route。Planning 用双目的 3.0，非 Planning impact/promotion 用 6.0（Delivery 4.0），bootstrap/repair 保留 2.0。
 
-`ARCH-CUR-012`　`guru-trellis-design-constitution-v1`、`guru-trellis-architecture-change-contract-v1` 和 `guru-trellis-architecture-convergence@1` 约束 Task 隔离贡献、必要 ADR 与按 expected-current 单写的整合。独立审核时机见 ARCH-CUR-070。
+`ARCH-CUR-012`　`guru-trellis-design-constitution-v2`、`guru-trellis-architecture-change-contract-v1` 和 `guru-trellis-architecture-convergence@1` 约束 Task 隔离贡献、必要 ADR 与按 expected-current 单写的整合。独立审核时机见 ARCH-CUR-070。
 
-## ARCH-CUR-050：最小必要复杂度反投机消费
+## ARCH-CUR-050：无投机机制与低耦合
 
-`ARCH-CUR-050`　唯一 [design constitution](../00-foundation/design-constitution.md) 承接 `minimum-necessary-complexity` 的当前必要性解释和 C466-01..06；[change contract](../06-governance/change-contract.md) 与原 Architecture/Check/Branch Review owners 消费适用结论及既有修订回程。五原则、公共 I/O/schema/runtime/exit 不变，无新 ADR/GAP/owner/compatibility layer。
+`ARCH-CUR-050`　[设计宪法](../00-foundation/design-constitution.md)解释 `non-speculative-low-coupling` 与 C466-01..06。Architecture、Check 和 Branch Review 按[变更合同](../06-governance/change-contract.md)核对必要性与独立演进边界，保留原修订路径。[架构包](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md)按[适用版本](../adr/independent-evolution.md)接受完整原则对，保持五项结构与出口。验证范围见 [T1077](../../test/current/behavior-validation-method.md)。
 
 - `ARCH-CUR-019`（`source_confirmed` + `reviewed`）：#240 / PR #346 建立独立
   `guru-qualify-solution-mechanism` semantic owner；它与 normal-scenario qualification 分离，禁止
@@ -170,8 +170,8 @@ Clarify 的三个 [Schema2 范围入口](../../../trellis/skills/guru-team/packa
 
 ## #986 跨技术栈正负向工程规范与注意力收敛（关联 `ARCH-CUR-068` / `ARCH-CUR-072` / `ARCH-CUR-073`）
 
-- 新增跨技术栈工程设计与反防御受管工作流规范 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 与历史验证参考 [quality-guidelines-historical.md](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md)，在声明式清单模块 `preset_managed_inventory.py` 的 `MANAGED_SPEC_PATHS` 中注册并经安装器分发至目标仓库 `.trellis/spec/workflow/`，在不复制本仓 `design-constitution.md` 五原则正文的前提下为目标仓库单写 6 项正向设计要求、9 类负向信号与四层适用边界。
-- `clear-technical-writing.md` 收敛为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界（100% 保留 `GTW-001`–`GTW-012` 语义、开放式脱敏占位示例及副作用/权限原 owner 边界）；`Adopted-mechanism review` 提取为独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`；`quality-guidelines.md#test-and-validation-value` 统一跨包有界读取至 `## Validation Scope Ownership` 前停止并保留 `#250`/`#577`/`#636 & #794` 现行验证规则；7 个需求/规划/架构/Task-free Skill 按“核心语义置顶、机械接口居中、按阶段/profile/出口限定的 `Pre-Invoke Semantic Self-Check` 置尾”收敛，合并三段重复 `Qualification Applicability` 为单段（严格保留各 caller 原 profile 与直接 prelude 检查边界）并将历史 `MIGRATION / Retired / pinned-old` 说明移入按需 `references/historical-migrations.md`。全部公共 Skill API、封闭 JSON Schema、typed exits 与路由图保持不变；实际验证与未验证边界由 [#986 Test（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 Test（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md) 拥有。
+- 新增跨技术栈工程设计与反防御受管工作流规范 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 与历史验证参考 [quality-guidelines-historical.md](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md)，在声明式清单模块 `preset_managed_inventory.py` 的 `MANAGED_SPEC_PATHS` 中注册并经安装器分发至目标仓库 `.trellis/spec/workflow/`，在不复制本仓 `design-constitution.md` 五原则正文的前提下为目标仓库单写六项正向设计要求、十类负向信号与四层适用边界。
+- `clear-technical-writing.md` 收敛为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界（100% 保留 `GTW-001`–`GTW-012` 语义、开放式脱敏占位示例及副作用/权限原 owner 边界）；`Adopted-mechanism review` 提取为独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`；`quality-guidelines.md#test-and-validation-value` 统一跨包有界读取至 `## Validation Scope Ownership` 前停止并保留 `#250`/`#577`/`#636 & #794` 现行验证规则；7 个需求/规划/架构/Task-free Skill 按“核心语义置顶、机械接口居中、按阶段/profile/出口限定的 `Pre-Invoke Semantic Self-Check` 置尾”收敛，合并三段重复 `Qualification Applicability` 为单段（严格保留各 caller 原 profile 与直接 prelude 检查边界）并将历史 `MIGRATION / Retired / pinned-old` 说明移入按需 `references/historical-migrations.md`。该批次的公共 Skill API、封闭 JSON Schema、typed exits 与路由图保持不变；实际验证与未验证边界由 [#986 Test（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 Test（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md) 拥有。
 
 ## 整合与审核
 

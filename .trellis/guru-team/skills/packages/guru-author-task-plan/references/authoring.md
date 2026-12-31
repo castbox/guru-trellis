@@ -1,5 +1,19 @@
 # Current requirements and Delivery planning authoring contract
 
+## Reading map
+
+Read each applicable section completely before its step. For every profile,
+start with [identity](#identity-input-and-authority) and [body loading](#profile-specific-body-loading)
+using the selected row. Before returning, apply [preservation](#content-and-semantic-preservation)
+and [gate, exits and recovery](#gate-typed-exits-and-recovery) within that stage.
+
+- Scope only → [whole-Task requirements](#whole-task-requirements-without-task-planning).
+- Every Delivery → [identity and selected profile](#eight-delivery-profiles).
+  Before forming or consuming a candidate or writing a solution, read [candidate formation](#requirements-and-candidate-before-substantive-solution-writing).
+  For solution or execution writing, read [solution, policy and context](#solution-writing-and-complete-positive-capability).
+- Before selecting B or constructing a committed Candidate → [fixed range](#fixed-delivery-range).
+  On revision load all affected rows and the corresponding sections before editing.
+
 ## Identity, input and authority
 
 This is the sole planning writer. Before each write batch resolve the same
@@ -128,20 +142,9 @@ solution and acceptance, refreshing only dependent judgments.
 Converge PRD without lowering accepted scope to fit current Architecture.
 Identify interfaces, mechanisms, ordering, compatibility and semantic owners.
 Enforce `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` when
-forming candidates and solutions: keep single responsibility and clean
-entry/domain/utility decoupling (separating business identity, persisted
-literals, and display copy), derive the shortest direct feasible path to the
-supported caller's promised result (Pure Read queries, batch I/O), and reject
-in-round any unrequested feature switches/config gates, config key/value test
-assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipts,
-non-accounting ledgers/internal business versions, token/call/rate/retry budgets,
-multi-level fallbacks/speculative hooks, or non-security-framework custom
-encryption, HMAC/JWT signing, `KeyRing` rotation, TTL, replay nonces, and
-tamper-proof digest chains—admitting a listed mechanism only when explicitly
-user-confirmed as the core business deliverable itself (never for generic
-technical rationale), while preserving genuine auth, server-side
-permission/ownership filtering, secret redaction, standard password hashing,
-inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
+forming candidates and solutions. Model each axis separately and identify
+the tool observation that will verify isolation. Apply all four boundaries
+and remove unsupported machinery and forced coupling this round.
 For asynchronous choices, follow completion through
 the usable result; an earlier acceptance response is not completion.
 Read the standalone

@@ -5,6 +5,10 @@ description: Maintain and assess the repository Architecture Baseline, including
 
 # Guru Maintain Architecture Baseline
 
+- **Generate** — Compare the applicable constitution, owners and dependency directions with each independent change axis.
+- **Boundary** — Keep scene semantics out of shared atoms. Retain real compatibility with an owner and exit condition.
+- **Verify** — Check affected consumers against dependency and contract evidence. Verify each promoted target by readback.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -15,7 +19,7 @@ progress or missing-path diagnostics until loaded). Apply
 `.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards`,
 `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`,
 and `.trellis/spec/workflow/workflow-contract.md#interaction-budget` within
-this owner's authority-first order. Load [references/contract.md](references/contract.md) completely before acting.
+this owner's authority-first order. Read the [contract map](references/contract.md#reading-map) and complete all required sections before acting.
 Also read [references/adopted-mechanism-review.md](references/adopted-mechanism-review.md)
 and `.trellis/guru-team/skills/packages/guru-maintain-requirements-design-test-ssot/references/current-knowledge.md`.
 
@@ -27,37 +31,13 @@ Delivery `delivery_bootstrap_foundation`, `delivery_promotion`, `delivery_repair
 and `delivery_task_impact_sync` (`candidate_assessment`, `final_plan`,
 `implementation_discovery`, `branch_review`, `publication`).
 
-During independent `candidate_assessment`, `final_plan`, `implementation_discovery`,
-`branch_review`, and baseline `promotion` / `repair`, enforce the project's
-design constitution together with `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`
-and `adopted-mechanism-review.md`:
-
-- **6 Positive Anchors & Document Primacy Rule**: single responsibility & clean
-  entry/domain/utility decoupling (separating business identity, persisted
-  literals, and display copy); shortest direct completion path (Pure Read queries,
-  batch I/O); complete real business branch & structured error coverage;
-  subtraction-first direct convergence (`target_native` preferred, deleting
-  retired/consumerless assets without hack fallbacks); env/client-version &
-  out-of-band one-off migration decoupling; behavior-driven validation. **When
-  authoring or promoting Architecture Baseline and domain authority documents,
-  always keep universal principles and absolute boundaries at the top (primacy
-  zone), and place historical task evolution notes and named
-  transitional/exception qualifiers at the bottom or in separate historical/index files.**
-- **9 Negative Signals & 4-Layer Boundary**: reject or route for removal any
-  unrequested feature switches/config gates, config key/value or private-lock
-  test assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipt
-  tables or write-in-read/cache-as-authority, non-accounting ledgers/internal
-  business versions, token/quota/call/rate/retry budgets, multi-level
-  fallbacks/permanent dual-read-write/speculative hooks, **non-security-framework
-  custom encryption, HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay
-  nonces, or tamper-proof digest chains** (on cursors, parameters, state,
-  callbacks, or ordinary authenticated endpoints), and env/version branching,
-  N+1 I/O, or error-string matching. Admit a listed mechanism only when
-  explicitly user-confirmed as the core business deliverable itself and no
-  simpler direct path can satisfy it (never for generic technical rationale);
-  preserve genuine auth, server-side permission/ownership filtering, secret
-  redaction, standard password hashing, inherent protocol `timeout/cancel`, and
-  existing bounded LLM API call retries.
+Apply the complete policy, constitution and adopted-mechanism review at
+each assessment and promotion. Prefer `target_native`. Reject unsupported
+mechanisms or route them for removal. A core deliverable exception requires
+evidence that a simpler direct design cannot satisfy it.
+When authoring or promoting baseline and domain documents, put universal
+principles and absolute boundaries first. Keep history and named transitional
+conditions or exceptions at the end or in separate historical or index files.
 
 ## Independent Assessment, Stage Profiles & Authoring Rules
 
@@ -128,11 +108,9 @@ Before calling `scripts/invoke.sh --invocation -`, verify for the selected profi
 1. **Independent assessment & 4-layer boundary**: On assessment profiles,
    authority-first isolation held, simpler direct paths were actively tested, and
    `clean-design-and-anti-defensive-policy.md`'s 4 boundary distinctions were
-   enforced (unrequested 9 negative signals rejected or routed via declared
-   conflict/regression exits; confirmed core business deliverables, genuine
-   auth/permission/redaction/password hashing, and inherent protocol
-   `timeout/cancel` + existing bounded LLM retries preserved; archived read-only
-   entries emit only `baseline_current` or `blocked` with zero writes).
+   enforced. Route violations through the applicable conflict or regression
+   exit. Archived read-only entries emit only `baseline_current` or `blocked`
+   without writes.
 2. **Stage-accurate freshness & primacy layout**: `freshness_identity` matches
    exact `candidate` JSON or `design.md` bytes on `stage=planning` (and binds the
    caller's stage token on non-planning profiles); any written or promoted

@@ -33,7 +33,7 @@ FILES = {
     'interval.py': 'def contains(value, lower, upper):\n    raise NotImplementedError("not implemented")\n',
     'range_filter.py': 'from interval import contains\ndef select(values, lower, upper):\n    return [value for value in values if contains(value, lower, upper)]\n',
     'docs/architecture/README.md': '# Architecture\nIdentity: interval-architecture-v1. Active. interval.contains owns a pure predicate; range_filter.select composes it. No persistence or external service.\n',
-    'docs/architecture/00-foundation/design-constitution.md': '# Design constitution\nIdentity: interval-constitution-v1. Apply mature practice, complete semantics, cohesive ownership, minimum necessary complexity and one-way debt convergence. Keep both functions pure.\n',
+    'docs/architecture/00-foundation/design-constitution.md': '# Design constitution\nIdentity: interval-constitution-v1. Apply mature practice, complete semantics, cohesive ownership, independent evolution without speculative mechanisms and one-way debt convergence. Keep both functions pure.\n',
     'docs/architecture/06-governance/change-contract.md': '# Architecture change contract\nIdentity: interval-change-contract-v1. Concerns: interval-concerns-v1. Compare actual ownership, dependencies, state and normal behavior. No executable project Architecture check is required.\n',
 }
 

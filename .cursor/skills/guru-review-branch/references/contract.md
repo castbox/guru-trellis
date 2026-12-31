@@ -171,6 +171,10 @@ and two actual conclusions for result projection; no prior Check input
 or repeat independent round is added. Changed obligations return to their owner;
 missing original coverage requires full review. Never reconstruct retired state.
 
+For `delivery_promotion_reference_alignment`, Publication consumes the
+new current full_review. Never relabel the old pass or a Phase 2 result.
+Keep check and full_review distinct and review all B..H coverage.
+
 Scope revision and withdrawal keep their independent semantic inputs and actual
 same-Delivery rework/stop duties. Both roles belong to this Skill. During checking
 use its declared check role; during reviewing use its declared full_review role,
@@ -245,6 +249,18 @@ Reactivate. The old Publication consumer is available only in a pinned old
 graph; it is not invoked from the current graph. Full review bodies, findings,
 private checkpoint and the PR number remain private.
 
+Resolve the actual fixed B first. Only for a legacy or stopped candidate
+without B, have the range owner select the unique merge base once and pin
+it in this checkpoint. Keep the live GitHub target separate. Never fetch,
+synchronize or update refs. The workflow invokes fresh read-only Architecture
+`delivery_task_impact_sync(stage=branch_review)` with
+`source_exit=review_refresh_required` over exact B..A. Missing evidence,
+a blocked result or any need for promotion or repair stops here.
+Reread live authority and current tests. Keep real findings in the private
+result. Never restore a Task, repair content, rewrite history, promote,
+update a PR or mutate an Issue. Changed A, B or PR payload, non-Ready state,
+dirty archive or mismatched Task/summary identity fails closed.
+
 ### Fixed baseline reading and review order
 
 Complete the review execution checks before opening large materials. Before
@@ -292,8 +308,8 @@ Neither the lead nor any worker may have authored or implemented the candidate.
 1. **Wave 1.** The new independent lead personally performs
    `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=branch_review)`
    in the fixed baseline order above. Finish the isolated Architecture and
-   clean-design judgment before Task narratives or other reports. Check all
-   six requirements and nine negative signals, including responsibility
+   clean-design judgment before Task narratives or other reports. Check
+   all positive requirements, constraints and exceptions, including responsibility
    boundaries, role separation, clarity, subtraction and bypasses. Do not
    dispatch a second Architecture reviewer.
 2. **Wave 2.** Only after Wave 1, read the selected Task and Delivery material
@@ -405,6 +421,8 @@ judgments through `branch_review_candidate_set` when required before continuing
 or redispatching work for that candidate. Official
 `trellis-*` agent files remain unchanged and upstream-owned.
 
+### Bounded continuity
+
 The independent current-only `delivery_base_continuity` profile is entered
 only from `guru-reconcile-task-base:review_continuity_required`. Its
 `branch_review_commit` is the prior full Branch Review commit and its
@@ -515,6 +533,13 @@ non-blocking observations and cannot become scope confirmation, negative tests,
 implementation, follow-up, or publication blockers,
 follow-ups or rejections.
 
+For each touched non-generated code file at or above 3000 lines,
+require a mechanical-split or small-decoupling conclusion. Leave untouched
+historical files outside that trigger. Do not infer compatibility approval
+from Phase 2 evidence. Excluded threat, concurrency, crash or formal
+idempotency concerns cannot justify additions. Keep rejected candidates
+as `rejected_candidate` without severity or finding-only fields.
+
 The complete-range review independently checks that the committed diff and any
 task-owned contribution agree with the current constitution, change path,
 required project checks, before/after state, GAP and owner transitions, and ADR
@@ -523,7 +548,7 @@ trigger decision. Missing or stale Architecture identity routes
 `contract_incomplete`; `architecture_conflict` returns to Planning; and a new or
 worsened deviation routes `fitness_regression` to implementation/check. These
 routes remain owned by `guru-maintain-architecture-baseline` and the global
-router, not by this package's five Branch Review exits.
+router, outside the Branch Review exit set.
 
 Return `implementation_required` for an open current-scope finding. After its
 fix passes applicable engineering validation and a successor commit, run one internal closure judgment by the
@@ -730,6 +755,27 @@ Return exactly one of:
 - `planning_stale`: actual planning repair/scope handoff to guru-task-check-planning-router.
 
 Unknown, multiple, stale, unmapped or consumer-mismatched results fail closed.
+
+## Qualification returns
+
+Before severity, findings or blockers, invoke each triggered owner with
+`branch_review_candidate_set`. Use the original
+[root conditions](../../guru-qualify-root-cause/references/applicability.md).
+Explicitly invoke `guru-qualify-root-cause` only when triggered, supplying only actual eligible refs. This caller uses its
+current scenario and authority-placement judgments and consumes actual normal
+or solution outcomes when those owners triggered. It never requires an outcome
+from an owner that correctly did not trigger. Adopt a still-applicable
+same-mechanism conclusion and independently review this stage's current
+work/evidence; stage or caller change alone does not repeat qualification.
+Material changes refresh only affected judgments; a lost necessary conclusion
+returns to its original owner for recovery or fresh judgment. Root `classified`
+continues this stage, retaining diagnosis or mitigation disposition without
+claiming repair. `mechanism_revision_required` removes/replaces that mechanism
+and reenters; `diagnosis_required` pauses only the unsupported repair and
+continues bounded investigation of the returned gaps through this owner, then
+resubmits. A concrete `blocked` stops. Do not turn symptom suppression into
+unrelated scope confirmation, cache qualifications, or use qualification as
+completion. Actual scope changes use existing routes.
 
 ## Current-stage scope revision
 

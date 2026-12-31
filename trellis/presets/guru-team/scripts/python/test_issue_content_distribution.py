@@ -80,7 +80,9 @@ class IssueContentDistributionTest(unittest.TestCase):
             Path("guru-clarify-requirements/SKILL.md"): [scope, review_body],
             Path("guru-clarify-requirements/references/contract.md"): [scope],
             Path("guru-create-issue/SKILL.md"): [review_body],
-            Path("guru-author-task-plan/SKILL.md"): [candidate],
+            Path("guru-author-task-plan/SKILL.md"): [
+                candidate, Path("guru-author-task-plan/references/authoring.md"),
+            ],
             Path("guru-author-task-plan/references/authoring.md"): [scope, candidate],
             Path("guru-create-task-commit/SKILL.md"): [candidate],
             Path("guru-create-task-commit/references/contract.md"): [candidate],
@@ -90,6 +92,11 @@ class IssueContentDistributionTest(unittest.TestCase):
             design: [planning, candidate],
             candidate: [],
         }
+        # Resolve the same decision and recovery links from each installed root.
+        for package in ("guru-approve-task-plan", "guru-review-branch", "guru-maintain-architecture-baseline"):
+            contract = Path(package) / "references/contract.md"
+            required_links[Path(package) / "SKILL.md"] = [contract]
+            required_links[contract] = []
         for reader in content_readers:
             required_links.setdefault(reader, []).append(body)
 

@@ -2,7 +2,7 @@
 
 ## 1. 使用与职责
 
-这是四类规划正文的唯一共享规则源。Author 在每次写作前实际读取本文件、当前 profile 的模板、完整当前来源及其关联条件。先完整读取安装的 `.trellis/spec/workflow/clear-technical-writing.md` 与 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`；语言规则只由前者定义，跨技术栈 6 项正向要求、9 类负向信号与四层适用边界（无依据机制当轮剔除、显式确认核心业务交付物本身例外且禁泛化、真实认证/权限/脱敏/密码哈希保留、协议固有 `timeout/cancel` 与既有有界 LLM 调用重试保留）只由后者定义。本文件和模板不改变 Skill Interface、原 owner、接受出口或 freshness 规则。
+这是四类规划正文的唯一共享规则源。Author 在每次写作前实际读取本文件、当前 profile 的模板、完整当前来源及其关联条件。先完整读取安装的 `.trellis/spec/workflow/clear-technical-writing.md` 与 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`；语言规则由前者定义，设计三元组、全部约束与例外只由后者定义。本文件和模板不改变 Skill Interface、原 owner、接受出口或 freshness 规则。
 
 | 正文 | 模板（相对本文件） | 职责与完成边界 |
 | --- | --- | --- |
@@ -59,6 +59,6 @@ implement 保留唯一 Delivery Policy 和唯一 Docs SSOT Plan，具体策略�
 
 ## 5. 写作自检、原审核与示例
 
-输出前由 Author 对照完整来源、适用模板、`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` 和实际正文自检：当前阶段要求的正文是否已在自身边界内完成（不提前索要后续阶段产物），场景→要求→设计→实施→验证→验收能否对应，引用是否实际读取，来源角色（区分 `design_constraint` 与 `advisory`）、条件与历史身份是否保持；**设计是否遵循单一职责与角色解耦、最短直接路径、减法优先无 hack 旁路，且已严格按四层适用边界清零未经用户显式确认为核心业务交付目标的功能开关、可变配置键值断言、并发锁/TOCTOU 重读、自造幂等/回执、非账务账本/内部版本、调用预算、多级 fallback 及非底层安全框架自造加解密/签名/密钥轮换，同时保留真实认证/权限过滤/脱敏/密码哈希以及协议固有 `timeout/cancel` 与既有有界 LLM 调用重试**。原审核 owners 只在原范围判断；不新增通用 reviewer。脚本只检查分发、引用、投影及既定机器条件，不能凭章节数、关键词或文件存在证明充分性。
+输出前由 Author 对照完整来源、适用模板、`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` 和实际正文自检：当前阶段要求的正文是否已在自身边界内完成（不提前索要后续阶段产物），场景→要求→设计→实施→验证→验收能否对应，引用是否实际读取，来源角色（区分 `design_constraint` 与 `advisory`）、条件与历史身份是否保持；按唯一跨栈规范核对职责边界、存量依据和独立验证，剔除越界机制及耦合，保留四层边界。原审核 owners 只在原范围判断；不新增通用 reviewer。脚本只检查分发、引用、投影及既定机器条件，不能凭章节数、关键词或文件存在证明充分性。
 
 详细来源示例（`.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/detailed/process.md`）展示技术约束、全量正文、部分及后续切片和具体修订。简略来源示例（`.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/brief/process.md`）展示事实调查、真实问题待答分支、无来源设计和简单任务裁剪。连续操作示例（`.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/journey/process.md`）展示从真实入口推导可见阶段、写明资源交接并审核实际顺序。示例是去敏教学材料，不能当作当前需求、真实用户答复或测试证据。只有当前 accepted scope 要求实际 Agent 行为验证时，才由原 owners 经正常入口执行并单独报告；本次 #154 的 V1–V7 不成为所有业务 Task 的固定验证义务。

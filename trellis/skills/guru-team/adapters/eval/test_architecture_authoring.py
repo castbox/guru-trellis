@@ -63,6 +63,10 @@ class ArchitectureAuthoringTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo = self.fixture(Path(temp))
             facts = json.loads((repo / ARCHITECTURE_PUBLIC_AUTHORING_FACTS).read_text())
+            public = json.loads((repo / authoring.ARCHITECTURE_PUBLIC_INPUT).read_text())
+            constitution = public["constitution"]
+            authority = (repo / constitution["authority_locator"]).read_text()
+            self.assertIn(f"Identity: {constitution['identity']}.", authority)
             self.assertEqual(facts['required_reads'][:3], [
                 'docs/architecture/00-foundation/design-constitution.md',
                 'docs/architecture/README.md', 'docs/architecture/06-governance/change-contract.md',

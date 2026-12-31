@@ -5,11 +5,15 @@ description: Author current task planning through source-design convergence, who
 
 # Author Task Plan
 
+- **Generate** — Model routes, upper-level entries and contracts by axis of change. Plan shared atomic operations below them.
+- **Boundary** — Keep each slice independently verifiable. Establish actual readers and data before retiring a contract.
+- **Verify** — Specify the dependency check, contract comparison, read-only counts or package results that can disprove each claim.
+
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full (using only brief progress or missing-path diagnostics until loaded) and
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+in full (using only brief progress or missing-path diagnostics until loaded) and read
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full. Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before asking
-any choice or confirmation, [the authoring contract](references/authoring.md),
+any choice or confirmation, [the applicable authoring sections](references/authoring.md#reading-map),
 [the shared planning-body contract](references/planning-body.md), and the
 applicable templates in the [profile load table](references/authoring.md#profile-specific-body-loading)
 before any planning write (never treat links or seed files as completed prose).
@@ -26,31 +30,8 @@ same reference to construct the Candidate and enter `checking`.
 owns independent assessment; Approval owns semantic approval (`trellis-brainstorm`
 may supply an exploration method, never a second writer).
 
-Across candidate formation and `prd.md / design.md / implement.md` authoring,
-enforce `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` and
-[adopted-mechanism-review.md](../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md):
-
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  decoupling (separating business identity, persisted literals, and display copy);
-  shortest direct completion path (single atomic boundary, Pure Read queries,
-  batch I/O); complete supported business branch/boundary & structured error
-  coverage; subtraction-first direct evolution without hack fallbacks;
-  env/client-version & out-of-band one-off migration decoupling; behavior-driven
-  validation & closed-loop delivery slices.
-- **9 Negative Signals & 4-Layer Boundary**: never author into candidates,
-  `prd.md`, `design.md`, or `implement.md` any unrequested feature switches/config
-  gates, config key/value or private-lock test assertions, locks/leases/CAS/TOCTOU
-  re-reads, custom idempotency/receipt tables or write-in-read/cache-as-authority,
-  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
-  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  or env/version branching, N+1 I/O, and error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
+Apply the full policy and [adopted-mechanism review](../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
+to candidates and planning bodies. Remove unsupported mechanisms this round.
 
 ## Qualification Applicability
 
@@ -102,8 +83,5 @@ Before calling `scripts/invoke.sh`, verify for the target profile and exit:
      Plan, and official `task.py add-context` JSONL entries match `scope_ref`.
    - `clarify_scope` / `blocked`: supply exact `scope_question_refs` or
      `missing_refs` without claiming completed planning.
-2. **4-layer design boundary & dialogue privacy**: Every authored body obeys
-   `clean-design-and-anti-defensive-policy.md` (unrequested 9 negative categories
-   absent; confirmed core business deliverables, genuine auth/permission/redaction/password
-   hashing, and inherent protocol `timeout/cancel` + existing bounded LLM retries
-   preserved), and no user authorization state is persisted.
+2. **Policy and privacy**: Apply all four policy boundaries to each body. No user
+   authorization state is persisted.

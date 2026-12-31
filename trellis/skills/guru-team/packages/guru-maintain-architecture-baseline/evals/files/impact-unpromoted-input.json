@@ -15,7 +15,7 @@
     "authority_locator": "docs/architecture/00-foundation/design-constitution.md",
     "authority_status": "pending_reviewed_promotion",
     "identity_kind": "content",
-    "identity": "constitution-v1",
+    "identity": "constitution-v2",
     "principles": [
       {
         "id": "mature-practice-applicability",
@@ -30,8 +30,8 @@
         "short_name": "职责内聚与变化隔离"
       },
       {
-        "id": "minimum-necessary-complexity",
-        "short_name": "最小必要复杂度"
+        "id": "non-speculative-low-coupling",
+        "short_name": "无投机机制与低耦合"
       },
       {
         "id": "debt-one-way-convergence",

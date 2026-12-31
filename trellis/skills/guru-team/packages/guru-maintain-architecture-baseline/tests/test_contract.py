@@ -683,62 +683,82 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             ["current", "pending_reviewed_promotion"],
         )
 
-    def test_constitution_is_exactly_five_identity_name_pairs_without_checklist_fields(self):
-        public_input = self.load("public-input-impact.json")
-        principles = public_input["constitution"]["principles"]
-        self.assertEqual([item["id"] for item in principles], [
-            "mature-practice-applicability",
-            "concept-semantic-completeness",
-            "cohesion-change-isolation",
-            "minimum-necessary-complexity",
-            "debt-one-way-convergence",
-        ])
-        package_text = "\n".join(path.read_text() for path in (self.package / "schemas").glob("*.json"))
-        self.assertNotIn('"score"', package_text)
-        self.assertNotIn('"verdict"', package_text)
-        self.assertNotIn('"principle_prose"', package_text)
-        self.assertNotIn('"prefixItems"', package_text)
-        self.assertNotIn('"items": false', package_text)
+    @staticmethod
+    def legacy_constitution(constitution):
+        legacy = copy.deepcopy(constitution)
+        legacy["identity"] = "constitution-v1"
+        principles = legacy["principles"]
+        index = next(i for i, pair in enumerate(principles) if pair["id"] == "non-speculative-low-coupling")
+        principles[index] = {"id": "minimum-necessary-complexity", "short_name": "最小必要复杂度"}
+        return legacy
 
-        profile_contracts = [
-            ("public-input-bootstrap.schema.json", "public-input-bootstrap.json"),
-            ("public-input-impact.schema.json", "public-input-impact.json"),
-            ("public-input-promotion.schema.json", "public-input-promotion.json"),
-            ("public-input-repair.schema.json", "public-input-repair.json"),
-        ]
-        for schema_name, example_name in profile_contracts:
-            with self.subTest(schema=schema_name):
-                schema = self.schema(schema_name)
-                example = self.load(example_name)
-                reordered = copy.deepcopy(example)
-                reordered["constitution"]["principles"].reverse()
-                self.assert_schema_valid(schema, reordered)
+    def test_constitution_schemas_accept_exactly_one_complete_pair_for_each_principle(self):
+        current = self.load("public-input-impact.json")["constitution"]
+        legacy = self.legacy_constitution(current)
+        current_pair = current["principles"][3]
+        legacy_pair = legacy["principles"][3]
+        reordered = {**legacy, "principles": list(reversed(legacy["principles"]))}
+        invalid = {
+            "new_id_old_name": {**current_pair, "short_name": legacy_pair["short_name"]},
+            "old_id_new_name": {**legacy_pair, "short_name": current_pair["short_name"]},
+            "extra_field": {**current_pair, "score": 1},
+        }
+        criteria = {
+            **{
+                reason: [*current["principles"][:3], pair, current["principles"][4]]
+                for reason, pair in invalid.items()
+            },
+            "both_fourth_pairs": [*current["principles"][:4], legacy_pair],
+            "duplicate": [*current["principles"][:4], current["principles"][0]],
+            "missing": current["principles"][:4],
+        }
+        for path in sorted((self.package / "schemas").glob("*.schema.json")):
+            defs = self.schema(path.name).get("$defs", {})
+            if "constitution" not in defs:
+                continue
+            schema = {"$defs": defs, "$ref": "#/$defs/constitution"}
+            with self.subTest(schema=path.name):
+                for constitution in (current, reordered):
+                    self.assert_schema_valid(schema, constitution)
+                for reason, principles in criteria.items():
+                    with self.subTest(reason=reason):
+                        self.assert_schema_invalid(schema, {**current, "principles": principles})
 
-                duplicate = copy.deepcopy(example)
-                duplicate["constitution"]["principles"][-1] = copy.deepcopy(
-                    duplicate["constitution"]["principles"][0]
+    def test_architecture_wrappers_validate_legacy_pairs_and_reject_crossed_pairs(self):
+        planning, planning_selection = self.candidate_object()
+        nonplanning = self.load("public-input-impact.json")
+        nonplanning_selection = {
+            "typed_exit": "baseline_current",
+            "task_locator": nonplanning["task_locator"],
+            "baseline_identity": nonplanning["baseline"]["identity"],
+            "impact_kind": "no_architecture_impact",
+            "impact_reason": "The candidate preserves all Architecture responsibilities.",
+            "promotion_state": "no_change",
+        }
+        for public, selection in ((planning, planning_selection), (nonplanning, nonplanning_selection)):
+            with self.subTest(stage=public["stage"]):
+                current = public["constitution"]
+                legacy = self.legacy_constitution(current)
+                result = self.invoke(
+                    {**public, "constitution": legacy},
+                    {**selection, "constitution_identity": legacy["identity"]},
                 )
-                self.assert_schema_invalid(schema, duplicate)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                output = json.loads(result.stdout)
+                self.assertEqual(output["exit_id"], "baseline_current")
+                self.assertEqual(output["constitution_identity"], legacy["identity"])
 
-                missing = copy.deepcopy(example)
-                missing["constitution"]["principles"].pop()
-                self.assert_schema_invalid(schema, missing)
-
-                mismatched_name = copy.deepcopy(example)
-                mismatched_name["constitution"]["principles"][0]["short_name"] = "错误短名称"
-                self.assert_schema_invalid(schema, mismatched_name)
-
-        semantic_schema = self.schema("semantic-result.schema.json")
-        semantic_principles = copy.deepcopy(
-            semantic_schema["$defs"]["constitution"]["properties"]["principles"]
-        )
-        semantic_principles["$defs"] = semantic_schema["$defs"]
-        self.assert_schema_valid(semantic_principles, list(reversed(principles)))
-        self.assert_schema_invalid(semantic_principles, [*principles[:-1], copy.deepcopy(principles[0])])
-        self.assert_schema_invalid(semantic_principles, principles[:-1])
-        mismatched_semantic_name = copy.deepcopy(principles)
-        mismatched_semantic_name[0]["short_name"] = "错误短名称"
-        self.assert_schema_invalid(semantic_principles, mismatched_semantic_name)
+                selection = {**selection, "constitution_identity": current["identity"]}
+                crossed = copy.deepcopy(current)
+                crossed["principles"][3]["short_name"] = legacy["principles"][3]["short_name"]
+                wrong_input = self.invoke({**public, "constitution": crossed}, selection)
+                wrong_result = self.invoke(public, {**selection, "constitution": crossed})
+                for result, origin in ((wrong_input, "input"), (wrong_result, "owner_result")):
+                    with self.subTest(origin=origin):
+                        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                        diagnostic = json.loads(result.stdout)
+                        self.assertEqual(diagnostic["code"], "schema_mismatch")
+                        self.assertTrue(diagnostic["field_path"].startswith(origin + ".constitution.principles"))
 
     def test_task_locator_is_bound_and_bootstrap_current_uses_active_successor(self):
         public_input = self.load("public-input-bootstrap.json")
@@ -1442,7 +1462,6 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         skill = (self.package / "SKILL.md").read_text(encoding="utf-8")
         contract = (self.package / "references/contract.md").read_text(encoding="utf-8")
         for phrase in (
-            "Load [references/contract.md](references/contract.md) completely before acting.",
             "Planning 3.0, nonplanning 6.0, or matching Delivery schema",
             "scripts/invoke.sh --invocation -",
             "owner_not_yet_executed",

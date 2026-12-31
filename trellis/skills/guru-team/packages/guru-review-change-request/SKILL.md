@@ -47,30 +47,10 @@ in full before judging readiness. Across the ten readiness dimensions
   cluster work in implementation and acceptance. Under `requirement_completeness`,
   flag lost confirmed root causes or key contracts that leave implementation
   ambiguous. Resolve these gaps through the selected profile before readiness.
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  decoupling (separating business identity, persisted literals, and display copy);
-  shortest direct completion path (Pure Read queries, batch I/O); complete real
-  business branch & structured error coverage; subtraction-first evolution
-  without hack fallbacks; env/client-version & out-of-band migration decoupling;
-  coherent closed-loop delivery unit with minimal behavior-driven observable
-  acceptance within this Issue's boundary.
-- **9 Negative Signals & 4-Layer Boundary**: block and route back to Clarify for
-  removal any unrequested feature switches/config gates, config key/value or
-  private-lock test assertions, locks/leases/CAS/TOCTOU re-reads, custom
-  idempotency/receipt tables or write-in-read/cache-as-authority, non-accounting
-  ledgers/internal business versions, token/quota/call/rate/retry budgets,
-  multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call
-  retries. Never let unrequested defensive designs pass into Phase 1 as normative
-  source commitments, nor turn routine unsettled technical elaboration into a
-  product requirement gap.
+- Apply the full design policy to each proposed boundary and its evidence.
+  Separate independently deliverable contracts from internal fragments.
+  Block unsupported mechanisms or coupling and return them to Clarify
+  for removal. Leave routine technical elaboration to Planning.
 
 ## Qualification Applicability
 

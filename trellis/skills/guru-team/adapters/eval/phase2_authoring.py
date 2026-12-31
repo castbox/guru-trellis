@@ -350,8 +350,8 @@ def stage(request: dict, fixture: Path, package: Path, source_repo: Path, *,
                 "docs/phase2-evidence/validation.json"]),
         })
         return resources
-    architecture_schema = json.loads((
-        package.parent / ARCHITECTURE / "schemas/public-input-impact.schema.json"
+    architecture_example = json.loads((
+        package.parent / ARCHITECTURE / "examples/public-input-impact.json"
     ).read_text(encoding="utf-8"))
     architecture_input = {
         "schema_version": "delivery-3.0", "profile": "delivery_task_impact_sync",
@@ -362,10 +362,7 @@ def stage(request: dict, fixture: Path, package: Path, source_repo: Path, *,
         "constitution": {
             "authority_locator": "docs/architecture/00-foundation/design-constitution.md",
             "authority_status": "current", "identity_kind": "version", "identity": "range-constitution-v1",
-            "principles": [
-                {key: value["const"] for key, value in architecture_schema["$defs"][f"p{index}"]["properties"].items()}
-                for index in range(1, 6)
-            ],
+            "principles": architecture_example["constitution"]["principles"],
         },
         "project_contract": {
             "guru_contract_identity": f"{ARCHITECTURE}:5.0",

@@ -2,7 +2,7 @@
 
 Identity：`guru-trellis-architecture-change-contract-v1`；状态：`current`；required concern set：`guru-trellis-architecture-change-concerns-v1`。本文件是本仓库 task-local Architecture change contract 与 project-check protocol 的项目 authority；Guru Team public package只定义可复用 shape 和 routes。
 
-架构基线、领域权威与变更合同在主题首部写明通用原则、核心不变量与绝对职责边界。批次沿革、退役规则与具名过渡说明只放文末或独立历史文件。Planning、独立 Architecture 评估、Approval 和提交后完整 Review 均执行 [清洁设计规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 的四层边界和 [Test And Validation Value](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines.md#test-and-validation-value)（至 `## Validation Scope Ownership` 前停止）。当轮剔除无依据的九类机制。例外限于用户明确确认的核心业务交付目标本身。保留真实认证、服务端权限与归属过滤、脱敏、标准密码哈希、外部协议固有的 `timeout/cancel` 和既有有界 LLM 调用重试。
+架构基线、领域权威与变更合同在主题首部写明通用原则、核心不变量与绝对职责边界。批次沿革、退役规则与具名过渡说明只放文末或独立历史文件。Planning、独立 Architecture 评估、Approval 和提交后完整 Review 均执行 [清洁设计规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 的生成动作、十类约束、四层适用边界与可验证信号，并执行 [Test And Validation Value](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines.md#test-and-validation-value)（至 `## Validation Scope Ownership` 前停止）。按实际职责与工具结果当轮剔除或退回无依据的机制和职责耦合。
 
 ## Change paths and lifecycle
 

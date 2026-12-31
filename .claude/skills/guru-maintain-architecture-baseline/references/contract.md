@@ -4,6 +4,24 @@ retains its own current judgment, formal result and action boundary.
 
 # Architecture Baseline: Planning 3.0 and Nonplanning 6.0
 
+## Reading map
+
+Read the [authority model](#authority-model), [knowledge boundaries](#complete-current-knowledge-and-two-source-boundaries),
+[constitution and mechanism review](#constitution-applicability-and-existing-revision-owners),
+[public boundary](#public-and-owner-boundary),
+[responsibility](#responsibility-and-change-causality), [change contract](#task-local-change-contract),
+[lifecycle](#stage-lifecycle), [project checks](#project-architecture-checks)
+and [routes](#stable-routes) for the current object. Apply
+[stage applicability](#stage-applicable-architecture-authority) throughout.
+Before acting, complete all sections triggered by the selected profile.
+
+- Planning → [independent assessment](#independent-assessment-entry), [Planning](#planning-30) and [Delivery projection](#delivery-architecture-projection).
+- Other Delivery profiles → [Delivery projection](#delivery-architecture-projection).
+  Implementation discovery and committed review also require [independent assessment](#independent-assessment-entry).
+- Promotion → [final integration and recovery](#final-integration-promotion-60--delivery-40).
+- Publication or acceptance → [downstream eligibility](#downstream-eligibility-entry).
+  For archived sources also apply [read-only limits](#archived-read-only-sources).
+
 ## Authority model
 
 The business repository Architecture Baseline is the only shared architecture
@@ -19,8 +37,16 @@ version or content identity, and exactly these five stable identity/name pairs:
 - `mature-practice-applicability` / `成熟实践与适用性`
 - `concept-semantic-completeness` / `概念与语义完整性`
 - `cohesion-change-isolation` / `职责内聚与变化隔离`
-- `minimum-necessary-complexity` / `最小必要复杂度`
+- `non-speculative-low-coupling` / `无投机机制与低耦合`
 - `debt-one-way-convergence` / `技术债务单向收敛`
+
+Use the complete fourth pair from the applicable project constitution.
+For projects and in-flight work still using the preceding authority, the same
+schemas also accept `minimum-necessary-complexity` / `最小必要复杂度` as one
+legacy pair. Never mix the pairs or supply both. Keep the original five-item
+shape and historical meaning. New examples use the current pair. The Architecture
+owner retires old input support through an explicit migration only after
+affected readers have finished or migrated and public support has ended.
 
 Principle prose, scores, per-principle verdicts, and mechanical checklists are
 not public Skill data.

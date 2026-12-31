@@ -5,6 +5,10 @@ description: "Review or revise one or more GitHub Issues（审核 Issue、评审
 
 # Guru Clarify Requirements
 
+- **Generate** — Map each Domain, independent contract, consumer and unresolved choice.
+- **Boundary** — Separate independent outcomes. Keep confirmed conditions, exceptions and real dependencies together.
+- **Verify** — Trace each requirement to a source and an observable result. Verify existing data and readers before deciding retirement.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -44,7 +48,7 @@ bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke
    record/check. Use the selected method's envelope. A completed review
    returns `issue_reviewed` or `reviewed`, respectively.
 3. **Other current profiles, record → check → invoke.** Read the
-   [full contract](references/contract.md) and the profile rules below.
+   [required sections by profile](references/contract.md#reading-map) and the profile rules below.
    This includes `standalone_review` and `issue_readiness_supplement`.
    Use the [three commands](#cli-wrappers--transport-plumbing) in order.
    Only invoke returns a public exit.
@@ -65,31 +69,8 @@ pre-existing owner result.
 For all Issue/draft authoring, revision, scope clarification, and requirements
 review, read the shared [Issue content specification](references/issue-content.md)
 in full (and [review comment rule](references/issue-review-comment.md) when
-publishing or updating a review comment) and enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` at the
-requirement source:
-
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  role decoupling (separating business identity, persisted literals, and display
-  copy); shortest direct completion path (Pure Read queries, batch I/O); complete
-  real business branch/boundary & structured error coverage; subtraction-first
-  direct evolution without hack fallbacks; env/client-version & out-of-band
-  one-off migration decoupling; behavior-driven observable acceptance at the
-  outermost boundary within this Issue's responsibility.
-- **9 Negative Signals & 4-Layer Boundary**: eliminate in-round (never turning
-  into user questions or follow-ups) any unrequested feature switches/config
-  gates, config key/value or private-lock test assertions, locks/leases/CAS/TOCTOU
-  re-reads, custom idempotency/receipt tables or write-in-read/cache-as-authority,
-  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
-  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (across
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
+publishing or updating a review comment) and apply the shared policy in full. Remove unsupported proposals and derived
+obligations this round without turning them into questions or follow-ups.
 
 ## Qualification Applicability
 
@@ -137,26 +118,15 @@ In read-only reviews, report gaps without editing.
   is loaded as an exploration method). For `issue_readiness_supplement`, read
   [issue-readiness-supplement.md](references/issue-readiness-supplement.md) and
   resolve only the named Readiness gap back to the same Issue/source/continuation.
-- **Current schema2 whole-Task & Delivery scope (`scope_ready` 2.0) & source
-  topology**: Read
-  [scope judgment and allocation](references/scope-continuation.md#delivery-scope-revision)
-  and its planning references. `delivery_active_task_scope_change`
-  (with `DeliveryKey`) and `delivery_task_scope_revision` (with `TaskKey`,
-  including initial post-`guru-create-task:created` scope) reread the task's
-  single Direct Source (`source.repo_ref + number` or legal `no_issue`) and
-  return `source_selection` / `revision_refs` / `scope_action` (`revised`,
-  `no_change`, `withdrawal_required`) to Author `task_scope_requirements` without
-  writing planning or calling `accept_scope`. A Coordination Issue changing
-  without a Direct Source/scope change does not automatically change this task;
-  external revisions to Direct Source use existing scope-change routes; Related
-  Work affects this round only through explicit necessary dependency/evidence/completion
-  use, while informational and out-of-scope Follow-up items add no obligations,
-  and repository location or link direction never selects a source or topology.
-  `task_scope_requirements_acceptance` freshly reviews Author's root `prd.md` and
-  publishes `AuthorityRef` (`{locator, revision: "sha256:<raw-bytes-hex>"}`) via
-  public `accept_scope`, returning post-acceptance `scope_ready` with `task_key`
-  so the current stage owner performs legal rework/stop, Creation, or Completion.
-  (Historical pre-schema2 notes live in [historical-migrations.md](references/historical-migrations.md).)
+- **Current schema2 scope**: Read [scope judgment and allocation](references/scope-continuation.md#delivery-scope-revision)
+  and its planning references for `scope_ready` 2.0. Use the TaskKey before
+  a Delivery or the actual DeliveryKey for active scope. Read the single
+  Direct Source (`source.repo_ref + number` or legal `no_issue`).
+  Only necessary dependency, evidence or completion use makes Related Work
+  relevant. Coordination changes alone, informational links, out-of-scope
+  follow-ups, repository location and link direction never decide source,
+  topology or scope. Route actual Direct Source changes through scope revision.
+  See [pinned history](references/historical-migrations.md) only for old records.
 
 For clarification decisions apply
 [Questions And Convergence](references/contract.md#questions-and-convergence).
@@ -178,9 +148,12 @@ live readback (`refresh_context`), never persisted authorization. Read
 `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for
 receipts. Only `invoke.sh` emits a formal public DTO. Never hand-write a blocked DTO.
 
-For **three-step profiles only**, run each command with its own input.
-Pass the recorded `result` to check in the profile's carrier. After check
-succeeds, use the unchanged recorded result in the invoke envelope.
+For **three-step profiles only**, use [recorder inputs and commands](references/contract.md#minimal-recorder-authoring)
+and [public handoff](references/contract.md#interface-110-public-handoff)
+for 3.0, confirmation 5.0 and private 6.0. Use the
+[local carriers](references/issue-readiness-supplement.md) for supplements.
+Project recorded `result` to check, then send it unchanged to invoke.
+Use `--mode standalone` for standalone recording.
 
 ```bash
 bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/record-requirements-clarification.sh --mode workflow --input - --json
@@ -188,22 +161,12 @@ bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/check-
 bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke.sh --invocation - --json
 ```
 
-Use `--mode standalone` for standalone recording. Follow
-[Minimal Recorder Authoring](references/contract.md#minimal-recorder-authoring)
-and [Public Handoff](references/contract.md#interface-110-public-handoff)
-for 3.0 / confirmation 5.0 / private 6.0 `owner_context.change_request`.
-For `issue_readiness_supplement` use its [local shape](references/issue-readiness-supplement.md).
-
 ## Pre-Invoke Semantic Self-Check
 
 Before calling `record` / `invoke.sh`, verify for the selected profile and exit:
 1. **Positive ready / scope-acceptance exits**: Live source commitments, single
    responsibility, and outermost within-boundary observable acceptance are
-   complete and obey all 4 boundary distinctions of
-   `clean-design-and-anti-defensive-policy.md` (unrequested 9 negative categories
-   removed in-round; user-confirmed core business deliverables, genuine
-   auth/permission/redaction/password hashing, and inherent protocol
-   `timeout/cancel` + existing bounded LLM retries preserved).
+   complete. Apply all four boundaries of the shared policy before proceeding.
 2. **Non-ready & closed-schema profile boundaries**: `needs_context`,
    `awaiting_user`, `refresh_context`, `retarget_context`, `withdrawal_required`,
    scope-confirmation, and `blocked` exits record only real clarification rounds

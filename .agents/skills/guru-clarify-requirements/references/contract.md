@@ -4,6 +4,21 @@ All GitHub reads and confirmed writes use the shared authenticated, repo-bound
 `gh` adapter in `.trellis/spec/workflow/workflow-contract.md`; there is no App,
 MCP, connector, or browser fallback.
 
+## Reading map
+
+Read each selected section in full before the action it governs. Add every
+applicable row. Direct profiles use [their own methods](../SKILL.md#choose-the-invocation).
+
+| When | Required sections |
+| --- | --- |
+| Every three-step call, within its own input and action rules | [Ownership](#ownership-and-modes), [executing owner](#current-executing-owner), [forward sequence](#forward-behavior), [convergence](#questions-and-convergence), [source roles](#intake-semantic-ownership-and-source-selection-250) |
+| Initial target or disposition, including blocked decisions | [Target and duplicate facts](#target-disposition) |
+| Proposal, authority action or answer | [Proposals](#scope-proposals) and [source actions](#source-actions-and-mutation-boundary) before proposing or writing |
+| Either qualifier returns a choice | [Confirmation and context repair](#qualification-confirmation-context-811) before assembling input |
+| Local Readiness supplement | [Local method and carriers](issue-readiness-supplement.md) govern the requested gap and override initial duplicate and transition duties |
+| Other three-step calls | [Recorder and exits](#recorder-checker-and-exits) including [authoring](#minimal-recorder-authoring), then [handoff and recovery](#interface-110-public-handoff) |
+| Pinned active 4.0 only | [Historical scope](#historical-active-task-scope-change--private-40--scope_ready-10) |
+
 ## Ownership And Modes
 
 The global workflow owns mandatory invocation and unique exit consumers. This
@@ -116,7 +131,7 @@ it is not a typed exit and does not require an external owner, agent ID,
 subagent evidence, or pre-existing owner result. The restriction on runtime
 semantic judgment does not restrict the current AI from authoring that judgment.
 
-For the three-step profiles read this contract, current authority and
+For three-step profiles read the mapped sections, current authority and
 the actual upstream outputs required by the selected profile. For direct
 calls follow the [entry selection](../SKILL.md#choose-the-invocation) instead.
 You resolve repository-answerable questions from evidence, review duplicate
@@ -553,8 +568,7 @@ target identity for the next Readiness consumer.
 
 For `standard_intake`, load the envelope referenced by
 `interface.json` at `public_contracts.invocation.call_local.envelope`.
-The shared invocation-envelope schema (`.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json`)
-is installed at
+The shared invocation-envelope schema is installed at
 `.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json`.
 The standard intake input example (`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/public-standard-intake-input.json`)
 describes only the profile's `public_input`. Place the current public input
