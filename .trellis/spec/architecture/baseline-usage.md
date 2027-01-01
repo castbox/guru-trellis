@@ -5,7 +5,7 @@
 ## Authority
 
 - Baseline locator：`docs/architecture/README.md`，版本及状态从该入口读取。
-- Constitution：`docs/architecture/00-foundation/design-constitution.md` / `guru-trellis-design-constitution-v1`。
+- Constitution：`docs/architecture/00-foundation/design-constitution.md` / `guru-trellis-design-constitution-v2`。
 - Project change contract：`docs/architecture/06-governance/change-contract.md`，包含真实 concern 和 project-check descriptor。
 - 两层栈选择：`docs/architecture/00-foundation/stack-selection.md`，固定通用源/version，项目只拥有选择、范围和差异。
 - 当前治理：`docs/architecture/06-governance/rules.md`，稳定 ARCH-GOV identity 可直接定位，历史原因进入其 ADR/Git 来源。

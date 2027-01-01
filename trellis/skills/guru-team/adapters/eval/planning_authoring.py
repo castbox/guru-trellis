@@ -88,7 +88,7 @@ def stage(request: dict, fixture: Path, package: Path, source_repo: Path) -> Non
         (directory / name).unlink(missing_ok=True)
     architecture_package = package.parent / 'guru-maintain-architecture-baseline'
     # Reuse only the public identity skeleton; no owner judgment is staged.
-    skeleton = json.loads((architecture_package / 'examples/public-input-delivery-task-impact-sync-1.0.json').read_text())
+    skeleton = json.loads((architecture_package / 'examples/public-input-delivery-planning-current.json').read_text())
     skeleton.update(schema_version='delivery-1.0', profile='delivery_task_impact_sync',
         delivery_key=public['delivery_key'], planning_root=planning_root,
         source_exit='planning', mode='workflow', continuation_id='snapshot-author', stage='planning',

@@ -5,6 +5,10 @@ description: Review whether current formal Delivery planning is sufficient to im
 
 # Guru Approve Task Plan
 
+- **Generate** — Trace each source commitment through the chosen boundary, implementation steps and verification.
+- **Boundary** — Challenge coupled scenarios and speculative machinery. Require a direct consumer for every field and mechanism.
+- **Verify** — Check that planned tools reach the promised entry and distinguish success from failure. Require real inventory evidence for retirement.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -36,33 +40,10 @@ Closure authority), whole-Task `accepted_scope`, and the selected Delivery's
 `unusual_scenarios`), trace scenarios -> requirements -> design landing points ->
 steps -> validation -> observable acceptance, verify `design.md` §3's sole
 source-design disposition matrix commitment by commitment plus `implement.md`'s
-unique Delivery Policy and Docs SSOT Plan, and enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`:
-
-- **6 Positive Anchors & Maintainability Gate**: single responsibility & clean
-  entry/domain/utility decoupling (separating business identity, persisted
-  literals, and display copy); shortest direct completion path (Pure Read queries,
-  batch I/O); complete supported business branch/boundary & structured error
-  coverage; subtraction-first direct deletion/evolution without hack fallbacks
-  (treating the 3000-line limit on every touched non-generated code file as a
-  mandatory mechanical-split or decoupling review trigger); env/client-version &
-  out-of-band one-off migration decoupling; behavior-driven validation &
-  closed-loop delivery.
-- **9 Negative Signals & 4-Layer Boundary**: reject via `revision_required`
-  (requiring a named direct consumer for every field/mechanism) any unrequested
-  feature switches/config gates, config key/value or private-lock test assertions,
-  locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipt tables or
-  write-in-read/cache-as-authority, non-accounting ledgers/internal business
-  versions, token/quota/call/rate/retry budgets, multi-level fallbacks/permanent
-  dual-read-write/speculative hooks, **non-security-framework custom encryption,
-  HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay nonces, or
-  tamper-proof digest chains** (on cursors, parameters, state, callbacks, or
-  ordinary authenticated endpoints), and env/version branching, N+1 I/O, or
-  error-string matching. Allow a listed mechanism only when explicitly
-  user-confirmed as the core business deliverable itself (never for generic
-  technical rationale); preserve genuine auth, server-side permission/ownership
-  filtering, secret redaction, standard password hashing, inherent protocol
-  `timeout/cancel`, and existing bounded LLM API call retries.
+unique Delivery Policy and Docs SSOT Plan, and apply the full policy.
+Return `revision_required` for unsupported mechanisms or coupled contracts.
+At 3000 lines, review each touched non-generated code file for mechanical
+splitting or decoupling under the subtraction-first contract.
 
 Before returning `approved`, consume a current
 `guru-maintain-architecture-baseline:delivery_task_impact_sync(stage=planning, planning_purpose=final_plan)`
@@ -124,11 +105,8 @@ emit one exit: `approved` (carrying `planning_result_id` to Activation),
 Before calling `record` / `invoke.sh`, verify for the selected exit:
 1. **For `approved`**: All eight dimensions, `design.md` §3's sole disposition
    matrix, `implement.md` unique Delivery Policy / Docs SSOT Plan, and adjacent
-   `final_plan` Architecture freshness pass against live files, and all 4
-   boundary distinctions of `clean-design-and-anti-defensive-policy.md` hold
-   (zero unrequested negative mechanisms; confirmed core business deliverables,
-   genuine auth/permission/redaction/password hashing, and inherent protocol
-   `timeout/cancel` + existing bounded LLM retries preserved).
+   `final_plan` Architecture freshness pass against live files. Check all four
+   policy boundaries, including the preserved exceptions.
 2. **For `revision_required`, `clarify_scope`, or `blocked`**: Do not edit
    planning files—leave offending mechanisms or gaps in place, supply concrete
    `revision_actions`, `scope_proposals`, or `blocking_reasons` for the target
