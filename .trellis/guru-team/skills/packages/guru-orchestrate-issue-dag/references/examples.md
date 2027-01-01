@@ -54,18 +54,14 @@ start. If 102 completes while 103 is still running, 105 may start immediately.
 先做 dry-run，展示依赖图、首批可启动节点、完成条件和具体副作用。
 ```
 
-For a live request, the human can specify `mode=auto` and explicitly ask the
-coordinator to create per-Issue chats/worktrees, observe through native waits, and send
-follow-up instructions. They can also delegate the listed Git/GitHub actions
-within each Issue, specifying whether merge, release, deployment, and exact
-resource cleanup are included. These are human conversation instructions, not
-fields to persist in the skill input or automation configuration. Missing
-authority is resolved after the concrete read-only plan is available.
-Resolve only initial launch conflicts before creating children. Hold later
-actions at their own boundaries while permitted local work proceeds. A current human
-request that already covers the actions needs no repeat question. Full Issue
-completion is the goal; only an explicit human stage limit narrows the current
-execution segment. The coordinator does not invent a PR-only endpoint.
+For execution, replace the last line with “按这个图处理这些 Issue。”
+With default `auto` or explicit `live`, show the effects and launch 101 in
+that turn if ready. Its child works through Ready PR. After blind review
+and fresh merge checks, send one merge and closeout instruction. No separate
+Git verb list or approval at local review is needed. If the human adds
+independent 106 mid-run, preflight the addition and use the next free slot.
+An explicit “保留工作树” excludes that deletion. A service deployment still
+requires a direct decision.
 The selected `dev` base applies to worktree creation, PR targets and merge-result
 reachability. A stale unrelated `main` needs no fast-forward or exemption.
 

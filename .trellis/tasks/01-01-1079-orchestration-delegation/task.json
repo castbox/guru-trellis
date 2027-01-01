@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "id": "1079-orchestration-delegation",
+  "name": "1079-orchestration-delegation",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1079,
+    "disposition": "exact_source"
+  },
+  "title": "统一 DAG 与 Sequence 的完整交付委托",
+  "description": "消除常规交付的重复确认，保留原步骤门禁和明确的停止条件。",
+  "dev_type": null,
+  "scope": "共享编排、工作流与九个步骤的段内确认、双包回归、架构与 RDT 基线和安装投影",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2027-01-01",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/prd.md",
+    "revision": "sha256:6d0dc4a60a1ec44c28fc8d0ac14ae857ac227cc2641fd4484d32ce1334f4315c"
+  },
+  "deliveries": [
+    {
+      "id": "e7d97494-c6f2-4724-a992-0d7a7fc89988",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/prd.md",
+          "revision": "sha256:6d0dc4a60a1ec44c28fc8d0ac14ae857ac227cc2641fd4484d32ce1334f4315c"
+        },
+        "anchors": [
+          "AC01",
+          "AC02",
+          "AC03"
+        ]
+      },
+      "planning_root": "deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988/design.md",
+        "revision": "sha256:e279c5d088e80abf9127b13a82647faedd386ecbced7170664e644f0f4568e24"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:62c39192-0bcf-4745-8011-0eb7998647c5",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/prd.md",
+              "revision": "sha256:6d0dc4a60a1ec44c28fc8d0ac14ae857ac227cc2641fd4484d32ce1334f4315c"
+            },
+            "anchors": [
+              "AC01",
+              "AC02",
+              "AC03"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988/design.md",
+            "revision": "sha256:e279c5d088e80abf9127b13a82647faedd386ecbced7170664e644f0f4568e24"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988/prd.md",
+              "revision": "sha256:3345a121d8c4651b3eda1fb5b6fedd3440a655cb8eeef16b7c75aa1d5a52c628"
+            },
+            {
+              "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988/design.md",
+              "revision": "sha256:e279c5d088e80abf9127b13a82647faedd386ecbced7170664e644f0f4568e24"
+            },
+            {
+              "locator": ".trellis/tasks/01-01-1079-orchestration-delegation/deliveries/e7d97494-c6f2-4724-a992-0d7a7fc89988/implement.md",
+              "revision": "sha256:b508399edc31868be2d65e3236c433159fed8032f6fda1a0f1b72381a2540239"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

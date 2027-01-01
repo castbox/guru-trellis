@@ -179,7 +179,7 @@ Execute in this order:
 7. execute the AI Review Gate;
 8. when required, show the exact target, target disposition, payload, scope
    delta, affected contracts and executor action, then obtain dedicated human
-   confirmation in the current dialogue;
+   confirmation unless Interaction Budget covers this converged sync;
 9. after confirmation only, the AI may execute a GitHub write, reread live
    facts, and provide objective mutation evidence without serializing the
    authorization;

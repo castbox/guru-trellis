@@ -18,7 +18,8 @@ with the complete preview. The earlier standalone `ready` handoff is retired.
 The execute input is `{profile: "delivery_execute_publication", prepared}`.
 Supply the exact previous `publication_prepared` result unchanged. Read live
 facts and complete the AI action review. Present all pending remote effects
-and obtain confirmation before executing them. The command receives the
+and confirm them under `.trellis/spec/workflow/workflow-contract.md#interaction-budget`
+before execution. The command receives the
 previous objective preview identity for comparison only. It prints
 `reprepare_required` if the pending action set or any shown facts changed.
 Repeat preparation and presentation for the same Delivery. No authorization
@@ -49,7 +50,7 @@ changed, refresh that stage before preparation.
 
 An unfinished same-Delivery transaction can take a current readiness result
 after re-reading the original bound PR, target and completed postimages.
-Prepare and show only remaining remote actions. After confirmation, rebind
+Prepare and show only remaining remote actions. After Interaction Budget confirmation, rebind
 the existing transaction to the new pending actions. Preserve its original
 reference, original input when superseded, and observed PR identity. Read
 back completed effects using their real GitHub state. Only a verified completed
@@ -108,8 +109,8 @@ selected public Delivery and original transaction reference. They recover
 terminal facts or return the currently affected step for preparation. When the
 same PR is already Draft, same-plan resume records the original Revision rework
 and recovers its result. If the Draft action remains pending, preview that
-action through the original return-to-Draft profile and confirm the exact
-action before executing it.
+action through the original return-to-Draft profile and confirm it under
+Interaction Budget before execution.
 The prior `delivery_review_ready` payload remains an internal transaction
 source shape and a historical public contract for the complete prior provider. Keep publication substeps private and
 preserve same-PR adoption and metadata convergence. Bind provider queries and
@@ -157,7 +158,7 @@ pass; return to current committed Review/readiness before those actions.
 Before a publishing Delivery receives unreviewed changes, use independent
 `delivery_return_to_draft` with concrete revision_reason. Read the original
 same PR/HEAD/state and review the exact revision boundary. This owner confirms
-Draft and lawfully reworks publication to implementation, invalidating
+Draft under Interaction Budget and lawfully reworks publication to implementation, invalidating
 check/full_review/readiness while retaining Planning, identity and history.
 The review route is draft_revision_ready. Its output returns task/key/repo/PR
 to implementation. A new HEAD cannot use old readiness.
@@ -345,8 +346,8 @@ at the original Publish owner with the concrete gap.
 The remote head branch comes from this exact PR. The current checkout's legal
 local binding can name another branch and stays unchanged. Preview lists the
 full remote ref, expected remote head, exact content and only remaining remote
-writes. When a remote write remains, apply the current conversation's exact
-action boundary before invoking the existing writer. A recovered remote ref
+writes. Apply Interaction Budget to remaining writes before invoking the
+existing writer. A recovered remote ref
 confers no Cleanup ownership. The original transaction is local recovery input;
 it does not become shared authority or carry authorization.
 

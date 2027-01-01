@@ -22,9 +22,11 @@ DAG or admits a later Issue before the current one fully completes.
 
 Preserve supplied order exactly. Numeric order and example length add no
 requirements. Keep the same selected base through child creation, reconciliation,
-PRs, merge and completion proof. Full Issue completion is the goal. Execution
-limits and authority are read only from actual human messages under the shared
-`issue-orchestration.md`; they are not normalized data fields.
+PRs, merge and completion proof. Apply the shared two-segment rule in
+`issue-orchestration.md` to explicit processing requests and additions.
+Check added Issues and order constraints against the current position and
+remaining dependencies. Admit compatible additions to the chain in the same
+turn without launching ahead. Execution limits stay in the human conversation.
 
 The current Issue is the earliest selected Issue without fresh full completion
 proof. Keep one child or pending creation for it. A current child waiting on a

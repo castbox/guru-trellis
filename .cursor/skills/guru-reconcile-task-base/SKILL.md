@@ -51,8 +51,9 @@ itself invalidate approved planning or task content.
 
 Build the temporary candidate through the declared deterministic command.
 After the AI has separately judged authority, task-content, and integration
-impact, a compatible pre-review result must display and execute one confirmed,
-expected-head-bound local merge commit before recording `reconciled`.
+impact, a compatible pre-review result requires one expected-head-bound
+local merge commit before recording `reconciled`. Display and confirm the
+action under Interaction Budget before execution.
 `delivery_post_plan` then resumes Delivery activation. The retained `phase2`
 resume target for `delivery_post_check` and `delivery_post_commit` means bounded
 reentry through the original implementation and Check owners: retain content
@@ -83,8 +84,8 @@ prior full review remains valid but the compatible candidate needs a new
 reviewed-content identity. For every committed reconciliation route, display
 the exact task branch, prior task HEAD, selected new base, candidate tree,
 local merge commit message, and zero remote effects. Invoke
-`execute-base-reconciliation` only after the user confirms that exact action
-in the current dialogue. The executor creates one expected-head-bound local
+`execute-base-reconciliation` only after confirming that exact action under
+Interaction Budget, including any matching first segment. The executor creates one expected-head-bound local
 merge commit and never pushes; the confirmation is never passed to or
 persisted by a script. A continuity result additionally hands Branch Review
 the prior full-review commit separately from the current reconciled task HEAD.

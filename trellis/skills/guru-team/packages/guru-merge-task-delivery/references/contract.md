@@ -28,8 +28,8 @@ bash .trellis/guru-team/skills/packages/guru-merge-task-delivery/scripts/preview
 ```
 
 Consume the intermediate receipt's `result.facts`. Complete this owner's
-six-dimensional semantic review and its applicable dialogue-local action
-confirmation. Save the semantic review, without authorization fields, to a
+six-dimensional semantic review and confirm the action under
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget`. Save the semantic review, without authorization fields, to a
 regular file and invoke the original owner:
 
 ```bash

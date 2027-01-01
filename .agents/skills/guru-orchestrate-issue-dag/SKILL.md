@@ -44,7 +44,7 @@ uncertain or changed ranges from that provider before continuing.
 | Trigger | Section in shared appendix unless marked local |
 | --- | --- |
 | Missing checkout, project, trust or setup | `### Environment Readiness` |
-| Step anomaly, stale worktree registration, converged Issue body revision, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
+| Step anomaly, stale worktree registration, converged Issue body or minimal review comment sync, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
 | Resuming a legacy timer run | `### Migration From Timer-Based Supervision` |
 | `contract_dependencies` or equivalent live contract need | Local `### Contract Readiness And Mock Development` |
 | Real integration or acceptance preparation | Local `### Target Business Readiness` |
@@ -61,8 +61,8 @@ Only full proof releases `depends_on`. Refill eligible slots immediately.
 
 | Action | Boundary | Verified signal |
 | --- | --- | --- |
-| 1. Preflight the selection and actual human instructions | Read-only, dry-run stops here | Selected base OIDs, dependencies, isolated ownership and host binding agree |
-| 2. Send the four-part prompt once through the active adapter | Trim at explicit endpoint or uncovered action. Child reports only in plain text | Zero popup calls, safe idle and applicable tests, gates, Ready PR head and CI |
+| 1. Resolve the shared two-segment request and preflight the selection | Read-only, dry-run stops here | Selected base OIDs, dependencies, isolated ownership and host binding agree |
+| 2. In the same turn send each eligible child one four-part first segment through the active adapter | Trim at explicit endpoint or uncovered action. Child reports only in plain text | Zero popup calls, safe idle and applicable tests, gates, Ready PR head and CI |
 | 3. Capture fork point to current head with same-provider `guru-review-change` and dispatch blind review | Findings return together to the same child and open PR. Review new range | Three sufficient perspectives, validated `reviewed`, zero actionable findings and Fresh Merge Gate |
 | 4. Send one expected-head merge and closeout segment | One integration owner per repository, direct-human exceptions remain | Original lifecycle results or next slice back to step 2 |
 | 5. Independently check terminal evidence | Respect earlier limits and preserve remaining obligations | All applicable facts below verified |

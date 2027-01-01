@@ -39,41 +39,45 @@ No dummy recorder, JSON permission input, or persisted gate is required.
 
 ### Current Human Endpoint And Authority
 
-Read this run's actual human messages before launch. Processing Issues means
-full completion. An explicit earlier endpoint limits the current segment.
-Verify and report only that stage and the remaining work. Missing permission
-holds an action without changing the goal. `auto` grants no merge permission.
+Processing Issues means full completion. In this coordinator conversation,
+an explicit human request to use DAG or Sequence to process, deliver, complete
+or advance selected Issues in `live` or default/explicit `auto` delegates
+both routine segments below. Bind the selected `owner/repo#N` set and each
+repository's `selected_base`. No “through closeout” wording or list of Git
+verbs is needed. Apply the same rule when the human explicitly adds Issues
+to this run. Completion overrides add gates only.
 
-Only original human instructions in this coordinator conversation set the
-limits. Reuse them while current. After context loss, uncertainty or scope
-change recover the original messages. Assistant plans, child requests,
-summaries, other runs and timer prompts (even `role=user`) can locate but
-cannot establish delegation. If recovery fails, hold affected mutations and
-report the precise gap. Never serialize permission, provenance or approval
-in normalized inputs, outputs, prompts, schemas, automation, archives or
-state. A segment specifies actions and stops only.
+Honor earlier endpoints (planning, local work, Ready PR or human review
+before merge), reserved remote, merge or closeout decisions and retained
+branches or worktrees. Trim the affected instructions accordingly. Verify only
+the requested stage and report remaining work. A missing permission holds
+that action without changing the goal.
 
-After read-only preflight show precise prospective effects. Explicit live or
-auto invocation covers local launch, isolated sessions and worktrees, intake,
-Task creation, planning and activation, implementation, tests, TaskCommit
-and review within target rules. Ask once for a real initial conflict or
-missing launch choice. Use `dry_run_blocked` until resolved. Later gaps do
-not block permitted local launch. Check push, PR, merge, external writes,
-release and cleanup separately against actual instructions and target rules.
-Completion overrides add gates only.
+Discussion, diagramming, dry-run, status or observation settings, and a stray
+`auto` value never launch or expand execution. On resume, uncertainty or scope
+change recover this run's original human messages and still-valid decisions.
+Assistant summaries, child requests, other runs and timer prompts (even
+`role=user`) cannot supply them. If recovery fails, hold affected writes and
+report the precise gap. A segment specifies actions and stops only. Never
+serialize permission, provenance or approval in inputs, outputs, prompts,
+schemas, automation, archives or state.
 
-For either package, check exact targets, writes, original prerequisites and
-scope. Project each continuous segment once. The child executes covered
-actions as gates pass. A preview or “awaiting approval” label creates no extra
-handshake. Reassess changes at the affected boundary. Preserve explicit
-direct-human exceptions and previous valid decisions.
+Require a direct human decision to create another Issue, change an unselected
+Issue, PR or repository, change business scope or acceptance, or resolve open
+product or architecture choices. Also require one for tags, releases and
+package publication unless explicitly required for acceptance. Deployments,
+shared environment or business data writes and proposed deletion with unclear
+ownership always require direct human decisions.
+Preserve target rules expressly requiring the human and mandatory host
+approvals. No decision waives ownership or other safety checks.
 
 ### Confirmation While Independent Work Remains
 
 Hold only the affected action and dependent work. As soon as the exact
 proposal and need for human confirmation are known, before another wait or
 continuation, have the coordinator explicitly ask once with node and effect
-through a permitted nonterminal channel. Use the active adapter. A progress
+and a recommendation through the active adapter's permitted nonterminal
+channel. Group choices answerable together and ask dependent ones in order. A progress
 notice alone is insufficient. While awaiting a reply, immediately continue
 independent work and bounded observation. After each wait check the original
 operation even without new text, act on its actual result and deduplicate
@@ -156,10 +160,19 @@ integration conditions through the original stage owner.
 
 The AI reviews scope, completeness, dependencies, isolation, tool capability,
 current human boundary and truthful evidence before entering live execution.
-For `dry-run`, return its one ready/blocked exit and stop. Auto/live enter
-execution only for covered ready nodes. A repository-local environment gap uses
-the selected package’s failure rules; a whole-run gap holds all dependent work.
-An intermediate preflight is not a second final exit.
+For `dry-run`, return its one ready/blocked exit and stop. For a genuine
+initial launch conflict (cycle, ambiguous base, missing Codex selection,
+slot deadlock or incompatible endpoint and dependency), ask once before
+dispatch and return `dry_run_blocked`. Apply package failure rules to local
+environment or prerequisite gaps. Later action gaps do not block ready work.
+
+Show the exact prospective effects, nodes, selected bases and three OIDs,
+segment endpoints and holds. In execution mode create and dispatch eligible
+children **in the same turn** without a second preflight confirmation.
+For additions, preflight only new nodes and edges against existing bindings
+and constraints. Show the delta and admit compatible additions to this run
+in that turn. Schedule them under the same package rules. Hold conflicting
+additions while supervising existing work.
 
 ### 2. Continuous Delivery To The Pre-Merge Stop
 
@@ -171,31 +184,33 @@ work and exact hold. Preserve any separate starting state and verbatim
 synchronization condition.
 
 **Boundary.** Pending or unknown creation holds the position until recovered.
-The child checks the original Create Task preview against repository, Issue,
-Task, base, branch, worktree and writes, executes through that owner and
-verifies the resulting association. Recover uncertain operations before retry.
-Preserve semantic gates and direct-human exceptions. Omit authorization records
-and prior narratives.
+Bind the dedicated worktree and branch by exact identity when known or
+by this node's unique acquisition through `guru-create-task`. The child
+checks the actual host or proposed pair, Task and writes against the segment
+before creation and verifies the resulting association. The child applies
+the target's [Interaction Budget](workflow-contract.md#interaction-budget)
+at each preview under the target's own installed rules.
+Recover uncertain operations before retry. Omit prior narratives.
 
 #### Minimal Child Prompt
 
 ```text
 [目标与单节点作用域]
 仓库：<owner/repo> | Issue：<issue_url> | 目标基线：<selected_base>（PR 与完成基线；不设置 token 或调用预算上限）
-协调者 <formal_id>，<按需给出 checkout、单独起点、顺序和已核事实>。若另有经核实的起点，从该起点建立工作树，PR 目标不变。
+你是 <DAG 或 Sequence> 的单节点子会话。协调者 <formal_id>，<按需给出 checkout、单独起点、顺序和已核事实>。若另有经核实的起点，从该起点建立工作树，PR 目标不变。
 前置/合同/附加门禁：<仅传入本节点实际硬前置、接口合同定位、同步条件或 completion_overrides；无则省略>
-作用域：仅负责本 Issue 及其按上述起点建立的专属隔离 git worktree 与独立分支；保持主工作区、其它仓库、其它 Issue 与兄弟工作树原状。
+作用域为本 Issue 和 <专属隔离 worktree 与独立分支，待创建时指定本节点唯一获取方式>。保持主工作区、其它仓库、其它 Issue 与兄弟工作树原状。
 
-[生成动作：当前连续执行段]
+[生成动作：第一段连续交付]
 按目标仓库完整 Guru Trellis 工作流连续执行直至 <segment_endpoint；完整委托下为“Ready PR 合并前停点”>：
-1. 读目标仓 AGENTS.md、工作流、适用规范和完整清晰写作规范。核对实时 Issue、已接受评论、关联交付与前置结果。按原 owner 执行同步条件。保持共享日志和其它 Task 记录原状。建立或恢复专属隔离 worktree、独立分支与本地 Task。核对原预检方案，按本段连续建单并回读结果。
-2. 完成需求澄清、Planning、架构评估、规划审批与 Delivery 激活。
+1. 读目标仓 AGENTS.md、工作流、适用规范和完整清晰写作规范。核对实时 Issue、已接受评论、关联交付与前置结果。按原 owner 执行同步条件。保持共享日志和其它 Task 记录原状。按目标仓执行 Intake 和 Readiness。此时或后续如需同步已收敛的本单正文或最小审核评论，由 guru-clarify-requirements 核对前像、写回并复核字节，刷新 Intake 和 Readiness。
+2. 就绪后按 guru-create-task 核对预检，建立或恢复专属 worktree、分支与本地 Task 并回读。完成需求澄清、Planning、架构评估和规划审批，经 phase-1-delivery-activation 展示计划并调用 guru-activate-delivery。
 3. 按最小充分原则完成代码与测试实现（职责单一、入口/领域/工具解耦、真实正常/异常/空值/边界分支全覆盖、无 hack 代码；不引入未经业务目标要求的并发锁/TOCTOU 重读、自造幂等/回执、非账务账本、token/调用/重试预算、多级失败兜底 fallback 或伪安全加解密/签名）；
-4. 完成工程自检、知识整合、TaskCommit 与独立 Branch Review。若 <selected_base> 发生演进冲突，自主通过 guru-reconcile-task-base 整合复验。
-5. 推送远程分支并通过 guru-publish-task-delivery 创建/更新 Ready PR（Refs #<number>），跟进自动 CI，在执行 PR 合并前停下。
+4. 完成工程自检、知识整合、TaskCommit 与独立 Branch Review。实际触发基线整合时执行必要的 git fetch，由 guru-reconcile-task-base 通过适用入口（如 execute-base-reconciliation）整合并复验。
+5. 仅由 guru-publish-task-delivery 推送专属分支并创建或更新 Ready PR（仅 Refs #<number>）。通过 delivery_prepare_publication 取得 preview_identity，核对后作为 --confirmed-preview-sha256 调用 delivery_execute_publication。禁止包外 git push 改变 remote_head 前像。跟进自动 CI，合并前停下。
 
 [约束边界]
-只用普通会话文本向协调者单向汇报。全程禁止调用 request_user_input、request_user_input_async、ask_question 等阻塞弹窗工具。
+按目标仓 workflow-contract.md#interaction-budget 展示每项预览并核对本段，匹配后直接执行，越界或漂移在写前停报具体差异。只用普通会话文本向协调者单向汇报。全程禁止调用 request_user_input、request_user_input_async、ask_question 等阻塞弹窗工具。
 在既定业务目标内按首选方案处理工程取舍、本仓直接调用方适配、阻塞本单测试的同包存量夹具局部适配、单或多切片与专项限定 ADR。无关基线失败留证不扩写。无链外通知权限时标明未验证范围。在规划或 PR 说明依据。
 保留目标仓验收与语义门禁。不改 Guru Trellis 工作流、Skill 包或受管脚本。包装异常、证据过期或输出丢失时按 Supported Workflow Recovery 由原 owner 走受支持的底层入口、刷新或恢复。不得跳过门禁或伪造产物。
 真实未决产品冲突、目标仓直接真人例外或无受支持路径的硬阻塞仅暂停受影响动作，向协调者报告。必需 producer 缺失且无法恢复时保持 fail-closed。
@@ -326,8 +341,8 @@ when no permitted work remains; they do not justify an ownerless endless wait.
 
 #### Current Disposition
 
-For a step anomaly, interruption or binding recovery, or for a DAG node's
-stale worktree registration or converged Issue body revision, read
+For a step anomaly, interruption, binding recovery, converged Issue body or
+minimal review comment revision, or a DAG-only stale registration, read
 `### Supported Workflow Recovery And Interruption Resume` before acting.
 
 Use the latest actual turn, last instruction, live gates and current scope.
@@ -400,7 +415,11 @@ regardless of self-review or green CI.
 **Signal.** Require specific evidence from all three for the current range,
 exit code 0 with `exit_id: "reviewed"`, sufficient coverage and coordinator
 judgment `actionable_findings == 0`. Send actionable findings together to the
-same child for repair, revalidation and repush on the original open PR.
+same child as step 2 rework on the original open PR. Before editing a Ready
+candidate, have Publication preview `delivery_return_to_draft`, then pass its
+`confirmation_identity` as `--confirmed-preview-sha256` for the same action.
+Verify Draft and `implementing`, repair, retest, repeat TaskCommit and
+independent Branch Review, then prepare and execute the update as in step 2.
 For the new head recompute the fork point, recapture and repeat independent
 review covering prior closure, actual delta and affected consumers. One
 sufficient clean result suffices. No round quota or repeated unchanged clean
@@ -419,16 +438,17 @@ PR, current selected-base tip and merge policy. Verify title, body, closure
 intent, validation, deployment and release claims against actual results.
 Use `gh pr view` and current review/check evidence to require `OPEN`, Ready,
 `headRefOid` equal to the reviewed head, `baseRefName == selected_base`,
-`mergeable == MERGEABLE`, all required `statusCheckRollup` results passing,
-required reviews and no unresolved required threads. Reassess any changed
+`mergeable == MERGEABLE`, the entire `statusCheckRollup` passing under
+the Merge owner’s rules, required reviews and no unresolved required threads. Reassess any changed
 range or affected dependencies before dispatch.
 
 ### 4. Merge And Continuous Closeout
 
 **Action.** Once independent review, Fresh Merge Gate and delegation pass,
-send **one** instruction to the selected child with repository, PR, target,
-expected head and the entire covered remainder. Retain the prompt's scope,
-plain-text reporting and recovery rules. For full delegation instruct:
+send **one** instruction to the selected child with the same node, base,
+worktree and branch, PR number, reviewed `expected_head` and covered remainder.
+Name this second segment explicitly. Retain the prompt's scope, preview
+checks, plain-text reporting and recovery rules. For full delegation instruct:
 
 1. Run `guru-merge-task-delivery` (合并PR) with its own semantic gate and
    expected-head transaction.
@@ -436,13 +456,19 @@ plain-text reporting and recovery rules. For full delegation instruct:
    and child, return to orchestration step 2 starting with creation and
    planning of the next Delivery, then stop again for independent review.
    Do not close the Issue or finish the Task yet.
-3. On whole-Task completion run `guru-complete-task-closure` for the Source
-   Issue, then `guru-finish-task` to archive and seal resources.
-4. Switch to a retained external workspace sharing the Git common-dir. Use
-   `guru-cleanup-task-resources` in `normal` for sealed Guru-owned resources.
-   Use `select_explicit_cleanup_targets` for dedicated clean `caller_owned`
-   targets only when covered, with that external workspace and no process
-   occupying them. Preserve shared, dirty, sibling and unrelated resources.
+3. Only after `completed`, use `guru-complete-task-closure` for the reviewed
+   `exact_source` close (`--confirmed-close`) or applicable `no_mutation`
+   including `retain_open`. Pass `task_impact_sync(stage=acceptance_finish)`
+   before `guru-finish-task`. Use `--confirmed-finish` for archive, bookkeeping
+   commit, push, PR creation, expected-head merge and resource sealing.
+4. Switch to a retained external workspace sharing the Git common-dir. Run
+   `guru-cleanup-task-resources` with `--confirmed-cleanup` for matching
+   `normal` sealed Guru-owned targets. Separately preview and confirm covered
+   `caller_owned` resources via `select_explicit_cleanup_targets`, including
+   host-created worktrees. Pass `--confirmed-cleanup` for the matched
+selection. Delete only verified dedicated clean resources
+   with no process or Task occupancy. Preserve retained, shared, dirty,
+   occupied and uncertain resources. Stop and report drift before deletion.
 
 **Boundary.** Stop before any uncovered action or explicit direct-human
 confirmation. Only the original owner executes. The coordinator never removes
@@ -527,7 +553,8 @@ Issues do not inherit a separate release/installer matrix.
 ### Settlement And Resume
 
 Before a terminal blocked exit, establish through the active-unblocking method
-that the requested endpoint is unmet and no permitted in-scope work can advance.
+that the requested endpoint is unmet, no permitted in-scope work can advance
+and no valid wait remains.
 Report the specific target gap, supported directions actually checked and why
 they cannot continue, the minimum missing condition and responsible party or
 real human choice, the resume condition, and affected nodes. Preserve completed
@@ -854,21 +881,20 @@ its original blocked step and observe the result.
 
 #### Converged Issue body revisions
 
-Only for a DAG node, apply the core delegation and direct-human rules.
-Use this disposition when its original reviewer proposes
-the exact revised body for its Issue. Verify the Issue identity, the full text
-to write, and the authority and repository evidence that establish the
-editorial correction. The user's goal, scope, acceptance, and execution limits
-must remain the same. Evidence that an identifier has no collision does not
-establish a decision on an open option.
+For either package, use this rule only for a converged correction to this
+Issue's body or its minimal Clarify review comment. Verify the exact target,
+reviewed payload and supporting authority. Goal, scope, acceptance and
+execution limits must be unchanged. An available identifier does not settle
+an open choice.
 
-Send the exact amendment to the original Issue owner. That owner rereads the
-live body, checks the text to be replaced, uses the existing body-edit entry,
-and verifies the written body by reading it back. If the live body changed,
-review the new body before any write. On success the original owner refreshes
-the affected Intake and review conclusions for the same node. An unresolved
-product or technical choice, material change, or direct-human rule stays at
-the original confirmation boundary.
+Have the child's `guru-clarify-requirements` owner check the live Issue and
+applicable comment preimage against the reviewed version. On drift, stop
+before writing, report the difference and reassess. Apply the segment boundary
+to `issue_body_edit` or the minimal `issue_comment` create/update action.
+Use authenticated repo-bound `gh`. Read back the Issue and applicable comment
+with `gh issue view <number> --repo <owner/repo>` and the original comment entry.
+Verify identity and exact payload bytes. Follow `refresh_context` to refresh
+affected Intake and Readiness for this node. Recover uncertain writes through Clarify.
 
 #### Observation After An Interruption
 

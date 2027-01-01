@@ -601,8 +601,8 @@ Delivery are created/selected through `guru-create-delivery` before the existing
 unique Author writes their public planning_root. D2 never replaces D1 artifacts.
 Author, Architecture and Approval retain their original judgments over that exact plan.
 Only current approved output enters `phase-1-delivery-activation`, which presents
-the complete plan and invokes `guru-activate-delivery` after the current dialogue
-boundary. No base-pair observation is required. No Task planning/in_progress writer remains.
+the complete plan and invokes `guru-activate-delivery` after applying
+[Interaction Budget](#interaction-budget) to that plan. No base-pair observation is required. No Task planning/in_progress writer remains.
 Same-Delivery rework uses the same owner rather than first/subsequent activation.
 The exact profiles and output-loss recovery are step-local package contracts.
 Questions, revision requests, partial choices and ambiguous replies remain
@@ -738,14 +738,16 @@ complete committed base-to-HEAD diff with `guru-review-branch`. The checked
 `passed` result enters Architecture publication eligibility, then
 `guru-publish-task-delivery`. Publication judges the current slice, authors
 the exact Chinese `Refs`-only PR payload, and displays the actual pending
-push/PR actions. Confirm those effects before executing them. A material
+push/PR actions. Apply [Interaction Budget](#interaction-budget) to each
+Phase 3 confirmation before execution. A material
 change to the shown effects requires a fresh preview and confirmation.
 
 Publication recovers completed effects from the same transaction and routes
 absent or stale dependencies to their original owners. An observed merged
 PR goes to the applicable original Merge recovery. Only current
 `ready_for_merge` enters normal Merge, whose expected-head action requires
-separate confirmation. Its `delivered` result represents one Delivery.
+its own confirmation. A first segment stops before this action. The
+`delivered` result represents one Delivery.
 
 Mandatory invoke `guru-review-task-completion` after a checked Delivery result.
 It rereads the entire accepted scope, all applicable Deliveries, current
@@ -822,9 +824,11 @@ Completion; evidence-only changes use Completion's evidence-refresh entry,
 not a fabricated Delivery. Closure, Finish and Cleanup retain their own
 generation-bound recovery and consumers.
 
+On resume recover any explicit segment from the current dialogue and apply
+[Interaction Budget](#interaction-budget) to the remaining previews. A bare
 `确认继续` authorizes only one unique, fully displayed, still-current side-effect
 plan in the current dialogue. A verified successful executor result returns the
-formal typed exit, and mapped transitions continue automatically until a new
+formal typed exit, and mapped transitions continue automatically until an uncovered
 side effect, real choice, or fail-closed stop appears. If no plan is pending and
 an exact active task exists, the phrase expresses continuation intent and loads
 the same workflow block. Authorization is never written to task, runtime,
@@ -918,9 +922,39 @@ Automatically consume mapped typed exits, stale/re-entry/reprepare routes, and
 recorder/validator steps. Do not simulate a human approval chain and do not
 persist authorization state, text, refs, digests, or process.
 
-Keep independent confirmations for new Issue creation, Task creation/checkout
-unless explicitly requested, Phase 1 plan acceptance and activation, Delivery
-push/PR, Delivery merge and applicable post-Completion source Issue closure.
+**Continuous segment confirmation.** Only in a DAG or Sequence Issue child,
+use the explicit segment received in its current dialogue. Each original
+owner completes its read-only preflight, semantic gates and live preimage
+checks. Show the required plan or preview and summarize the exact pending
+actions in ordinary text. Check the repository, Issue, `selected_base`,
+dedicated worktree and branch against the segment, including actual host
+bindings or the unique proposed acquisition for this node. For segment two
+also match the PR and reviewed `expected_head`.
+
+When the live preview and pending effects strictly match that target and
+the segment's routine actions and limits, the instruction itself satisfies
+`dialogue-local confirmation` for that preview. Proceed without waiting for
+a reply. Pass only the owner's existing execution arguments. Segment one
+covers Intake, Task creation, approved plan activation and delivery to the
+Ready PR stop, including necessary reconciliation, converged source body
+and minimal review comment sync with unchanged goal, scope and acceptance,
+and same-PR Draft repair and republication. Only a separate second segment
+covers expected-head merge and applicable Closure, Finish and Cleanup.
+Respect earlier endpoints, reservations and retention in both.
+
+On mismatch, material drift, unresolved choice or an express direct-human
+or platform requirement, stop the affected write at preview. Report the
+exact difference to the coordinator in ordinary text. Never call a blocking
+question tool in the child. Refresh affected gates and reassess each new
+preview before proceeding. A segment never resolves a requirement choice,
+overrides a stop or covers unrelated writes.
+
+Without an explicit segment, preserve each original display and reply
+boundary, including standalone execution and manual operations. In that
+case keep independent confirmations for new Issue creation, Task creation
+and checkout unless explicitly requested, Phase 1 plan acceptance and
+activation, Delivery push/PR, merge and applicable source Issue closure
+after Completion.
 
 After engineering self-check and knowledge integration, Task Commit proceeds
 without a separate pause when `check-task-checkout-boundary.sh` verifies an
@@ -1083,8 +1117,9 @@ No-Issue, reference-only, follow-up and parent-only relationships produce
 `no_mutation`. An exact-source relation may also produce reviewed `retain_open`
 with a no-mutation result; the step-owned disposition and matching consumer
 contract live in `guru-complete-task-closure` and `guru-finish-task`.
-Closing one exact source Issue is a separate confirmed provider
-mutation with same-transaction recovery and post-read verification. Delivery
+Apply [Interaction Budget](#interaction-budget) separately to the exact
+source close and to the Finish and Cleanup previews. Preserve same-transaction
+recovery and post-read verification. Delivery
 and bookkeeping PRs contain no Issue-closing keyword.
 
 When the original private transaction is unavailable, explicit shared inputs
@@ -1100,7 +1135,7 @@ lifecycle-only allowlist. Before execution show the archive destination,
 exact `.trellis/` paths, repository, base/head, bookkeeping commit and push,
 PR creation and expected-head merge. Include the Guru-owned linked worktree
 paths, local branches and remote refs to delete after success, using Git
-common-dir registration and live Git facts. Obtain one dialogue confirmation.
+common-dir registration and live Git facts. Confirm this complete plan once.
 The administrative PR creates no Task or Delivery result and never re-enters
 Completion. Finish verifies the unique archive and readable terminal metadata
 on the remote target with no active copy before sealing the resources.
@@ -1113,7 +1148,10 @@ include caller-owned or unknown resources in normal Cleanup. If a worktree
 is dirty, HEAD differs from the sealed bookkeeping head, the set changes,
 no retained checkout exists, the plan is unavailable or Finish returns
 `manual_cleanup_required`, stop and report. Obtain fresh confirmation before
-eligible deletion. Cleanup failure or partial deletion preserves all prior
+eligible deletion. For covered dedicated `caller_owned` resources, confirm
+the separate `select_explicit_cleanup_targets` preview under the same segment
+rule only after verifying ownership, cleanliness and no process or Task use.
+Cleanup failure or partial deletion preserves all prior
 lifecycle results. Reactivate invalidates the prior Finish receipt.
 If the terminal resource ledger is missing, manual selection also requires the
 exact same-generation manual Finish result from the common-dir store; archived

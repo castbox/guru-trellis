@@ -1,0 +1,8 @@
+task: 1079-orchestration-delegation
+source: https://github.com/castbox/guru-trellis/issues/1079
+base: 59148972329ad1cb6016cc3ac91dba0dcca9284e
+status: proposed
+targets:
+  requirements.md: docs/requirements/current/issue-orchestration.md
+  design.md: docs/design/current/issue-orchestration.md
+  test.md: docs/test/current/issue-orchestration.md
