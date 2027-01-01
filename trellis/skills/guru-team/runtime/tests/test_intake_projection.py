@@ -150,6 +150,9 @@ class IntakeProjectionTests(unittest.TestCase):
     def test_authoring_projection_includes_split_methods(self):
         # Keep expected reads independent of the projection asset selector.
         methods = {
+            "guru-clarify-requirements": (
+                "scope-continuation", "qualification-confirmation", "recorder-authoring", "public-handoff",
+            ),
             "guru-author-task-plan": ("task-scope-requirements", "delivery-revisions", "planning-gate"),
             "guru-review-branch": (
                 "archived-review", "base-continuity", "promotion-reference-alignment", "planning-rollback",
@@ -164,8 +167,10 @@ class IntakeProjectionTests(unittest.TestCase):
             with self.subTest(skill=skill), tempfile.TemporaryDirectory() as temporary:
                 package = SKILLS / "packages" / skill
                 interface = json.loads((package / "interface.json").read_text())
+                case_id = ("native-implementation-authority-conflict" if skill == "guru-clarify-requirements"
+                           else "projection-test")
                 request = {
-                    "skill_id": skill, "case_id": "projection-test", "package_root": str(package),
+                    "skill_id": skill, "case_id": case_id, "package_root": str(package),
                     "native_execution_mode": "semantic_authoring",
                     "interface": {"public_invocation": interface["public_contracts"]["invocation"]},
                 }

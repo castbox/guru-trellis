@@ -2,7 +2,7 @@
 
 `guru-trellis-architecture` · `evidence_bound`。按[根入口](../README.md)选定阶段适用的完整 Git revision 和本页相对路径。原 Architecture owner 通过 [change contract](../06-governance/change-contract.md) 整合，依据限于各 `ARCH-CUR-*` 单元的 source、Test 或 Release 对象。知识生效、门禁结果和软件发布分别判断。
 
-**按演进轴划分职责。** 需求、规划、架构评估、审批、实施与自检、分支审核和 Task-free 各责任方均按[跨栈规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md)生成方案，核对十类约束与四层适用边界，以独立工具结果验证。受管规范与权威文档将通用原则和职责置顶，机械接口居中。按阶段、场景与出口加载完整适用方法并在调用前终检。沿革置底或分文件读取。
+**按演进轴划分职责。** 需求、规划、架构评估、审批、实施与自检、分支审核、独立变更审查（`guru-review-change`）和 Task-free 各责任方均按[跨栈规范](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md)生成方案，核对十类约束与四层适用边界，以独立工具结果验证。受管规范与权威文档将通用原则和职责置顶，机械接口居中。按阶段、场景与出口加载完整适用方法并在调用前终检。沿革置底或分文件读取。
 
 ## 运行拓扑
 

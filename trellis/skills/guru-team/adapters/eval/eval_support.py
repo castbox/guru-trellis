@@ -816,7 +816,12 @@ def stage_public_projection(request: dict[str, Any], execution_root: Path) -> tu
         else:
             public_assets.add(Path("references/contract.md"))
         # Make the split methods available without requiring every profile to read them.
-        if request["skill_id"] in {"guru-author-task-plan", "guru-review-branch", "guru-maintain-architecture-baseline"}:
+        if request["skill_id"] in {
+            "guru-author-task-plan",
+            "guru-clarify-requirements",
+            "guru-maintain-architecture-baseline",
+            "guru-review-branch",
+        }:
             public_assets.update(path.relative_to(canonical_root) for path in (canonical_root / "references").glob("*.md"))
         if request["skill_id"] == "guru-maintain-architecture-baseline":
             from adapters.eval.architecture_authoring import projection_assets

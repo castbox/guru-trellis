@@ -380,8 +380,9 @@ reads. Inspect actual preludes. Supply no child implementation or Task
 narratives, other reports or suggested verdicts.
 
 1. First complete isolated Architecture review. Read target architecture
-   authority before candidate bodies. Assess fit, current checks, mechanisms,
-   consumers and all nine anti-defensive categories.
+   authority before candidate bodies. Assess fit, current checks, mechanisms
+   and consumers. Apply the ten categories and four layers of applicability in
+   [Clean Design & Anti-Defensive Policy](clean-design-and-anti-defensive-policy.md).
 2. Then trace accepted business obligations through actual code, consumers,
    all supported branches, errors, empty inputs, boundaries and remaining work.
 3. Independently check test effectiveness through actual entries, including

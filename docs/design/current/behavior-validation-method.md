@@ -81,7 +81,7 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 
 ## D1077 / CON1077 先定位，再读适用方法
 
-沿用 D986-02 的唯一受管规范，显式列出四层适用边界并增加第十类职责耦合限制。澄清、建单、编写和审批计划、架构维护、分支审核六入口首部各给出生成动作、约束边界和可验证信号。独立变更审查也使用三元组，先完整读取跨栈规范与审查充分性规范。澄清、编写计划、架构和分支审核从入口直接定位按职责拆出的独立文件。判断前读取通用前置及当前场景，执行前补齐相应调用、确认、时效、恢复和出口规则。架构输入与结果保持五项结构，第四项按适用版本接受完整新对或旧对。见[架构决定](../../architecture/adr/independent-evolution.md)。
+沿用 D986-02 的唯一受管规范，显式列出四层适用边界并增加第十类职责耦合限制。九个 Skill 入口均在首部给出生成动作、约束边界和可验证信号。六个核心入口负责澄清、建单、编写计划、审批计划、架构维护和分支审核。三个关联入口负责就绪审核（`guru-review-change-request`）、Task-free 执行（`guru-execute-task-free-change`）和独立变更审查（`guru-review-change`）。独立变更审查须先完整读取跨栈规范与审查充分性规范。澄清、编写计划、架构和分支审核从入口直接定位按职责拆出的独立文件。判断前读取通用前置及当前场景，执行前补齐相应调用、确认、时效、恢复和出口规则。架构输入与结果保持五项结构，第四项按适用版本接受完整新对或旧对。见[架构决定](../../architecture/adr/independent-evolution.md)。
 
 [R1077](../../requirements/current/behavior-validation-method.md) → D1077 → [T1077](../../test/current/behavior-validation-method.md)。原 RDT owner 在 `final_integration` 整合，状态为 `integrated_pending_review`。见 [#1077 追踪](../../requirements-design-test-contributions/1077-design-guardrails/traceability.md)。
 

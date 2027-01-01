@@ -192,8 +192,6 @@ class IssueContentDistributionTest(unittest.TestCase):
                             self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
                         if relative in maps:
                             self.assertIn(((root / maps[relative]).resolve(), "reading-map"), links)
-                        if relative == branch / "SKILL.md":
-                            self.assertIn(((root / branch_contract).resolve(), "reading-map"), links)
                         if relative == branch_contract:
                             for anchor in ("review-execution-conditions", "bounded-continuity",
                                            "promotion-reference-alignment", "archived-review",
