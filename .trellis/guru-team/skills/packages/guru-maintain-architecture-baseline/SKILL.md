@@ -5,6 +5,10 @@ description: Maintain and assess the repository Architecture Baseline, including
 
 # Guru Maintain Architecture Baseline
 
+- **Generate** — Compare the applicable constitution, owners and dependency directions with each independent change axis.
+- **Boundary** — Keep scene semantics out of shared atoms. Retain real compatibility with an owner and exit condition.
+- **Verify** — Check affected consumers against dependency and contract evidence. Verify each promoted target by readback.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -15,7 +19,7 @@ progress or missing-path diagnostics until loaded). Apply
 `.trellis/spec/workflow/quality-guidelines.md#specialist-review-standards`,
 `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`,
 and `.trellis/spec/workflow/workflow-contract.md#interaction-budget` within
-this owner's authority-first order. Load [references/contract.md](references/contract.md) completely before acting.
+this owner's authority-first order. Read the [contract map](references/contract.md#reading-map) and read each required section before its step.
 Also read [references/adopted-mechanism-review.md](references/adopted-mechanism-review.md)
 and `.trellis/guru-team/skills/packages/guru-maintain-requirements-design-test-ssot/references/current-knowledge.md`.
 
@@ -27,77 +31,47 @@ Delivery `delivery_bootstrap_foundation`, `delivery_promotion`, `delivery_repair
 and `delivery_task_impact_sync` (`candidate_assessment`, `final_plan`,
 `implementation_discovery`, `branch_review`, `publication`).
 
-During independent `candidate_assessment`, `final_plan`, `implementation_discovery`,
-`branch_review`, and baseline `promotion` / `repair`, enforce the project's
-design constitution together with `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`
-and `adopted-mechanism-review.md`:
-
-- **6 Positive Anchors & Document Primacy Rule**: single responsibility & clean
-  entry/domain/utility decoupling (separating business identity, persisted
-  literals, and display copy); shortest direct completion path (Pure Read queries,
-  batch I/O); complete real business branch & structured error coverage;
-  subtraction-first direct convergence (`target_native` preferred, deleting
-  retired/consumerless assets without hack fallbacks); env/client-version &
-  out-of-band one-off migration decoupling; behavior-driven validation. **When
-  authoring or promoting Architecture Baseline and domain authority documents,
-  always keep universal principles and absolute boundaries at the top (primacy
-  zone), and place historical task evolution notes and named
-  transitional/exception qualifiers at the bottom or in separate historical/index files.**
-- **9 Negative Signals & 4-Layer Boundary**: reject or route for removal any
-  unrequested feature switches/config gates, config key/value or private-lock
-  test assertions, locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipt
-  tables or write-in-read/cache-as-authority, non-accounting ledgers/internal
-  business versions, token/quota/call/rate/retry budgets, multi-level
-  fallbacks/permanent dual-read-write/speculative hooks, **non-security-framework
-  custom encryption, HMAC/JWT signing, `KeyRing` rotation, parameter TTL, replay
-  nonces, or tamper-proof digest chains** (on cursors, parameters, state,
-  callbacks, or ordinary authenticated endpoints), and env/version branching,
-  N+1 I/O, or error-string matching. Admit a listed mechanism only when
-  explicitly user-confirmed as the core business deliverable itself and no
-  simpler direct path can satisfy it (never for generic technical rationale);
-  preserve genuine auth, server-side permission/ownership filtering, secret
-  redaction, standard password hashing, inherent protocol `timeout/cancel`, and
-  existing bounded LLM API call retries.
+Apply the complete policy, constitution and adopted-mechanism review at
+each assessment and promotion. Prefer `target_native`. Reject unsupported
+mechanisms or route them for removal. A core deliverable exception requires
+evidence that a simpler direct design cannot satisfy it.
+When authoring or promoting baseline and domain documents, put universal
+principles and absolute boundaries first. Keep history and named transitional
+conditions or exceptions at the end or in separate historical or index files.
 
 ## Independent Assessment, Stage Profiles & Authoring Rules
 
-- **Authority-first isolation**: The first assessment (`planning`,
-  `implementation_discovery`, or `branch_review`) uses a fresh independent
-  subagent with empty task history: `planning` (`--purpose planning
-  --planning-purpose candidate_assessment|final_plan`) and `branch_review`
-  (`--purpose branch_review --base-ref <B> --head-ref <H>`) check execution
-  conditions via `guru-review-branch/scripts/inspect-review-execution.sh` before
-  large reads, whereas `implementation_discovery` checks its actual native
-  prelude and object locators directly before reading constitution / baseline /
-  change-contract ahead of candidate facts (never preloading PRD or pass
-  narratives; the caller never self-fills a reviewer pass). Both Planning purposes
-  validate the explicit object read-only. Neither probes writes nor restores
-  missing Task or Delivery selection. Existing conflicts and query failures
-  stop the assessment. Other stages execute `Explicit receiving-session
-  continuation` when required. Later candidates follow `Candidate Applicability And Coverage`.
-- **Two-stage Delivery Planning (`schema_version="delivery-1.0"`, purpose-bound
-  Planning 3.0)**: Every Delivery enters `delivery_task_impact_sync` twice:
-  `candidate_assessment` consumes prewrite `design_facts`/`constraint_refs` (or
-  `design_locator`), omits `promotion_state` / contribution fields, and routes
-  `baseline_current` to Author `delivery_solution_planning`; `final_plan`
-  consumes Author's `design_locator` and actual task-local contribution /
-  necessary ADR and routes `baseline_current` directly to Approval (`candidate_assessment`
-  never substitutes for `final_plan`).
-- **Pre-commit promotion & post-commit review (`6.0 / delivery-4.0`)**:
-  `delivery_promotion(stage=final_integration)` rereads live expected-current
-  targets, writes complete definitions, reads back every write, and returns
-  `baseline_current` (`promotion_state=integrated_pending_review`) for
-  `TaskCommit` (routing `phase2` repair/bootstrap maintenance via call-local
-  continuation when needed). The new independent committed reviewer performs
-  Architecture before/after judgment once at `branch_review` over fixed `B..H`
-  to establish `reviewed_promoted`; `publication` and `acceptance_finish` accept
-  only `no_change` or `reviewed_promoted` (archived read-only sources
-  `review_refresh_required` / `archived_review_passed` / `archived_ready` emit
-  only `baseline_current` or `blocked` without writes). Historical migration
-  notes live in [historical-migrations.md](references/historical-migrations.md).
+Read the full applicable methods below, in the [contract order](references/contract.md#reading-map).
+All Delivery calls require [Delivery projection](references/contract.md#delivery-architecture-projection).
+
+- For `review_refresh_required/branch_review`, `archived_review_passed/publication` or
+  `archived_ready/acceptance_finish`, read [archive restrictions](references/archived-sources.md)
+  before any action. Only `baseline_current` or `blocked` can result, without writes.
+- For Planning, `implementation_discovery` or `branch_review` follow the
+  [independent entry](references/contract.md#independent-assessment-entry).
+  For a first assessment use a fresh independent subagent and check actual prelude and execution
+  conditions before large reads. Judge authority first, then facts and consumers,
+  before Task narratives. For dispatch gaps, later candidates, evidenced deviations
+  or existing-decision corrections read the applicable [continuation rules](references/assessment-continuation.md).
+- For both Delivery Planning purposes read [Planning](references/planning.md#planning-30),
+  [explicit object](references/planning.md#explicit-object) and [freshness](references/planning.md#freshness).
+  Use [candidate assessment](references/planning.md#candidate-assessment) before solution writing
+  and [final plan](references/planning.md#final-plan) before Approval. Validate the explicit
+  object read-only. Neither purpose probes writes nor restores missing selection.
+  Read [Planning re-entry](references/planning.md#re-entry) on a non-current route.
+- For nonplanning impact and promotion read [bindings](references/nonplanning.md#nonplanning-impact-and-promotion).
+  For `publication` or `acceptance_finish` also read [eligibility](references/nonplanning.md#downstream-eligibility-entry).
+- For promotion, bootstrap and repair read [integration and maintenance](references/final-integration.md).
+  Precommit integration establishes only `integrated_pending_review`. Independent
+  `branch_review` judges before/after over fixed `B..H` for `reviewed_promoted`.
+  Publication and acceptance require `no_change` or `reviewed_promoted`.
+  For historical validation use [migration notes](references/historical-migrations.md).
+- For missing or stale facts, conflicts, regressions, uncertain exits or execution
+  errors read [stable routes](references/contract.md#stable-routes) before deciding or recovering.
+- After judgment, before authoring or invoking, read [result and invocation](references/owner-result.md).
 - **Minimal branch-valid result**: Author the smallest result valid for the
   selected branch matching the Planning 3.0, nonplanning 6.0, or matching Delivery schema.
-  In particular, a `no_architecture_impact` owner result uses `promotion_state=no_change` and omits
+  Except for prewrite candidate assessment, a `no_architecture_impact` owner result uses `promotion_state=no_change` and omits
   `change_path`, contribution fields, project-check descriptor/result fields,
   and `review`; optional schema properties are not universally valid across
   semantic branches. Every `baseline_current` requires `authority_status=current`
@@ -128,11 +102,9 @@ Before calling `scripts/invoke.sh --invocation -`, verify for the selected profi
 1. **Independent assessment & 4-layer boundary**: On assessment profiles,
    authority-first isolation held, simpler direct paths were actively tested, and
    `clean-design-and-anti-defensive-policy.md`'s 4 boundary distinctions were
-   enforced (unrequested 9 negative signals rejected or routed via declared
-   conflict/regression exits; confirmed core business deliverables, genuine
-   auth/permission/redaction/password hashing, and inherent protocol
-   `timeout/cancel` + existing bounded LLM retries preserved; archived read-only
-   entries emit only `baseline_current` or `blocked` with zero writes).
+   enforced. Route violations through the applicable conflict or regression
+   exit. Archived read-only entries emit only `baseline_current` or `blocked`
+   without writes.
 2. **Stage-accurate freshness & primacy layout**: `freshness_identity` matches
    exact `candidate` JSON or `design.md` bytes on `stage=planning` (and binds the
    caller's stage token on non-planning profiles); any written or promoted

@@ -5,6 +5,10 @@ description: 使用多个不同 subagent 从架构、业务实现、测试及跨
 
 # Guru Review Change
 
+- **Generate** — Trace each selected change to its consumers and frame a question each independent perspective can test.
+- **Boundary** — Stay read-only within the requested scope. Preserve the isolated Architecture read order for range reviews and the separate wording-only path.
+- **Verify** — Reproduce findings against the captured content and actual caller evidence. Report coverage and any unverified behavior.
+
 ## Provider and first required reads
 
 Resolve the complete Guru source or installation that provides this Skill.
@@ -22,7 +26,8 @@ reading fails, pause substantive output, then read it and resume the same reques
 when available. That recovery requires no additional approval.
 
 Before reviewing this owner's object, read the same provider's
-`review-sufficiency.md` in full. Resolve target-project authority separately;
+`review-sufficiency.md` and `clean-design-and-anti-defensive-policy.md` in full.
+Resolve target-project authority separately;
 the target need not install Trellis to receive review from another provider.
 Apply the common rules within this owner's original scope, order and stage
 conditions.

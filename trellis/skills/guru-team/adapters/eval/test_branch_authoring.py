@@ -94,6 +94,7 @@ class BranchAuthoringTests(unittest.TestCase):
         public=json.loads((repository/branch_authoring.PUBLIC_INPUT).read_text())
         target={'repo_locator':'.','task_ref':public['task_ref'],'base_head':public['base_ref'],
             'review_head':public['branch_review_commit'],'review_commit':public['branch_review_commit'],
+            'delivery_key':public['delivery_key'],
             'range_locator':'.trellis/tasks/branch-evidence/committed.patch'}
         qualification={'profile':'branch_review_candidate_set','mode':'workflow','caller':'guru-review-branch',
             'target_locator':public['task_ref'],'target':target,'candidate_refs':['transport-only'],

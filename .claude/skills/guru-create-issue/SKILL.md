@@ -5,9 +5,13 @@ description: "Create, open or file a GitHub Issue（创建、新建、提 GitHub
 
 # Create Issue
 
+- **Generate** — Draft one independently deliverable outcome with its consumers and prerequisites.
+- **Boundary** — Split orthogonal contracts. Keep the required journey intact and preserve the repository boundary.
+- **Verify** — Match each acceptance item to an executable observation. After writing, compare the live Issue and comment with the reviewed payload.
+
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
-in full (reporting only the missing path if unavailable) and
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+in full (reporting only the missing path if unavailable) and read
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full. Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before any
 confirmation, choice, or clarification.
 
@@ -24,35 +28,15 @@ For every entry, read the full shared
 [Issue content specification](../guru-clarify-requirements/references/issue-content.md)
 and [review comment rule](../guru-clarify-requirements/references/issue-review-comment.md)
 before preparing or previewing the write. Review the complete final title, body,
-acceptance criteria, and exact review comment against live sources and enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` **before the
-first GitHub write**:
+acceptance criteria, and exact review comment against live sources.
+Apply the complete policy before the first GitHub write.
 
 - Apply `issue-content.md` §§2–4 to the final draft. Block out-of-scope
   cross-repository work or cluster operations in implementation or acceptance.
   Check the conversation and investigation for missing symptoms, code-level
   root-cause evidence or agreed design details. Resolve gaps before creation.
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  decoupling (separating business identity, persisted literals, and display copy);
-  shortest direct completion path (Pure Read queries, batch I/O); complete
-  supported business branch & structured error coverage; subtraction-first
-  evolution without hack fallbacks; env/client-version & out-of-band migration
-  decoupling; minimal behavior-driven observable acceptance within this Issue's boundary.
-- **9 Negative Signals & 4-Layer Boundary**: strip in-round any unrequested
-  feature switches/config-approval gates, config key/value or private-lock test
-  assertions, concurrency locks/leases/CAS/TOCTOU re-reads, custom
-  idempotency/receipt tables or write-in-read/cache-as-authority, non-accounting
-  ledgers/internal business versions, token/quota/call/rate/retry budgets,
-  multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call
-  retries. Never create first and patch later.
+- Strip unsupported mechanisms and coupling in this round. Never create first
+  and patch later.
 
 ## Entry Profiles
 
@@ -111,12 +95,9 @@ historical provider recovery uses `MIGRATION-819`).
 
 Before calling `prepare-issue-creation.sh` or `invoke.sh`, verify by action/exit:
 1. **Pre-write `prepare` & creation `invoke` (`created`)**: Complete title, body,
-   design notes, and acceptance satisfy `issue-content.md` and all 4 boundary
-   distinctions of `clean-design-and-anti-defensive-policy.md` (unrequested 9
-   negative signals stripped; confirmed core business deliverables, genuine
-   auth/permission/redaction/password hashing, and inherent protocol
-   `timeout/cancel` + existing bounded LLM retries preserved); live duplicate
-   search is current (`reviewed_at` ≤60s) and `issue-review-comment.md` is accurate.
+   design notes and acceptance satisfy the Issue method and all four policy
+   boundaries. Verify the duplicate search, UTC `reviewed_at` (≤60s on creation)
+   and the exact review comment.
 2. **Recovery & refresh/blocked routes**: `action=recover_created_issue_result`
    retains the original attempt's exact payload and original `reviewed_at`
    without re-stamping time or re-searching duplicates; refresh/blocked exits

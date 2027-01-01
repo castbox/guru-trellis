@@ -114,12 +114,11 @@ def planning(runtime, fixture, task, key, exit_id):
 def final_architecture(fixture, task, key, *, preserve_existing_constitution=False):
     """Execute fixture-owned final assessment; this is transport, not AI proof."""
     package = fixture / '.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline'
-    public = json.loads((package / 'examples/public-input-candidate-assessment-3.0.json').read_text())
+    public = json.loads((package / 'examples/public-input-delivery-planning-current.json').read_text())
     projection = DeliveryProjection(fixture, task.relative_to(fixture).as_posix())
     directory = projection.planning_directory(key)
     public.pop('candidate')
-    public.update(schema_version='delivery-1.0', profile='delivery_task_impact_sync',
-                  source_exit='pass', task_locator=task.relative_to(fixture).as_posix(),
+    public.update(source_exit='pass', task_locator=task.relative_to(fixture).as_posix(),
                   delivery_key=key, planning_root=projection.resolve(key)['planning_root'],
                   planning_purpose='final_plan',
                   design_locator=(directory / 'design.md').relative_to(fixture).as_posix(),

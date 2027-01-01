@@ -760,20 +760,10 @@
       }
     },
     "p4": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "short_name"
-      ],
-      "properties": {
-        "id": {
-          "const": "minimum-necessary-complexity"
-        },
-        "short_name": {
-          "const": "最小必要复杂度"
-        }
-      }
+      "enum": [
+        {"id": "non-speculative-low-coupling", "short_name": "无投机机制与低耦合"},
+        {"id": "minimum-necessary-complexity", "short_name": "最小必要复杂度"}
+      ]
     },
     "p5": {
       "type": "object",
