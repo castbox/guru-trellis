@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2027-01-01T15:05:45Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "01-01-1079-orchestration-delegation",
+    "title": "统一 DAG 与 Sequence 的完整交付委托",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/01-01-1079-orchestration-delegation",
+    "archive_dir": ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "codex/1079-orchestration-delegation",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "统一 DAG 与 Sequence 的完整交付委托",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation",
+          ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/finish-summary.json",
+          ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/prd.md",
+          ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1079"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "codex/1079-orchestration-delegation"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation",
+        ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/finish-summary.json",
+        ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/prd.md",
+        ".trellis/tasks/archive/2027-01/01-01-1079-orchestration-delegation/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "统一 DAG 与 Sequence 的完整交付委托；#1079；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
