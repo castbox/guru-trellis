@@ -86,8 +86,8 @@ If the semantic review is blocked, return its original reason after identity
 and action uniqueness validation, before executable action eligibility; do not
 create a transaction or mutate the provider for a blocked review.
 
-Show each exact close action and
-obtain dialogue-local confirmation before invoking with `--confirmed-close`.
+Show each exact close action and confirm it under Interaction Budget,
+including any matching second segment, before invoking with `--confirmed-close`.
 Reread the current `task.json.source` disposition before any action; only a
 missing source with exact canonical Issue scope may normalize to `exact_source`.
 For a noncanonical legacy scope with no structured source, freshly review the

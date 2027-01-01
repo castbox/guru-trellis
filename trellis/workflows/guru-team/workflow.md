@@ -591,8 +591,11 @@ the AI semantic conclusion, key design choices, important alternatives and
 trade-offs, and remaining unverified boundaries. State that the Delivery remains in
 Phase 1 and implementation starts only after the current plan is accepted.
 
-For normal `standard_intake`, stop at that presentation and wait for a clear
-affirmative reply made after it. `确认继续`, `可以，继续实现`, `方案没问题，开始做`, and
+For an explicit first segment, apply
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` after this
+presentation. A matching segment satisfies plan acceptance and activation.
+For normal `standard_intake` without a matching segment, stop at that
+presentation and wait for a clear affirmative reply made after it. `确认继续`, `可以，继续实现`, `方案没问题，开始做`, and
 semantic equivalents accept the complete displayed plan without requiring a
 task id, path, branch, SHA, digest, summary repetition, or prescribed wording.
 A question, challenge, revision request, partial choice, or ambiguous reply is
@@ -612,8 +615,8 @@ explicitly select autonomous execution and thereby omit only the ordinary plan
 pause for an unchanged, fully approved plan. Do not infer that selection or
 persist it. Scope, requirement authority, material design, or risk changes
 still pause and use their existing route even during autonomous execution.
-Neither ordinary nor autonomous Phase 1 progression authorizes task commit,
-push, PR, merge, release, or cleanup.
+Phase 1 progression alone does not authorize task commit, push, PR, merge,
+release or cleanup. Check each action under its own boundary.
 
 The workflow judges the dialogue locally. It never records user confirmation,
 wording, time, source, reference, digest, or approval state in tracked files,
@@ -896,12 +899,13 @@ The Architecture current router hands applicable `no_change` or
 `guru-publish-task-delivery:delivery_prepare_publication`. Publication owns
 readiness, the exact Chinese Refs-only PR payload, and the publish preview.
 
-Present `publication_prepared` through its preview router. After any required
-confirmation for the concrete remote actions, invoke
+Present `publication_prepared` through its preview router. Confirm the remote
+actions under Interaction Budget, then invoke
 `guru-publish-task-delivery:delivery_execute_publication` with the exact preview.
 Publication owns stale preview, rework, and same-transaction recovery. For an
 actual merged PR, its declared Merge recovery exit supplies the exact PR.
 A current `ready_for_merge` enters the independent expected-head Merge gate.
+An orchestrated child stops before merge until a matching second segment.
 Merge returns a Delivery result to whole-task Completion.
 
 #### 3.7 Completion, Closure and Finish
@@ -916,9 +920,10 @@ new validation uses its verified prior terminal archive and fresh current
 evidence, not a same-generation merge or any historical Completion pass. Its incomplete exits keep the
 same task active and route to the earliest affected owner; evidence-only
 updates use its evidence-refresh entry without inventing a Delivery result.
-Only `completed` feeds `guru-complete-task-closure`. Exact source Issue closure
-requires its own review/confirmation; no-Issue, reference-only, follow-up and
-parent dispositions produce `no_mutation` rather than a closing keyword.
+Only `completed` feeds `guru-complete-task-closure`. Apply Interaction Budget
+to each second-segment preview, including the independently reviewed exact
+source close. No-Issue, reference-only, follow-up and parent dispositions
+produce `no_mutation`.
 
 After Closure, mandatory invoke
 `guru-maintain-architecture-baseline:task_impact_sync(stage=acceptance_finish)`.
@@ -935,8 +940,8 @@ as incomplete unless Finish generated the archive and verified both
 Follow [Manual Git/GitHub Operations](#manual-gitgithub-operations) for a
 manual merge without a recoverable transaction.
 
-Before Finish mutations, obtain one confirmation for the complete plan
-reviewed by Finish, including the exact archive and bookkeeping PR targets
+Under Interaction Budget, confirm the complete reviewed plan before Finish
+mutations. Include the exact archive and bookkeeping PR targets
 and subsequent deletion of the listed Guru-owned worktrees and local and
 remote branches. The expected-head bookkeeping PR contains only the exact
 task archive and allowed terminal metadata. It never triggers Completion.
@@ -946,7 +951,8 @@ Only verified Finish `success` hands ResourceSealRefDTO to
 resources match the current dialogue's plan, proceed directly after Cleanup's
 own review. A dirty worktree, HEAD drift, changed set, missing retained
 checkout or `manual_cleanup_required` cancels that coverage. Stop, report
-and obtain separate confirmation before any eligible deletion. Cleanup
+and confirm any eligible deletion separately. For `caller_owned` targets
+use only Cleanup's explicit selection and its own preview under Interaction Budget. Cleanup
 failure does not undo Completion, Closure or Finish.
 Before invoking Cleanup, resolve a retained checkout of the same Git common-dir
 that is not among the sealed deletion targets, and invoke Cleanup with that
@@ -1276,7 +1282,7 @@ or deliberate selection. PR or Task inventory never selects a Task or Delivery.
 | Task creation output lost | `guru-create-task` exact read-only recovery within the original creation interval; no new Issue/Task/branch/worktree. Existing active continuation, including formal rebind, uses current identity/binding/checkout and actual owner without reconstructing created. |
 | Delivery creation/select output lost | `guru-create-delivery` same-operation recovery with explicit public selection or its own retained create input, never sole inventory guessing. The unchanged created result re-enters its consumer for a fresh public phase read and original-phase continuation. |
 | Planning incomplete, approval missing/stale | Same Delivery Author/Architecture/Approval; D2 never overwrites D1's planning_root. |
-| Current approval awaits acceptance | `phase-1-delivery-activation` presents current artifacts and invokes new Activation after its dialogue boundary. |
+| Current approval awaits acceptance | `phase-1-delivery-activation` presents current artifacts and applies Interaction Budget before Activation. |
 | Activation result lost | Original `guru-activate-delivery` recovers the actual recorded result for the same key; no Task-status transition or new Delivery. |
 | Check/full_review projection or output lost | Original guru-review-branch validates its same-candidate real semantic result and existing public slots, then recovers only missing operations. Lost necessary coverage requires actual fresh review. |
 | TaskCommit output lost | Same commit owner recovers exact candidate; no duplicate/empty/amended commit to restore stdout. |
@@ -1286,7 +1292,7 @@ or deliberate selection. PR or Task inventory never selects a Task or Delivery.
 | Ready PR needs unreviewed revision | Original Publication return-to-Draft and lawful rework retain the same PR/Delivery; engineering work and a successor local commit precede current review/readiness and the next push. |
 | TaskCommit `pre_review_committed` | guru-pre-review-commit-router uses the original constructor/begin_check on the exact existing H and fixed B, then enters original independent Review. |
 | Branch Review missing/stale | Original guru-review-branch applies current fixed-range and coverage rules; it invokes the original committed Architecture assessment under the same independent reviewer. No old Check or continuity supplies current full_review. |
-| Branch Review `passed` | Use the original publication Architecture eligibility and Publication preparation. The actual prepared preview precedes the remote action confirmation. |
+| Branch Review `passed` | Use the original publication Architecture eligibility and Publication preparation. Apply Interaction Budget to the prepared preview before remote execution. |
 | Publish/Merge success output or public projection lost | Original transaction reads actual PR/HEAD/merge and retries the same public fact; no repeated remote side effect. |
 | Publication private transaction unavailable, with an explicitly selected shared source and existing Open PR | Invoke original `guru-publish-task-delivery` through its closed `delivery_remote_draft_recovery` or `delivery_remote_ready_recovery` input. The package owns current state, readiness and remaining-action judgment; no new PR. |
 | Closure private transaction unavailable, with the exact shared result input | Invoke original `guru-complete-task-closure:closure_shared_result_recovery`; consume its existing exits. The carrier does not restore authorization or prove terminal state. |
@@ -1307,7 +1313,9 @@ Local dependency gaps block only their true dependent work. The original scope
 and stage owners continue independent necessary consumers and retain the exact
 missing provider facts; no mock/empty result proves completion.
 
-When a unique, complete, current side-effect plan is already displayed, `确认继续` authorizes only that exact plan. Run its original executor, verify live results, and emit the formal typed exit only on success. The workflow automatically consumes mapped transitions until a new independent side effect, material choice, or fail-closed stop appears. A changed target, payload, authority, or scope invalidates the old confirmation and requires a new display/confirmation. Authorization remains dialogue-local and never enters tracked files, ignored runtime, checkpoints, DTOs, schemas, or archives.
+Recover explicit segment instructions only from this dialogue and apply
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` to each
+remaining preview. When a unique, complete, current side-effect plan is already displayed, `确认继续` authorizes only that exact plan. Run its original executor, verify live results, and emit the formal typed exit only on success. The workflow automatically consumes mapped transitions until an uncovered side effect, material choice, or fail-closed stop appears. A changed target, payload, authority, or scope invalidates the old confirmation and requires a new display/confirmation. Authorization remains dialogue-local and never enters tracked files, ignored runtime, checkpoints, DTOs, schemas, or archives.
 
 ### No-Task entry
 
@@ -1658,10 +1666,10 @@ Load `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before
 applying these boundaries; it owns the shared interaction semantics.
 
 - Ask only for missing intent, a material scope or plan choice, new external authority, or one fully displayed side-effect set.
-- For one current, unique, unambiguous side-effect plan, prompt only 确认继续 and accept any clear affirmative reply.
+- Consume a matching explicit segment under Interaction Budget. When a reply is required for one current, unique, unambiguous plan, prompt only 确认继续 and accept any clear affirmative reply.
 - Automatically consume mapped exits and mapped re-entry routes.
 - Authorization exists only in the current dialogue and is never persisted.
-- Keep independent boundaries for new Issues, Task creation/checkout unless explicitly requested, Phase 1 acceptance and activation, Delivery push/PR, Delivery merge, applicable source Issue closure and any other independent external mutation.
+- Outside a matching segment keep independent boundaries for new Issues, Task creation/checkout unless explicitly requested, Phase 1 acceptance and activation, Delivery push/PR, Delivery merge, applicable source Issue closure and any other independent external mutation.
 - Proceed directly from eligible isolated local pre-review commits to independent Branch Review under §3.4.
 - Confirm Finish archive and bookkeeping together with the exact conditional normal Cleanup under §3.7.
 - No Skill pass creates permission for a later unrelated side effect.

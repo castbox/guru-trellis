@@ -61,9 +61,9 @@ Read the current Delivery integration contract in [references/contract.md](refer
    recovery. Discard any ordinary preview that proposes another PR.
    Otherwise present the actual repo, base/head, reviewed commit, existing PR or its
    planned creation, remote head, concrete pending actions and the exact
-   displayed PR text and disclosures. Obtain dialogue-local confirmation if
-   any pending action writes to the remote. Submit the exact prepared object
-   to `delivery_execute_publication` with the passed publication action
+   displayed PR text and disclosures. For pending remote writes confirm this
+   preview under Interaction Budget, including any matching first segment.
+   Submit the exact prepared object to `delivery_execute_publication` with the passed publication action
    review. Pass its objective `preview_identity` as
    `--confirmed-preview-sha256` only after confirmation when actions remain.
    The executor rereads the current facts. When the preview or pending action
@@ -90,7 +90,9 @@ reviewed content. Resolve the same Delivery's established Publication or origina
 transaction, not the local C4 branch name. Preserve the actual PR remote head
 through Draft, same-plan recovery and successor Publication. If only a shared
 explicit PR/source is available, first recover it through the existing Shared
-Open PR recovery entry. See the contract's Early Draft and Ready revision for
+Open PR recovery entry. Apply Interaction Budget to the return-to-Draft
+preview and pass its `confirmation_identity` as `--confirmed-preview-sha256`
+for pending Draft mutation. See the contract's Early Draft and Ready revision for
 candidate checks, metadata-only local continuation and gate invalidation.
 
 Historical normal `delivery_review_ready` uses the prior complete provider.

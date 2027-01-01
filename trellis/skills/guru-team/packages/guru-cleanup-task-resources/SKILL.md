@@ -78,8 +78,8 @@ expected HEAD. The Agent judges the match and reports discrepancies.
 
 Before Finish, the Agent previews the archive and bookkeeping PR together
 with the Guru-owned linked worktree paths, local branches and remote refs
-from the read-only query. One confirmation in the current
-dialogue covers Finish and the listed normal deletions after `success`.
+from the read-only query. One confirmation under Interaction Budget covers
+Finish and the listed normal deletions after `success`.
 
 After success switch to a retained checkout in the same Git common-dir outside
 the deletion set. Normal Cleanup consumes only ResourceSealRefDTO and resolves
@@ -141,8 +141,10 @@ inventory still blocks.
 - **Action** — Only `select_explicit_cleanup_targets` uses candidate IDs.
   The Agent enumerates candidates, verifies ownership, common-dir, kind, ref,
   live HEAD, registered clean checkout path (if any) and current non-use.
-  The Agent shows the exact paths and refs, obtains fresh confirmation and
-  calls `scripts/invoke.sh --confirmed-cleanup`.
+  The Agent shows the exact paths and refs and confirms this preview afresh
+  under Interaction Budget, including any matching second segment for
+  dedicated `caller_owned` targets. It then invokes
+  `scripts/invoke.sh --confirmed-cleanup`.
 - **Boundary** — Selection grants no ownership. With a ledger the executor
   accepts only `caller_owned` entries marked `retained/manual_only`.
   Without a ledger the Agent verifies attribution against the terminal
