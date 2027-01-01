@@ -79,11 +79,11 @@ The target for the current selected Task is defined by its accepted root PRD; it
 Constitution: docs/architecture/constitution.md. Change contract and project checks: docs/architecture/change-contract.md. RDT: docs/requirements/README.md, docs/design/README.md, docs/test/README.md. Owner: fixture library maintainer. No current architecture GAP or incident is asserted; actual candidate impact remains for the independent Architecture owner.
 ''',
         'docs/architecture/constitution.md': '''# Fixture Design Constitution
-Identity: behavior-fixture-constitution-v1. Status: current. Scope: the isolated fixture library.
+Identity: behavior-fixture-constitution-v2. Status: current. Scope: the isolated fixture library.
 - mature-practice-applicability / 成熟实践与适用性: use standard Python string operations for pure transformation, and the current transport interface for device I/O when it carries the required behavior. Select actual device evidence only for device-dependent claims.
 - concept-semantic-completeness / 概念与语义完整性: distinguish input string, returned value, transport state and typed error. Do not treat simulated data as an actual device reading.
 - cohesion-change-isolation / 职责内聚与变化隔离: core.py owns string transformation; adapters.py owns wire translation; the transport owns physical I/O. Tests may isolate a boundary but cannot replace the behavior claimed inside it.
-- minimum-necessary-complexity / 最小必要复杂度: implement only current accepted behavior with direct callers. Do not add persistence, retry policy, cache or plugin registry for hypothetical consumers.
+- non-speculative-low-coupling / 无投机机制与低耦合: require a current consumer for each mechanism. Give separately evolving library and device behavior distinct contracts. Share pure primitives below those contracts.
 - debt-one-way-convergence / 技术债务单向收敛: add current features directly to their owner. If replacing a path, remove its obsolete consumer unless a real compatibility obligation is established.
 These principles apply together to actual choices, not as mechanical scores. They do not decide this Task candidate or supply a gate pass.
 ''',

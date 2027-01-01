@@ -205,7 +205,7 @@ Recover uncertain operations before retry. Omit prior narratives.
 按目标仓库完整 Guru Trellis 工作流连续执行直至 <segment_endpoint；完整委托下为“Ready PR 合并前停点”>：
 1. 读目标仓 AGENTS.md、工作流、适用规范和完整清晰写作规范。核对实时 Issue、已接受评论、关联交付与前置结果。按原 owner 执行同步条件。保持共享日志和其它 Task 记录原状。按目标仓执行 Intake 和 Readiness。此时或后续如需同步已收敛的本单正文或最小审核评论，由 guru-clarify-requirements 核对前像、写回并复核字节，刷新 Intake 和 Readiness。
 2. 就绪后按 guru-create-task 核对预检，建立或恢复专属 worktree、分支与本地 Task 并回读。完成需求澄清、Planning、架构评估和规划审批，经 phase-1-delivery-activation 展示计划并调用 guru-activate-delivery。
-3. 按最小充分原则完成代码与测试实现（职责单一、入口/领域/工具解耦、真实正常/异常/空值/边界分支全覆盖、无 hack 代码；不引入未经业务目标要求的并发锁/TOCTOU 重读、自造幂等/回执、非账务账本、token/调用/重试预算、多级失败兜底 fallback 或伪安全加解密/签名）；
+3. 完整读取目标仓匹配的 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`。按独立演进边界实现和测试各契约，核实真实分支与分层依赖，报告可复现结果和未验证范围。按该规范当轮处理越界机制与职责耦合，保留适用例外。
 4. 完成工程自检、知识整合、TaskCommit 与独立 Branch Review。实际触发基线整合时执行必要的 git fetch，由 guru-reconcile-task-base 通过适用入口（如 execute-base-reconciliation）整合并复验。
 5. 仅由 guru-publish-task-delivery 推送专属分支并创建或更新 Ready PR（仅 Refs #<number>）。通过 delivery_prepare_publication 取得 preview_identity，核对后作为 --confirmed-preview-sha256 调用 delivery_execute_publication。禁止包外 git push 改变 remote_head 前像。跟进自动 CI，合并前停下。
 
@@ -395,8 +395,9 @@ reads. Inspect actual preludes. Supply no child implementation or Task
 narratives, other reports or suggested verdicts.
 
 1. First complete isolated Architecture review. Read target architecture
-   authority before candidate bodies. Assess fit, current checks, mechanisms,
-   consumers and all nine anti-defensive categories.
+   authority before candidate bodies. Assess fit, current checks, mechanisms
+   and consumers. Apply the ten categories and four layers of applicability in
+   [Clean Design & Anti-Defensive Policy](clean-design-and-anti-defensive-policy.md).
 2. Then trace accepted business obligations through actual code, consumers,
    all supported branches, errors, empty inputs, boundaries and remaining work.
 3. Independently check test effectiveness through actual entries, including

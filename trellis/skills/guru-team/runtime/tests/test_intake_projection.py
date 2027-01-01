@@ -92,9 +92,11 @@ class IntakeProjectionTests(unittest.TestCase):
                     for name in ("SKILL.md", "references/contract.md", "interface.json"):
                         self.assertEqual((projected / name).read_bytes(), (SKILLS / "packages" / skill / name).read_bytes())
                     if skill == "guru-clarify-requirements":
-                        method = projected / "references/issue-content.md"
-                        self.assertEqual(method.read_bytes(), (SKILLS / "packages" / skill / "references/issue-content.md").read_bytes())
-                        self.assertIn(str(method), inventory["skill_contract"])
+                        for name in ("issue-content", "qualification-confirmation", "recorder-authoring", "public-handoff"):
+                            relative = Path("references", name + ".md")
+                            method = projected / relative
+                            self.assertEqual(method.read_bytes(), (SKILLS / "packages" / skill / relative).read_bytes())
+                            self.assertIn(str(method), inventory["skill_contract"])
                     self.assertFalse((projected / "examples").exists())
                     self.assertFalse((projected / "schemas/public-input.schema.json").exists())
                 self.assertFalse((projection / "schemas/public-ready-output.schema.json").exists())
@@ -144,6 +146,40 @@ class IntakeProjectionTests(unittest.TestCase):
             finally:
                 stop.set()
                 thread.join(timeout=3)
+
+    def test_authoring_projection_includes_split_methods(self):
+        # Keep expected reads independent of the projection asset selector.
+        methods = {
+            "guru-clarify-requirements": (
+                "scope-continuation", "qualification-confirmation", "recorder-authoring", "public-handoff",
+            ),
+            "guru-author-task-plan": ("task-scope-requirements", "delivery-revisions", "planning-gate"),
+            "guru-review-branch": (
+                "archived-review", "base-continuity", "promotion-reference-alignment", "planning-rollback",
+                "recorder-and-exits", "scope-revision", "review-reentry",
+            ),
+            "guru-maintain-architecture-baseline": (
+                "planning", "final-integration", "archived-sources", "nonplanning", "owner-result",
+                "assessment-continuation",
+            ),
+        }
+        for skill, names in methods.items():
+            with self.subTest(skill=skill), tempfile.TemporaryDirectory() as temporary:
+                package = SKILLS / "packages" / skill
+                interface = json.loads((package / "interface.json").read_text())
+                case_id = ("native-implementation-authority-conflict" if skill == "guru-clarify-requirements"
+                           else "projection-test")
+                request = {
+                    "skill_id": skill, "case_id": case_id, "package_root": str(package),
+                    "native_execution_mode": "semantic_authoring",
+                    "interface": {"public_invocation": interface["public_contracts"]["invocation"]},
+                }
+                if skill == "guru-maintain-architecture-baseline":
+                    request.update(workdir=str(package / "examples"), files=["public-input-delivery-planning-current.json"])
+                projection, *_ = eval_support.stage_public_projection(request, Path(temporary))
+                for name in names:
+                    relative = Path("references", name + ".md")
+                    self.assertEqual((projection / relative).read_bytes(), (package / relative).read_bytes())
 
     def test_other_projection_modes_keep_existing_examples(self):
         for skill in (INTAKE_SKILLS[-1], "guru-maintain-architecture-baseline", "guru-check-task"):

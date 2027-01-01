@@ -101,14 +101,17 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         ).hexdigest()
 
     def load(self, name):
-        value = json.loads((self.package / "examples" / name).read_text())
-        if name in {"public-input-candidate-assessment-3.0.json", "public-input-final-plan-3.0.json"}:
-            value.update(schema_version="delivery-1.0", profile="delivery_task_impact_sync",
-                         task_locator=self.upstream.task_ref, delivery_key=self.delivery_key,
-                         planning_root=self.upstream.projection.resolve(self.delivery_key)["planning_root"])
-            if "design_locator" in value:
-                value["design_locator"] = value["task_locator"] + "/" + value["planning_root"] + "/design.md"
-        return value
+        return json.loads((self.package / "examples" / name).read_text())
+
+    def planning_input(self, purpose):
+        public = self.load("public-input-delivery-planning-current.json")
+        public.update(task_locator=self.upstream.task_ref, delivery_key=self.delivery_key,
+                      planning_root=self.upstream.projection.resolve(self.delivery_key)["planning_root"])
+        if purpose == "final_plan":
+            public.pop("candidate")
+            public.update(planning_purpose=purpose, source_exit="pass",
+                          design_locator=public["task_locator"] + "/" + public["planning_root"] + "/design.md")
+        return public
 
     def schema(self, name):
         return json.loads((self.package / "schemas" / name).read_text())
@@ -739,6 +742,184 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         mismatched_semantic_name = copy.deepcopy(principles)
         mismatched_semantic_name[0]["short_name"] = "错误短名称"
         self.assert_schema_invalid(semantic_principles, mismatched_semantic_name)
+
+    def test_delivery_planning_examples_match_their_declared_schemas_and_indexes(self):
+        from runtime.io import CommandError
+        from runtime.schema import validate_json
+
+        interface = json.loads((self.package / "interface.json").read_text())
+        examples = {item["id"]: self.package / item["path"] for item in interface["artifacts"]}
+        schemas = {item["id"]: self.package / item["path"] for item in interface["schemas"]}
+        historical = "delivery_task_impact_sync_input"
+        current = "delivery_planning_current_input"
+        index = self.package / interface["public_contracts"]["input"]["aggregate_schema"]["path"]
+        for key, aggregate, principle in (
+            (historical, schemas["delivery_input_index"], "minimum-necessary-complexity"),
+            (current, index, "non-speculative-low-coupling"),
+        ):
+            with self.subTest(example=key):
+                public = json.loads(examples[key].read_text())
+                self.assertEqual(public["schema_version"], "delivery-1.0")
+                self.assertEqual(public["stage"], "planning")
+                self.assertIn(principle, {pair["id"] for pair in public["constitution"]["principles"]})
+                validate_json(public, schemas[key], "input")
+                validate_json(public, aggregate, "input")
+
+        current_input = json.loads(examples[current].read_text())
+        for schema in (schemas[historical], schemas["delivery_input_index"]):
+            with self.subTest(schema=schema.name):
+                with self.assertRaises(CommandError) as rejected:
+                    validate_json(current_input, schema, "input")
+                self.assertEqual(rejected.exception.code, "schema_mismatch")
+
+    def test_retired_constitution_schemas_reject_the_current_principle(self):
+        retired = (
+            "public-input-impact",
+            "public-input-promotion",
+            "public-input-impact-nonplanning-2.0",
+            "public-input-impact-current-3.0",
+            "public-input-candidate-assessment-3.0",
+            "public-input-final-plan-3.0",
+            "semantic-result-planning-3.0",
+            "public-input-delivery-task-impact-sync-1.0",
+            "public-input-delivery-promotion-1.0",
+            "public-input-impact-nonplanning-4.0",
+            "public-input-impact-nonplanning-5.0",
+            "public-input-promotion-4.0",
+            "public-input-promotion-5.0",
+            "semantic-result-4.0",
+            "semantic-result-5.0",
+            "public-input-delivery-task-impact-sync-2.0",
+            "public-input-delivery-task-impact-sync-3.0",
+            "public-input-delivery-promotion-2.0",
+            "public-input-delivery-promotion-3.0",
+            "semantic-result-delivery-2.0",
+            "semantic-result-delivery-3.0",
+        )
+        legacy = self.load("public-input-delivery-task-impact-sync-1.0.json")["constitution"]
+        current = self.load("public-input-delivery-planning-current.json")["constitution"]
+        for name in retired:
+            with self.subTest(schema=name):
+                defs = self.schema(name + ".schema.json")["$defs"]
+                schema = {"$defs": defs, "$ref": "#/$defs/constitution"}
+                self.assert_schema_valid(schema, legacy)
+                self.assert_schema_invalid(schema, {**legacy, "principles": current["principles"]})
+
+    @staticmethod
+    def legacy_constitution(constitution):
+        legacy = copy.deepcopy(constitution)
+        legacy["identity"] = "constitution-v1"
+        principles = legacy["principles"]
+        index = next(i for i, pair in enumerate(principles) if pair["id"] == "non-speculative-low-coupling")
+        principles[index] = {"id": "minimum-necessary-complexity", "short_name": "最小必要复杂度"}
+        return legacy
+
+    def test_constitution_schemas_accept_exactly_one_complete_pair_for_each_principle(self):
+        current = self.load("public-input-delivery-planning-current.json")["constitution"]
+        legacy = self.legacy_constitution(current)
+        current_pair = current["principles"][3]
+        legacy_pair = legacy["principles"][3]
+        reordered = {**legacy, "principles": list(reversed(legacy["principles"]))}
+        invalid = {
+            "new_id_old_name": {**current_pair, "short_name": legacy_pair["short_name"]},
+            "old_id_new_name": {**legacy_pair, "short_name": current_pair["short_name"]},
+            "extra_field": {**current_pair, "score": 1},
+        }
+        criteria = {
+            **{
+                reason: [*current["principles"][:3], pair, current["principles"][4]]
+                for reason, pair in invalid.items()
+            },
+            "both_fourth_pairs": [*current["principles"][:4], legacy_pair],
+            "duplicate": [*current["principles"][:4], current["principles"][0]],
+            "missing": current["principles"][:4],
+        }
+        for index in (0, 1, 2, 4):
+            mismatched = copy.deepcopy(current["principles"])
+            mismatched[index]["short_name"] = "错误短名称"
+            criteria[f"p{index + 1}_wrong_name"] = mismatched
+        # The Delivery 4.0 impact schema also contains both delivery-1.0 Planning inputs.
+        active_schemas = (
+            "public-input-bootstrap.schema.json",
+            "public-input-impact-nonplanning-6.0.schema.json",
+            "public-input-promotion-6.0.schema.json",
+            "public-input-repair.schema.json",
+            "public-input-delivery-bootstrap-foundation-1.0.schema.json",
+            "public-input-delivery-task-impact-sync-4.0.schema.json",
+            "public-input-delivery-promotion-4.0.schema.json",
+            "public-input-delivery-repair-1.0.schema.json",
+            "semantic-result.schema.json",
+            "semantic-result-6.0.schema.json",
+            "semantic-result-delivery-1.0.schema.json",
+            "semantic-result-delivery-4.0.schema.json",
+        )
+        for name in active_schemas:
+            with self.subTest(schema=name):
+                schema = {"$defs": self.schema(name)["$defs"], "$ref": "#/$defs/constitution"}
+                for constitution in (current, reordered):
+                    self.assert_schema_valid(schema, constitution)
+                for reason, principles in criteria.items():
+                    with self.subTest(reason=reason):
+                        self.assert_schema_invalid(schema, {**current, "principles": principles})
+
+    def test_architecture_wrappers_validate_legacy_pairs_and_reject_crossed_pairs(self):
+        planning, planning_selection = self.candidate_object()
+        delivery = self.load("public-input-delivery-task-impact-sync-4.0.json")
+        delivery.update(task_locator=self.upstream.task_ref, delivery_key=self.delivery_key,
+                        planning_root=planning["planning_root"])
+        closeout = self.load("public-input-whole-task-acceptance-6.0.json")
+        bootstrap = self.load("public-input-bootstrap.json")
+        cases = [(planning, planning_selection)]
+        for public in (delivery, closeout, bootstrap):
+            if "before_authority" in public:
+                public["before_authority"]["git_revision"] = self.authority_revision
+                public["candidate"] = self.candidate_runtime.capture_candidate(self.repository)
+            cases.append((public, {
+                "typed_exit": "baseline_current",
+                "task_locator": public["task_locator"],
+                "baseline_identity": public.get("successor_baseline", public["baseline"])["identity"],
+                "constitution_identity": public["constitution"]["identity"],
+                "impact_kind": "no_architecture_impact",
+                "impact_reason": "The candidate preserves all Architecture responsibilities.",
+                "promotion_state": "no_change",
+            }))
+
+        for public, selection in cases:
+            with self.subTest(profile=public["profile"], stage=public["stage"]):
+                current = public["constitution"]
+                legacy = self.legacy_constitution(current)
+                reordered = {**current, "principles": list(reversed(current["principles"]))}
+                for valid in (legacy, reordered):
+                    with self.subTest(identity=valid["identity"]):
+                        result = self.invoke(
+                            {**public, "constitution": valid},
+                            {**selection, "constitution_identity": valid["identity"]},
+                        )
+                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                        output = json.loads(result.stdout)
+                        self.assertEqual(output["exit_id"], "baseline_current")
+                        self.assertEqual(output["constitution_identity"], valid["identity"])
+                        self.assertEqual(output["source_profile"], public["profile"])
+
+                for source, other in ((current, legacy), (legacy, current)):
+                    crossed = copy.deepcopy(source)
+                    crossed["principles"][3]["short_name"] = other["principles"][3]["short_name"]
+                    wrong_input = self.invoke({**public, "constitution": crossed}, selection)
+                    wrong_result = self.invoke(public, {**selection, "constitution": crossed})
+                    for result, origin in ((wrong_input, "input"), (wrong_result, "owner_result")):
+                        with self.subTest(origin=origin, principle=crossed["principles"][3]["id"]):
+                            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                            diagnostic = json.loads(result.stdout)
+                            self.assertEqual(diagnostic["code"], "schema_mismatch")
+                            self.assertTrue(diagnostic["field_path"].startswith(origin + ".constitution.principles"))
+
+                with self.subTest(origin="owner_result", mismatch="same_identity_different_principles"):
+                    stale = {**legacy, "identity": current["identity"]}
+                    result = self.invoke(public, {**selection, "constitution": stale})
+                    self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+                    diagnostic = json.loads(result.stdout)
+                    self.assertEqual(diagnostic["code"], "stale_identity")
+                    self.assertEqual(diagnostic["field_path"], "owner_result.constitution")
 
     def test_task_locator_is_bound_and_bootstrap_current_uses_active_successor(self):
         public_input = self.load("public-input-bootstrap.json")
@@ -1442,7 +1623,6 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         skill = (self.package / "SKILL.md").read_text(encoding="utf-8")
         contract = (self.package / "references/contract.md").read_text(encoding="utf-8")
         for phrase in (
-            "Load [references/contract.md](references/contract.md) completely before acting.",
             "Planning 3.0, nonplanning 6.0, or matching Delivery schema",
             "scripts/invoke.sh --invocation -",
             "owner_not_yet_executed",
@@ -1464,7 +1644,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             self.assertIn(phrase, contract)
 
     def candidate_object(self):
-        public = self.load("public-input-candidate-assessment-3.0.json")
+        public = self.planning_input("candidate_assessment")
         selected = self.architecture_selection(public)
         for field in ("promotion_state", "contribution_locator", "contribution_identity"):
             selected.pop(field)
@@ -1483,7 +1663,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         self.assertFalse((self.repository / public["task_locator"] / "design.md").exists())
 
     def test_planning_current_reports_missing_authority_identity(self):
-        public = self.load("public-input-candidate-assessment-3.0.json")
+        public = self.planning_input("candidate_assessment")
         for field in ("baseline_identity", "constitution_identity"):
             with self.subTest(field=field):
                 selected = self.architecture_selection(public)
@@ -1496,7 +1676,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
                 self.assertIn("required field is missing", error["remediation"])
 
     def test_final_current_requires_actual_wording_current_design_and_contribution(self):
-        public = self.load("public-input-final-plan-3.0.json")
+        public = self.planning_input("final_plan")
         path = self.repository / public["design_locator"]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("Current design and real task-local contribution; necessary ADR decision.")
@@ -1511,7 +1691,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         self.assertEqual(json.loads(stale.stdout)["field_path"], "input.freshness_identity")
 
     def test_final_plan_keeps_existing_project_owned_contribution_locator(self):
-        public = self.load("public-input-final-plan-3.0.json")
+        public = self.planning_input("final_plan")
         design = self.repository / public["design_locator"]
         design.parent.mkdir(parents=True, exist_ok=True)
         design.write_text("Current Wording design references the isolated project contribution.")
@@ -1531,7 +1711,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         self.assertEqual(json.loads(stale.stdout)["field_path"], "owner_result.contribution_identity")
 
     def final_plan_object(self):
-        public = self.load("public-input-final-plan-3.0.json")
+        public = self.planning_input("final_plan")
         design = self.repository / public["design_locator"]
         design.parent.mkdir(parents=True, exist_ok=True)
         design.write_text("Current Wording design and isolated contribution.")
@@ -1709,7 +1889,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             "blocked": {"reason_code":"authority_missing", "remediation":"Read current authority."},
         }
         for purpose in ("candidate_assessment", "final_plan"):
-            public = self.load(f"public-input-{purpose.replace('_', '-')}-3.0.json")
+            public = self.planning_input(purpose)
             if purpose == "final_plan":
                 path = self.repository / public["design_locator"]
                 path.parent.mkdir(parents=True, exist_ok=True)

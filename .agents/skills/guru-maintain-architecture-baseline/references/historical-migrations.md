@@ -18,3 +18,11 @@ maintaining legacy schema validation fixtures or inspecting pinned-old task hist
   schema files and contribution schemas (`4.0 / 5.0`) remain immutable
   validation assets only and are rejected at current runtime invocation; old
   Task development inputs require a pinned complete old installation.
+
+## Historical validation assets
+
+- `examples/public-input-impact.json` is a historical 2.0 validation asset only.
+  Current whole-Task `task_impact_sync(stage=acceptance_finish)` uses 6.0.
+- Keep `examples/public-input-delivery-task-impact-sync-1.0.json` with its
+  original 1.0 schema and aggregate index for historical validation only.
+  See [Planning](planning.md#planning-30) for the current Delivery example.

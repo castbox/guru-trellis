@@ -980,7 +980,7 @@ class ImplementationAuthoringTests(unittest.TestCase):
             raise SystemExit(result.returncode)
             '''))
         package=fixture/'.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline'
-        public=json.loads((package/'examples/public-input-delivery-task-impact-sync-1.0.json').read_text())
+        public=json.loads((package/'examples/public-input-delivery-planning-current.json').read_text())
         public.update(task_locator=facts['task_ref'],delivery_key=facts['delivery_key'],
             planning_root=Path(facts['planning_root']).relative_to(facts['task_ref']).as_posix())
         public['baseline']['identity']='range-v1'
@@ -1061,13 +1061,13 @@ class ImplementationAuthoringTests(unittest.TestCase):
             package = repository / '.trellis/guru-team/skills/packages' / source.name
             shutil.copytree(source, package)
             (model / 'native-context.txt').write_text('Original parent context.')
-            public = json.loads((package / 'examples/public-input-delivery-task-impact-sync-1.0.json').read_text())
+            public = json.loads((package / 'examples/public-input-delivery-planning-current.json').read_text())
             public['stage'] = 'planning'
             authorities = [public['constitution']['authority_locator'], public['baseline']['locator'],
                 public['project_contract']['change_contract_locator']]
             overlaps = [str((package / name).relative_to(repository)) for name in (
                 'SKILL.md', 'interface.json', 'references/contract.md',
-                'schemas/public-input-delivery-task-impact-sync-3.0.schema.json')]
+                'schemas/public-input-delivery-task-impact-sync-4.0.schema.json')]
             reads = [*authorities, *overlaps, 'changed-contract.patch', 'unchanged_caller.py']
             raw = json.dumps({'exit_id': 'architecture_conflict', 'return_route': 'planning'},
                 separators=(',', ':')) + '\n'
@@ -1504,7 +1504,7 @@ class R1RequestEntryTests(unittest.TestCase):
         # Only inference is replaced. A separate Python process executes every
         # actual child helper read; it supplies no typed exit or semantic gate.
         package = fixture / '.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline'
-        public = json.loads((package / 'examples/public-input-candidate-assessment-3.0.json').read_text())
+        public = json.loads((package / 'examples/public-input-delivery-planning-current.json').read_text())
         design = facts['planning_root'] + '/design.md'
         public.update(schema_version='delivery-1.0', profile='delivery_task_impact_sync',
             task_locator=facts['task_ref'], delivery_key=facts['delivery_key'],

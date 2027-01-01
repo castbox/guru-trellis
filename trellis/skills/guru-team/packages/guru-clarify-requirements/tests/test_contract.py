@@ -241,19 +241,23 @@ class RequirementsClarificationPackageContractTests(unittest.TestCase):
             "Success returns `refresh_context`",
             "compact owner-result `decision_trail`",
             "remote authority locator and content checksum",
-            "validates that shape before calculating values",
-            "Supplied derived values are consistency assertions",
             "`blocked` if and only if",
         ):
             self.assertIn(phrase, contract)
-        self.assertNotIn("dialogue-local authorization", contract)
-        self.assertNotIn("user_confirmation", contract)
-        self.assertNotIn("context_before_task_update_sha256", contract)
-        self.assertNotIn("preserve the decision trail", contract)
+        recorder = " ".join((self.package / "references/recorder-authoring.md").read_text(encoding="utf-8").split())
+        self.assertIn("validates that shape before calculating values", recorder)
+        self.assertIn("Supplied derived values are consistency assertions", recorder)
+        for path in ("contract.md", "recorder-authoring.md", "public-handoff.md", "qualification-confirmation.md"):
+            with self.subTest(path=path):
+                method = " ".join((self.package / "references" / path).read_text(encoding="utf-8").split())
+                self.assertNotIn("dialogue-local authorization", method)
+                self.assertNotIn("user_confirmation", method)
+                self.assertNotIn("context_before_task_update_sha256", method)
+                self.assertNotIn("preserve the decision trail", method)
         for filename in ("record-requirements-clarification.sh", "check-requirements-clarification.sh", "invoke.sh"):
             path = f".trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/{filename}"
             self.assertIn(path, skill)
-            self.assertIn(path, contract)
+            self.assertIn(path, recorder)
             self.assertTrue((self.package / "scripts" / filename).is_file())
 
     def test_wrappers_are_package_local_launcher_only_and_have_no_mutation(self) -> None:
@@ -566,8 +570,9 @@ class RequirementsClarificationPackageContractTests(unittest.TestCase):
         self.assertIn("`answer_status=refused` requires an actual user refusal", contract)
         self.assertIn("`clarification_rounds=[]`", contract)
         self.assertIn("`target_disposition=null` is not a blocked shortcut", contract)
-        self.assertIn("Only successful public invoke stdout is the final DTO", contract)
-        self.assertIn("Never hand-write a blocked DTO", contract)
+        handoff = " ".join((self.package / "references/public-handoff.md").read_text(encoding="utf-8").split())
+        self.assertIn("Only successful public invoke stdout is the final DTO", handoff)
+        self.assertIn("Never hand-write a blocked DTO", handoff)
         public = json.loads((self.package / "examples/public-standard-intake-input.json").read_text())
         public["source_exit"] = "context_ready"
         snapshot = copy.deepcopy(public["duplicate_snapshot"])

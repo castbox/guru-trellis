@@ -1,0 +1,12 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "正文保义与表达"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "完整读取跨栈规则和例外，与来源逐项比较"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 第5项及本仓验证边界"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "Validation and consumption 的输入与证据一致性"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "第2节逐项核对必要性与边界"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "核验本批需求、处置和验证的完整关系"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "范围与验收结构"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "核对设计与来源约束"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "执行、验证与知识整合责任"}
+{"file": "docs/architecture/00-foundation/design-constitution.md", "reason": "五原则与兼容边界"}
+{"file": "docs/architecture/06-governance/change-contract.md", "reason": "九项关注点及晋升职责"}
+{"file": ".trellis/spec/workflow/skill-package-contract.md", "reason": "公共包分发与接口兼容"}
