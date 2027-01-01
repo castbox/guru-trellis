@@ -368,9 +368,12 @@ def record_bookkeeping_remote(root: Path, transaction: dict, *, created: bool) -
         existing = next((row for row in ledger.resources if row.responsibility_role == "current_delivery"), None)
         # Without an earlier registration, even a recovered push is preexisting.
         ownership = existing.ownership if existing else ("guru_owned" if created else "caller_owned")
+        repo_ref = transaction["repo_ref"]
+        if existing and existing.portable_ref["repository_ref"].casefold() == repo_ref.casefold():
+            repo_ref = existing.portable_ref["repository_ref"]
         store.record_remote_delivery(
             key, expected_revision=binding.binding_revision, ownership=ownership,
-            remote_name="origin", repository_ref=transaction["repo_ref"],
+            remote_name="origin", repository_ref=repo_ref,
             branch_ref=binding.branch_ref, expected_cleanup_head=transaction["commit"],
         )
     except LifecycleContractError as exc:

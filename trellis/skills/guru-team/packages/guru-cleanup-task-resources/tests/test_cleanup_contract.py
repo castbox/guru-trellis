@@ -998,7 +998,7 @@ def test_schema2_missing_ledger_cleanup_recovers_actual_closure_without_task_sta
         flow.doCleanups()
 
 
-def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forward=False):
+def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forward=False, advance_target=True):
     root = tmp_path / "retained"
     checkout = tmp_path / "feature"
     remote = tmp_path / "github.com/example/repo.git"
@@ -1048,6 +1048,15 @@ def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forwa
         if change == "sync":
             (checkout / ".trellis/tasks/other-0/prd.md").write_text("different resolution")
         commit(checkout, "sync target into task")
+        if change == "sync":
+            # The next sync restores the baseline tree. No task-only commit edits this directory.
+            (root / "other.txt").write_text("new baseline")
+            commit(root, "advance for the second sync")
+            git(checkout, "merge", "--no-ff", "--no-commit", "integration")
+            git(checkout, "restore", "--source=integration", "--", ".trellis/tasks/other-0")
+            commit(checkout, "restore the target resolution during sync")
+            path = ".trellis/tasks/other-0"
+            assert git(checkout, "rev-parse", f"HEAD:{path}") == git(checkout, "rev-parse", f"integration:{path}")
 
     archive_ref = ".trellis/tasks/archive/2026-09/demo"
     archive = checkout / archive_ref
@@ -1060,8 +1069,9 @@ def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forwa
     git(root, "merge", "--ff-only" if fast_forward else "--no-ff", "-qm", "archive on target", branch)
     target = git(root, "rev-parse", "HEAD")
     git(root, "branch", "another-task", target)
-    (root / ".trellis/tasks/other-0/prd.md").write_text("baseline advanced")
-    commit(root, "advance target after finish")
+    if advance_target:
+        (root / ".trellis/tasks/other-0/prd.md").write_text("baseline advanced")
+        commit(root, "advance target after finish")
     if change == "late":
         edit_and_restore()
     git(root, "push", "-q", "origin", "integration", branch)
@@ -1106,6 +1116,30 @@ def test_manual_cleanup_blocks_foreign_task_use_and_unreadable_data(tmp_path, ch
     assert invoke(tmp_path, root, selected, confirmed=True)["reason_code"] == "resource_in_current_use"
     assert checkout.exists() and git(root, "show-ref") == refs
     assert git(root, "ls-remote", "--heads", "origin") == remote
+
+
+def test_missing_ledger_protects_fast_forward_target_at_exact_finish_head(tmp_path):
+    root, selected, _ = inherited_tasks(tmp_path, missing=True, fast_forward=True, advance_target=False)
+    target = selection(root, finish_result_id=selected["finish_result_id"],
+                       branch_name="integration", kinds=("remote_branch",))
+    before = git(root, "ls-remote", "--heads", "origin", "refs/heads/integration")
+    assert before.split()[0] == git(root, "rev-parse", "codex/demo")
+    assert invoke(tmp_path, root, target, confirmed=True)["reason_code"] == "resource_in_current_use"
+    assert git(root, "ls-remote", "--heads", "origin", "refs/heads/integration") == before
+
+
+def test_manual_selection_recognizes_active_remote_despite_repository_case(tmp_path):
+    root, selected, _ = inherited_tasks(tmp_path, missing=True)
+    store = ResourceLedgerStore(inspect_repository(root))
+    active = TaskLifecycleKey("other", 0)
+    store.establish_current(active, binding_revision=0, branch_name="codex/demo",
+                            branch_ownership="caller_owned", worktree_ownership="not_applicable")
+    store.record_remote_delivery(active, expected_revision=0, remote_name="origin", repository_ref="Example/Repo",
+                                 branch_ref="refs/heads/codex/demo", ownership="caller_owned",
+                                 expected_cleanup_head=git(root, "rev-parse", "codex/demo"))
+    remote = selection(root, finish_result_id=selected["finish_result_id"], kinds=("remote_branch",))
+    assert invoke(tmp_path, root, remote, confirmed=True)["reason_code"] == "resource_in_current_use"
+    assert git(root, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
 
 
 def test_missing_ledger_rejects_target_and_branch_from_archive_merge(tmp_path):

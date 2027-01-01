@@ -124,10 +124,16 @@ class PublicationEntryTests(unittest.TestCase):
         refreshed = self.prepare()
         self.assertNotIn("push_content", refreshed["target"]["actions"])
         self.assertFalse(any(row.kind == "remote_branch" for row in store.read(key).resources))
-        with self.provider_reads():
+        run = fixture.owner._run.side_effect
+
+        def observe_create(root, argv, **kwargs):
+            if argv[:3] == ["gh", "pr", "create"]:
+                remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+                self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
+            return run(root, argv, **kwargs)
+
+        with patch.object(fixture.owner, "_run", side_effect=observe_create), self.provider_reads():
             self.assertEqual("ready_for_merge", self.execute(refreshed)["exit_id"])
-        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
-        self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
         self.assertEqual(["push", "create", "ready"], self.effects)
 
     def test_existing_pr_changes_the_waiting_preview(self):
@@ -164,14 +170,9 @@ class PublicationEntryTests(unittest.TestCase):
 
         skip()  # No ledger.
         store, key = self.register_local_branch()
-        local = store.read(key)
         transaction["head_branch"] = "shared"
         skip()
         transaction["head_branch"] = "feat/flow"
-        # The PR still refers to the reviewed head, but the remote no longer does.
-        self.remote = self.base
-        fixture.owner.sync_remote_delivery(self.f.repo, transaction, ready=True)
-        self.assertEqual(local, store.read(key))
         self.remote = self.f.head
         fixture.owner.sync_remote_delivery(self.f.repo, transaction, ready=True)
         skip()
@@ -214,7 +215,7 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual(42, result["pr_number"])
         self.assertEqual(["push", "create", "ready"], self.effects)
 
-    def test_recovers_terminal_transaction_when_public_projection_was_interrupted(self):
+    def interrupted_ready_projection(self):
         self.bare_origin()
         self.ready_to_prepare()
         preview = self.prepare()
@@ -224,7 +225,22 @@ class PublicationEntryTests(unittest.TestCase):
         selected = self.f.projection.resolve(self.f.key)
         self.assertIsNone(selected["publication_result"])
         # A completed historical transaction can predate local resource registration.
-        store, key = self.register_local_branch()
+        return self.register_local_branch()
+
+    def test_ready_recovery_does_not_register_a_remote_that_advanced(self):
+        store, key = self.interrupted_ready_projection()
+        before = store.read(key)
+        advanced = self.f.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "remote update").strip()
+        self.f.git("push", "origin", f"{advanced}:refs/heads/feat/flow")
+        with self.provider_reads():
+            output = self.prepare()
+        self.assertEqual("ready_for_merge", output["exit_id"])
+        self.assertEqual(before, store.read(key))
+        self.assertEqual([advanced, "refs/heads/feat/flow"],
+                         self.f.git("ls-remote", "--heads", "origin", "refs/heads/feat/flow").split())
+
+    def test_recovers_terminal_transaction_when_public_projection_was_interrupted(self):
+        store, key = self.interrupted_ready_projection()
         with self.provider_reads():
             output = self.prepare()
         remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]

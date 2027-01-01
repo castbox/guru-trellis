@@ -84,7 +84,7 @@ def worktrees(root: Path) -> list[dict[str, str]]:
 def remote_matches(root: Path, ref: dict[str, str]) -> bool:
     url = git(root, "remote", "get-url", ref["remote_name"]).stdout.strip()
     match = re.search(r"(?:github\.com[:/])([^/]+/[^/]+?)(?:\.git)?$", url)
-    return match is not None and match.group(1).lower() == ref["repository_ref"].lower()
+    return match is not None and match.group(1).casefold() == ref["repository_ref"].casefold()
 
 
 def discover_candidates(root: Path) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
@@ -204,20 +204,29 @@ def manual_result_path(store: ResourceLedgerStore, key: TaskLifecycleKey) -> Pat
             key.task_id / f"{key.lifecycle_generation}-manual.json")
 
 
-def manual_anchors(resources: list[dict], ledger: ResourceLedger | None, terminal: dict | None) -> dict[str, str]:
+def resource_identity(ref: dict[str, str]) -> tuple[str, ...]:
+    if ref["kind"] == "remote_branch":
+        return ref["kind"], ref["remote_name"], ref["repository_ref"].casefold(), ref["ref"]
+    return ref["kind"], ref["branch_ref"] if ref["kind"] == "linked_worktree" else ref["ref"]
+
+
+def manual_anchors(resources: list[dict], ledger: ResourceLedger | None,
+                   terminal: dict | None) -> tuple[dict[str, str], list[str]]:
     if ledger is None:
-        return {item["resource_id"]: terminal["finish_head"] for item in resources}
-    eligible = {(row.kind, json.dumps(row.portable_ref, sort_keys=True)): row
+        return {item["resource_id"]: terminal["finish_head"] for item in resources}, []
+    eligible = {resource_identity(row.portable_ref): row
                 for row in ledger.resources if row.ownership == "caller_owned"
                 and row.state == "retained" and row.responsibility_role == "manual_only"}
     anchors = {}
+    ledger_ids = []
     for item in resources:
-        row = eligible.get((item["kind"], json.dumps(item["portable_ref"], sort_keys=True)))
+        row = eligible.get(resource_identity(item["portable_ref"]))
         if row is None:
             raise LifecycleContractError("resource_ownership_conflict", "selected_candidate_ids",
                                          "Select only exact caller-owned retired resources.")
         anchors[item["resource_id"]] = row.expected_cleanup_head or ledger.finish_head
-    return anchors
+        ledger_ids.append(row.resource_id)
+    return anchors, ledger_ids
 
 
 def manual_history(store: ResourceLedgerStore, objects: TaskObjectReader, key: TaskLifecycleKey,
@@ -367,10 +376,10 @@ def manual_history(store: ResourceLedgerStore, objects: TaskObjectReader, key: T
 
 def manual_targets_current(store: ResourceLedgerStore, resources: list[dict], anchors: dict[str, str],
                            in_use: Callable[[dict, str], bool]) -> bool:
-    selected = {(row["kind"], json.dumps(row["portable_ref"], sort_keys=True)) for row in resources}
+    selected = {resource_identity(row["portable_ref"]) for row in resources}
     for ledger in store.iter_ledgers():
         for row in ledger.resources:
-            if row.state == "current" and (row.kind, json.dumps(row.portable_ref, sort_keys=True)) in selected:
+            if row.state == "current" and resource_identity(row.portable_ref) in selected:
                 return True
     for binding in BranchBindingStore(store.repository).iter_bindings():
         if any(row["portable_ref"].get("ref", row["portable_ref"].get("branch_ref")) == binding.branch_ref for row in resources):
@@ -555,7 +564,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                         elif ledger is None:
                             terminal = require_missing_terminal(store, package_root, key, public["finish_result_id"], root)
                     if not out:
-                        anchors = manual_anchors(resources, ledger, terminal)
+                        anchors, ledger_ids = manual_anchors(resources, ledger, terminal)
                         in_use = manual_history(store, objects, key, package_root, ledger, terminal, candidates)
                         if manual_targets_current(store, resources, anchors, in_use):
                             raise LifecycleContractError("resource_in_current_use", "selected_candidate_ids", "Do not delete any active task's current resource.")
@@ -600,9 +609,11 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                             try:
                                 if public["profile"] == "normal":
                                     successor_id = store.resolve_for_cleanup(key, finish_result_id=public["finish_result_id"], inventory_id=public["inventory_id"], resource_ids=[item["resource_id"] for item in resources])
+                                elif ledger is not None:
+                                    successor_id = store.resolve_selected_cleanup(
+                                        key, finish_result_id=public["finish_result_id"], resource_ids=ledger_ids)
                                 else:
-                                    successor_id = (store.resolve_selected_cleanup(key, finish_result_id=public["finish_result_id"], resource_ids=[next(row.resource_id for row in store.read(key).resources if row.kind == item["kind"] and row.portable_ref == item["portable_ref"]) for item in resources])
-                                                    if store.read(key) is not None else "manual-selected:" + hashlib.sha256(json.dumps(resources, sort_keys=True).encode()).hexdigest()[:24])
+                                    successor_id = "manual-selected:" + hashlib.sha256(json.dumps(resources, sort_keys=True).encode()).hexdigest()[:24]
                             except LifecycleContractError as exc:
                                 out = blocked(exc.code, exc.field_path)
                             else:

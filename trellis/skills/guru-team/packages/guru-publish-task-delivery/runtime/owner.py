@@ -648,9 +648,12 @@ def sync_remote_delivery(root: Path, transaction: dict[str, Any], *, ready: bool
     )
     created = initial is None and source["profile"] != "delivery_remote_ready_recovery"
     ownership = existing.ownership if existing else ("guru_owned" if created else "caller_owned")
+    repo_ref = transaction["repo_ref"]
+    if existing and existing.portable_ref["repository_ref"].casefold() == repo_ref.casefold():
+        repo_ref = existing.portable_ref["repository_ref"]
     store.record_remote_delivery(
         key, expected_revision=binding.binding_revision, ownership=ownership,
-        remote_name="origin", repository_ref=transaction["repo_ref"],
+        remote_name="origin", repository_ref=repo_ref,
         branch_ref=binding.branch_ref, expected_cleanup_head=head,
     )
 
@@ -813,7 +816,10 @@ def execute(root: Path, context: dict[str, Any]) -> dict[str, Any]:
         save_transaction(root, transaction)
     validate_transaction(transaction)
     if not context.get("prepared_execution"):
-        exact_context(root, transaction)
+        context = exact_context(root, transaction)
+    # Repreparation skips push_content when the original push already reached the remote.
+    if transaction["stage"] == "bind_pr" and context["remote_head"] == transaction["reviewed_head"]:
+        sync_remote_delivery(root, transaction)
     while True:
         stage = transaction["stage"]
         if stage == "ensure_draft":

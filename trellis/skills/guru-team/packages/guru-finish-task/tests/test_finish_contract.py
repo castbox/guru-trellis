@@ -793,9 +793,25 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)
-        # Lose the push response before registration. The retry sees an existing ref.
         run_git = FINISH.git
 
+        def push_then_remove_branch(root, *args, **kwargs):
+            result = run_git(root, *args, **kwargs)
+            if args[0] == "push":
+                git(remote, "update-ref", "-d", "refs/heads/codex/demo")
+            return result
+
+        # A successful push alone does not prove the remote still contains the bookkeeping commit.
+        with monkeypatch.context() as patch:
+            patch.setattr(FINISH, "git", push_then_remove_branch)
+            with pytest.raises(CommandError) as stopped:
+                invoke("--confirmed-finish")
+        assert (stopped.value.code, stopped.value.field_path) == ("stale_identity", "bookkeeping.head_branch")
+        assert not git(repo, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
+        assert all(row.kind != "remote_branch" for row in store.read(key).resources)
+        assert not log.exists() or not any(json.loads(line)[:2] == ["pr", "list"] for line in log.read_text().splitlines())
+
+        # Lose the push response before registration. The retry sees an existing ref.
         def lost_push_response(root, *args, **kwargs):
             result = run_git(root, *args, **kwargs)
             if args[0] == "push":
@@ -1081,7 +1097,8 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
 
     retained = tmp_path / "main"
     repo = tmp_path / "task"
-    remote = tmp_path / "github.com/example/repo.git"
+    bookkeeping_repo = "Example/Repo" if existing_remote else "example/repo"
+    remote = tmp_path / f"github.com/{bookkeeping_repo}.git"
     retained.mkdir()
     git(retained, "init", "-qb", "main")
     git(retained, "init", "--bare", "-q", str(remote))
@@ -1148,7 +1165,8 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
         monkeypatch.setenv(name, str(value))
     # Only the GitHub URL adapter accepts a local path. All Git commands use the bare origin.
     monkeypatch.setattr("runtime.task_lifecycle.identity.origin_matches",
-                        lambda root, name: git(root, "remote", "get-url", "origin") == str(tmp_path / f"github.com/{name}.git"))
+                        lambda root, name: git(root, "remote", "get-url", "origin").casefold()
+                        == str(tmp_path / f"github.com/{name}.git").casefold())
     publication = PACKAGE.parent / "guru-publish-task-delivery"
     cleanup = PACKAGE.parent / "guru-cleanup-task-resources"
 
@@ -1226,7 +1244,7 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
     finished = invoke(PACKAGE,
                       {"profile": "closure_completed", "mode": "standalone", "closure_result": closed["result_ref"]},
                       {"profile": "closure_completed", "mode": "standalone", "allowlist": [task_ref, archive],
-                       "bookkeeping": {"repo_ref": "example/repo", "base_branch": "main", "head_branch": branch,
+                       "bookkeeping": {"repo_ref": bookkeeping_repo, "base_branch": "main", "head_branch": branch,
                            "archive_ref": archive, "commit_subject": "归档任务", "commit_body": "记录验收结果",
                            "pr_title": "归档任务", "pr_body": "记录验收结果", "merge_subject": "合入归档", "merge_body": "合入收尾记录"},
                        "route": {"typed_exit": "success"}}, "--confirmed-finish")
@@ -1255,4 +1273,6 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
         assert item["live_head"] == finish_head
         manual["selected_candidate_ids"] = [item["candidate_id"]]
         assert invoke(cleanup, manual, review, "--confirmed-cleanup")["exit_id"] == "cleaned"
+        resolved, = [row for row in store.read(key).resources if row.resource_id == published.resource_id]
+        assert resolved.state == "resolved"
     assert not git(retained, "ls-remote", "--heads", "origin", ref)
