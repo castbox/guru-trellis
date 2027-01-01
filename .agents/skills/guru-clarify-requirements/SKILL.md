@@ -137,8 +137,8 @@ Pre-task and standalone results are stdout-only. Use the complete matching Guru
 preset and the same freshness requirements in both modes. This package
 has no mutation executor, writes no tracked clarification artifact, and
 is not self-contained or portable. AI-owned GitHub writes require exact current
-payload confirmation under Interaction Budget and
-live readback (`refresh_context`), never persisted authorization. Read
+payload confirmation under `.trellis/spec/workflow/workflow-contract.md#interaction-budget`
+and live readback. Use the selected profile's public exit. Never persist authorization. Read
 `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for
 receipts. Only `invoke.sh` emits a formal public DTO. Never hand-write a blocked DTO.
 

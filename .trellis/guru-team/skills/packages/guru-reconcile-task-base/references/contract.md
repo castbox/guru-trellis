@@ -128,9 +128,9 @@ the AI completes the semantic gate before any persistent Git write. It then
 displays the exact branch, prior task HEAD, operation-scoped old/new pair,
 candidate tree, commit message, and the fact that no push or remote mutation
 will occur. A post-review continuity action also displays the prior full-review
-commit. Apply `.trellis/spec/workflow/workflow-contract.md#interaction-budget`
-to the displayed invocation. Keep confirmation out of requests, results,
-checkpoints and DTOs.
+commit. Current-dialogue confirmation under
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` authorizes only
+that displayed invocation and stays out of requests, results, checkpoints and DTOs.
 
 `execute-base-reconciliation` is package-private. It requires a uniquely
 branch-bound task worktree at the exact prior task HEAD and binds the

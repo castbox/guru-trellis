@@ -34,7 +34,7 @@ auto_started 交付正式或待决绑定与即时观察条件。Sequence 每次�
 
 ## D932-01 / CON932-TASK-CREATION：单节点段内执行
 
-对应 R932-01。四段提示给出本单目标、执行段、约束和停机信号。原步骤核对仓、Issue、基线、实际隔离工作树及分支。通过语义门禁和写前校验后，以普通文本展示精确动作。匹配当前段时，原 Create Task 负责人预检、创建或恢复同一结果，再接续规划激活、实施、提交和审核。协调者核对实际绑定。真实整合按 D917-01 触发。越界或例外只暂停受影响动作。
+对应 R932-01。四段提示给出本单目标、执行段、约束和停机信号。原步骤核对仓、Issue、基线、实际隔离工作树及分支。通过语义门禁和写前校验后，以普通文本展示精确动作。匹配当前段时，原 Create Task 负责人预检、创建或恢复同一结果，再接续规划激活、实施、提交和审核。协调者核对实际绑定。真实整合按 D917-01 触发。由 guru-reconcile-task-base 按当前阶段的公开 profile 验证候选、整合提交并衔接受影响门禁复验。每次确认仅覆盖展示的调用，执行器只接收既有参数并校验适用的前像或预期 head。越界或例外只暂停受影响动作。
 
 发布负责人独占分支推送与 Ready PR 创建或更新。准备后将 preview_identity 传给执行入口的 --confirmed-preview-sha256，保持 remote_head 前像。盲审返工先以退稿预览的 confirmation_identity 传同名参数，在原 PR 恢复 implementing 后修复、提交、复审和重新发布。节点用普通文本报告阶段、PR、head、检查与 CI、待处理事项。
 
@@ -54,7 +54,7 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## D1057-02 / CON1057-CLOSE：原事务与独立回读
 
-第二段绑定 PR 和已审 head。原节点按 expected-head 执行 Merge，Completion 尚有后继则回到首段。整体完成才由 Closure 关闭 exact_source 或按已审决定保留。通过 acceptance_finish 后，Finish 归档、提交并推送记账 PR，核对预期 head 后合并并封存资源。清理从同一 common-dir 外部保留工作区执行，normal 只处理封存的 Guru 资源。caller_owned 另需明确选中、委托覆盖、专属干净且无占用。保留脏、共享和兄弟资源。协调者从 Git、GitHub、原门禁和宿主核查 R1057-02，Squash/Rebase 关联实际落地提交，Release 追加标签、发布和资产证据，合法保留须有具体依据。
+第二段绑定 PR 和已审 head。原节点按 expected-head 执行 Merge。若 Completion 返回 additional_delivery_required，按原任务范围创建下一 Delivery。同一节点、selected_base 与专属工作树和分支上重新按第一段匹配预览，完成规划、激活和新 Ready PR 发布。新 PR 在合并前停下，另经盲审和 Fresh Merge Gate，第二段重新绑定 PR 与 head。整体完成才由 Closure 关闭 exact_source 或按已审决定保留。通过 acceptance_finish 后，Finish 归档、提交并推送记账 PR，核对预期 head 后合并并封存资源。清理从同一 common-dir 外部保留工作区执行，normal 只处理封存的 Guru 资源。caller_owned 另需明确选中、委托覆盖、专属干净且无占用。保留脏、共享和兄弟资源。协调者从 Git、GitHub、原门禁和宿主核查 R1057-02，Squash/Rebase 关联实际落地提交，Release 追加标签、发布和资产证据，合法保留须有具体依据。
 
 ## D731-02 / CON731-LOOP：目标与结果闭环
 
@@ -76,7 +76,7 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md) 定义运行条件和顺序。两个入口按条件加载恢复附录，由协调者判断并复用原生消息、观察和回读。消息需要确认且独立工作尚未收妥时，协调者使用宿主已有的非终结消息，然后回到同一轮观察。DAG 的依赖、槽位和失败传播仍由本地合同拥有，Sequence 保持串行。
 
-仅 DAG 的原节点执行者预览并清理失效 Git 注册。两包的 Clarify 均核对原单实时前像和已审载荷，通过指定仓 gh 执行 issue_body_edit 及最小评论同步。逐项核对写回内容与回读字节后刷新 Intake 和 Readiness。外部变化写前停报并重新核对。工具提供事实或执行，不赋予业务权限。保留既有目标仓规则；新增边界不引入公共字段、持久授权或调度器。关联架构：ARCH-DOM-DAG-LOCAL-DISPOSITIONS、ADR-DAG-LOCAL-DISPOSITIONS。实际验收由 T883-01..04 承担。
+仅 DAG 的原节点执行者预览并清理失效 Git 注册。两包的 Clarify 均核对原单实时前像和已审载荷，通过指定仓 gh 执行 issue_body_edit 及最小评论同步。逐项核对回读字节，按实际 profile 消费公开出口。issue_readiness_supplement 将 supplemented 交回 Readiness 的 issue_review_return。全链 Intake 按 refresh_context 刷新。建 Task 后沿当前任务范围续接，仅刷新受影响结论。外部变化写前停报并重新核对。工具提供事实或执行，不赋予业务权限。保留既有目标仓规则；新增边界不引入公共字段、持久授权或调度器。关联架构：ARCH-DOM-DAG-LOCAL-DISPOSITIONS、ADR-DAG-LOCAL-DISPOSITIONS。实际验收由 T883-01..04 承担。
 
 ## D731-05 / CON731-VERIFY：事实工具与行为验证
 

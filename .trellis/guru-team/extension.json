@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2027-01-01T14:12:06Z",
+  "installed_at": "2027-01-01T14:40:30Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "c7df540852af055e617bd5835696a673d9e100aa",
-    "commit": "c7df540852af055e617bd5835696a673d9e100aa",
+    "ref": "4fddbf9d71517ccb355a474ee1b99abdef63353d",
+    "commit": "4fddbf9d71517ccb355a474ee1b99abdef63353d",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1280,7 +1280,7 @@
       ".trellis/spec/workflow/clear-technical-writing.md": "4ae36dc55db0e7df41f982df061a480234f21b80e46de3fdf15b43124f3293f8",
       ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md": "90a1140b27ad6d51c06fa4e6c3930fa261b62bdbff6ffe25e8aa78ca149109ed",
       ".trellis/spec/workflow/review-sufficiency.md": "52581d40f12c6b171bcfdaead3683f2f3b88958d3bc1929b93132a8e54e37e7b",
-      ".trellis/spec/workflow/issue-orchestration.md": "c9b353f5b726694d0d5854532f33e92f67bba1eb2733368aec733f27a96e6517",
+      ".trellis/spec/workflow/issue-orchestration.md": "25912441712928dbcf5b820d36551dc1f7b3251989b4aef0d59de02aa0a9f130",
       ".trellis/spec/workflow/bootstrap-repository-ssot.md": "1986906accbd3fb6bee7a025d4ae5e7a875d97c7d0f1be24b1493d94d1391653",
       ".trellis/spec/workflow/task-delivery-migration.md": "aa63f94fee3e6b67ef3dce7859b3e6b00ab448c783f7badcbf02e72388a118f9",
       ".trellis/spec/workflow/task-delivery-early-draft-migration.md": "fdad191ca9e429836b03e2900924cb56c84c5f5e8caa4cb73822d8ee8277c03f",
@@ -1288,7 +1288,7 @@
       ".trellis/spec/workflow/requirements-design-test-ssot.md": "b4e319eabd07c6633843b0fb185327f23ba6c5d57098bfca722135f07a744bf3",
       ".trellis/spec/workflow/semantic-retrieval.md": "5a9e7cb44c772310c06c5aac7a139b6b6b2e69d7a1290c51ff1235c98a02da63",
       ".trellis/spec/workflow/subtraction-first-compatibility.md": "d580eb5a83487830550217c79920b3ad8f04661bcb89b369b98b56329b89fba7",
-      ".trellis/spec/workflow/workflow-contract.md": "98d93d80ce8a7ffc8f847fdfbaef241928ea80387bd0e107c4308c16adb26290",
+      ".trellis/spec/workflow/workflow-contract.md": "e3d7106115d257aef22997e459ac7696cd822d35c43bce7fb0683af1b78d2184",
       ".trellis/spec/workflow/skill-package-contract.md": "2ba3b2b59b0b2798c9dbc2ac51825baced4c29f959459f4938555226d91be511",
       ".trellis/spec/workflow/data-contracts.md": "9cba33b8c00d7b95ec46e93926658abcdebb42a2a45c91895d9dfecf61346bfa",
       ".trellis/spec/workflow/companion-scripts.md": "a8d3c67a191528679b7ff3acd9e8f5f2b01f8848ea8bdd7aca77071c1b8642c1",
@@ -1394,7 +1394,7 @@
       {
         "id": "guru-clarify-requirements",
         "interface_sha256": "4d785332e0b0c3a2caf5f6207d580b71d663882e8585df82a4f8f02c24281f8a",
-        "tree_sha256": "691d9bb59b7acf4b0168acaaf8eb2e6ec27db9dd13f9206dac5f9cec99d41a17"
+        "tree_sha256": "87dba7ad5ccb6e22259ccea14b9678c92fd973c94ab52d9f95cdc26613ba47fd"
       },
       {
         "id": "guru-cleanup-task-resources",
@@ -1484,7 +1484,7 @@
       {
         "id": "guru-orchestrate-issue-sequence",
         "interface_sha256": "c78762d82fbde141e38a4b329762167ae198d97e235fc4560e4dbc0b089597f6",
-        "tree_sha256": "6e3d852b656784ff8286f656f7a320df084d56311c80f22f385db656411f0afb"
+        "tree_sha256": "5b90602f25e1c296ecd8bb9bcfd6f1a09b1eff2d5adc2ba055bf8893f1b746f8"
       },
       {
         "id": "guru-publish-task-delivery",
@@ -1519,7 +1519,7 @@
       {
         "id": "guru-reconcile-task-base",
         "interface_sha256": "ea39269a110135651a8982bce386656f6cbb996c556c5c68a2389ea530eb3ad3",
-        "tree_sha256": "69f7d02c71a7761ad89fc144f43846d239db30fc01c38908efcb26c675bfdb38"
+        "tree_sha256": "740cee0113b641f947eaf606b0c972c41191b9802504db6c0527c3a912e43e04"
       },
       {
         "id": "guru-review-branch",
@@ -3841,7 +3841,7 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/delivery-revisions.md",
         "sha256": "b3c73c750137e59973907396bdfed309c75d2c2a88962ba2dedc5d84feaad79a",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/historical-migrations.md",
@@ -3862,14 +3862,14 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/planning-gate.md",
         "sha256": "25eeb424973d3b90bbdf5318dded1ad9a745b424c6c88b5df62573845dd271df",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/task-scope-requirements.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/task-scope-requirements.md",
         "sha256": "5f65f85a290520f78f7ff816941d2cfae9f6c33074bb0bdbe60af2edb983c54d",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-author-task-plan/runtime/invoke.py",
@@ -5351,7 +5351,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-clarify-requirements/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/SKILL.md",
-        "sha256": "e08e5d11dd1eed0f437bbf1d15c4b37e23835a25af6c3321f5443adfe3218c45",
+        "sha256": "b66548480956c969c270da2e3538e15f824b4d7b81087b9e13689060d5b0a108",
         "executable": false,
         "action": "installed"
       },
@@ -5743,7 +5743,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
-        "sha256": "fb747a6c75082e795b4eaaf50b9401b2946f642d19166133e0cb4d349bf65678",
+        "sha256": "f479449cb5d08da5c8556f0e1eb34f1f085acf1f3dadac1dcaeaaa72c3dc3e4a",
         "executable": false,
         "action": "installed"
       },
@@ -5780,21 +5780,21 @@
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/public-handoff.md",
         "sha256": "c1097c0b4299f2136a6c5b87675b047c54822efa60f54e50d9e9c3c94a1f5fa2",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/qualification-confirmation.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/qualification-confirmation.md",
         "sha256": "09047334488cbc4a05f2ef6d8fe9f93f4b3b3d36b3726ea23fa4e97688e4a880",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/recorder-authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/recorder-authoring.md",
         "sha256": "75b0fbf48f12eb13ddb19c58a39a68650d873559ab043eab2da7415309666b3f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-clarify-requirements/references/scope-continuation.md",
@@ -10064,7 +10064,7 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/examples/public-input-delivery-planning-current.json",
         "sha256": "07011e6443b8aef61a3efba273518d1a64a3388739591814d0bec2df1c861842",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/examples/public-input-delivery-promotion-1.0.json",
@@ -10309,14 +10309,14 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/archived-sources.md",
         "sha256": "eabba4031f7f4c9e6d585a9a617780e5901355a6cb02d7291a732d99b612e8c4",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "sha256": "3c3fbedb821bb35d289118e8583fc3570abdbb1334608919d8b41579edb64e8b",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/contract.md",
@@ -10330,7 +10330,7 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/final-integration.md",
         "sha256": "c291309bb42f72b3fcc767afa94f631022f1cf32d62595d9b109eb079d208bcf",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/historical-migrations.md",
@@ -10344,21 +10344,21 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/nonplanning.md",
         "sha256": "e159d7a02044d63dcbb04152915084e2dd38a7fa1e24456a10cd66f13b7fb478",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/owner-result.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/owner-result.md",
         "sha256": "19773460e10ee7a757c89e181909d881a4dd29613cde138c3868dd10b687131f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/planning.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/planning.md",
         "sha256": "873351abf99874188ab52b2862fdf6dd818061e1aeabb8b6826f6be0a2c39ec8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/runtime/invoke.py",
@@ -12470,7 +12470,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "a897f2b88b642405c4318076229238ef14b9b5f49e19a4c6f8f7c91f9dd19cec",
+        "sha256": "55d532055278e89c61f2b389b7b3a74ed862ef0ca65e4b9cabda5c9b098b80e2",
         "executable": false,
         "action": "installed"
       },
@@ -15858,7 +15858,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "21d6197ce21ac85ed3c45bf1c79c56bc3f722b88a31dea9c19ec35fb84ff837a",
+        "sha256": "c1f00e25baa398fb29ce5e70c2bb3e46a8c017c0e82c8216a134c06a4d64e063",
         "executable": false,
         "action": "installed"
       },
@@ -16805,14 +16805,14 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/archived-review.md",
         "sha256": "2c5689982ccd721ec1c594f65c7da5ee34aa7e8896a596d3dff4451d3d6468f8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/base-continuity.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/base-continuity.md",
         "sha256": "263dafc6bef860b15cd7ac3b624b95083e2b1489091c7d107f81c0157d007627",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/contract.md",
@@ -16833,35 +16833,35 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/planning-rollback.md",
         "sha256": "0466be1ff6416b93ce32b7993c649397e229d4cda891bda74586d00c5b156211",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/promotion-reference-alignment.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/promotion-reference-alignment.md",
         "sha256": "8d0c3a12d9209d5ca4da1fc91b49494a15654e0b32f465c00e137c54b8a5adbe",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/recorder-and-exits.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/recorder-and-exits.md",
         "sha256": "3b529b70211c0073d727c503c68a12a3f249e3c61bb23b9e97d7f87bfcc513de",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/review-reentry.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/review-reentry.md",
         "sha256": "aa467f65060c45432ae3e506da13b8d531aa719a98e37425ac05a890c9ade95e",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/references/scope-revision.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/scope-revision.md",
         "sha256": "e6251d3c3525264fcb50b238e1e94c253b151d2ca0189d69cb6ca83d3cf03272",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".trellis/guru-team/skills/packages/guru-review-branch/runtime/alignment.py",
@@ -20879,7 +20879,7 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/delivery-revisions.md",
         "sha256": "b3c73c750137e59973907396bdfed309c75d2c2a88962ba2dedc5d84feaad79a",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-author-task-plan/references/historical-migrations.md",
@@ -20900,14 +20900,14 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/planning-gate.md",
         "sha256": "25eeb424973d3b90bbdf5318dded1ad9a745b424c6c88b5df62573845dd271df",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-author-task-plan/references/task-scope-requirements.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/task-scope-requirements.md",
         "sha256": "5f65f85a290520f78f7ff816941d2cfae9f6c33074bb0bdbe60af2edb983c54d",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-author-task-plan/scripts/invoke.sh",
@@ -20970,7 +20970,7 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/delivery-revisions.md",
         "sha256": "b3c73c750137e59973907396bdfed309c75d2c2a88962ba2dedc5d84feaad79a",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-author-task-plan/references/historical-migrations.md",
@@ -20991,14 +20991,14 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/planning-gate.md",
         "sha256": "25eeb424973d3b90bbdf5318dded1ad9a745b424c6c88b5df62573845dd271df",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-author-task-plan/references/task-scope-requirements.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/task-scope-requirements.md",
         "sha256": "5f65f85a290520f78f7ff816941d2cfae9f6c33074bb0bdbe60af2edb983c54d",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-author-task-plan/scripts/invoke.sh",
@@ -21061,7 +21061,7 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/delivery-revisions.md",
         "sha256": "b3c73c750137e59973907396bdfed309c75d2c2a88962ba2dedc5d84feaad79a",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-author-task-plan/references/historical-migrations.md",
@@ -21082,14 +21082,14 @@
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/planning-gate.md",
         "sha256": "25eeb424973d3b90bbdf5318dded1ad9a745b424c6c88b5df62573845dd271df",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-author-task-plan/references/task-scope-requirements.md",
         "source": "trellis/skills/guru-team/packages/guru-author-task-plan/references/task-scope-requirements.md",
         "sha256": "5f65f85a290520f78f7ff816941d2cfae9f6c33074bb0bdbe60af2edb983c54d",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-author-task-plan/scripts/invoke.sh",
@@ -21339,7 +21339,7 @@
       {
         "path": ".agents/skills/guru-clarify-requirements/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/SKILL.md",
-        "sha256": "e08e5d11dd1eed0f437bbf1d15c4b37e23835a25af6c3321f5443adfe3218c45",
+        "sha256": "b66548480956c969c270da2e3538e15f824b4d7b81087b9e13689060d5b0a108",
         "executable": false,
         "action": "installed"
       },
@@ -21353,7 +21353,7 @@
       {
         "path": ".agents/skills/guru-clarify-requirements/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
-        "sha256": "fb747a6c75082e795b4eaaf50b9401b2946f642d19166133e0cb4d349bf65678",
+        "sha256": "f479449cb5d08da5c8556f0e1eb34f1f085acf1f3dadac1dcaeaaa72c3dc3e4a",
         "executable": false,
         "action": "installed"
       },
@@ -21390,21 +21390,21 @@
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/public-handoff.md",
         "sha256": "c1097c0b4299f2136a6c5b87675b047c54822efa60f54e50d9e9c3c94a1f5fa2",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-clarify-requirements/references/qualification-confirmation.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/qualification-confirmation.md",
         "sha256": "09047334488cbc4a05f2ef6d8fe9f93f4b3b3d36b3726ea23fa4e97688e4a880",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-clarify-requirements/references/recorder-authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/recorder-authoring.md",
         "sha256": "75b0fbf48f12eb13ddb19c58a39a68650d873559ab043eab2da7415309666b3f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-clarify-requirements/references/scope-continuation.md",
@@ -21437,7 +21437,7 @@
       {
         "path": ".claude/skills/guru-clarify-requirements/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/SKILL.md",
-        "sha256": "e08e5d11dd1eed0f437bbf1d15c4b37e23835a25af6c3321f5443adfe3218c45",
+        "sha256": "b66548480956c969c270da2e3538e15f824b4d7b81087b9e13689060d5b0a108",
         "executable": false,
         "action": "installed"
       },
@@ -21451,7 +21451,7 @@
       {
         "path": ".claude/skills/guru-clarify-requirements/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
-        "sha256": "fb747a6c75082e795b4eaaf50b9401b2946f642d19166133e0cb4d349bf65678",
+        "sha256": "f479449cb5d08da5c8556f0e1eb34f1f085acf1f3dadac1dcaeaaa72c3dc3e4a",
         "executable": false,
         "action": "installed"
       },
@@ -21488,21 +21488,21 @@
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/public-handoff.md",
         "sha256": "c1097c0b4299f2136a6c5b87675b047c54822efa60f54e50d9e9c3c94a1f5fa2",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-clarify-requirements/references/qualification-confirmation.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/qualification-confirmation.md",
         "sha256": "09047334488cbc4a05f2ef6d8fe9f93f4b3b3d36b3726ea23fa4e97688e4a880",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-clarify-requirements/references/recorder-authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/recorder-authoring.md",
         "sha256": "75b0fbf48f12eb13ddb19c58a39a68650d873559ab043eab2da7415309666b3f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-clarify-requirements/references/scope-continuation.md",
@@ -21535,7 +21535,7 @@
       {
         "path": ".cursor/skills/guru-clarify-requirements/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/SKILL.md",
-        "sha256": "e08e5d11dd1eed0f437bbf1d15c4b37e23835a25af6c3321f5443adfe3218c45",
+        "sha256": "b66548480956c969c270da2e3538e15f824b4d7b81087b9e13689060d5b0a108",
         "executable": false,
         "action": "installed"
       },
@@ -21549,7 +21549,7 @@
       {
         "path": ".cursor/skills/guru-clarify-requirements/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/contract.md",
-        "sha256": "fb747a6c75082e795b4eaaf50b9401b2946f642d19166133e0cb4d349bf65678",
+        "sha256": "f479449cb5d08da5c8556f0e1eb34f1f085acf1f3dadac1dcaeaaa72c3dc3e4a",
         "executable": false,
         "action": "installed"
       },
@@ -21586,21 +21586,21 @@
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/public-handoff.md",
         "sha256": "c1097c0b4299f2136a6c5b87675b047c54822efa60f54e50d9e9c3c94a1f5fa2",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-clarify-requirements/references/qualification-confirmation.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/qualification-confirmation.md",
         "sha256": "09047334488cbc4a05f2ef6d8fe9f93f4b3b3d36b3726ea23fa4e97688e4a880",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-clarify-requirements/references/recorder-authoring.md",
         "source": "trellis/skills/guru-team/packages/guru-clarify-requirements/references/recorder-authoring.md",
         "sha256": "75b0fbf48f12eb13ddb19c58a39a68650d873559ab043eab2da7415309666b3f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-clarify-requirements/references/scope-continuation.md",
@@ -22300,14 +22300,14 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/archived-sources.md",
         "sha256": "eabba4031f7f4c9e6d585a9a617780e5901355a6cb02d7291a732d99b612e8c4",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "sha256": "3c3fbedb821bb35d289118e8583fc3570abdbb1334608919d8b41579edb64e8b",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/references/contract.md",
@@ -22321,7 +22321,7 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/final-integration.md",
         "sha256": "c291309bb42f72b3fcc767afa94f631022f1cf32d62595d9b109eb079d208bcf",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/references/historical-migrations.md",
@@ -22335,21 +22335,21 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/nonplanning.md",
         "sha256": "e159d7a02044d63dcbb04152915084e2dd38a7fa1e24456a10cd66f13b7fb478",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/references/owner-result.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/owner-result.md",
         "sha256": "19773460e10ee7a757c89e181909d881a4dd29613cde138c3868dd10b687131f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/references/planning.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/planning.md",
         "sha256": "873351abf99874188ab52b2862fdf6dd818061e1aeabb8b6826f6be0a2c39ec8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-maintain-architecture-baseline/scripts/invoke.sh",
@@ -22377,14 +22377,14 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/archived-sources.md",
         "sha256": "eabba4031f7f4c9e6d585a9a617780e5901355a6cb02d7291a732d99b612e8c4",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "sha256": "3c3fbedb821bb35d289118e8583fc3570abdbb1334608919d8b41579edb64e8b",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/references/contract.md",
@@ -22398,7 +22398,7 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/final-integration.md",
         "sha256": "c291309bb42f72b3fcc767afa94f631022f1cf32d62595d9b109eb079d208bcf",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/references/historical-migrations.md",
@@ -22412,21 +22412,21 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/nonplanning.md",
         "sha256": "e159d7a02044d63dcbb04152915084e2dd38a7fa1e24456a10cd66f13b7fb478",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/references/owner-result.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/owner-result.md",
         "sha256": "19773460e10ee7a757c89e181909d881a4dd29613cde138c3868dd10b687131f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/references/planning.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/planning.md",
         "sha256": "873351abf99874188ab52b2862fdf6dd818061e1aeabb8b6826f6be0a2c39ec8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-maintain-architecture-baseline/scripts/invoke.sh",
@@ -22454,14 +22454,14 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/archived-sources.md",
         "sha256": "eabba4031f7f4c9e6d585a9a617780e5901355a6cb02d7291a732d99b612e8c4",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/assessment-continuation.md",
         "sha256": "3c3fbedb821bb35d289118e8583fc3570abdbb1334608919d8b41579edb64e8b",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/references/contract.md",
@@ -22475,7 +22475,7 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/final-integration.md",
         "sha256": "c291309bb42f72b3fcc767afa94f631022f1cf32d62595d9b109eb079d208bcf",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/references/historical-migrations.md",
@@ -22489,21 +22489,21 @@
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/nonplanning.md",
         "sha256": "e159d7a02044d63dcbb04152915084e2dd38a7fa1e24456a10cd66f13b7fb478",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/references/owner-result.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/owner-result.md",
         "sha256": "19773460e10ee7a757c89e181909d881a4dd29613cde138c3868dd10b687131f",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/references/planning.md",
         "source": "trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/planning.md",
         "sha256": "873351abf99874188ab52b2862fdf6dd818061e1aeabb8b6826f6be0a2c39ec8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-maintain-architecture-baseline/scripts/invoke.sh",
@@ -22774,7 +22774,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "a897f2b88b642405c4318076229238ef14b9b5f49e19a4c6f8f7c91f9dd19cec",
+        "sha256": "55d532055278e89c61f2b389b7b3a74ed862ef0ca65e4b9cabda5c9b098b80e2",
         "executable": false,
         "action": "installed"
       },
@@ -23222,7 +23222,7 @@
       {
         "path": ".agents/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "21d6197ce21ac85ed3c45bf1c79c56bc3f722b88a31dea9c19ec35fb84ff837a",
+        "sha256": "c1f00e25baa398fb29ce5e70c2bb3e46a8c017c0e82c8216a134c06a4d64e063",
         "executable": false,
         "action": "installed"
       },
@@ -23243,7 +23243,7 @@
       {
         "path": ".claude/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "21d6197ce21ac85ed3c45bf1c79c56bc3f722b88a31dea9c19ec35fb84ff837a",
+        "sha256": "c1f00e25baa398fb29ce5e70c2bb3e46a8c017c0e82c8216a134c06a4d64e063",
         "executable": false,
         "action": "installed"
       },
@@ -23264,7 +23264,7 @@
       {
         "path": ".cursor/skills/guru-reconcile-task-base/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-reconcile-task-base/references/contract.md",
-        "sha256": "21d6197ce21ac85ed3c45bf1c79c56bc3f722b88a31dea9c19ec35fb84ff837a",
+        "sha256": "c1f00e25baa398fb29ce5e70c2bb3e46a8c017c0e82c8216a134c06a4d64e063",
         "executable": false,
         "action": "installed"
       },
@@ -23287,14 +23287,14 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/archived-review.md",
         "sha256": "2c5689982ccd721ec1c594f65c7da5ee34aa7e8896a596d3dff4451d3d6468f8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/base-continuity.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/base-continuity.md",
         "sha256": "263dafc6bef860b15cd7ac3b624b95083e2b1489091c7d107f81c0157d007627",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/contract.md",
@@ -23315,35 +23315,35 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/planning-rollback.md",
         "sha256": "0466be1ff6416b93ce32b7993c649397e229d4cda891bda74586d00c5b156211",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/promotion-reference-alignment.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/promotion-reference-alignment.md",
         "sha256": "8d0c3a12d9209d5ca4da1fc91b49494a15654e0b32f465c00e137c54b8a5adbe",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/recorder-and-exits.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/recorder-and-exits.md",
         "sha256": "3b529b70211c0073d727c503c68a12a3f249e3c61bb23b9e97d7f87bfcc513de",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/review-reentry.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/review-reentry.md",
         "sha256": "aa467f65060c45432ae3e506da13b8d531aa719a98e37425ac05a890c9ade95e",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/references/scope-revision.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/scope-revision.md",
         "sha256": "e6251d3c3525264fcb50b238e1e94c253b151d2ca0189d69cb6ca83d3cf03272",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".agents/skills/guru-review-branch/scripts/invoke.sh",
@@ -23364,14 +23364,14 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/archived-review.md",
         "sha256": "2c5689982ccd721ec1c594f65c7da5ee34aa7e8896a596d3dff4451d3d6468f8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/base-continuity.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/base-continuity.md",
         "sha256": "263dafc6bef860b15cd7ac3b624b95083e2b1489091c7d107f81c0157d007627",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/contract.md",
@@ -23392,35 +23392,35 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/planning-rollback.md",
         "sha256": "0466be1ff6416b93ce32b7993c649397e229d4cda891bda74586d00c5b156211",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/promotion-reference-alignment.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/promotion-reference-alignment.md",
         "sha256": "8d0c3a12d9209d5ca4da1fc91b49494a15654e0b32f465c00e137c54b8a5adbe",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/recorder-and-exits.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/recorder-and-exits.md",
         "sha256": "3b529b70211c0073d727c503c68a12a3f249e3c61bb23b9e97d7f87bfcc513de",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/review-reentry.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/review-reentry.md",
         "sha256": "aa467f65060c45432ae3e506da13b8d531aa719a98e37425ac05a890c9ade95e",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/references/scope-revision.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/scope-revision.md",
         "sha256": "e6251d3c3525264fcb50b238e1e94c253b151d2ca0189d69cb6ca83d3cf03272",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".claude/skills/guru-review-branch/scripts/invoke.sh",
@@ -23441,14 +23441,14 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/archived-review.md",
         "sha256": "2c5689982ccd721ec1c594f65c7da5ee34aa7e8896a596d3dff4451d3d6468f8",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/base-continuity.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/base-continuity.md",
         "sha256": "263dafc6bef860b15cd7ac3b624b95083e2b1489091c7d107f81c0157d007627",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/contract.md",
@@ -23469,35 +23469,35 @@
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/planning-rollback.md",
         "sha256": "0466be1ff6416b93ce32b7993c649397e229d4cda891bda74586d00c5b156211",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/promotion-reference-alignment.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/promotion-reference-alignment.md",
         "sha256": "8d0c3a12d9209d5ca4da1fc91b49494a15654e0b32f465c00e137c54b8a5adbe",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/recorder-and-exits.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/recorder-and-exits.md",
         "sha256": "3b529b70211c0073d727c503c68a12a3f249e3c61bb23b9e97d7f87bfcc513de",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/review-reentry.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/review-reentry.md",
         "sha256": "aa467f65060c45432ae3e506da13b8d531aa719a98e37425ac05a890c9ade95e",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/references/scope-revision.md",
         "source": "trellis/skills/guru-team/packages/guru-review-branch/references/scope-revision.md",
         "sha256": "e6251d3c3525264fcb50b238e1e94c253b151d2ca0189d69cb6ca83d3cf03272",
         "executable": false,
-        "action": "unchanged"
+        "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-review-branch/scripts/invoke.sh",

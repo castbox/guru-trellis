@@ -853,8 +853,11 @@ artifact convenience never creates workflow authority.
 ## Interaction Budget
 
 Ask the user only for unresolved requirement intent, a material scope/plan choice, new external
-authority, or one fully displayed side-effect set. Use `确认继续` for one current,
-unique, unambiguous plan and accept any clear affirmative reply. Never require
+authority, or one fully displayed side-effect set. Current-dialogue confirmation
+for a side effect comes from a clear affirmative reply after plan presentation
+or, in an orchestration child, an explicit continuous segment instruction that
+exactly matches the live preview under the rules below. Use `确认继续` for one
+current, unique, unambiguous plan and accept any clear affirmative reply. Never require
 the user to repeat a SHA, digest, ref, or prescribed sentence.
 
 Resolve repository-answerable facts and verify external-system behavior from
@@ -922,32 +925,48 @@ Automatically consume mapped typed exits, stale/re-entry/reprepare routes, and
 recorder/validator steps. Do not simulate a human approval chain and do not
 persist authorization state, text, refs, digests, or process.
 
-**Continuous segment confirmation.** Only in a DAG or Sequence Issue child,
-use the explicit segment received in its current dialogue. Each original
-owner completes its read-only preflight, semantic gates and live preimage
-checks. Show the required plan or preview and summarize the exact pending
-actions in ordinary text. Check the repository, Issue, `selected_base`,
-dedicated worktree and branch against the segment, including actual host
-bindings or the unique proposed acquisition for this node. For segment two
-also match the PR and reviewed `expected_head`.
+### Continuous Segment Confirmation
 
-When the live preview and pending effects strictly match that target and
-the segment's routine actions and limits, the instruction itself satisfies
-`dialogue-local confirmation` for that preview. Proceed without waiting for
-a reply. Pass only the owner's existing execution arguments. Segment one
-covers Intake, Task creation, approved plan activation and delivery to the
-Ready PR stop, including necessary reconciliation, converged source body
-and minimal review comment sync with unchanged goal, scope and acceptance,
-and same-PR Draft repair and republication. Only a separate second segment
-covers expected-head merge and applicable Closure, Finish and Cleanup.
-Respect earlier endpoints, reservations and retention in both.
+**Action.** In a DAG or Sequence Issue child, use the explicit segment received
+in the current dialogue. The original step's Agent completes its read-only
+preflight, semantic gates and live preimage checks. Show the required plan
+or preview and summarize the exact pending actions in ordinary text. Match
+the repository, Issue, `selected_base`, dedicated worktree and branch to the
+segment, including actual host bindings or the unique proposed acquisition
+for this node. Check each preview against the current segment.
 
-On mismatch, material drift, unresolved choice or an express direct-human
-or platform requirement, stop the affected write at preview. Report the
-exact difference to the coordinator in ordinary text. Never call a blocking
-question tool in the child. Refresh affected gates and reassess each new
-preview before proceeding. A segment never resolves a requirement choice,
-overrides a stop or covers unrelated writes.
+- Segment one covers Intake, Task creation, approved plan activation and
+  delivery to the Ready PR stop. It includes necessary reconciliation,
+  converged Issue body and minimal review comment sync with unchanged goal,
+  scope and acceptance, and same-PR Draft repair and republication.
+- Only a separate second segment matching the PR and reviewed `expected_head`
+  covers that merge, whole-Task Completion and applicable Closure, Finish and
+  Cleanup.
+- After that merge, if `guru-review-task-completion` returns
+  `additional_delivery_required` and the second segment directs a return to
+  orchestration step 2, resume first-segment preview matching for the next
+  Delivery on the same node, `selected_base`, dedicated worktree and branch.
+  Continue through creation, planning, activation and publication of a new
+  Ready PR. Stop before merge for another independent blind review and fresh
+  merge gate. Require a new second segment bound to that PR and reviewed head.
+
+**Boundary.** Respect earlier endpoints, reservations and retention in both
+segments. Only a strict match of the live preview and pending effects to
+the target, routine actions and limits satisfies `dialogue-local confirmation`
+for that preview. On mismatch, material drift, an unresolved choice or an
+express direct-human or platform requirement, stop the affected write at
+preview. Report the exact difference to the coordinator in ordinary text.
+Never call a blocking question tool in the child. Refresh affected gates
+and reassess each new preview before proceeding. A segment never resolves a
+requirement choice, overrides a stop or covers unrelated writes.
+
+**Verified signal.** For a covered preview proceed without waiting for a reply.
+Pass only the owner's existing CLI arguments. The deterministic executor
+checks the applicable preimage hash or `expected_head` under its contract.
+Verify the actual effect by live readback and consume the original owner's
+formal output DTO through its declared exit.
+
+### Other Confirmation Boundaries
 
 Without an explicit segment, preserve each original display and reply
 boundary, including standalone execution and manual operations. In that
