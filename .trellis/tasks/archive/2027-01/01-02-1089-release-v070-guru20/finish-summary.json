@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "generated_at": "2027-01-01T17:32:22Z",
+  "generator": "guru-team.finalize-task",
+  "task": {
+    "slug": "01-02-1089-release-v070-guru20",
+    "title": "发布准备 Guru Trellis v0.7.0-guru.20",
+    "status": "completed",
+    "artifact_dir": ".trellis/tasks/01-02-1089-release-v070-guru20",
+    "archive_dir": ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20"
+  },
+  "git": {
+    "base_branch": "main",
+    "branch": "chore/1089-release-v070-guru20",
+    "commits": [],
+    "changed_paths": []
+  },
+  "github": {
+    "pr_url": ""
+  },
+  "artifacts": {
+    "prd": "prd.md"
+  },
+  "index": {
+    "problem": "发布准备 Guru Trellis v0.7.0-guru.20",
+    "outcome": "任务已完成并归档。",
+    "changed_behavior": [
+      "持久化 Completion、Closure 与 Finish 终态"
+    ],
+    "affected_surfaces": [
+      {
+        "kind": "task-artifact",
+        "name": "task archive",
+        "paths": [
+          ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20",
+          ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/finish-summary.json",
+          ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/prd.md",
+          ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/task.json"
+        ],
+        "change": "归档当前 task 并写入完成摘要。"
+      }
+    ],
+    "contract_changes": [],
+    "search_terms": {
+      "issue_refs": [
+        "#1089"
+      ],
+      "pr_refs": [],
+      "branches": [
+        "chore/1089-release-v070-guru20"
+      ],
+      "paths": [
+        ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20",
+        ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/finish-summary.json",
+        ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/prd.md",
+        ".trellis/tasks/archive/2027-01/01-02-1089-release-v070-guru20/task.json"
+      ],
+      "commands": [],
+      "config_keys": [],
+      "schema_fields": [],
+      "symbols": [],
+      "phrases": [
+        "完成任务归档",
+        "写入完成摘要",
+        "保留 task identity"
+      ]
+    },
+    "retrieval_text": "发布准备 Guru Trellis v0.7.0-guru.20；#1089；完成任务归档；写入完成摘要；保留 task identity"
+  }
+}
