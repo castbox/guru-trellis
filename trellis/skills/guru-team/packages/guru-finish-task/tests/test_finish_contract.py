@@ -804,17 +804,21 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)
-        # Reject a different repository before creating a commit, pushing, or recording a remote.
+        # Neither an unrelated repository nor a URL suffix can start a bookkeeping transaction.
         before = store.read(key)
-        mismatched = {**review, "bookkeeping": {**review["bookkeeping"], "repo_ref": "example/different"}}
-        semantic_path.write_text(json.dumps(mismatched))
-        with pytest.raises(CommandError) as mismatch:
-            invoke("--confirmed-finish")
-        assert (mismatch.value.code, mismatch.value.field_path, mismatch.value.exit_status) == (
-            "stale_identity", "bookkeeping.repo_ref", 3)
-        assert git(repo, "rev-parse", "HEAD") == head
-        assert git(remote, "show-ref") == remote_refs
-        assert store.read(key) == before
+        transaction = FINISH.transaction_path(repo, {"task_id": key.task_id, **public}, 0)
+        for repo_ref in ("example/different", "example/repo.git", "example/repo.GIT"):
+            mismatched = {**review, "bookkeeping": {**review["bookkeeping"], "repo_ref": repo_ref}}
+            semantic_path.write_text(json.dumps(mismatched))
+            with pytest.raises(CommandError) as mismatch:
+                invoke("--confirmed-finish")
+            assert (mismatch.value.code, mismatch.value.field_path, mismatch.value.exit_status) == (
+                "stale_identity", "bookkeeping.repo_ref", 3)
+            assert not transaction.exists()
+            assert git(repo, "rev-parse", "HEAD") == head
+            assert git(remote, "show-ref") == remote_refs
+            assert store.read(key) == before
+        # Resume the same archive with the corrected reference.
         semantic_path.write_text(json.dumps(review))
 
         run_git = FINISH.git

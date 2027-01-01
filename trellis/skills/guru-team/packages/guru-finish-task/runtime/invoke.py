@@ -18,7 +18,7 @@ from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_repository
 from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, origin_matches, resolve_task_id
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
-from runtime.task_lifecycle.source import task_source, task_source_with_review
+from runtime.task_lifecycle.source import normalize_repo_ref, task_source, task_source_with_review
 
 
 def find_json_file(root: Path, package_root: Path, value: str) -> Path | None:
@@ -381,7 +381,14 @@ def record_bookkeeping_remote(root: Path, transaction: dict, *, created: bool) -
 
 
 def publish(root: Path, public: dict, bookkeeping: dict, allowlist: tuple[str, ...], transaction_file: Path, transaction: dict | None, package_root: Path, generation: int) -> dict:
-    if not origin_matches(root, bookkeeping["repo_ref"]):
+    # The URL may end in .git, but the ledger accepts only owner/repository.
+    try:
+        normalize_repo_ref(bookkeeping["repo_ref"].casefold())
+    except LifecycleContractError:
+        matches = False
+    else:
+        matches = origin_matches(root, bookkeeping["repo_ref"])
+    if not matches:
         raise CommandError("stale_identity", "bookkeeping.repo_ref",
                            "Match bookkeeping.repo_ref to the configured GitHub origin remote.", 3)
     verify_payload(bookkeeping)

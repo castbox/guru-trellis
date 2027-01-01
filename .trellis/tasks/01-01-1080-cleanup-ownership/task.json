@@ -55,8 +55,8 @@
       },
       "candidate": {
         "base_ref": "59148972329ad1cb6016cc3ac91dba0dcca9284e",
-        "content_ref": "sha256:5cc638d1f8ace99799ad8d275759ee7613a1099f8648cd8d311e3fd10bcd834b",
-        "head_ref": "16ca3ff29c1027649eb9299d3db2df1f3576b149",
+        "content_ref": "sha256:5e7a760357a66f9cbc6764658cbb45d46f38a4583e491a98120b12d9b0aa7ec0",
+        "head_ref": "e67a427a10760cd944785603781be05fef1aeb47",
         "kind": "git",
         "paths": [
           ".agents/skills/guru-approve-task-plan/SKILL.md",
