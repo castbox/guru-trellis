@@ -38,7 +38,7 @@ auto_started 交付正式或待决绑定与即时观察条件。Sequence 每次�
 
 ## D1057-01 / CON1057-REVIEW：固定范围的交叉盲审
 
-协调者在目标仓求 selected_base 与 headRefOid 的 merge-base。在同一提供方用 guru-review-change 的 standalone / committed_range 指定目标绝对路径、分叉点和该 head。capture.sh 捕获后派发三个独立空历史只读代理，先按目标架构权威审变更与九类边界，再独立核需求分支、测试真实入口及跨层证据。协调者整合后由 invoke.sh 验证连续性。退出码 0 且 reviewed 证明完成审核，放行另需充分覆盖、零待处理问题、当前 PR 身份、合并资格及必需检查通过。原节点修复后复核变化，避免相同 head 无依据重审。
+协调者在目标仓求 selected_base 与 headRefOid 的 merge-base。在同一提供方用 guru-review-change 的 standalone / committed_range 指定目标绝对路径、分叉点和该 head。capture.sh 捕获后派发三个独立空历史只读代理，先按目标架构权威审变更与适用跨栈规范的全部约束（见 [D1077](behavior-validation-method.md)），再独立核需求分支、测试真实入口及跨层证据。协调者整合后由 invoke.sh 验证连续性。退出码 0 且 reviewed 证明完成审核，放行另需充分覆盖、零待处理问题、当前 PR 身份、合并资格及必需检查通过。原节点修复后复核变化，避免相同 head 无依据重审。
 
 ## D917-01 / CON917-MERGE-NOTICE：派发与原阶段判断
 

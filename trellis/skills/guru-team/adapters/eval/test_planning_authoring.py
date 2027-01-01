@@ -111,7 +111,8 @@ class PlanningAuthoringTests(unittest.TestCase):
                 for path in facts['writable_paths']:
                     self.assertFalse((repo / path).exists(), path)
                 architecture = json.loads((repo / planning_authoring.ARCHITECTURE_INPUT).read_text())
-                validate_json(architecture, PACKAGE.parent / 'guru-maintain-architecture-baseline/schemas/public-input-delivery-task-impact-sync-1.0.schema.json', 'input')
+                validate_json(architecture, PACKAGE.parent / 'guru-maintain-architecture-baseline/schemas/public-input-delivery-task-impact-sync-4.0.schema.json', 'input')
+                self.assertEqual('delivery-1.0', architecture['schema_version'])
                 # Objective wrapper identity fixture only; no native semantic
                 # approval is staged for or supplied to the evaluated Agent.
                 owner = {name: architecture[name] for name in (

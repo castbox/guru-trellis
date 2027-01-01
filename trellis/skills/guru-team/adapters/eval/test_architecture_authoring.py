@@ -63,6 +63,10 @@ class ArchitectureAuthoringTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo = self.fixture(Path(temp))
             facts = json.loads((repo / ARCHITECTURE_PUBLIC_AUTHORING_FACTS).read_text())
+            public = json.loads((repo / authoring.ARCHITECTURE_PUBLIC_INPUT).read_text())
+            constitution = public["constitution"]
+            authority = (repo / constitution["authority_locator"]).read_text()
+            self.assertIn(f"Identity: {constitution['identity']}.", authority)
             self.assertEqual(facts['required_reads'][:3], [
                 'docs/architecture/00-foundation/design-constitution.md',
                 'docs/architecture/README.md', 'docs/architecture/06-governance/change-contract.md',
@@ -109,7 +113,7 @@ class ArchitectureAuthoringTests(unittest.TestCase):
             repo = self.fixture(Path(temp), stage='planning')
             facts = json.loads((repo / ARCHITECTURE_PUBLIC_AUTHORING_FACTS).read_text())
             planning = json.loads((repo / facts['public_input_locator']).read_text())
-            validate_json(planning, PACKAGE / 'schemas/public-input-delivery-task-impact-sync-1.0.schema.json', 'planning')
+            validate_json(planning, PACKAGE / 'schemas/public-input-delivery-task-impact-sync-4.0.schema.json', 'planning')
             self.assertEqual('delivery-1.0', planning['schema_version'])
             self.assertIn('schemas/semantic-result-delivery-1.0.schema.json', authoring.contract_paths(planning))
         with tempfile.TemporaryDirectory() as temp:

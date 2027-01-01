@@ -5,6 +5,10 @@ description: Use for Issue readiness and independent delivery review, including 
 
 # Guru Review Change Request
 
+- **Generate** — Map each Issue commitment to an independently deliverable outcome and its consumers.
+- **Boundary** — Separate independent contracts while keeping each end-to-end obligation intact.
+- **Verify** — Check live sources, implementation gaps and acceptance evidence before choosing the readiness exit.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -47,30 +51,10 @@ in full before judging readiness. Across the ten readiness dimensions
   cluster work in implementation and acceptance. Under `requirement_completeness`,
   flag lost confirmed root causes or key contracts that leave implementation
   ambiguous. Resolve these gaps through the selected profile before readiness.
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  decoupling (separating business identity, persisted literals, and display copy);
-  shortest direct completion path (Pure Read queries, batch I/O); complete real
-  business branch & structured error coverage; subtraction-first evolution
-  without hack fallbacks; env/client-version & out-of-band migration decoupling;
-  coherent closed-loop delivery unit with minimal behavior-driven observable
-  acceptance within this Issue's boundary.
-- **9 Negative Signals & 4-Layer Boundary**: block and route back to Clarify for
-  removal any unrequested feature switches/config gates, config key/value or
-  private-lock test assertions, locks/leases/CAS/TOCTOU re-reads, custom
-  idempotency/receipt tables or write-in-read/cache-as-authority, non-accounting
-  ledgers/internal business versions, token/quota/call/rate/retry budgets,
-  multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call
-  retries. Never let unrequested defensive designs pass into Phase 1 as normative
-  source commitments, nor turn routine unsettled technical elaboration into a
-  product requirement gap.
+- Apply the full design policy to each proposed boundary and its evidence.
+  Separate independently deliverable contracts from internal fragments.
+  Block unsupported mechanisms or coupling and return them to Clarify
+  for removal. Leave routine technical elaboration to Planning.
 
 ## Qualification Applicability
 
@@ -155,9 +139,11 @@ Before calling `record` / `invoke.sh`, verify by selected profile and exit:
    - Retained full-chain profiles (`current_issue`, `proposed_draft`,
      `standalone_request`): verify all ten dimensions, `findings` (including `[]`),
      `scope_conclusion`, and `ai_review_gate` (`status`, `reviewer`, `summary`).
-2. **Semantic & boundary rules**: `ready` passes only when fragmented layer-only
-   slices and unrequested negative mechanisms are absent under all 4 boundary
-   distinctions of `clean-design-and-anti-defensive-policy.md`; evidence
+2. **Semantic & boundary rules**. Apply all four boundaries of
+   `clean-design-and-anti-defensive-policy.md`. For `ready`, exclude fragmented
+   layer-only slices, unsupported mechanisms and shortcuts that couple
+   independent scenarios. Before accepting retirement, verify actual inventory and
+   consumers with reproducible read-only evidence. Evidence
    deduplication follows `quality-guidelines.md#test-and-validation-value`
-   (stopping before `## Validation Scope Ownership`), no producer transition is
-   fabricated, and no authorization state is persisted.
+   (stopping before `## Validation Scope Ownership`). Never fabricate a producer
+   transition or persist authorization.

@@ -31,7 +31,12 @@
     "p1": {"type": "object", "additionalProperties": false, "required": ["id", "short_name"], "properties": {"id": {"const": "mature-practice-applicability"}, "short_name": {"const": "成熟实践与适用性"}}},
     "p2": {"type": "object", "additionalProperties": false, "required": ["id", "short_name"], "properties": {"id": {"const": "concept-semantic-completeness"}, "short_name": {"const": "概念与语义完整性"}}},
     "p3": {"type": "object", "additionalProperties": false, "required": ["id", "short_name"], "properties": {"id": {"const": "cohesion-change-isolation"}, "short_name": {"const": "职责内聚与变化隔离"}}},
-    "p4": {"type": "object", "additionalProperties": false, "required": ["id", "short_name"], "properties": {"id": {"const": "minimum-necessary-complexity"}, "short_name": {"const": "最小必要复杂度"}}},
+    "p4": {
+      "enum": [
+        {"id": "non-speculative-low-coupling", "short_name": "无投机机制与低耦合"},
+        {"id": "minimum-necessary-complexity", "short_name": "最小必要复杂度"}
+      ]
+    },
     "p5": {"type": "object", "additionalProperties": false, "required": ["id", "short_name"], "properties": {"id": {"const": "debt-one-way-convergence"}, "short_name": {"const": "技术债务单向收敛"}}}
   }
 }

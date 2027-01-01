@@ -5,9 +5,13 @@ description: Execute one bounded task-free change through AI-owned checkout suit
 
 # Guru Execute Task-Free Change
 
+- **Generate** — Identify the bounded edit, the affected contract and its actual callers.
+- **Boundary** — Keep writes in the selected checkout and stop if scope or risk changes.
+- **Verify** — Compare the actual diff and targeted caller results with the pre-write assessment.
+
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
 in full (using only brief progress or missing-path diagnostics until loaded) and
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full. Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before any
 confirmation, choice, or clarification, and load
 [references/contract.md](references/contract.md) before location selection or
@@ -25,30 +29,10 @@ suitability, perform only the bounded edit in a suitable linked non-base
 worktree, run risk-matched targeted checks, and complete post-write scope/risk
 review—while scripts only validate the AI-authored result and emit one typed exit.
 
-Because `task_free` skips Phase 1 formal planning, enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` symmetrically
-at **both pre-write suitability and post-write risk review**:
-
-- **6 Positive Anchors**: single responsibility & clean entry/domain/utility
-  decoupling (separating business identity, persisted literals, and display copy);
-  shortest direct completion path (Pure Read queries, batch I/O); complete
-  supported branch/boundary & structured error coverage; subtraction-first clean
-  deletion/evolution without hack fallbacks; env/client-version decoupling;
-  behavior-driven targeted tests observing consumer outputs.
-- **9 Negative Signals & 4-Layer Boundary**: forbid introducing in bounded edits
-  or targeted tests any unrequested feature switches/config gates, config
-  key/value or private-lock test assertions, locks/leases/CAS/TOCTOU re-reads,
-  custom idempotency/receipt tables or write-in-read/cache-as-authority,
-  non-accounting ledgers/internal business versions, token/quota/call/rate/retry
-  budgets, multi-level fallbacks/permanent dual-read-write/speculative hooks,
-  **non-security-framework custom encryption, HMAC/JWT signing, `KeyRing`
-  rotation, parameter TTL, replay nonces, or tamper-proof digest chains** (on
-  cursors, parameters, state, callbacks, or ordinary authenticated endpoints),
-  and env/version branching, N+1 I/O, or error-string matching. Allow a listed
-  mechanism only when explicitly user-confirmed as the core business deliverable
-  itself (never for generic technical rationale); preserve genuine auth,
-  server-side permission/ownership filtering, secret redaction, standard password
-  hashing, inherent protocol `timeout/cancel`, and existing bounded LLM API call retries.
+With no Phase 1 planning, apply all four policy boundaries at pre-write
+suitability and post-write risk review, including tests. Remove unsupported
+additions and coupling this round. Retain required exceptions and reassess
+any change in scope or risk.
 
 ## Qualification Applicability
 

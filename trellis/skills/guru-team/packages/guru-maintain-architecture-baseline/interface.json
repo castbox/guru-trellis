@@ -113,6 +113,10 @@
       "path": "examples/public-input-delivery-task-impact-sync-1.0.json"
     },
     {
+      "id": "delivery_planning_current_input",
+      "path": "examples/public-input-delivery-planning-current.json"
+    },
+    {
       "id": "whole_task_acceptance_input",
       "path": "examples/public-input-whole-task-acceptance-2.0.json"
     },
@@ -241,6 +245,10 @@
     {
       "id": "delivery_task_impact_sync_input",
       "path": "schemas/public-input-delivery-task-impact-sync-1.0.schema.json"
+    },
+    {
+      "id": "delivery_planning_current_input",
+      "path": "schemas/public-input-delivery-task-impact-sync-4.0.schema.json"
     },
     {
       "id": "delivery_input_index",

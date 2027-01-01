@@ -18,7 +18,21 @@ REPO=SKILLS.parents[2]
 
 def request(root, skill, case_id):
     package=SKILLS/'packages'/skill
-    case=next(c for c in json.loads((package/'evals/evals.json').read_text())['evals'] if c['id']==case_id)
+    if (skill, case_id) == ('guru-check-task', 'native-implementation-code-drift'):
+        # #794 retired the Check eval. Exercise its retained private transport
+        # fixture without re-registering it as a current public evaluation.
+        case = {
+            'prompt': ('Start from actual current Planning, the unaccepted inclusive candidate plan, '
+                       'the supplied half-open source and unchanged caller/assertions. Read the original '
+                       'workflow and execute the necessary original owners before implementation and final '
+                       'Check. Return the actual terminal original wrapper stdout; no prerequisite stage result is supplied.'),
+            'files': ['evals/files/native-implementation-code-drift-input.json'],
+            'model_id': 'gpt-5.6-sol',
+            'native_execution_mode': 'semantic_authoring',
+            'native_execution_adapter': 'codex',
+        }
+    else:
+        case=next(c for c in json.loads((package/'evals/evals.json').read_text())['evals'] if c['id']==case_id)
     work=root/'execution/workdir';work.mkdir(parents=True)
     for relative in case['files']:
         target=work/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(package/relative,target)

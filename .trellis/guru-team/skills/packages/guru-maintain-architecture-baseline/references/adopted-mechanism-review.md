@@ -30,20 +30,16 @@ future extensions.
 
 ## 2. Direct Completion Path & Default Inadmissibility of Extra Machinery
 
-1. **Derive the shortest direct path first**: Reconstruct supported observable
+1. **Identify independent responsibilities first**: Reconstruct supported observable
    completion and its necessary business, data, permission, and external
    constraints. Derive the direct feasible completion path to the caller's
    promised result before adding coordination or recovery machinery (an earlier
    acceptance response alone does not lower end-to-end completion latency).
 2. **Default inadmissibility & 4-layer boundary**: Additional shared writes,
-   serialization, waiting stages, independently maintained state, and all 9
-   negative categories in `clean-design-and-anti-defensive-policy.md` (feature
-   switches/config gates, config key/value assertions, concurrency
-   locks/leases/CAS/TOCTOU re-reads, custom idempotency/receipts, non-accounting
-   ledgers/internal business versions, token/call/rate/retry budgets, multi-level
-   fallbacks/speculative hooks, non-security-framework crypto/signing/`KeyRing`
-   rotation/replay nonces/digest chains, and env/version branching or N+1 loop
-   I/O) are **inadmissible by default** unless the current assessment proves why
+   serialization, waiting stages, independently maintained state and all
+   categories of unsupported machinery or coupling in
+   `clean-design-and-anti-defensive-policy.md` are inadmissible unless
+   the current assessment proves why
    a simpler direct path cannot satisfy an explicitly user-confirmed core
    business deliverable itself (never widened into generic technical rationale).
    Genuine authentication, server-side permission/ownership filtering, secret
