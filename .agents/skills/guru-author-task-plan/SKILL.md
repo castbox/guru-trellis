@@ -13,10 +13,22 @@ Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.
 in full (using only brief progress or missing-path diagnostics until loaded) and read
 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full. Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before asking
-any choice or confirmation, [the applicable authoring sections](references/authoring.md#reading-map),
-[the shared planning-body contract](references/planning-body.md), and the
-applicable templates in the [profile load table](references/authoring.md#profile-specific-body-loading)
-before any planning write (never treat links or seed files as completed prose).
+any choice or confirmation. Use the [reading map](references/authoring.md#reading-map)
+and complete all applicable reads before the judgment or action they govern.
+Before writing, read [the shared planning-body contract](references/planning-body.md)
+and [selected templates](references/authoring.md#profile-specific-body-loading).
+Links and seeds cannot establish completion.
+
+- `task_scope_requirements` → [whole-Task requirements](references/task-scope-requirements.md).
+- Every Delivery → [Delivery identity](references/authoring.md#eight-delivery-profiles).
+  For revisions or conflicts read [affected profiles](references/delivery-revisions.md) before editing.
+- For candidate formation or consumption read [candidate review](references/authoring.md#requirements-and-candidate-before-substantive-solution-writing).
+  When forming a candidate (`delivery_initial_review` or applicable revision) also read [candidate inputs](references/authoring.md#candidate-inputs).
+  For `delivery_solution_planning` consume the actual assessment before writing.
+  For solution or execution writing read [solution and Policy](references/authoring.md#solution-writing-and-complete-positive-capability).
+- Before selecting context read [official context](references/planning-gate.md#context-selection).
+  For missing output, changed inputs or re-entry read [recovery](references/planning-gate.md#recovery-and-re-entry).
+
 For a Delivery, read [fixed range selection](references/delivery-candidate-operations.md#fixed-delivery-range)
 before recording B. After TaskCommit, the implementation owner follows that
 same reference to construct the Candidate and enter `checking`.
@@ -70,18 +82,8 @@ writing, semantic review, and any real choice confirmation, then invoke
 
 ## Pre-Invoke Semantic Self-Check
 
-Before calling `scripts/invoke.sh`, verify for the target profile and exit:
-1. **Stage-bounded artifacts**:
-   - `scope_requirements_ready` (`task_scope_requirements`): whole-Task root
-     `prd.md` and concrete source locators are complete (no Delivery, `design.md`,
-     `implement.md`, or context JSONL required).
-   - `requirements_ready` (`delivery_initial_review` / requirements revisions):
-     selected Delivery `prd.md`, applicable context, and `candidate` are complete
-     without demanding unstarted `design.md` or `implement.md`.
-   - `plan_ready`: `design.md` §3 uniquely accounts for normative source design
-     commitments, and `implement.md`'s unique Delivery Policy, unique Docs SSOT
-     Plan, and official `task.py add-context` JSONL entries match `scope_ref`.
-   - `clarify_scope` / `blocked`: supply exact `scope_question_refs` or
-     `missing_refs` without claiming completed planning.
-2. **Policy and privacy**: Apply all four policy boundaries to each body. No user
-   authorization state is persisted.
+Before returning, read [preservation](references/planning-gate.md#content-and-semantic-preservation),
+[the gate](references/planning-gate.md#gate-typed-exits-and-recovery) and
+[the self-check](references/planning-gate.md#pre-invoke-semantic-self-check)
+through [invocation and exits](references/planning-gate.md#invocation-and-exits).
+Apply them to this stage and exit before calling the wrapper.

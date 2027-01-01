@@ -101,7 +101,7 @@ R986-02 → D986-02（第 0 代前驱 `main@b87c24257461109d611225a2159049a0890b
 
 ## T1077 / SC1077 入口与兼容验证
 
-对照固定前驱逐项核对六入口、长引用、出口、调用与恢复。用架构包验证新旧完整原则对和错配拒绝，用受管分发测试核对安装、重用与锚点。按入口实际选用的 8 份输入和 4 份结果 Schema 验证兼容性。Planning 载荷版本保持 `delivery-1.0`，按 Delivery 4.0 校验。对照固定基线核实 21 份旧 Schema 和 19 份历史示例的原始字节。详见[量化对照](../../requirements-design-test-contributions/1077-design-guardrails/test.md)。旧评测 phase2_authoring 和 mechanism_transport 在基线与本批早期验证中均未通过。原生平台结果取对应 PR 运行。
+对照固定前驱逐项核对六入口、长引用、出口、调用与恢复。用架构包验证新旧完整原则对和错配拒绝，用受管分发测试核对安装、重用与锚点。按入口实际选用的 8 份输入和 4 份结果 Schema 验证兼容性。Planning 载荷版本保持 `delivery-1.0`，按 Delivery 4.0 校验。对照固定基线核实 21 份旧 Schema 和 20 份历史示例的原始字节。详见[量化对照](../../requirements-design-test-contributions/1077-design-guardrails/test.md)。旧评测 phase2_authoring 和 mechanism_transport 在基线与本批早期验证中均未通过。本地验证九包、评测适配器及分发锚点。远端三平台默认验证驱动、平台清单、原生兼容和安装维护，结果取对应 PR 运行。
 
 [R1077](../../requirements/current/behavior-validation-method.md) → [D1077](../../design/current/behavior-validation-method.md) → T1077。原 RDT owner 在 `final_integration` 整合，状态为 `integrated_pending_review`。见 [#1077 追踪](../../requirements-design-test-contributions/1077-design-guardrails/traceability.md)。
 

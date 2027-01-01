@@ -644,7 +644,9 @@ def intake_projection_assets(interface: dict[str, Any]) -> set[Path]:
     contracts = interface["public_contracts"]
     assets = {Path("SKILL.md"), Path("references/contract.md"), Path("interface.json")}
     if skill == "guru-clarify-requirements":
-        assets.add(Path("references/issue-content.md"))
+        assets.update(Path("references") / name for name in (
+            "issue-content.md", "qualification-confirmation.md", "recorder-authoring.md", "public-handoff.md",
+        ))
     assets.update(Path(f"scripts/{command}.sh") for command in COMMANDS[skill])
     selected = profiles[skill]
     if selected is not None:
@@ -813,6 +815,9 @@ def stage_public_projection(request: dict[str, Any], execution_root: Path) -> tu
             public_assets.update(Path(path) for path in paths)
         else:
             public_assets.add(Path("references/contract.md"))
+        # Make the split methods available without requiring every profile to read them.
+        if request["skill_id"] in {"guru-author-task-plan", "guru-review-branch", "guru-maintain-architecture-baseline"}:
+            public_assets.update(path.relative_to(canonical_root) for path in (canonical_root / "references").glob("*.md"))
         if request["skill_id"] == "guru-maintain-architecture-baseline":
             from adapters.eval.architecture_authoring import projection_assets
             from adapters.eval.fixture_io import public_input_path

@@ -63,7 +63,7 @@ class PlanningChainTest(unittest.TestCase):
 
     def architecture_envelope(self, candidate=None):
         package = PACKAGE.parent / 'guru-maintain-architecture-baseline'
-        public = json.loads((package / 'examples/public-input-delivery-task-impact-sync-1.0.json').read_text())
+        public = json.loads((package / 'examples/public-input-delivery-planning-current.json').read_text())
         public.update(task_locator=self.ref,
             delivery_key=self.key, planning_root=self.fixture.projection.resolve(self.key)['planning_root'])
         if candidate is not None:

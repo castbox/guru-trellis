@@ -23,7 +23,8 @@ An external review does not require installing Trellis in the target.
    `.trellis/spec/workflow/clear-technical-writing.md` in full. Until available
    give only brief progress or a missing-path diagnostic. Resume after reading
    without another approval.
-2. Use the [reading map](references/contract.md#reading-map). For committed review, first apply [execution conditions](references/contract.md#review-execution-conditions)
+2. Follow the [reading map](references/contract.md#reading-map) and [shared duties](references/contract.md#preserved-semantic-and-transaction-duties) for every profile.
+   For committed review, apply [execution conditions](references/contract.md#review-execution-conditions)
    to the exact object and actual prelude. Before review, read the full policy
    and `review-sufficiency.md`. Before searching, apply `semantic-retrieval.md`.
 3. Read the sections below in full when their condition holds. Keep the
@@ -46,14 +47,15 @@ and target in the dialogue. Immediately after return give the final finding
 summary and conclusion. Notices and transcripts do not enter the gate, DTO,
 checkpoint or tracked report.
 
-1. A fresh independent lead reads B authority first, then uses the workflow's
+1. Read [Wave 1](references/contract.md#two-waves-and-three-perspectives).
+   A fresh independent lead reads B authority first and follows the workflow's
    explicit receiving-session continuation. Verify the selected key and fixed
    Candidate before session-dependent calls. Original owners restore only missing
    binding or selection. Preserve frozen H. Planning preflights stay read-only.
-2. Follow [both waves](references/contract.md#two-waves-and-three-perspectives).
    Personally finish Architecture and clean design before Task narratives.
-   Then inspect Planning and dispatch independent business and test reviews
-   under the stated exceptions and worker rules. Missing mandatory coverage
+2. Then read [Wave 2](references/contract.md#wave-2) and [ordinary duties](#ordinary-reviews)
+   before reading Planning or dispatching independent business and test reviews.
+   Apply the stated exceptions and worker rules. Missing mandatory coverage
    after recovery blocks. Never use pending integration as reviewed promotion.
 3. Apply [ordinary review](#ordinary-reviews) and judge all nine dimensions.
    Review [complete coverage](references/contract.md#fixed-complete-range-and-local-integration-coverage)
@@ -82,8 +84,7 @@ string or configuration changes, encoding and parser rules in scope.
 Apply [qualification](#qualification-applicability) and the
 [actual candidate set](#actual-candidate-set) before disposition.
 
-After the AI Gate use [recorder and carriers](references/contract.md#recorder-authoring-and-carriers)
-and [gate and exits](references/contract.md#gate-and-exits) for recorder profiles.
+After the AI Gate read [recorder and exits](references/recorder-and-exits.md) in full for recorder profiles.
 Read `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10`.
 Only invoke emits a formal exit after matching recorder and checker facts.
 For full Review record actual check then full_review with its predecessor.
@@ -95,43 +96,35 @@ requires the complete matching installation.
 
 ## Qualification target identity
 
-For a required `branch_review_candidate_set` invocation, use input 2.0 and
-load the original qualifier's
-[explicit-target contract](../guru-qualify-normal-scenario/references/contract.md#explicit-taskdelivery-target).
-Supply this invocation's actual complete DeliveryKey as `target.delivery_key`,
-after the original Identity/Ensure/Bind/selection checks. Retain this caller's
-TaskRef/key/profile and purpose in memory while consuming the original result;
-resume this same stage and its remaining obligations. Do not infer identity
-from inventory or create qualification state. A present official context must
-match; only a truly absent key uses explicit-task validation.
+For triggered invocations follow the [target and qualification rules](references/review-reentry.md#qualification-target-identity).
 
 ## Other profiles and recovery
 
-- Finding or plan gap → [rework and recovery](references/contract.md#single-post-commit-independent-review)
-  and [finding closure](references/contract.md#semantic-review) or [planning rollback](references/contract.md#planning-rollback-and-recovery). Keep
-  `implementation_required`, `planning_stale`, `scope_confirmation_required`
+- Execution or read gaps, integration, findings, successors or qualification returns → read the applicable
+  [review re-entry](references/review-reentry.md) sections before deciding.
+- Planning gap or `delivery_planning_stale_recovery` → [original rollback](references/planning-rollback.md).
+  Keep `implementation_required`, `planning_stale`, `scope_confirmation_required`
   and `blocked` distinct. Use `delivery_planning_stale_recovery` only for
   the original rollback. After fixes use `fresh_final_review` only after closure.
-- `delivery_base_continuity` → [bounded integration](references/contract.md#bounded-continuity).
+- `delivery_base_continuity` → [bounded integration](references/base-continuity.md).
   `continuity_passed` never establishes full Review.
-- `delivery_promotion_reference_alignment` → [alignment limits](references/contract.md#promotion-reference-alignment)
+- `delivery_promotion_reference_alignment` → [alignment limits](references/promotion-reference-alignment.md)
   and [complete coverage](references/contract.md#fixed-complete-range-and-local-integration-coverage).
   For both profiles apply [ordinary duties](#ordinary-reviews) only within their stated boundaries.
-- Selected legacy control inspection or retirement → [legacy maintenance](references/legacy-maintenance.md)
+- Selected legacy control inspection or retirement → [role limits](references/scope-revision.md#scope-and-legacy-boundaries) and [legacy maintenance](references/legacy-maintenance.md)
   for `scripts/legacy-maintenance.sh` inspection, then `scripts/invoke.sh`
   for retirement and `legacy_controls_retired`.
 
 ## Archived Read-Only Review
 
-For `delivery_archived_review` use the [archive contract](references/contract.md#archived-review)
+For `delivery_archived_review` use the [archive contract](references/archived-review.md)
 and applicable ordinary duties within its read-only limits. Only
 `archived_review_passed` or `blocked` may result. Both stop without repair.
 
 ## Current-stage scope revision
 
 For `delivery_scope_revision` or `delivery_scope_withdrawal` read the
-[current role rules](references/contract.md#scope-and-legacy-boundaries)
-and [scope procedure](references/contract.md#current-stage-scope-revision).
+[role limits and scope procedure](references/scope-revision.md).
 Use the original public invocation, without the recorder. Only the actual
 phase role can emit `delivery_scope_revised` or `delivery_stopped`.
 
@@ -154,7 +147,7 @@ current-stage judgment and all applicable non-passing routes remain required.
 
 Follow [candidate handling](references/contract.md#actual-candidate-set).
 For no candidates use `candidate_classifications=[]` without a qualifier call.
-Otherwise apply [returns](references/contract.md#qualification-returns) and
+Otherwise apply [returns](references/review-reentry.md#qualification-returns) and
 [explicit identity](#qualification-target-identity) for triggered invocations.
 
 ## Pre-Invoke Semantic Self-Check

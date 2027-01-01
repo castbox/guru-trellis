@@ -2,117 +2,64 @@
 
 ## Reading map
 
-Read each applicable section completely before its step. For every profile,
-start with [identity](#identity-input-and-authority) and [body loading](#profile-specific-body-loading)
-using the selected row. Before returning, apply [preservation](#content-and-semantic-preservation)
-and [gate, exits and recovery](#gate-typed-exits-and-recovery) within that stage.
+Read every applicable section in full before its step.
 
-- Scope only → [whole-Task requirements](#whole-task-requirements-without-task-planning).
-- Every Delivery → [identity and selected profile](#eight-delivery-profiles).
-  Before forming or consuming a candidate or writing a solution, read [candidate formation](#requirements-and-candidate-before-substantive-solution-writing).
-  For solution or execution writing, read [solution, policy and context](#solution-writing-and-complete-positive-capability).
-- Before selecting B or constructing a committed Candidate → [fixed range](#fixed-delivery-range).
-  On revision load all affected rows and the corresponding sections before editing.
+- Start with [identity](#identity-input-and-authority) and [body loading](#profile-specific-body-loading).
+  For Task scope alone use [whole requirements](#whole-task-requirements-without-task-planning).
+- Every Delivery uses [Delivery identity and profile](#eight-delivery-profiles).
+  For revisions read [affected rows and methods](delivery-revisions.md) before editing.
+- Before forming or consuming a candidate or writing a solution read [candidate review](#requirements-and-candidate-before-substantive-solution-writing).
+  Before forming one also read [candidate inputs](#candidate-inputs).
+  Before solution or execution writing read [solution and Policy](#solution-writing-and-complete-positive-capability).
+  For context writing use [context selection](planning-gate.md#context-selection).
+- Before selecting B or constructing a committed Candidate read [fixed range](#fixed-delivery-range).
+  Before returning read [preservation](#content-and-semantic-preservation) and [gate and exits](#gate-typed-exits-and-recovery).
+  On missing output, changed inputs or re-entry use [recovery](planning-gate.md#recovery-and-re-entry).
 
 ## Identity, input and authority
 
-This is the sole planning writer. Before each write batch resolve the same
-TaskId/generation, Direct Source, registered checkout and current session
-through their original owners. Read live source, selected comments, current
-requirement/design authorities and actual repository files. Ordinary dirty
-work is valid. Missing identity returns to its original resolution owner;
-never reset a branch, infer source selection from metadata, or create another
-Task. Source selection retains locator/section/authority_kind. Normative design
-is a constraint; advisory design remains advisory.
+Before each write batch resolve TaskId/generation, Direct Source, registered
+checkout and current session through their owners. Read live source, selected
+comments, current requirement/design authorities and actual files. Keep
+locator, section and authority_kind. Distinguish constraints from advice.
+Accept ordinary dirty work. Return missing identity to its owner. Never reset
+a branch, infer selection from metadata or create another Task.
 
-Current aggregate 3.0 has nine independent profiles and five exits (historical
-Task-root planning validation notes live in
-[historical-migrations.md](historical-migrations.md)).
+Aggregate 3.0 exposes nine profiles and five exits. Read [history](historical-migrations.md)
+only for old Task-root fixtures.
 
 ## Profile-specific body loading
 
-Before writing, actually read [the shared body contract](planning-body.md),
-the templates selected below, and the complete applicable sources and necessary
-references. Template paths are relative to this reference. The shared contract
-owns source roles, structure, depth, trimming and stage completeness; templates
-own each body's ordered sections and specific fields. They produce Markdown,
-not a new public input/output or an Interface artifact inventory.
+Before writing read [the shared body contract](planning-body.md), applicable
+templates, complete sources and necessary references. Use that contract for
+source roles, structure, depth, trimming, draft gaps, stage boundaries and example limits.
+Templates govern Markdown sections and fields only. They add no public I/O
+or Interface inventory. On recovery or re-entry reload unavailable templates.
 
-| Profile | Templates to load and current writing boundary |
+| Profile | Input, templates and required result |
 | --- | --- |
-| task_scope_requirements | [Task PRD](../templates/task-prd.md); complete whole requirements before scope_requirements_ready, then original Clarify reviews for accept_scope. No Delivery solution is required here. |
-| delivery_initial_review | [Delivery PRD](../templates/delivery-prd.md); complete slice requirements and context before requirements_ready. |
-| delivery_active_task_scope_change | [Task PRD](../templates/task-prd.md) to read the already published whole requirements, plus [Delivery PRD](../templates/delivery-prd.md) to revise affected slice requirements. Do not republish scope here. |
-| delivery_requirements_revision | [Delivery PRD](../templates/delivery-prd.md); converge actual requirements and context before requirements_ready. |
-| delivery_solution_planning | [Delivery design](../templates/delivery-design.md) and [Delivery implement](../templates/delivery-implement.md); consume current candidate_assessment and complete applicable solution/execution/context before plan_ready. Read current PRD and its necessary references too. |
-| delivery_content_revision | Load each affected body's [PRD](../templates/delivery-prd.md), [design](../templates/delivery-design.md) or [implement](../templates/delivery-implement.md) template. Equivalent wording refreshes only affected gates; changed mechanism returns to candidate assessment before substantive solution writing. |
-| delivery_approval_revision | Load the templates for actual revision_actions: [PRD](../templates/delivery-prd.md), [design](../templates/delivery-design.md), [implement](../templates/delivery-implement.md). Execution-only repair may return plan_ready; requirements/design repair returns to candidate assessment. |
-| delivery_delivery_plan_revision | [Delivery implement](../templates/delivery-implement.md) for the same slice Policy; load [PRD](../templates/delivery-prd.md) and [design](../templates/delivery-design.md) when their actual context or delta changes. Preserve remaining responsibility and whole Completion conditions. |
-| delivery_architecture_conflict_resolution | [Delivery design](../templates/delivery-design.md) and [Delivery implement](../templates/delivery-implement.md), plus [Delivery PRD](../templates/delivery-prd.md) when requirements are affected. Revise only after the applicable original dependency; a real scope choice returns Clarify. |
-
-Read affected templates again on legitimate re-entry or recovery when their
-current content is unavailable. For Delivery profiles, read the actual selected
-planning_root, whole scope and prior results; do not overwrite historical plans.
-The scope-only profile requires no Delivery. Draft gaps name the
-missing content, original owner and dependent stop. Complete each body at its
-own existing boundary, rather than demanding future stages early. The complete
-detailed (`.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/detailed/process.md`) and
-brief (`.trellis/guru-team/skills/packages/guru-author-task-plan/examples/planning-body/brief/process.md`) examples teach this method;
-they are not current requirements, actual user replies or behavioral test proof.
+| delivery_initial_review | Use explicit Creation output and original source_selection. Complete [Delivery PRD](../templates/delivery-prd.md), context and actual candidate before requirements_ready. |
+| delivery_solution_planning | Consume the same key's current Architecture candidate_assessment. Read the actual PRD and necessary references. Use Architecture's thin assessment to complete [design](../templates/delivery-design.md), [execution](../templates/delivery-implement.md) and context before plan_ready. |
+| task_scope_requirements | Read [the Task PRD row and scope method](task-scope-requirements.md). |
+| Other Delivery entries | Select the affected [revision and conflict rows](delivery-revisions.md). |
 
 ## Whole-Task requirements, without Task Planning
 
-`task_scope_requirements` consumes original Clarify source_selection and
-revision_refs with mode/task_ref. It writes only root `prd.md`: overall
-requirements, acceptance responsibilities and concrete source locators. It
-never writes root design, implement or context, does not require a Delivery,
-and does not assess an implementation mechanism or approve/activate a plan.
-Public accepted_scope remains the single acceptance relation; a PRD seed or
-file presence cannot establish it.
-
-Review requirement completeness and source commitments, qualify genuine scope
-questions with the original requirements_scope_set owner, and return exactly:
-`scope_requirements_ready` with task_ref/requirements_locator to the original
-Clarify scope continuation; `clarify_scope` for a real unresolved scope choice;
-or `blocked` for named missing authority. No candidate qualification cache,
-Task Planning state, or second requirements writer is introduced. Clarify
-freshly reviews this actual output and original source selection before its
-public accept_scope operation. On output loss, rerun this read-only validation
-against the current whole requirements; on source-selection loss, refresh
-Clarify rather than reconstructing its judgment from the PRD.
+Read [the complete scope method](task-scope-requirements.md) for `task_scope_requirements` only.
 
 ## Eight Delivery profiles
 
-Every profile carries the exact opaque upstream DeliveryKey and task_ref.
-Resolve its public planning_root/current selection through the installed API;
-read the Task's overall scope separately. All three documents and two JSONL
-files belong to that Delivery. D2 never overwrites D1's plan. Delivered/stopped
-or historical keys are read as facts, not accepted as current Author entries.
-The current stage owner performs legal rework to planning before writing here.
-When the official context resolver has no key, pass this profile's explicit
-DeliveryKey to the original projection for current-generation/C4/public-record
-validation; no session selection is required or written. With context, retain
-official current-selection matching. Before any planning write or invoke,
-the receiving Author executes its Skill's original-owner entry recovery for
-missing binding/selection and rereads the same key, phase, scope and root.
-Actual stale/conflicting/terminal/error conditions stop at their original
-owners; they are never reclassified as missing facts or no-context mode.
-The successful `delivery_initial_review` public invoke internally asks Creation
-to validate and retire its matching pending operation before returning
-`requirements_ready`. The caller consumes that stdout directly through the
-original Architecture `candidate_assessment` consumer. It performs no separate
-retirement call and does not import or read private ports or pending inputs.
+Use the exact opaque upstream DeliveryKey and task_ref. Resolve the selection and
+planning_root via the installed API and apply [receiving-session rules](../SKILL.md#receiving-session-invocation--typed-exits).
+With context require a matching official selection. Only confirmed no-context
+permits explicit-key projection through current generation, C4 and public
+record validation without requiring or writing a session selection. Return stale, conflicting,
+terminal and error states to their owners. Never treat them as absent.
 
-| Profile | Actual producer and positive behavior |
-| --- | --- |
-| delivery_initial_review | Explicit Creation result plus original source_selection; converge slice requirements and actual candidate. |
-| delivery_active_task_scope_change | Original Clarify published scope_ready plus selection/revision_refs and affected key; revise only affected slice requirements/candidate after root requirements publication. |
-| delivery_content_revision | Actual content change_refs on this same Delivery; equivalent wording or execution-only edits without requirement/design/architecture semantic change return `plan_ready` (routed by `guru-task-plan-ready-router` using objective `final_plan` identity); any substantive requirement, design, mechanism, or architecture contribution change returns `requirements_ready`. |
-| delivery_approval_revision | Actual Approval revision_actions, or Check planning_stale/reapprove_plan revision_actions for every current-scope planning repair, including retained current_scope decisions and same-owner recovered or corrected handoff; execution-plan-only fixes or equivalent wording without requirement/design/architecture semantic change return `plan_ready` (routed by `guru-task-plan-ready-router` using objective `final_plan` identity); requirements/design/mechanism/contribution fixes return `requirements_ready` to candidate assessment. |
-| delivery_delivery_plan_revision | Publication delivery_policy_gap/revision_refs; revise the same key's actual slice policy (execution-only or semantically equivalent edits return `plan_ready` to `guru-task-plan-ready-router`; substantive design/architecture changes return `requirements_ready`). Completion next_independent_delivery goes to Creation first, then delivery_initial_review on its new UUID. |
-| delivery_requirements_revision | Original Clarify source_selection/revision_refs; converge the current slice without a caller-preselected decision. |
-| delivery_solution_planning | Actual current Architecture candidate_assessment; write design/implement/context using its thin assessment. |
-| delivery_architecture_conflict_resolution | Actual Architecture purpose/conflict_refs; revise the mechanism, returning to fresh candidate assessment or Clarify for a real requirement choice. |
+Read the whole scope, actual selected root and prior outcomes separately.
+All three bodies and both JSONL files belong to the selected Delivery. Never
+write over another plan or enter on a delivered, stopped or historical key.
+The current stage owner performs any legal rework to planning first.
 
 All profiles can return clarify_scope or blocked with their precise refs and
 same key. Missing/stale producer output refreshes that original owner. Routine
@@ -120,43 +67,31 @@ technical re-entry or missing ephemeral output requires no planning consent.
 
 ## Requirements and candidate before substantive solution writing
 
-For a newly created Task or a later Delivery, compare the current complete
-source, accepted whole-Task requirements and actual slice with the investigation
-already read. Reuse verified applicable facts and necessary whole-Task
-definitions by reference; reread changed source sections, affected dependencies
-and any complete content no longer available. Do not restart the same code
-investigation or product interview merely because Task or Delivery identity was
-created. Each profile still owns its current completeness and mechanism
-judgment. Source/scope changes return to Clarify; stale or missing source
-evidence returns to its original owner. The resulting requirements still enter Architecture `candidate_assessment`, and `plan_ready` enters `guru-task-plan-ready-router` before Approval (always running `final_plan` for initial planning or whenever `design.md`, applicable contribution, or matching `final_plan` output changed, and directly projecting an objectively unchanged matching `final_plan` output to `delivery_revision_reentry` on revision profiles).
+Compare the complete current source, accepted whole requirements and slice
+with prior investigation. Apply [source and choice handling](planning-body.md#2-从来源到正文)
+and the shared Interaction Budget even after a completed interview. Reuse
+verified applicable facts and definitions by reference. Reread changes, affected
+dependencies and unavailable bodies. A new Task or Delivery alone requires
+neither repeated research nor another interview. Reassess current completeness
+and mechanism. Refresh missing or stale source evidence at its owner. Return source
+or scope changes to Clarify. Never hide behavior, risk or cost choices as
+routine coding. Resolve genuine ambiguity through `clarify_scope`. Carry actual
+answers into affected requirements, solution and acceptance. Refresh only dependent judgments.
 
-Use `.trellis/spec/workflow/workflow-contract.md#interaction-budget` when
-candidate/solution work exposes a choice. Reusing a completed interview does not
-close a newly discovered requirement ambiguity. Research facts and viable options,
-then return the actual unresolved requirement through the existing `clarify_scope`
-route. Routine implementation remains this owner/Architecture's responsibility;
-do not transfer coding decisions to the user or hide behavior/risk/cost choices
-under a technical label. Carry the actual answer into the affected requirements,
-solution and acceptance, refreshing only dependent judgments.
-
-Converge PRD without lowering accepted scope to fit current Architecture.
-Identify interfaces, mechanisms, ordering, compatibility and semantic owners.
-Enforce `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` when
-forming candidates and solutions. Model each axis separately and identify
-the tool observation that will verify isolation. Apply all four boundaries
-and remove unsupported machinery and forced coupling this round.
-For asynchronous choices, follow completion through
-the usable result; an earlier acceptance response is not completion.
-Read the standalone
+Preserve accepted scope even on Architecture conflict. Identify interfaces,
+mechanisms, order, compatibility and semantic owners. Apply
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` and
 [Adopted-mechanism review](../../guru-maintain-architecture-baseline/references/adopted-mechanism-review.md)
 (installed at `.trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`)
-when forming and comparing the candidate, including reuse without an original
-implementation diff. New or strengthened protection consumes the original
-Protection qualification with its proposer evidence burden. Necessary adaptation
-of existing implementations and whole-Task responsibility follow the shared current-knowledge
-contract; carry their actual scope and executable transition in the existing
-design, Delivery Policy and Docs Plan. These references do not replace any
-qualification or independent Architecture assessment below.
+to each candidate and solution, including reuse without implementation changes.
+Apply all four boundaries. Remove unsupported mechanisms and forced coupling.
+Name the tool observation for each independent axis. Trace asynchronous
+completion through the usable result, beyond any early acceptance response.
+New or stronger protection requires original Protection qualification with
+the proposer evidence burden. Apply the shared current-knowledge contract
+to existing adaptations and whole-Task duties. Record scope and executable
+transitions in design, Policy and Docs Plan.
+
 Apply Contract continuity through consumers in
 `.trellis/spec/workflow/workflow-contract.md#candidate-applicability-and-coverage`
 to the actual candidate and solution. Make the producer-to-consumer and reused
@@ -167,34 +102,26 @@ fixtures and formal-path conditions. Carry remaining evidence and adoption
 obligations in the existing Policy and Docs Plan; a successful producer or
 public source change does not discharge them.
 
-When findings share a mechanism, revisit the choice behind them before
-patching individual symptoms. Trace the affected reads, writes, direct callers
-and recovery paths together. Revise the candidate as a whole, removing work
-needed only by a discarded choice while preserving every required outcome and
-existing caller compatibility. Reuse applicable evidence and refresh the
-affected judgments through the original revision profile. Do not start
-implementation during Planning.
+When findings share a mechanism, first [revisit that choice](delivery-revisions.md#findings-with-a-shared-mechanism).
+Do not start implementation during Planning.
+
+Before loading a qualifier in full apply [Qualification Applicability](../SKILL.md#qualification-applicability).
+When constructing a required `author_paths` / `author_identity` input read the
+[file-set identity recipe](../../guru-qualify-normal-scenario/references/contract.md#file-set-identity).
+Ordinary features do not enter root merely to obtain not_incident_applicable.
+Retain original non-passing exits and unique consumers. Review the whole
+candidate even when adopting prior qualifications.
+
+Before the first substantive design/implement write verify that actual
+`requirements_ready` reached independent Architecture and consume the real
+`candidate_assessment` for this same candidate and key.
+
+## Candidate inputs
 
 Form only the current call-local design_locator, or design_facts with source
 constraint_refs when no substantive design exists. Facts describe mechanisms,
 not PRD narrative, approval or acceptance claims. Do not persist a parallel
-candidate/proposal/cache. Before loading a qualifier in full, read its short
-[normal](../../guru-qualify-normal-scenario/references/applicability.md),
-[solution](../../guru-qualify-solution-mechanism/references/applicability.md), and
-[root](../../guru-qualify-root-cause/references/applicability.md) conditions.
-Judge each independently for `author_candidate_set`: adopt a still-applicable
-conclusion, or explicitly load and invoke the original stable Skill when its
-conditions require a current invocation, using only its actual nonempty set.
-An untriggered owner needs no full body, input or invented result; pure ordinary
-features do not enter root merely to obtain not_incident_applicable. Root uses
-this caller's current scenario/authority-placement judgments and actual
-outcomes of upstream owners that triggered. Original non-passing exits and
-unique consumers remain effective, and Author still reviews the whole candidate.
-Only when constructing a required current `author_paths` / `author_identity`
-input, load the shared
-[file-set identity format and recipe](../../guru-qualify-normal-scenario/references/contract.md#file-set-identity).
-The actual requirements_ready output reaches independent Architecture
-candidate_assessment before the first substantive design/implement write.
+candidate/proposal/cache.
 
 ## Solution writing and complete positive capability
 
@@ -220,6 +147,33 @@ owner; other technical constraints require their real upstream disposition.
 Implement owns one Delivery Policy: full by default; partial requires an
 independent slice, remaining work and whole Completion conditions; staged
 requires ordered/current stage, entry/exit, remaining stages and final conditions.
+
+Full describes the selected current coverage; it does not automatically assign
+every future Task requirement to the current Delivery. Consume original
+Clarify's [scope allocation judgment](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
+in the Delivery PRD and this unique Policy. When responsibility remains for a
+successor, use the existing partial/staged semantics to state the actual slice,
+remaining work and whole-Task Completion conditions. Changing the Policy label
+alone does not change the implementation or acceptance boundary.
+
+Before writing the Policy read all applicable methods below.
+
+- Service/backend work with new or changed cross-repository or client APIs, approved
+  prerequisite design or upstream semantic API changes → [contract first](#external-api-contracts).
+- Independent-delivery proposals for checking, blocked or known-gap slices,
+  pre-existing gaps, same-slice rework or mixed scope → [scope allocation](#slice-rework-and-gaps).
+- Real temporary restrictions → [temporary limits](#temporary-limits).
+
+Publication and Completion inspect policy, never write it. Select one
+Docs SSOT strategy (ssot_first, delta_first, bootstrap_or_repair_docs,
+no_docs_update_needed) and name the original RDT writer/direct consumer.
+Integrate and read back a delta through the original maintenance owner before TaskCommit. Preserve truthful causal and completion
+semantics; package checks are not incident or remote-success proof.
+
+Before selecting or writing official context read [context selection](planning-gate.md#context-selection).
+
+## External API contracts
+
 When a backend or service Task introduces or modifies external APIs consumed by
 other repositories/clients (or consumes an approved prerequisite design or
 upstream semantic API delta), prefer a contract-first `staged`/`partial` D1
@@ -231,14 +185,10 @@ downstream consumer/controller Issues upon merge before D2 runtime completion
 (and even in an authorized `full` Delivery, sequence formal contract + generated
 artifacts + repository API-policy checks as Step 1 and retain post-merge
 pinned-commit consumer notification).
-Full describes the selected current coverage; it does not automatically assign
-every future Task requirement to the current Delivery. Consume original
-Clarify's [scope allocation judgment](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
-in the Delivery PRD and this unique Policy. When responsibility remains for a
-successor, use the existing partial/staged semantics to state the actual slice,
-remaining work and whole-Task Completion conditions. Changing the Policy label
-alone does not change the implementation or acceptance boundary.
-Apply the same [Delivery scope revision](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
+
+## Slice rework and gaps
+
+Apply Clarify's [Delivery scope revision](../../guru-clarify-requirements/references/scope-continuation.md#delivery-scope-revision)
 boundary for independent-delivery proposals on a `checking`, `blocked`, or
 known-gap slice and for pre-existing gap disposition: do not silently expand an
 independently verifiable change into repairing pre-existing gaps, and do not
@@ -248,11 +198,8 @@ against [Delivery Creation](../../guru-create-delivery/references/contract.md).
 When mixed responsibilities require redefining scope, return to original Clarify
 through the existing `clarify_scope` exit without adding a new profile, exit,
 schema or ledger.
-Publication and Completion inspect policy, never write it. Select one
-Docs SSOT strategy (ssot_first, delta_first, bootstrap_or_repair_docs,
-no_docs_update_needed) and name the original RDT writer/direct consumer.
-Integrate and read back a delta through the original maintenance owner before TaskCommit. Preserve truthful causal and completion
-semantics; package checks are not incident or remote-success proof.
+
+## Temporary limits
 
 For a real temporary limit, apply planning-body.md §4 in the existing Policy,
 steps and Docs Plan. Name its object, reason, release condition, stage boundary
@@ -262,55 +209,12 @@ updates under their original owners; retain historical observations. Review
 these responsibilities before plan_ready, without creating a restriction ledger
 or treating a local limit as a freeze of the whole Task.
 
-Select business context for the installed official `task.py add-context
-<task_ref> <implement|check> <file> <reason> --delivery <actual UUID>`.
-Official scripts execute, while Author judges context relevance. Context JSONL
-entries must name actual file/reason; no brainstorm second writer or hook patch.
-Include the shared body contract and the applicable current templates when
-they are necessary implement/check inputs. Select their actual installed file
-paths and reasons through the same official add-context entry; do not copy
-their rules into an official agent, generator or hook. Necessary planning
-references and their associated conditions must actually be read, not merely
-listed in JSONL.
-An existing empty official context JSONL is a valid empty selection, including
-byte-preserving migration. Require both regular files, validate every actual
-entry, and let Author judge sufficiency; do not add entries solely to pass a
-nonempty-file check or force a migrated clean candidate to be recommitted.
-
 ## Gate, typed exits and recovery
 
-Review the complete current profile: source disposition, requirements,
-mechanism/Architecture dependency, policy/Docs plan, official context, scope and
-validation boundary. Apply the existing selection contract in planning-body.md:
-compare the live selected scope_ref anchors with the design's in-slice commitments
-and implement's Delivery Policy. Preserve whole-source conditions and exceptions
-as applicable compatibility boundaries; reading them does not select additional
-requirements for this Delivery. Correct wider body promises to match the actual
-selection; only a real scope change returns to the original scope owner.
-Invoke scripts/invoke.sh with the exact input and current
-call-local owner result. The validator checks identity/files/minimal handoff;
-it does not write planning, decide routes, or replace Approval. No persistent
-Author checkpoint or authorization record is created.
-
-requirements_ready.key/candidate -> Architecture candidate_assessment -> this
-same key's solution_planning; plan_ready.key -> `guru-task-plan-ready-router`
-(Architecture `final_plan` -> Approval, or direct projection of an objectively
-unchanged matching `final_plan` output to Approval `delivery_revision_reentry`
-on revision profiles). Candidate assessment cannot substitute for final_plan.
-clarify_scope -> original Clarify; blocked -> declared fail-closed stop.
-scope_requirements_ready goes only to whole-scope Clarify, never Architecture.
-
-No-PRD, PRD-only, seed, design-only, partial or stale documents are normal
-states to read and converge; document count does not establish readiness.
-Source/scope changes go through Clarify/root requirements before affected
-Delivery writing. Mechanism changes refresh candidate assessment; equivalent
-wording refreshes dependent gates only. Informational Related Work alone does
-not replan. Approval does not write planning; Activation alone writes the public
-Planning acceptance after current presentation/acceptance. Lost semantic
-outputs fresh re-enter their producers; historical commits/PR/merge facts
-remain facts. Byte-equivalent Plan2 path migration does not force a new commit.
-Ordinary implementation repair/evidence completion stays with its existing
-Phase 2/Completion owner unless actual planning authority changed.
+Before returning, read [the gate](planning-gate.md#gate-typed-exits-and-recovery),
+[the semantic self-check](planning-gate.md#pre-invoke-semantic-self-check) and
+[invocation and exits](planning-gate.md#invocation-and-exits). On missing output,
+changed inputs or re-entry read [the recovery method](planning-gate.md#recovery-and-re-entry).
 
 ## Fixed Delivery range
 
@@ -322,17 +226,5 @@ For implementation, read [Candidate construction and public operations](delivery
 
 ## Content and semantic preservation
 
-Before returning the current plan, compare it with complete applicable sources.
-Preserve confirmed requirements and source meaning, complete conditions,
-negation, exceptions and sequence. Select one actual implementation path with
-Architecture; define objective conditions for deterministic gates and observable
-acceptance. Keep external quotations, advice and historical facts in their actual
-source role. These are Author's existing content responsibilities, assessed again
-by original Architecture and Approval within their own scope. Do not create seven
-boolean fields, vocabulary classifications or another gate.
-
-For delivery_content_revision, first read current change_refs and all necessary
-current planning context. Equivalent edits refresh only directly affected content
-and judgments. Requirement, mechanism, Architecture or acceptance changes return
-to the earliest affected original owner; preserve the Task/Delivery and valid
-coverage. It is neither first activation nor an instruction to rerun every stage.
+Read [preservation](planning-gate.md#content-and-semantic-preservation) before returning.
+For `delivery_content_revision` first read [content revision](delivery-revisions.md#content-revision).

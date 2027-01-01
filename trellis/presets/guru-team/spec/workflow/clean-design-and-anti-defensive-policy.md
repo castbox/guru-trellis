@@ -10,7 +10,7 @@
 
 规划写明将观察什么。验收核对实际对象、执行条件、结果与未验证范围。Agent 的自述不能替代工具证据。文档和工作流用实际差异、引用解析和适用的调用结果证明各自承诺。
 
-本受管规范面向所有技术栈（后端、前端 Web/App、CLI/SDK 与 Agent 工作流），由 Issue 创建/澄清/就绪审核、Phase 1 规划/架构评估/规划审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review 及 Task-free 执行各既有语义 owner 在原职责范围内直接执行。源码位置为 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`，安装位置为 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`。
+本受管规范面向所有技术栈（后端、前端 Web/App、CLI/SDK 与 Agent 工作流），由 Issue 创建/澄清/就绪审核、Phase 1 规划/架构评估/规划审批、Phase 2 实现与工程自检、Phase 3.5 Branch Review、独立变更审查（`guru-review-change`）及 Task-free 执行各既有语义 owner 在原职责范围内直接执行。源码位置为 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`，安装位置为 `.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`。
 
 代码与文档减法兼容对话及 3000 行拆分触发仍由 `subtraction-first-compatibility.md` 定义；测试层级、替身边界与证据去重复用仍由 `quality-guidelines.md#test-and-validation-value` 定义。本规范不新增 Skill、机械关键词扫描脚本、评分器或额外审批阶段。
 

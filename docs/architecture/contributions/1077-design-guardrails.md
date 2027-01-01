@@ -26,4 +26,4 @@ docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-desig
 
 ## 公开入口与历史资产
 
-本轮修订以 `8fac3dd933531d5dce74820c265e0ba5bb68e84c` 为前像。仅现行 8 份输入和 4 份结果 Schema 接受第四原则的两组完整取值。现行示例使用 v2。Planning 载荷沿用 `delivery-1.0`，由 Delivery 4.0 的输入分支校验。独立的旧输入定义不再跟随它变更。按[历史迁移边界](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/historical-migrations.md)保留退役历史资产的原字节，旧调用仍需原版本。普通项目检查和归档只读限制分别加载。异常路由按触发条件读取，所有调用仍执行原校验和唯一出口要求。预提交已验证同身份的新旧原则不一致会被实际入口拒绝。具体范围、行数和测试见 [T1077](../../requirements-design-test-contributions/1077-design-guardrails/test.md)。
+本轮修订以 `e9e52a823d901a14891d02e011fdbf250c412501` 为前像。仅现行 8 份输入和 4 份结果 Schema 接受第四原则的两组完整取值。现行示例使用 v2。Planning 载荷沿用 `delivery-1.0`，由 Delivery 4.0 的输入分支校验。现行 Planning 示例单独命名，供规划适配器与合同测试使用。旧版同名示例按原 1.0 定义和旧索引校验。按[历史迁移边界](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/historical-migrations.md)保留退役历史资产的原字节，旧调用仍需原版本。各包入口在判断前加载通用前置与选定方法，按操作另读归档、调用和恢复细则。异常路由按触发条件读取，所有调用仍执行原校验和唯一出口要求。预提交已验证同身份的新旧原则不一致会被实际入口拒绝。具体范围、行数和测试见 [T1077](../../requirements-design-test-contributions/1077-design-guardrails/test.md)。

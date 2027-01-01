@@ -97,6 +97,56 @@ class IssueContentDistributionTest(unittest.TestCase):
             contract = Path(package) / "references/contract.md"
             required_links[Path(package) / "SKILL.md"] = [contract]
             required_links[contract] = []
+        # Exercise each route in both the entry and the original reference.
+        split_methods = {
+            "guru-clarify-requirements": (
+                "qualification-confirmation",
+                "recorder-authoring",
+                "public-handoff",
+            ),
+            "guru-author-task-plan": (
+                "task-scope-requirements",
+                "delivery-revisions",
+                "planning-gate",
+            ),
+            "guru-review-branch": (
+                "archived-review",
+                "base-continuity",
+                "promotion-reference-alignment",
+                "planning-rollback",
+                "recorder-and-exits",
+                "scope-revision",
+                "review-reentry",
+            ),
+            "guru-maintain-architecture-baseline": (
+                "planning",
+                "final-integration",
+                "archived-sources",
+                "nonplanning",
+                "owner-result",
+                "assessment-continuation",
+            ),
+        }
+        maps = {}
+        for package, topics in split_methods.items():
+            entry = Path(package) / "SKILL.md"
+            directory = entry.parent / "references"
+            method = directory / ("authoring.md" if package == "guru-author-task-plan" else "contract.md")
+            maps[entry] = method
+            for topic in topics:
+                target = directory / f"{topic}.md"
+                required_links[entry].append(target)
+                required_links[method].append(target)
+                required_links[target] = []
+
+        mechanism = Path("guru-maintain-architecture-baseline/references/adopted-mechanism-review.md")
+        review_method = Path("guru-review-change/references/review-method.md")
+        required_links[mechanism] = []
+        required_links[review_method] = [mechanism]
+        required_links[Path("guru-review-change/SKILL.md")] = [review_method]
+        required_links[Path("guru-execute-task-free-change/SKILL.md")] = [
+            Path("guru-execute-task-free-change/references/contract.md")
+        ]
         branch = Path("guru-review-branch")
         branch_contract = branch / "references/contract.md"
         for reader in content_readers:
@@ -140,6 +190,8 @@ class IssueContentDistributionTest(unittest.TestCase):
                             self.assertIn(target, targets, reader)
                         for target in targets:
                             self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
+                        if relative in maps:
+                            self.assertIn(((root / maps[relative]).resolve(), "reading-map"), links)
                         if relative == branch / "SKILL.md":
                             self.assertIn(((root / branch_contract).resolve(), "reading-map"), links)
                         if relative == branch_contract:

@@ -11,13 +11,18 @@ applicable row. Direct profiles use [their own methods](../SKILL.md#choose-the-i
 
 | When | Required sections |
 | --- | --- |
-| Every three-step call, within its own input and action rules | [Ownership](#ownership-and-modes), [executing owner](#current-executing-owner), [forward sequence](#forward-behavior), [convergence](#questions-and-convergence), [source roles](#intake-semantic-ownership-and-source-selection-250) |
+| All three-step profiles | [Ownership](#ownership-and-modes), [executing owner](#current-executing-owner), [source roles](#intake-semantic-ownership-and-source-selection-250), [forward sequence](#forward-behavior). At step 5 always read [convergence](#questions-and-convergence) before judging clarity. |
+| `standard_intake` or `reviewed_plan_intake` | [Public input](public-handoff.md#initial-issue-input) before reviewing the target |
 | Initial target or disposition, including blocked decisions | [Target and duplicate facts](#target-disposition) |
 | Proposal, authority action or answer | [Proposals](#scope-proposals) and [source actions](#source-actions-and-mutation-boundary) before proposing or writing |
 | Either qualifier returns a choice | [Confirmation and context repair](#qualification-confirmation-context-811) before assembling input |
-| Every three-step call, including `issue_readiness_supplement` | [Recorder and exits](#recorder-checker-and-exits) including [authoring](#minimal-recorder-authoring), then [handoff and recovery](#interface-110-public-handoff) |
-| `issue_readiness_supplement` | Also read [the local method](issue-readiness-supplement.md) for the requested gap. Use its payload carriers in place of initial duplicate and transition data. Keep the common reads and gate above. |
+| Missing context, including the first standalone review | [Context return](public-handoff.md#missing-or-stale-context) within the selected profile |
+| Every three-step call, including supplements | [Recorder, source selection and exits](#recorder-checker-and-exits), [authoring](#minimal-recorder-authoring), [handoff and recovery](#interface-110-public-handoff) before authoring the result |
+| `issue_readiness_supplement` | Also read [the local method](issue-readiness-supplement.md). Its payload carriers replace initial duplicate and transition data. Keep the common reads and gate. |
 | Pinned active 4.0 only | [Historical scope](#historical-active-task-scope-change--private-40--scope_ready-10) |
+| Schema2 Task scope | [Scope revision](#delivery-scope-revision), [whole-scope publication](#whole-scope-writer-and-publication-migration-schema2) and [acceptance authoring](#scope-acceptance-authoring) |
+| New read-only Issue requirements review | [Direct review](#direct-independent-issue-requirements-review) |
+| Explicit Issue or draft wording review | [Bounded review](wording-review.md) |
 
 ## Ownership And Modes
 
@@ -28,127 +33,61 @@ package declares `judgment_mode=semantic` and owns:
 forward_behavior -> ai_review_gate -> conditional_human_confirmation -> recorder_validator -> typed_exit
 ```
 
-Workflow and standalone modes use identical preconditions and freshness.
-Standalone removes only global routing; it does not remove the complete Guru
-Team runtime or current-evidence requirement. Load `trellis-brainstorm` as the
-questioning method, while this Skill retains every semantic decision.
-Its current upstream contract supplies requirement exploration only; Guru's
-task creation, activation and completion owners remain separate. Clarification
-does not require or establish a task personnel identity.
+Workflow and standalone modes have identical freshness, current-evidence and
+complete preset requirements. Standalone removes only global routing.
+Load `trellis-brainstorm` as the questioning method. It remains discoverable
+whether initially unselected, automatically selected or deliberately reused.
+Constrain it to this stage, input, consumer and
+question policy. It cannot start another interview, planning or mutation path,
+bypass Guru gates or transfer Task creation, activation or completion duties.
+Clarification needs and establishes no task personnel identity.
 
-Before a newly observed scenario can become a proposal, user question, scope
-decision, task update, or new-task draft, this owner follows
-[Qualification Applicability](../SKILL.md#qualification-applicability).
-When normal requires a current invocation, supply only its actual nonempty
-candidate refs and live locators to
-`guru-qualify-normal-scenario:requirements_scope_set`. `classified` returns to
-this owner, `mechanism_revision_required` returns for remove/replace and fresh
-qualification, `scope_confirmation_required` re-enters through the closed
-`normal_scenario_scope_confirmation` profile, and `blocked` stops. Rejected
-candidates cannot be escalated into dialogue or authority mutation.
-
-`normal_scenario_scope_confirmation` and
-`solution_mechanism_scope_confirmation` are target-owned consumer inputs, not
-second qualification routes. Current input 2.0 accepts the actual qualifier's
-profile/source_exit/mode/target/resume/continuation and non-empty unique
-candidate_refs, with the Task-bound object and actual context-return snapshot
-defined below. No classification decision, reason, severity, authorization,
-result/checkpoint locator or worker report enters that input. After a real
-scope choice this owner updates live authority through its existing rules and
-returns to the exact original resume consumer. The original owner refreshes
-judgments affected by material authority or candidate changes.
+Apply [Qualification Applicability](../SKILL.md#qualification-applicability) before
+a new scenario becomes a proposal, question, scope decision, Task update or draft.
+Send normal only actual nonempty candidate refs and live locators. `classified`
+returns here. A required replacement needs fresh qualification. Never escalate
+a rejected candidate into dialogue or authority mutation.
 
 ## Qualification Confirmation Context (#811)
 
-Consume only actual scope_confirmation_required output 3.0 from the original
-normal or solution qualifier. Task-bound input carries task_ref and complete
-delivery_key together; the legal non-Task branch carries neither. Preserve
-the original target/candidates/mode/continuation/resume. Validate current Task
-generation, registered checkout and Delivery through the original facts; do
-not infer an object from inventory or override a different official selection.
-Resolve Issue authority from current Task.source, independently of the Task
-confirmation target. Legal no_issue uses actual accepted_scope and draft/source.
-
-With matching context_current and source evidence, perform the original
-semantic confirmation. For missing or normally stale context, obtain actual
-Sync read base_current for the selected commit, complete this owner's
-missing-context result and record/check/invoke needs_context 4.0. Its actual
-return_identity enters Discovery context-request 3.0. A base transition serves
-only that missing-context exit; it does not establish clear. Never rewrite old
-Issue/stage0-current context into Task/qualification context.
-
-Real Discovery context-ready 6.0 returns the original confirmation object and
-authority_duplicate_snapshot. Snapshot query/time/target/content/candidate/facts
-fields bind the actual Issue or draft authority; the context retains separate
-target_locator and authority_locator. Use these public facts for the original
-AI disposition, without repeating Discovery search or reading its private
-result. Compare snapshot locator/content, transition authority, real review
-target and disposition facts. Preserve original nonempty-candidate choice and
-action/mutation conditions. Missing or normally stale snapshot returns through
-needs_context for a fresh producer. Replacing Task.source remains with the
-original source/scope owner; this loop cannot silently rebind it.
-
-The two profiles use private owner schema
-`requirements-clarification-confirmation-5.0.schema.json`, schema_version 5.0,
-id `https://github.com/castbox/guru-trellis/schemas/guru-requirements-clarification-confirmation-5.0.json`.
-Only their two invocation_context kinds are valid there. Preserve original
-caller/resume/task_locator and the actual confirmation
-target_locator/continuation_id/candidate_refs. Task-bound context also carries
-task_ref/delivery_key, with task_locator matching task_ref. Private review_target
-and target_disposition describe the real source Issue/draft, not the Task.
-All existing semantic/source/action fields still use the original recorder and
-checker. Ordinary 3.0 and pinned active 4.0 retain their separate contracts;
-5.0 is not a default-filled shortcut.
-
-A non-mutating confirmation clear may have no target_disposition under this
-specific profile. Mutation still needs the current real authority disposition
-and original source_actions/mutation_results. Load-bearing Issue comment/body
-actions return refresh_context 3.0, never clear; a draft uses its actual
-proposed_draft_update. Preserve original return_identity through Sync's
-confirmation-refresh read and real baseline_ready to Discovery. No old snapshot
-travels through Sync. Discovery rereads authority and duplicate facts; this
-owner checks the already-effective choice without repeating mutation, then
-invokes formal clear to the original caller.
-
-Independent confirmation clear carries only exit/profile/mode, original
-target/candidates/continuation/resume, Task-bound identity and source_selection.
-It omits Intake's clarity/disposition digest bundle. The caller still rereads
-authority and resumes its own duties; changed accepted scope uses whole-scope
-Author/acceptance and the actual Delivery owner's rework. Clear does not
-approve implementation.
-
-Original four context returns retain their support boundaries. Current
-schemas, consumers, projections and runtime switch together under
-MIGRATION-811.md. Old published bytes remain validation assets, pending inputs
-return to their original caller, and unfinished old operations retain their
-fixed complete provider. No new store, writer or authorization record is added.
+Read [the confirmation method](qualification-confirmation.md) in full for either confirmation profile.
 
 ## Current Executing Owner
 
-The current executing AI is this Skill's semantic owner in both workflow and
-standalone modes. `owner_not_yet_executed` means continue the current review;
-it is not a typed exit and does not require an external owner, agent ID,
-subagent evidence, or pre-existing owner result. The restriction on runtime
-semantic judgment does not restrict the current AI from authoring that judgment.
+The current executing AI is this Skill's semantic owner in both modes.
+`owner_not_yet_executed` means continue here. It is not a typed exit.
+No agent ID, subagent evidence, pre-existing owner result or corrective
+prompt is required. Only the AI can author the semantic result and Gate.
 
-For three-step profiles read the mapped sections, current authority and
-the actual upstream outputs required by the selected profile. For direct
-calls follow the [entry selection](../SKILL.md#choose-the-invocation) instead.
-You resolve repository-answerable questions from evidence, review duplicate
-disposition and scope, and ask only the real product choices required by this
-contract. Author the current clarification result and Gate before running
-record-requirements-clarification.sh, check-requirements-clarification.sh, and
-invoke.sh with their declared inputs. Never invent an answer to an unresolved
-load-bearing question merely to obtain clear.
+Read all mapped sections, current authority and required upstream outputs.
+Use [direct entry selection](../SKILL.md#choose-the-invocation) for direct calls.
+Keep authoring and recorded results local to this call. Pass only actual public invoke stdout
+through the declared thin projection and never read or reconstruct producer-private results.
+Respect workspace, authority, freshness, prerequisite, choice and schema checks.
+Complete your own review before authoring the result or invoking commands.
+Never invent an answer to obtain clear. Use the declared blocker or re-entry route when a real gap remains.
 
-Keep this owner's authoring and recorded result in call-local memory for its
-own record/check/invoke sequence. Pass only actual public invoke stdout through
-the declared thin projection to the next consumer; never read or reconstruct
-producer-private results. This responsibility does not waive missing authority,
-freshness, schema, prerequisite, or unresolved-choice checks: use the existing
-declared blocker or re-entry route when a real gap remains. Do not bypass the
-workspace gate or ask for a corrective Prompt merely because your review has
-not run yet.
+## Intake semantic ownership and source selection (#250)
+
+Clarify alone owns user intent, requirement authority, source classification,
+Issue intent and real unresolved choices. Discovery supplies repository/history
+evidence and coverage; Readiness retains its independent judgment.
+Read Direct Source, explicitly selected comments and introduced requirements or
+design sections fresh. Distinguish normative interfaces, mechanisms, order and
+compatibility constraints from advisory candidates; the presence of a design
+does not make its normative clauses optional. Clear technical sources need zero
+questions. Answer repository-searchable questions from evidence first. Use the
+Questions And Convergence method below to expose real choices and carry actual
+answers. An actual partial answer stays unresolved.
+
+`standard_intake` is the ordinary initial owner. `reviewed_plan_intake` requires
+`source_locators` for the selected existing requirements/design; its name never
+substitutes for fresh review. Both retain Discovery's checked duplicate snapshot.
+`active_task_scope_change` preserves TaskId/generation and the interrupted
+consumer; `standalone_review` preserves its declared `resume_target`.
+
+See [MIGRATION-250.md](./MIGRATION-250.md) for the synchronized public API
+replacement and current caller re-entry.
 
 ## Forward Behavior
 
@@ -343,7 +282,7 @@ matching its snapshot, including on blocked; null does not satisfy that public
 invocation. Do not drop the snapshot, change the source exit, or invent a target
 decision to bypass the binding. Handle genuine missing target evidence through
 the existing context/error route. Except for the non-mutating qualification
-confirmation clear defined above, every progressing `clear`,
+confirmation clear in [the confirmation method](qualification-confirmation.md), every progressing `clear`,
 `refresh_context`, `retarget_context`, or `new_task` result requires one current
 disposition. In particular, an issue comment/body edit or proposed-draft update
 cannot use `target_disposition=null` while returning `refresh_context`.
@@ -465,196 +404,6 @@ never write a repo cache, workspace journal or fixed handoff. The package
 requires the complete current Guru Team preset and is not self-contained or
 portable.
 
-The recorder accepts the closed Schema 3.0 non-active or Schema 4.0 active semantic shape with only the derived
-fields listed below omitted. It validates that shape before calculating values
-and validates the complete selected-version result before returning it. Checker and
-invoke require the complete result and independently recompute the same fields.
-Supplied derived values are consistency assertions, never silently replaced.
-No schema version, Skill id, decision, target, consumer or gate is defaulted.
-
-### Minimal Recorder Authoring
-
-The current public profiles and successor outputs are declared in the Interface. This table describes
-only the transient private owner JSON consumed by record, not public input.
-
-| Required semantic fields | Source |
-| --- | --- |
-| `schema_version`, `skill_id`, `generated_at`, `mode` | Explicit current result metadata; `3.0` for non-active profiles, `4.0` for active and `guru-clarify-requirements` |
-| `typed_exit`, `consumer`, `invocation_context`, `reason`, `error` | Completed AI route and caller decision, with explicit nullable fields |
-| `review_target`, `target_disposition`, `context_evidence` | Current reviewed facts and final target decision; null disposition only where already allowed |
-| `confirmed_facts`, `repository_answerable_questions`, `clarification_rounds`, `open_questions`, `scope_proposals`, `affected_contracts` | AI-reviewed content and final proposal decisions; explicit arrays even when empty |
-| `source_actions`, `mutation_results`, `active_task_evidence` | Explicit selected actions, preimages, external receipts and task evidence; no-action still requires the existing `none` row |
-| `revision_refs` (4.0 only) | AI-selected changed source references; nonempty for scope_ready |
-| `ai_review_gate` | Complete explicit AI judgment; missing gate/status/decision never means passed |
-
-Before authoring a non-active 3.0 result, read the installed
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/schemas/requirements-clarification.schema.json`.
-Its `invocationContext` definition owns `invocation_context.kind`; the public
-input's `profile` is a different discriminator. For initial intake of an
-existing Issue, use `initial_issue`; for a proposed draft, use `proposed_draft`.
-When adapting the draft result example for an Issue, select that Issue kind
-and replace the associated target facts and judgments. The retired public
-profile `initial_change_request` is not a private kind.
-For the pinned-old active 4.0 contract above, read the installed sibling
-`requirements-clarification-active-task-4.0.schema.json`; current Delivery
-scope profiles retain their separately declared contracts below.
-All nested semantic fields remain required by their selected schema;
-historical 3.0 remains immutable.
-The exact fields that normal authoring may omit are:
-
-| Omittable field | Deterministic derivation |
-| --- | --- |
-| `review_target.facts_sha256` | Facts digest of the remaining review-target fields |
-| `target_disposition.disposition_digest` | Facts digest excluding this field and the upstream `duplicate_facts_sha256` |
-| `scope_proposals[].proposal_digest` | Facts digest of the remaining proposal fields, including the AI decision |
-| `source_actions[].payload_sha256` | Compact digest of the explicit payload object; null for null payload |
-| `source_actions[].action_digest` | Compact digest of `action_id`, `kind`, `target`, `payload`, `preimage_sha256`, `payload_sha256` |
-| `content_identity` (whole object) | The eight complete bindings below, after deriving the fields above |
-
-Both encodings use UTF-8 JSON with sorted keys, compact separators, unescaped
-Unicode and unchanged array order. Facts digests retain a trailing LF; compact
-digests have no trailing LF. Target/proposal/disposition use their established
-facts projections; action/content/result use the current compact encoding.
-There is one rule per field, not a version reader or alternate accepted digest.
-
-The eight `content_identity` fields are compact digests: `target_sha256` hashes
-`review_target`; `disposition_sha256` hashes `target_disposition` (including its
-upstream token); `context_sha256` hashes `context_evidence`; `scope_sha256`
-hashes `scope_proposals`; `action_sha256` hashes `source_actions`;
-`payload_sha256` hashes the ordered action payload list. `content_sha256`
-hashes the object containing `confirmed_facts`, `repository_answerable_questions`,
-`clarification_rounds`, `open_questions`, `affected_contracts`, and `reason`.
-`result_sha256` hashes the whole completed result except `content_identity`.
-
-Do not omit or recalculate upstream `duplicate_snapshot.facts_sha256`, its
-candidate `facts_sha256`, or disposition `duplicate_facts_sha256`. Copy these
-opaque values unchanged from Discovery. Invoke checks exact token and candidate
-fact equality plus target/query/time/authority bindings, without implementing
-Discovery's hash algorithm. Selected-issue facts, body/preimage checksums,
-mutation receipts, authority checksums and decision-trail references
-remain explicitly supplied evidence; this recorder does not select, reconstruct,
-or execute them. Changed content with old bindings is rejected by record,
-checker and invoke; after a fresh AI review, omit the listed fields to record
-the new content. Binding validation is not proof of a live external read.
-
-From the repository root, use the actual installed wrappers:
-
-```bash
-bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/record-requirements-clarification.sh --mode workflow --input - --json
-bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/check-requirements-clarification.sh --input - --json
-bash .trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke.sh --invocation - --json
-```
-
-Standalone recording uses `--mode standalone`; checker optionally accepts
-`--expected-result-sha256` from record receipt `result`. Full result examples live at
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/requirements-clarification.json`,
-not under an Agent discovery projection. Scripts use the managed interpreter;
-do not import an eval helper or run a package module with system Python.
-
-The clear router validates `invocation_context.resume_target` without making a
-new semantic decision: initial issue/draft uses `guru-review-change-request`, standalone uses `guru-standalone-caller`, current scope_ready follows the separate scope contract above, and a non-current active
-classification uses the exact declared interrupted Phase 1/2/3/Branch Review
-target. Any kind/target mismatch fails closed.
-
-## Interface 1.10 Public Handoff
-
-For the normal initial Issue path, copy Discovery's actual invoke stdout:
-`handoff_target_locator` becomes public `target_locator`, and `transition` and
-`duplicate_snapshot` are retained unchanged. All three target locators must
-equal the canonical issue URL originating in `live_change.identity`; do not
-replace it with `#N`. Copy the complete snapshot, including its opaque digest,
-rather than manually rebuilding it from an example. This also preserves the
-target identity for the next Readiness consumer.
-
-For `standard_intake`, load the envelope referenced by
-`interface.json` at `public_contracts.invocation.call_local.envelope`.
-The shared invocation-envelope schema is installed at
-`.trellis/guru-team/skills/consumers/workflow/stage0/invocations/semantic-owner-3.0.schema.json`.
-The standard intake input example (`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/public-standard-intake-input.json`)
-describes only the profile's `public_input`. Place the current public input
-in the outer envelope's `public_input` field.
-For each nonactive full-chain profile using private owner 6.0, set `owner_context.change_request` to the actual captured
-kind/repo/number or draft_id/title/body/updated_at snapshot. Record/check receive
-that same owner_context with owner_result through the unchanged --input carrier.
-The 6.0 recorder binds the distinct source_content_sha256 without storing raw
-source bytes; invoke checks the same snapshot and actual original transition. Preserve the actual transition
-and the checked owner result unchanged. Use the shared schema for the complete
-envelope shape. This source binding also applies to reviewed_plan_intake and
-standalone_review; private confirmation 5.0 and active-task 4.0 retain their
-original contracts. The current complete source example is
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/examples/clarification-source.json`.
-
-The original public profile families are `standard_intake`, `reviewed_plan_intake`,
-`active_task_scope_change`, `standalone_review`,
-`normal_scenario_scope_confirmation`, and `solution_mechanism_scope_confirmation`.
-The confirmation inputs use 2.0 and private 5.0 above; current schema2 scope
-and pinned-old active retain their separate boundaries. After the owner loop,
-`.trellis/guru-team/skills/packages/guru-clarify-requirements/scripts/invoke.sh --invocation -`
-validates the closed call-local public input,
-`context_current` transition, and current owner result, reruns the existing
-checker, validates mode/target/continuation freshness, derives the Agent-owned
-typed route and minimal output from the checked result, and serializes only the
-declared continuation; clarification evidence remains private and is never
-imported by the next Skill. The envelope has no top-level `typed_output` input:
-callers cannot provide or select the route. Locator arguments remain only for
-explicitly documented compatibility consumers and are not the normal route.
-
-The first `standalone_review` has a bounded missing-context entry. With
-`source_exit=start`, `mode=standalone`, and an owner-reviewed
-`context_evidence.status=missing`, invoke may consume the actual standalone
-Sync `base_current` transition to emit `needs_context`. Record and check the
-current semantic result first, then pass that result and the unchanged Sync
-transition to invoke. This entry does not require an earlier Discovery result.
-The output preserves that base transition and the original target,
-continuation and `resume_target` in `return_identity`. Project the actual output
-to Discovery `context_request`, author its current retrieval clues, and consume
-its actual `context_ready` before resuming `standalone_review`. A base transition
-does not supply current context for `clear` or other review outcomes; existing
-`context_current` re-entry retains its contract.
-
-Only successful public invoke stdout is the final DTO. A record/check receipt
-`result.typed_exit` is owner-private evidence, not a public exit. If invoke returns
-an error, preserve and report that actual failure, correct ordinary authoring
-omissions from already reviewed facts or follow the declared context re-entry,
-then rerun the affected record/check/invoke sequence. Never hand-write a blocked
-DTO, copy an example output, or present a planned semantic exit as successfully
-emitted. An unresolved invocation error remains an execution failure, even when
-the AI correctly judged that the product conflict should block.
-
-## Intake semantic ownership and source selection (#250)
-
-Clarify alone owns user intent, requirement authority, source classification,
-Issue intent and real unresolved choices. Discovery supplies repository/history
-evidence and coverage; Readiness retains its independent judgment.
-Read Direct Source, explicitly selected comments and introduced requirements or
-design sections fresh. Distinguish normative interfaces, mechanisms, order and
-compatibility constraints from advisory candidates; the presence of a design
-does not make its normative clauses optional. Clear technical sources need zero
-questions. Answer repository-searchable questions from evidence first. Use the
-Questions And Convergence method above to expose real choices and carry actual
-answers. An actual partial answer stays unresolved.
-
-`standard_intake` is the ordinary initial owner. `reviewed_plan_intake` requires
-`source_locators` for the selected existing requirements/design; its name never
-substitutes for fresh review. Both retain Discovery's checked duplicate snapshot.
-`active_task_scope_change` preserves TaskId/generation and the interrupted
-consumer; `standalone_review` preserves its declared `resume_target`.
-The two qualification confirmation profiles are distinct: consume actual
-qualifier stdout, ask only its unresolved authority choice, and return to its
-original owner. Context repair uses the original needs_context or
-refresh_context route through Discovery while preserving the qualification
-confirmation profile. Its formal clear then returns to the original qualifier
-caller; it does not retarget the confirmation to one of the four older profiles.
-
-When load-bearing context is missing in any of the four context-capable
-profiles, emit `needs_context` with `handoff_profile=context_request`. The
-discriminated `return_identity` contains only profile, target and continuation,
-plus selected source locators, active task identity/interrupted consumer, or
-standalone consumer as required by that profile. Discovery returns that exact
-profile and identity with new context. Freshly project its actual stdout into
-the independently owned input; never reuse an old invocation object, owner
-result or stale duplicate snapshot on a repeated return.
-
 The AI authors `source_selection` in the selected 3.0/active 4.0 owner result. Each selected
 entry is only `locator`, `section`, and `authority_kind` (`requirement`,
 `design_constraint`, or `advisory`). The selection itself carries the
@@ -666,15 +415,15 @@ current Planning. Planning rereads sources and owns final retain/change/reject
 only in `design.md`. A lost selection re-enters this owner instead of guessing
 from task metadata or introducing a persistent cache.
 
-Upstream `trellis-brainstorm` remains discoverable. It may be unselected,
-automatically selected, or deliberately reused for a method. In every case
-this Skill remains the semantic owner: constrain any loaded method to the
-current stage, input, exact return consumer and question policy above. Method
-reuse never creates a second interview, separate planning owner, Issue/task
-mutation path or exemption from current Guru gates.
+### Minimal Recorder Authoring
 
-See [MIGRATION-250.md](./MIGRATION-250.md) for the synchronized public API
-replacement and current caller re-entry.
+Read [recorder inputs and commands](recorder-authoring.md) in full before authoring the private result.
+
+## Interface 1.10 Public Handoff
+
+Read [the public handoff](public-handoff.md#interface-110-public-handoff)
+and [result and recovery](public-handoff.md#public-result-and-failure-recovery).
+For the initial Issue input and missing context use the [reading map](#reading-map).
 
 ## Delivery scope revision
 
