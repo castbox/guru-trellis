@@ -118,7 +118,7 @@ TaskId/generation、session/branch binding 和资源归属；旧格式保留 Tas
 
 ## ARCH-CUR-050：无投机机制与低耦合
 
-`ARCH-CUR-050`　[设计宪法](../00-foundation/design-constitution.md)解释 `non-speculative-low-coupling` 与 C466-01..06。Architecture、Check 和 Branch Review 按[变更合同](../06-governance/change-contract.md)核对必要性与独立演进边界，保留原修订路径。[架构包](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md)按[适用版本](../adr/independent-evolution.md)接受完整原则对，保持五项结构与出口。验证范围见 [T1077](../../test/current/behavior-validation-method.md)。
+`ARCH-CUR-050`　[设计宪法](../00-foundation/design-constitution.md)解释 `non-speculative-low-coupling` 与 C466-01..06。Architecture、Check 和 Branch Review 按[变更合同](../06-governance/change-contract.md)核对必要性与独立演进边界，保留原修订路径。[架构包](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/SKILL.md)按[适用版本](../adr/independent-evolution.md)接受完整原则对，保持五项结构与出口。兼容范围限于现行 8 份输入和 4 份结果 Schema。Planning 的两种用途均由 Delivery 4.0 输入分支校验 `delivery-1.0` 载荷。旧版独立定义及历史示例保留原校验语义。验证范围见 [T1077](../../test/current/behavior-validation-method.md)。
 
 - `ARCH-CUR-019`（`source_confirmed` + `reviewed`）：#240 / PR #346 建立独立
   `guru-qualify-solution-mechanism` semantic owner；它与 normal-scenario qualification 分离，禁止

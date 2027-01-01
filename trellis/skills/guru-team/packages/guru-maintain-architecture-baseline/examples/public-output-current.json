@@ -4,7 +4,7 @@
   "task_locator": ".trellis/tasks/example",
   "stage": "implementation_discovery",
   "baseline_identity": "current-v1",
-  "constitution_identity": "constitution-v2",
+  "constitution_identity": "constitution-v1",
   "constitution_status": "current",
   "impact_kind": "no_architecture_impact",
   "impact_reason": "The reviewed task changes no architecture authority, owner, boundary, decision, or GAP.",

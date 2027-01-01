@@ -18,5 +18,5 @@ Clarify 的 contract 从整份 688 行改为先读 21 行目录，再按场景�
 ## 本次修订的验证边界
 
 - 对照宪法 v2 与架构入口实际选用的 Schema。按 `interface.json` 和 `runtime/invoke.py` 明列 8 个输入和 4 个结果。两个 Planning 目的由 Delivery 4.0 输入内的分支承接。保持同一宪法身份，分别提交合法的新输入和合法的旧结果，实际调用 `scripts/invoke.sh` 返回退出码 3、`stale_identity` 和 `owner_result.constitution`。
-- 对照固定前驱检查退役的 13 份 Schema 和 11 份示例的原始字节。范围为非规划 4.0、5.0 及 Delivery 2.0、3.0 的旧输入、结果与对应示例，另含 Delivery 1.0 旧晋升输入与示例。保留资产不作为当前入口执行证据。
+- 对照固定前驱检查退役的 13 份 Schema 和 11 份示例的原始字节。范围为非规划 4.0、5.0 及 Delivery 2.0、3.0 的旧输入、结果与对应示例，另含 Delivery 1.0 旧晋升输入与示例。复审后另核对本 PR 曾改动的 8 份独立旧定义及 8 份配套历史示例，共计 21 份 Schema 和 19 份示例与前驱逐字节一致。当前 Planning 示例仍用 `delivery-1.0` 载荷，按实际入口选用的 Delivery 4.0 Schema 校验。旧 Task Planning 3.0 与旧影响评估 2.0 示例仅供旧版验证。
 - 预提交实跑架构包 58 项、分支审核包 89 项及 `test_issue_content_distribution.py` 均通过。分发测试对安装与重应用后的实际入口、目录链接及目标标题做解析。语义核对另覆盖局部补充的完整三步读取、归档只读条件、异常路由和调用前自检。最新提交的八包、分发、适配器与三平台结果见 [PR #1078](https://github.com/castbox/guru-trellis/pull/1078)。

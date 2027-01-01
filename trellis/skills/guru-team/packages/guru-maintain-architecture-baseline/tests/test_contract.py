@@ -693,7 +693,7 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
         return legacy
 
     def test_constitution_schemas_accept_exactly_one_complete_pair_for_each_principle(self):
-        current = self.load("public-input-impact.json")["constitution"]
+        current = self.load("public-input-delivery-task-impact-sync-1.0.json")["constitution"]
         legacy = self.legacy_constitution(current)
         current_pair = current["principles"][3]
         legacy_pair = legacy["principles"][3]
@@ -738,7 +738,10 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
 
     def test_architecture_wrappers_validate_legacy_pairs_and_reject_crossed_pairs(self):
         planning, planning_selection = self.candidate_object()
+        planning["constitution"] = self.load("public-input-delivery-task-impact-sync-1.0.json")["constitution"]
+        planning_selection["constitution_identity"] = planning["constitution"]["identity"]
         nonplanning = self.load("public-input-impact.json")
+        nonplanning["constitution"] = self.load("public-input-delivery-task-impact-sync-4.0.json")["constitution"]
         nonplanning_selection = {
             "typed_exit": "baseline_current",
             "task_locator": nonplanning["task_locator"],
