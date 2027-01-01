@@ -29,11 +29,11 @@ GitHub Issue、PR 等操作还需要已安装并登录的 GitHub CLI（`gh`）�
 Guru 的 GitHub 操作使用显式绑定仓库的 `gh` / `gh api`；Git 传输使用 `git`。
 
 先从 [Releases](https://github.com/castbox/guru-trellis/releases) 选择正式 tag。
-仅当该页面存在 `v0.7.0-guru.19` 的非 draft、非 prerelease Release 时，才执行以下
-`.19` 示例；否则先将 `GURU_REF` 改为实际已正式发布的 tag。目录按本机情况设置：
+仅当该页面存在 `v0.7.0-guru.20` 的非 draft、非 prerelease Release 时，才执行以下
+`.20` 示例；否则先将 `GURU_REF` 改为实际已正式发布的 tag。目录按本机情况设置：
 
 ```bash
-GURU_REF=v0.7.0-guru.19
+GURU_REF=v0.7.0-guru.20
 GURU_SOURCE=/absolute/path/to/guru-trellis
 FORK_SOURCE=/absolute/path/to/Trellis
 TARGET_REPO=/absolute/path/to/business-repo
@@ -69,7 +69,7 @@ PYTHON
 )
 ```
 
-该命令从所选 Guru 版本读取默认平台。`.19` 默认安装 Antigravity、Claude、Codex 和 Cursor。
+该命令从所选 Guru 版本读取默认平台。`.20` 默认安装 Antigravity、Claude、Codex 和 Cursor。
 如需指定平台，请同时调整 init 的平台参数和 preset 的可重复 `--platform` 参数。
 `-y` 避免交互式 spec 模板选择。marketplace 只安装 `.trellis/workflow.md`，
 完整 preset 才安装 Guru Skills、运行环境和所选平台入口。
@@ -90,15 +90,16 @@ AI 应先说明拟写入 `.trellis/spec/` 的内容，再确认现在执行或�
 <a id="guru-team-extension-version"></a>
 <a id="发布身份边界"></a>
 
-当前 canonical extension 与维护目标为 `0.7.0-guru.19`。
-正式业务安装选择实际已正式发布的 tag。`.19` 安装示例以对应的非 draft、非
+当前 canonical extension 与维护目标为 `0.7.0-guru.20`。
+正式业务安装选择实际已正式发布的 tag。`.20` 安装示例以对应的非 draft、非
 prerelease Release 存在为执行条件。
-`v0.7.0-guru.18` 是本轮发布准备的正式前驱。更早的正式版本见
+`v0.7.0-guru.19` 是本轮发布准备的正式前驱。更早的正式版本见
 [preset 指南](trellis/presets/guru-team/README.md#apply-and-verify)。
 
-相较于前驱，`.19` 将任务创建收敛为同一进程内单次完整身份查重并降低多工作树开销（#1067 / PR #1068），
-所选 Fork 通过 [Trellis PR #83](https://github.com/castbox/Trellis/pull/83)
-提供 `task_creation` 上下文与单次全量查重、资源获取及定向写入能力。
+相较于前驱，`.20` 精炼了九个核心 Skill 入口与 19 份按场景拆分方法并升级架构宪法 v2（#1074、#1077），
+统一了 DAG 与 Sequence 多 Issue 编排的两段交付委托及主动解阻/返工续接（#1079、#1081），
+并修复了发布与归档的远端分支责任登记及异单目录归属清理（#1080）。
+官方 Trellis CLI 保持 `0.7.0-castbox.6`，Fork 来源锁保持 `castbox/Trellis@93f0a8492147d572af65e51057be86bf29e51426`。
 
 - **稳定安装**：workflow marketplace 与 preset checkout 使用同一个正式 Guru tag。
 - **候选试用**：两者使用同一个真实、远端可寻址的完整 Guru commit SHA。

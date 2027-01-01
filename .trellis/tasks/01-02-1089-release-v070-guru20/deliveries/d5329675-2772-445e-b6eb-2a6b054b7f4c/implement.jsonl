@@ -1,0 +1,5 @@
+{"file":".trellis/spec/workflow/clear-technical-writing.md","reason":"清晰技术写作规范"}
+{"file":".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md","reason":"跨技术栈清洁设计与反防御规范"}
+{"file":".agents/skills/release-guru-trellis-version/references/contract.md","reason":"仓库私有两阶段发版合同"}
+{"file":"trellis/guru-team-extension.json","reason":"规范扩展版本清单"}
+{"file":"trellis/presets/guru-team/source/trellis-source.json","reason":"Fork 来源锁与 CLI 版本基准"}
