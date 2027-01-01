@@ -102,17 +102,19 @@ review. This owner judges exact payload/Issue semantics, selected candidate,
 publication action and live PR facts; it does not repeat unchanged business
 design. Preserve preview, expected HEAD, transaction recovery and readback.
 
-When the push reaches the reviewed HEAD, record the exact origin repository,
-ref and HEAD in the existing local resource ledger before binding the PR.
-Ready recovery can fill a gap only at that same live remote HEAD. Require a
-local Task, an unsealed generation and matching branch name and binding
-revision. Skip a different local binding. Preparation and preview without a
-completed Ready result leave resource ownership unchanged.
-
-Use the first pre-push snapshot even after re-preparation. A missing remote
-then means `guru_owned`, except in shared Ready recovery. Otherwise record
-`caller_owned`. Keep an existing delivery's ownership and advance its HEAD
-only to a descendant. Finish seals that responsibility for Cleanup.
+- **Action** — The Agent reviews the PR and pending effects. The executor
+  records the exact origin repository, ref and reviewed HEAD in the existing
+  local resource ledger after push convergence, before binding the PR.
+- **Boundary** — The executor requires a local Task, an unsealed generation
+  and a matching branch name and binding revision. It keeps the first
+  pre-push snapshot across re-preparation. Only a missing ref outside shared
+  recovery yields `guru_owned`. Other new records are `caller_owned`.
+  Existing ownership stays fixed and HEAD advances only to a descendant.
+  Preparation and preview leave ownership unchanged unless recovering a
+  completed Ready result at the same live remote HEAD.
+- **Verified signal** — The remote ref points to the reviewed HEAD. For an
+  eligible binding, the current delivery record identifies that ref and HEAD.
+  Finish seals this responsibility for Cleanup.
 
 The fresh public profiles are preparation and execution above.
 `delivery_same_plan_resume` and `delivery_reprepare_publication` preserve the

@@ -95,11 +95,17 @@ Obtain separate confirmation for the exact eligible targets after resolving
 the discrepancy. No confirmation overrides live checks. Partial or failed
 Cleanup leaves the verified Finish archive intact.
 
-Normal Cleanup preserves caller-owned and unknown resources. Delete managed
-remote refs with a lease on the exact sealed HEAD. Verify the result with
-`git ls-remote`, `git worktree list` and `git show-ref`. Missing terminal ownership returns `manual_cleanup_required` with
-call-local live candidates; it does not reconstruct or persist ownership.
-For that route, the exact common-dir Finish result identifies the archived
+- **Action** — The Agent checks ownership, paths and refs against the
+  confirmed preview and invokes `scripts/invoke.sh --confirmed-cleanup`
+  for the matching normal plan. Only the executor deletes resources.
+- **Boundary** — The executor preserves caller-owned and unknown resources.
+  It deletes managed remote refs with `--force-with-lease` at the exact
+  sealed HEAD. Missing terminal ownership returns `manual_cleanup_required`
+  with live candidates for this call, without reconstructing ownership.
+- **Verified signal** — The Agent checks `cleaned` against `git ls-remote`,
+  `git worktree list` and `git show-ref` for the selected resources.
+
+For `manual_cleanup_required`, the common-dir Finish result identifies the archived
 task and summary in its target commit; the retained invocation checkout may
 still be behind that commit.
 `select_explicit_cleanup_targets` first accepts an empty
@@ -119,7 +125,8 @@ linked task worktree, first move the Cleanup invocation to the retained
 checkout. If none is available, stop for manual disposition; do not attempt
 to remove the invoking checkout.
 
-Every deletion checks exact Git ref/HEAD and registered worktree state again.
+The executor rechecks the exact Git ref, HEAD and registered worktree state
+before each deletion.
 An absent resource converges through the same ledger resolution. Normal cleanup
 removes linked worktrees, then local branches, then remote branches under exact
 HEAD checks. A moved or dirty target blocks the affected action. The shared
@@ -131,21 +138,24 @@ inventory still blocks.
 
 ## Explicit candidate selection and machine handoff
 
-Only `select_explicit_cleanup_targets` uses candidate IDs. Rediscover each
-selected resource and verify the same common-dir, kind, ref, live HEAD and
-registered clean checkout path where applicable. Check current non-use. With a ledger select only `caller_owned` resources marked
-`retained/manual_only`. Without one, verify the terminal Finish result and
-each resource's attribution. Selection creates no ownership. Show the exact
-selected paths and refs and obtain fresh confirmation before deletion.
-
-The executor checks the set and each deletion. Active ledger entries and
-branch bindings block even from an older checkout. For other Task records,
-exclude the target branch and require the retirement anchor on the first-parent
-chain. The task's own commits must leave those directories untouched. Compare
-their subtree IDs with the baseline at each sync and at the tip. If unchanged
-inheritance cannot be proved, the executor returns `blocked`
-(`resource_in_current_use`). Stale or dirty candidates also block.
-Verify `cleaned` against live Git facts and preserve unselected resources.
+- **Action** — Only `select_explicit_cleanup_targets` uses candidate IDs.
+  The Agent enumerates candidates, verifies ownership, common-dir, kind, ref,
+  live HEAD, registered clean checkout path (if any) and current non-use.
+  The Agent shows the exact paths and refs, obtains fresh confirmation and
+  calls `scripts/invoke.sh --confirmed-cleanup`.
+- **Boundary** — Selection grants no ownership. With a ledger the executor
+  accepts only `caller_owned` entries marked `retained/manual_only`.
+  Without a ledger the Agent verifies attribution against the terminal
+  Finish result.
+  The executor checks the set and each deletion. Active entries or bindings
+  block even from an older checkout. Stale or dirty candidates also block.
+  For other Task directories the executor excludes the target branch, verifies
+  first-parent retirement ancestry and checks for changes in task-owned
+  commits. It compares subtree IDs with the baseline at every sync and at
+  the tip. Unproven inheritance returns `blocked`
+  (`resource_in_current_use`).
+- **Verified signal** — The Agent verifies `cleaned` against live Git refs
+  and worktrees. Selected resources are absent and unselected ones remain.
 
 Machine handoff reads a released source inventory and resolves only
 its Guru-owned pending local resources. Explicit selection and machine handoff require independent deletion

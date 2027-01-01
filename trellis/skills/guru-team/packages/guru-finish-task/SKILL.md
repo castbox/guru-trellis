@@ -101,21 +101,24 @@ Otherwise preview and confirm the remaining effects anew. A completed
 transaction needs no flag to verify and recover its result. Never record
 authorization or infer it from the transaction or seal.
 
-After the bookkeeping push converges, the executor records the origin HEAD
-before PR discovery. Require an unsealed ledger and matching generation,
-binding revision and branch. Keep existing ownership. For an unregistered
-ref, a new branch belongs to Guru. Retain a pre-existing branch for the
-caller, including a retry that first sees it after a push.
-
-After `success`, switch to a retained checkout outside the deletion set in
-the same Git common-dir. From that checkout, Cleanup reruns the query for
-the same generation and independently compares the sealed set and live facts
-with the preview. For a match invoke `normal` with `--confirmed-cleanup`
-directly. A dirty worktree, HEAD drift from the sealed bookkeeping commit,
-changed set (including a remote first created during Finish), missing
-retained checkout or `manual_cleanup_required` invalidates
-the joint deletion confirmation. Stop, report and obtain fresh confirmation
-before eligible deletion. Partial or failed Cleanup preserves Finish.
+- **Action** — The Agent previews Finish and Cleanup together and obtains
+  one confirmation for the plan above.
+  The executor checks the origin repository before commit or push. After push convergence it records the
+  origin HEAD before PR discovery.
+- **Boundary** — Registration requires an unsealed ledger and matching
+  generation, binding revision and branch. The executor keeps existing
+  ownership. For an unregistered ref, a new branch belongs to Guru.
+  A pre-existing branch stays with the caller, including a retry that
+  first sees it after a push.
+- **Verified signal** — After `success`, the Agent repeats the preview from
+  a retained checkout in the same common-dir outside the deletion set.
+  If the sealed set and live facts match the plan, it invokes normal Cleanup
+  with `--confirmed-cleanup` directly. A changed set (including a remote
+  first created during Finish), dirty worktree, HEAD drift from the sealed
+  commit, missing retained checkout or `manual_cleanup_required` invalidates
+  the joint deletion confirmation. The Agent stops, reports the discrepancy
+  and obtains fresh confirmation before eligible deletion. Partial or failed
+  Cleanup preserves Finish.
 
 ## Terminal verification and recovery
 

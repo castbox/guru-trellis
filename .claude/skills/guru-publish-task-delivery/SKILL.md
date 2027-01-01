@@ -69,14 +69,11 @@ Read the current Delivery integration contract in [references/contract.md](refer
    The executor rereads the current facts. When the preview or pending action
    set has materially changed, prepare and present it again before execution.
    Never put confirmation wording or authorization into any carrier.
-6. Check the remote HEAD after push or Ready recovery. For a newly created
-   ref on a matching local binding, verify it in
-   [Cleanup's preview](../guru-cleanup-task-resources/SKILL.md#read-only-resource-preview).
-   Pre-existing refs and shared recovery grant no automatic deletion right.
-   See [transaction ownership](references/contract.md#private-publication-transaction-and-public-fact).
-   Consume `ready_for_merge` only when the current Publication matches its
-   prescribed Merge input. Merge confirms its own action. Use the original
-   Closure for the source Issue after Task Completion.
+6. The executor automatically records [origin responsibility](references/contract.md#private-publication-transaction-and-public-fact)
+   for matching bindings after push convergence or same-HEAD Ready recovery.
+   Pass `ready_for_merge` directly to `guru-merge-task-delivery` when the
+   current Publication matches its input. Merge confirms its own action.
+   Closure handles the source Issue after Task Completion.
 
 If readiness advanced the phase but the preview was lost before the original
 transaction existed, verify current full Review and re-enter

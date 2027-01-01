@@ -17,7 +17,7 @@ from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycl
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import TaskObjectReader, commit_path_bytes, inspect_repository
 from runtime.task_lifecycle.handoff_cleanup import read_handoff_cleanup_inventory
-from runtime.task_lifecycle.identity import ACTIVE_TASK_REF, ARCHIVE_TASK_REF, normalize_task_ref
+from runtime.task_lifecycle.identity import ACTIVE_TASK_REF, ARCHIVE_TASK_REF, normalize_task_id, normalize_task_ref
 from runtime.task_lifecycle.resource_ledger import ResourceLedger, ResourceLedgerStore
 
 
@@ -83,7 +83,7 @@ def worktrees(root: Path) -> list[dict[str, str]]:
 
 def remote_matches(root: Path, ref: dict[str, str]) -> bool:
     url = git(root, "remote", "get-url", ref["remote_name"]).stdout.strip()
-    match = re.search(r"(?:github\.com[:/])([^/]+/[^/]+?)(?:\.git)?$", url)
+    match = re.search(r"(?i:github\.com[:/])([^/]+/[^/]+?)(?:\.git)?$", url)
     return match is not None and match.group(1).casefold() == ref["repository_ref"].casefold()
 
 
@@ -123,7 +123,7 @@ def discover_candidates(root: Path) -> dict[str, tuple[dict[str, Any], dict[str,
         add("local_branch", branch_ref, {"kind": "local_branch", "ref": branch_ref}, head)
     for remote_name in git(root, "remote").stdout.splitlines():
         url = git(root, "remote", "get-url", remote_name).stdout.strip()
-        match = re.search(r"(?:github\.com[:/])([^/]+/[^/]+?)(?:\.git)?$", url)
+        match = re.search(r"(?i:github\.com[:/])([^/]+/[^/]+?)(?:\.git)?$", url)
         if match is None:
             continue
         repository_ref = match.group(1)
@@ -251,15 +251,19 @@ def manual_history(store: ResourceLedgerStore, objects: TaskObjectReader, key: T
         foreign = set()
         own = None
         for path in selected:
-            data = objects.read_path(commit, path)
-            task = json.loads(data or b"")
-            if not isinstance(task, dict):
-                raise ValueError("Invalid task record")
-            identity = TaskLifecycleKey(task.get("id"), task.get("lifecycle_generation", 0))
-            if identity == key:
-                own = task
-            else:
-                foreign.add(path.rsplit("/", 1)[0])
+            try:
+                task = json.loads(objects.read_path(commit, path) or b"")
+                if not isinstance(task, dict):
+                    raise ValueError("Invalid task record")
+                task_id = normalize_task_id(task.get("id"))
+                if task_id == key.task_id and TaskLifecycleKey(task_id, task.get("lifecycle_generation", 0)) == key:
+                    own = task
+                else:
+                    foreign.add(path.rsplit("/", 1)[0])
+            except (ValueError, LifecycleContractError):
+                if archived:
+                    continue
+                raise
         return own, foreign
 
     def own_task(commit):

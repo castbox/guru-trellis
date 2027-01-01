@@ -16,7 +16,7 @@ from runtime.schema import validate_json
 from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycleKey
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_repository
-from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, resolve_task_id
+from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, origin_matches, resolve_task_id
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
 from runtime.task_lifecycle.source import task_source, task_source_with_review
 
@@ -381,6 +381,9 @@ def record_bookkeeping_remote(root: Path, transaction: dict, *, created: bool) -
 
 
 def publish(root: Path, public: dict, bookkeeping: dict, allowlist: tuple[str, ...], transaction_file: Path, transaction: dict | None, package_root: Path, generation: int) -> dict:
+    if not origin_matches(root, bookkeeping["repo_ref"]):
+        raise CommandError("stale_identity", "bookkeeping.repo_ref",
+                           "Match bookkeeping.repo_ref to the configured GitHub origin remote.", 3)
     verify_payload(bookkeeping)
     if git(root, "branch", "--show-current").stdout.strip() != bookkeeping["head_branch"]:
         raise CommandError("stale_identity", "bookkeeping.head_branch", "Run Finish only in the reviewed task worktree and branch.", 3)

@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -195,6 +196,14 @@ def current_task_metadata(root, task_id, generation, source):
 
 
 def write_fake_gh(path):
+    # Expose the configured GitHub identity before Git expands insteadOf for local transport.
+    adapter = path.with_name("git")
+    adapter.write_text(
+        '#!/bin/sh\n'
+        'if [ "$*" = "remote get-url origin" ]; then set -- config --get remote.origin.url; fi\n'
+        f'exec {shlex.quote(shutil.which("git"))} "$@"\n'
+    )
+    adapter.chmod(0o755)
     path.write_text(
         """#!/usr/bin/env python3
 import json, os, subprocess, sys
@@ -544,7 +553,9 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
     subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
     git(repo, "config", "user.email", "test@example.com")
     git(repo, "config", "user.name", "Test")
-    git(repo, "remote", "add", "origin", str(remote))
+    url = "https://github.com/example/repo.git"
+    git(repo, "remote", "add", "origin", url)
+    git(repo, "config", f"url.{remote}.insteadOf", url)
     (repo / ".gitignore").write_text(".trellis/.runtime/\n")
     old_archive_ref = ".trellis/tasks/archive/2026-08/demo"
     old_archive = repo / old_archive_ref
@@ -793,6 +804,19 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)
+        # Reject a different repository before creating a commit, pushing, or recording a remote.
+        before = store.read(key)
+        mismatched = {**review, "bookkeeping": {**review["bookkeeping"], "repo_ref": "example/different"}}
+        semantic_path.write_text(json.dumps(mismatched))
+        with pytest.raises(CommandError) as mismatch:
+            invoke("--confirmed-finish")
+        assert (mismatch.value.code, mismatch.value.field_path, mismatch.value.exit_status) == (
+            "stale_identity", "bookkeeping.repo_ref", 3)
+        assert git(repo, "rev-parse", "HEAD") == head
+        assert git(remote, "show-ref") == remote_refs
+        assert store.read(key) == before
+        semantic_path.write_text(json.dumps(review))
+
         run_git = FINISH.git
 
         def push_then_remove_branch(root, *args, **kwargs):
@@ -1104,7 +1128,9 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
     git(retained, "init", "--bare", "-q", str(remote))
     git(retained, "config", "user.name", "Fixture")
     git(retained, "config", "user.email", "fixture@example.invalid")
-    git(retained, "remote", "add", "origin", str(remote))
+    url = f"https://github.com/{bookkeeping_repo}.git"
+    git(retained, "remote", "add", "origin", url)
+    git(retained, "config", f"url.{remote}.insteadOf", url)
     (retained / ".gitignore").write_text(".trellis/.runtime/\n__pycache__/\n")
     if existing_remote:
         other = retained / ".trellis/tasks/other"
@@ -1163,10 +1189,6 @@ def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, exis
     for name, value in {"FAKE_GH_STATE": tmp_path / "gh.json", "FAKE_GH_LOG": tmp_path / "gh.log",
                         "FAKE_REPO_PATH": repo, "FAKE_REMOTE_PATH": remote}.items():
         monkeypatch.setenv(name, str(value))
-    # Only the GitHub URL adapter accepts a local path. All Git commands use the bare origin.
-    monkeypatch.setattr("runtime.task_lifecycle.identity.origin_matches",
-                        lambda root, name: git(root, "remote", "get-url", "origin").casefold()
-                        == str(tmp_path / f"github.com/{name}.git").casefold())
     publication = PACKAGE.parent / "guru-publish-task-delivery"
     cleanup = PACKAGE.parent / "guru-cleanup-task-resources"
 

@@ -224,7 +224,7 @@ def test_manual_selection_accepts_reviewed_caller_owned_head_after_finish(tmp_pa
 
 def test_manual_selection_accepts_reviewed_caller_owned_remote_head_after_finish(tmp_path):
     root, store, public, old_head = fixture(tmp_path, ownership="caller_owned")
-    remote = tmp_path / "github.com/example/repo.git"
+    remote = tmp_path / "GitHub.com/example/repo.git"
     remote.parent.mkdir(parents=True)
     subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
     git(root, "remote", "add", "origin", str(remote))
@@ -1027,8 +1027,23 @@ def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forwa
 
     for index in range(count):
         add_other(index)
-    if change == "invalid":
-        (root / ".trellis/tasks/other-0/task.json").write_text("unreadable")
+    baseline_task = root / ".trellis/tasks/other-0/task.json"
+    if change in {"legacy", "legacy-edit"}:
+        baseline_task.write_text(json.dumps({"id": "other-0", "lifecycle_generation": None}))
+        historical = root / ".trellis/tasks/archive/2024-01/unrelated"
+        historical.mkdir(parents=True)
+        (historical / "task.json").write_text("nonstandard archive")
+        legacy = historical.with_name("legacy")
+        legacy.mkdir()
+        (legacy / "task.json").write_text(json.dumps({"title": "Legacy notes without TaskId"}))
+    elif change == "invalid":
+        baseline_task.write_text("unreadable")
+    elif change == "non-object":
+        baseline_task.write_text("[]")
+    elif change == "invalid-id":
+        baseline_task.write_text(json.dumps({"id": None}))
+    elif change == "invalid-generation":
+        baseline_task.write_text(json.dumps({"id": "demo", "lifecycle_generation": None}))
     commit(root, "baseline tasks")
     branch = "codex/demo"
     git(root, "worktree", "add", "-qb", branch, str(checkout))
@@ -1037,7 +1052,7 @@ def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forwa
     metadata = {"id": "demo", "lifecycle_generation": 0, "base_branch": "integration"}
     (task / "task.json").write_text(json.dumps(metadata))
     commit(checkout, "first delivery")
-    if change == "early":
+    if change in {"early", "legacy-edit"}:
         edit_and_restore()
 
     if not fast_forward:
@@ -1108,7 +1123,16 @@ def test_manual_cleanup_keeps_baseline_tasks_and_other_refs(tmp_path, missing, f
     assert git(root, "ls-remote", "--heads", "origin", "refs/heads/integration") == target
 
 
-@pytest.mark.parametrize("change", ["early", "late", "sync", "invalid"])
+def test_manual_cleanup_accepts_inherited_legacy_task_and_unrelated_historical_archive(tmp_path):
+    root, selected, checkout = inherited_tasks(tmp_path, change="legacy")
+    assert invoke(tmp_path, root, selected, confirmed=True)["exit_id"] == "cleaned"
+    assert not checkout.exists()
+    assert not git(root, "branch", "--list", "codex/demo")
+    assert not git(root, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
+
+
+@pytest.mark.parametrize("change", ["early", "late", "sync", "legacy-edit", "invalid", "non-object",
+                                    "invalid-id", "invalid-generation"])
 def test_manual_cleanup_blocks_foreign_task_use_and_unreadable_data(tmp_path, change):
     root, selected, checkout = inherited_tasks(tmp_path, missing=True, change=change)
     refs = git(root, "show-ref")
