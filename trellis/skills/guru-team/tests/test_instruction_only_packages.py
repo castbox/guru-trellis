@@ -69,6 +69,9 @@ class InstructionOnlyPackageTests(unittest.TestCase):
             installed = root / ".trellis/guru-team"
             result = preset.install_skill_packages(root, REPO, installed, {"codex", "claude"}, None)
             self.assertEqual(result["status"], "ok", result["conflicts"])
+            projections = preset.managed_source_projections(root, installed, {"codex", "claude"})
+            spec_root = Path(".trellis/spec/workflow")
+            shared = projections[spec_root / "issue-orchestration.md"].read_text()
             for package_id in IDS:
                 row, package, interface = self.package(package_id)
                 projected = root / ".agents/skills" / package_id
@@ -77,6 +80,22 @@ class InstructionOnlyPackageTests(unittest.TestCase):
                 runtime_package = installed / "skills/packages" / package_id
                 self.assertFalse((runtime_package / "tests").exists())
                 validate_instruction_package(runtime_package, row, interface, source=False)
+                public = discover(installed / "skills", package_id)
+                for relative in (public["invocation"]["entrypoint"], public["input"]["contract"]):
+                    expected = (package / relative).read_bytes()
+                    self.assertEqual((runtime_package / relative).read_bytes(), expected)
+                    self.assertEqual((projected / relative).read_bytes(), expected)
+
+                # Resolve the core's cross-spec link through the managed target paths.
+                entry = (projected / public["invocation"]["entrypoint"]).read_text()
+                shared_stop, _ = re.findall(r"`(## Conditional [^`]+)`", entry)
+                core, _ = shared.split(f"\n{shared_stop}\n")
+                links = re.findall(r"\]\((workflow-contract\.md)#([^)]+)\)", core)
+                self.assertIn(("workflow-contract.md", "interaction-budget"), links)
+                for filename, anchor in set(links):
+                    contract = projections[spec_root / filename].read_text()
+                    headings = re.findall(r"^## (.+)$", contract, re.M)
+                    self.assertEqual([h.lower().replace(" ", "-") for h in headings].count(anchor), 1, anchor)
                 self.assertFalse((root / ".codex/skills" / package_id).exists())
                 self.assertFalse((root / ".claude/skills" / package_id).exists())
             for relative in (".agents/skills", ".claude/skills"):

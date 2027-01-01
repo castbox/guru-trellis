@@ -128,8 +128,9 @@ the AI completes the semantic gate before any persistent Git write. It then
 displays the exact branch, prior task HEAD, operation-scoped old/new pair,
 candidate tree, commit message, and the fact that no push or remote mutation
 will occur. A post-review continuity action also displays the prior full-review
-commit. Current-dialogue confirmation authorizes only that displayed invocation
-and is not included in any request, result, checkpoint, or DTO.
+commit. Current-dialogue confirmation under
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` authorizes only
+that displayed invocation and stays out of requests, results, checkpoints and DTOs.
 
 `execute-base-reconciliation` is package-private. It requires a uniquely
 branch-bound task worktree at the exact prior task HEAD and binds the
@@ -240,7 +241,7 @@ unimplemented business scope is not a prerequisite and receives no Check pass.
 After the baseline semantic gate, display the exact Task/Delivery, branch,
 prior HEAD, live operation pair, `MERGE_HEAD`, selected paths, tree/digest,
 message, parent order `[prior_task_head,new_base_head]` and zero remote effects.
-Only current-dialogue confirmation permits the persistent Git invocation.
+Confirm this Git invocation under Interaction Budget before writing.
 No authorization is present in a request, schema, result or checkpoint.
 
 `execute-base-reconciliation` rechecks the branch-bound Task/Delivery, selected

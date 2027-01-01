@@ -42,7 +42,8 @@ and live PR facts, then complete the six-dimension semantic review.
 
 `delivered` requires one dialogue-local confirmation for the displayed
 repository, PR, expected head, merge method, subject, body, and action identity.
-After confirmation invoke the sole public transaction entry:
+Apply Interaction Budget to that preview, including any matching second
+segment, before invoking the sole public transaction entry:
 
 ```bash
 scripts/invoke.sh --input <ready-for-merge.json> \

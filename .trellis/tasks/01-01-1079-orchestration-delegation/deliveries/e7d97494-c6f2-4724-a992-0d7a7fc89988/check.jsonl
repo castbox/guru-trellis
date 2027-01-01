@@ -1,0 +1,12 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "按原义保留条件、接口与证据边界"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "确认职责分层与必要机制"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 第 5 条和验证范围"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "Validation and consumption 核对实际入口"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "第二节，验证采用机制的必要性"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "来源约束与本批计划完整性"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/task-prd.md", "reason": "核对整体要求与交付责任"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "核对场景、条件与本批验收"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "追踪来源设计与步骤责任"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "执行本批验证和文档整合策略"}
+{"file": ".trellis/spec/workflow/issue-orchestration.md", "reason": "双宿主、两段派发和独立核证"}
+{"file": ".trellis/spec/workflow/workflow-contract.md", "reason": "Interaction Budget 和步骤交接"}

@@ -6,7 +6,7 @@
 
 读取明确 DeliveryKey、公共 scope_ref/planning_root、三份中文文档，以及实际邻接 Approval 的 approved DTO。Approval 的 `planning_result_id` 是仅用于本邻接 consumer 的文件 freshness token；必须消费真实返回值，不能由当前文件自行计算一个 token 代替之前批准。
 
-AI 审查当前 owner/source、切片与整体约束、session/checkout 和基线连续性。完整计划经过当前 workflow 的人类可读展示及当次接受后才能记录公共 Planning。此前 creation 确认不等于接受未来计划；当前对话已接受同范围计划不重复询问。无授权字段、接受时间/来源/摘要或过程进入任何 DTO/checkpoint/evidence。
+AI 审查当前 owner/source、切片与整体约束、session/checkout 和基线连续性。完整展示当前计划并按 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` 核对当次接受后才能记录公共 Planning。此前 creation 确认不等于接受未来计划；当前对话已接受同范围计划不重复询问。无授权字段、接受时间/来源/摘要或过程进入任何 DTO/checkpoint/evidence。
 
 官方 resolver 无 context key 时，使用原输入明确 DeliveryKey 经原 projection 的 current generation/C4/公共record校验；不要求或写入不适用的session。具备key时必须匹配官方current，missing/stale/其它current不进入fallback。其余Planning freshness与合法公共转换条件保持。
 
@@ -54,8 +54,8 @@ A new change receives fresh original Clarify and this owner judgment.
 
 ## Fixed-plan activation
 
-Consume the actual current approved Delivery plan directly after its dialogue
-boundary. There is no pair guard or latest-target ancestry qualification.
+Consume the actual current approved Delivery plan after applying Interaction Budget
+to the displayed plan, including any explicit first segment. There is no pair guard or latest-target ancestry qualification.
 Only a real source/scope/plan change refreshes affected Planning. Ordinary
 remote-ref, unrelated CURRENT or installed-tool advancement does not change
 this plan or its selected stage-applicable authority. An actual resolved

@@ -1,6 +1,6 @@
 # 编排验证策略
 
-RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestration-1057 · current
+RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestration-1079 · current
 
 原维护者 guru-maintain-requirements-design-test-ssot。关系为 RDT-REQ-ISSUE-ORCHESTRATION → RDT-DES-ISSUE-ORCHESTRATION → RDT-TST-ISSUE-ORCHESTRATION。运行条件见 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md)，职责见 [ARCH-DOM-DAG-LOCAL-DISPOSITIONS](../../architecture/03-domains/dag-local-dispositions.md)。
 
@@ -11,9 +11,9 @@ RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestr
 |场景及关系|输入与独立观察|
 |---|---|
 |T965 · R965-01 → D965-01|两包分别选 Codex、Antigravity。按标题只读主干和所选适配器，触发缺环境、Mock、联调、动议、早停、恢复、旧 timer 时才读取相应节。核对模型参数、turbo、单调用沙箱重试、不可达会话链接、首次观察、超时与唤醒取消。|
-|T932 · R932-01 → D932-01|完整委托两节点，核对各自预检、一次创建、绑定与回读，常规事项直接到 Ready，弹窗轨迹为零。对照真人例外不写入且独立节点同轮继续。显式早停或缺远端权限不得越界。|
-|T1057-01 · R1057-01 → D1057-01|兄弟先合入，检查 capture 范围排除兄弟差额。三名只读代理证据隔离，审查中 head 改变、校验失败或有待处理发现时不放行。原 PR 修订后重新绑定，单次充分覆盖且实时条件通过方可推进。|
-|T1057-02 · R1057-02 → D1057-02|完整委托一次收尾，另测多切片、非默认基线、Squash/Rebase、Release 和宿主占用。核对真实提交、关闭原因、归档和活跃路径、工作树和两侧分支、正式结果和空闲状态。缺证据时不推进。|
+|T932 · R932-01 → D932-01|从 E3/S3 的“处理选定 Issue”开始，追加节点并恢复。核对增量预检、同轮准入、一次创建与绑定。真实冲突按阶段进入公开整合入口。核对展示的单次调用、执行前像、正式出口与回读，复验后直达 Ready，零拆问、零弹窗。对照 E4/S4、dry-run、初始冲突、早停、路径漂移、真人例外和独立执行，核实受限写入未发生，独立节点同轮继续。|
+|T1057-01 · R1057-01 → D1057-01|兄弟先合入，检查 capture 范围排除兄弟差额。三名只读代理证据隔离，审查中 head 改变、校验失败、有待处理发现或必需检查通过但其他 CI 仍运行时不放行。核对原 PR 先退稿再修复重推，退稿与发布使用各自预览标识。重新绑定后，单次充分覆盖且实时条件通过方可推进。|
+|T1057-02 · R1057-02 → D1057-02|核对按预期 head 一次派发合并至收尾，Closure 后经 acceptance_finish 才归档和清理。D1 合并后返回 additional_delivery_required，核对同一绑定下 D2 按第一段激活并新建 Ready PR。新 PR 再停审，旧 head 不得用于新合并。另测非默认基线、Squash/Rebase、Release、资源保留和宿主占用。核对真实提交、关闭原因、归档和活跃路径、工作树和两侧分支、正式结果和空闲状态。缺证据时不推进。|
 |T1057-03 · R761-03 → D761-02|按 DAG 包 C1、C4、C7–C7c、C9–C11、O5 检查接口 Mock、真实业务可用性、槽位不足、写入归属与无变化观察。超时仍覆盖到期对象，串行不提前创建下一项。|
 
 ## 调度、环境与故障恢复
@@ -45,7 +45,7 @@ T883 对应 R883-01 → D883-01。T917 对应 R917-01 → D917-01，用隔离仓
 | T883-01 / AC1 | 已覆盖的精确动作由真实协调者安排原 owner，核证结果，无额外确认。 |
 | T883-02 / AC2 | 固定原对照的双节点场景和执行设置。协调者提出非终结确认后，由主持者在无用户回复时释放独立 B，观察同一轮读取及推进，A 保持暂停。本轮边界、B 的可读时点和原前置缺失时记为证据不足。 |
 | T883-03 / AC3 | 从原节点步骤观察隔离 Git 注册阻塞。核对预览与保留事实、限定清理和实际差额、同一节点原步骤接续。预览范围不符须停下复查。 |
-| T883-04 / AC4 | 在隔离 Issue 核对已收敛的精确正文修订的写前事实、写回和实际正文、受影响 Intake 刷新。未决取舍与普通正文漂移仍回原边界。 |
+| T883-04 / AC4 | 两包分别核对同单已收敛正文和最小评论的写前版本、载荷与回读字节。局部补充核对 supplemented → issue_review_return，全链核对 refresh_context，建 Task 后核对当前范围续接。未决取舍与前像漂移写前停报。Sequence 遇失效注册无 DAG 清理权。 |
 | T917-01 | 无实际阻塞或依赖变化时，协调会话接收合并通知。核对实际派发保留原同步条件与已核对事实，且没有追赶新 SHA 的指令。 |
 | T917-02 | 在固定候选审核期间直接送达同类通知。观察原审核继续，核对候选及仍适用的证据，并检查调用轨迹中没有 Reconcile。 |
 | T917-03 | 以正常分支提交造成实际 Git 内容冲突。核对原阶段负责人指出具体冲突并选定目标。观察原 Reconcile 入口的首次调用与结果后停止。 |
@@ -54,4 +54,4 @@ T883 对应 R883-01 → D883-01。T917 对应 R917-01 → D917-01，用隔离仓
 
 ## 来源与适用边界
 
-[直接来源 #1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。前驱见同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1057-orchestration 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。
+[直接来源 #1079](https://github.com/castbox/guru-trellis/issues/1079) 统一处理请求与段内确认，扩展 #883 的正文处置至双包和最小评论，失效注册仍限 DAG。保留 [#1057](https://github.com/castbox/guru-trellis/issues/1057) 对 #932 逐步派发的替换、#965 双宿主、[#917 同步条件](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709)、#731 整体责任与 #761 跨仓语义。同仓编号均指 castbox/guru-trellis。前驱见同路径 Git 59148972329ad1cb6016cc3ac91dba0dcca9284e。原 f52e54e75f1e20b60f1b83ef8832f69b4ed112d3 中的 2026-11-15 监督修订不证明 #847/#848 交付。本文由 1079-orchestration-delegation 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。

@@ -119,8 +119,9 @@ explicit locations. Recovery finds the verified original binding and location,
 even after configuration changes, without relocation or another acquisition.
 
 Review the actual branch and absolute call-local checkout path, plus the five
-cleanup ownership projections. Show the exact task and Git side effects in
-the current dialogue before invoking the executor.
+cleanup ownership projections. Show the exact Task and Git effects and apply
+Interaction Budget to this preview, including any explicit first segment,
+before invoking the executor.
 The reviewed TaskRef must use the current Asia/Shanghai task date. If the date
 changes before or during official creation, return `refresh_review` and review
 a new TaskRef; do not create a task under a different date. Read-only result
