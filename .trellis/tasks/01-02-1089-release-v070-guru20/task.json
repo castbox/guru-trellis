@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0",
+  "id": "1089-release-v070-guru20",
+  "name": "1089-release-v070-guru20",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1089,
+    "disposition": "reference_only"
+  },
+  "title": "发布准备 Guru Trellis v0.7.0-guru.20",
+  "description": "按 Issue #1089 与仓库私有发版合同执行 v0.7.0-guru.20 阶段一准备：D1 更新可分发扩展版本、升级目标常量/Schema/示例与三份公开 README 并验证；D2 合入 D1 后通过 guru-upgrade-tools source_locked 完成本仓正式采用。",
+  "dev_type": null,
+  "scope": "Stage 1 preparation for v0.7.0-guru.20 (D1 distributable source + D2 source_locked dogfood adoption, reference_only to #1089)",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2027-01-02",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/prd.md",
+    "revision": "sha256:6281dbe8019ae82d03e2892a0b910fe87e70d0ef8fd964665e9377462e7f9be4"
+  },
+  "deliveries": [
+    {
+      "id": "d5329675-2772-445e-b6eb-2a6b054b7f4c",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/prd.md",
+          "revision": "sha256:6281dbe8019ae82d03e2892a0b910fe87e70d0ef8fd964665e9377462e7f9be4"
+        },
+        "anchors": [
+          "REQ-01",
+          "REQ-02",
+          "REQ-03",
+          "AC-01",
+          "AC-02"
+        ]
+      },
+      "planning_root": "deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c/design.md",
+        "revision": "sha256:081af17f6d116f7a03231f47e01eee765e47203b8c8226470dacd1be0384ca6c"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:27471955-f2f1-4b68-9902-076bf500996c",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/prd.md",
+              "revision": "sha256:6281dbe8019ae82d03e2892a0b910fe87e70d0ef8fd964665e9377462e7f9be4"
+            },
+            "anchors": [
+              "REQ-01",
+              "REQ-02",
+              "REQ-03",
+              "AC-01",
+              "AC-02"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c/design.md",
+            "revision": "sha256:081af17f6d116f7a03231f47e01eee765e47203b8c8226470dacd1be0384ca6c"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c/prd.md",
+              "revision": "sha256:22cd0d22a1e680346fc277a6078df5d8876d4d412758ca5ea51863d4db884d5e"
+            },
+            {
+              "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c/design.md",
+              "revision": "sha256:081af17f6d116f7a03231f47e01eee765e47203b8c8226470dacd1be0384ca6c"
+            },
+            {
+              "locator": ".trellis/tasks/01-02-1089-release-v070-guru20/deliveries/d5329675-2772-445e-b6eb-2a6b054b7f4c/implement.md",
+              "revision": "sha256:358bb8f0e71ae0891953e1c3741172f09dc691b7ece771ff581b4d901555cabd"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}
