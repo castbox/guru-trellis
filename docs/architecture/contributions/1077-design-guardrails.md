@@ -8,7 +8,7 @@
 
 ## 拟写范围
 
-docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-design-constitution-v2，第四项 non-speculative-low-coupling / 无投机机制与低耦合。保留其余四项、真实兼容、六个 C466 场景与原修订路由。同步 00-foundation/baseline.md、01-current/system.md 的首部和 ARCH-CUR-012/050、06-governance/change-contract.md 与 .trellis/spec/architecture/baseline-usage.md。保留原生审批、九项关注点和九维审查。跨栈清单由 preset 唯一规范维护。保留 #986 当时的 9 类负向信号，#1077 在现行规范中补充第十类。按适用版本读取旧记录。
+docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-design-constitution-v2，第四项 non-speculative-low-coupling / 无投机机制与低耦合。保留其余四项、真实兼容、六个 C466 场景与原修订路由。同步 00-foundation/baseline.md、01-current/system.md 的首部和 ARCH-CUR-012/050、03-domains/ownership.md 的首部不变量、06-governance/change-contract.md 与 .trellis/spec/architecture/baseline-usage.md。保留原生审批、九项关注点和九维审查。跨栈清单由 preset 唯一规范维护。保留 #986 当时的 9 类负向信号，#1077 在现行规范中补充第十类。按适用版本读取旧记录。
 
 ## 项目检查
 
