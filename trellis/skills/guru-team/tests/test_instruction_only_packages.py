@@ -126,7 +126,12 @@ class InstructionOnlyPackageTests(unittest.TestCase):
                 core, appendix = shared.split(f"\n{shared_stop}\n")
                 main, optional = local.split(f"\n{local_stop}\n")
                 self.assertIn("\n## Core Execution Spine\n", core)
-                self.assertIn("\n### Quiet Notifications\n", core)
+                core_headings = set(re.findall(r"^### .+$", core, re.M))
+                self.assertIn("### Quiet Notifications", core_headings)
+                self.assertIn("### Overall Responsibility And Active Unblocking", core_headings)
+                self.assertRegex(appendix, re.compile(
+                    r"^### Supported Workflow Recovery And Interruption Resume$", re.M
+                ))
                 exits = re.findall(r"^\| `([a-z_]+)` \|", main.split("## Public Conversation Contract")[1], re.M)
                 self.assertCountEqual(exits, [item["exit_id"] for item in public["outputs"]])
                 self.assertEqual(shared_stop, "## Conditional Reference Appendix")

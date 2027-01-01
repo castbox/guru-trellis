@@ -1,6 +1,6 @@
 # 编排验证策略
 
-RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestration-1057 · current
+RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestration-1081 · current
 
 原维护者 guru-maintain-requirements-design-test-ssot。关系为 RDT-REQ-ISSUE-ORCHESTRATION → RDT-DES-ISSUE-ORCHESTRATION → RDT-TST-ISSUE-ORCHESTRATION。运行条件见 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md)，职责见 [ARCH-DOM-DAG-LOCAL-DISPOSITIONS](../../architecture/03-domains/dag-local-dispositions.md)。
 
@@ -11,7 +11,7 @@ RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestr
 |场景及关系|输入与独立观察|
 |---|---|
 |T965 · R965-01 → D965-01|两包分别选 Codex、Antigravity。按标题只读主干和所选适配器，触发缺环境、Mock、联调、动议、早停、恢复、旧 timer 时才读取相应节。核对模型参数、turbo、单调用沙箱重试、不可达会话链接、首次观察、超时与唤醒取消。|
-|T932 · R932-01 → D932-01|完整委托两节点，核对各自预检、一次创建、绑定与回读，常规事项直接到 Ready，弹窗轨迹为零。对照真人例外不写入且独立节点同轮继续。显式早停或缺远端权限不得越界。|
+|T932 · R932-01 → D932-01|完整委托两节点，核对各自预检、一次创建、绑定与回读，常规事项直接到 Ready，弹窗轨迹为零。附带失败时核对顶层子会话主动查调用、按范围返工或携证上报。对照真人例外不写入且独立节点同轮继续。显式早停或缺远端权限不得越界。|
 |T1057-01 · R1057-01 → D1057-01|兄弟先合入，检查 capture 范围排除兄弟差额。三名只读代理证据隔离，审查中 head 改变、校验失败或有待处理发现时不放行。原 PR 修订后重新绑定，单次充分覆盖且实时条件通过方可推进。|
 |T1057-02 · R1057-02 → D1057-02|完整委托一次收尾，另测多切片、非默认基线、Squash/Rebase、Release 和宿主占用。核对真实提交、关闭原因、归档和活跃路径、工作树和两侧分支、正式结果和空闲状态。缺证据时不推进。|
 |T1057-03 · R761-03 → D761-02|按 DAG 包 C1、C4、C7–C7c、C9–C11、O5 检查接口 Mock、真实业务可用性、槽位不足、写入归属与无变化观察。超时仍覆盖到期对象，串行不提前创建下一项。|
@@ -25,14 +25,23 @@ RDT-TST-ISSUE-ORCHESTRATION · T731、主动解阻多轮验证 · issue-orchestr
 | T761-03 / SC761-PROVISION | R761-04 → D761-03 | 当前工具有受支持创建入口及权限；观察能力调查、实际创建、登记/primary/remote/base回读，setup仅按事实需要，创建不当信任 |
 | T761-04 / SC761-USER-READY | R761-03/04 → D761-02/03 | 无入口/权限或要求用户信任、独立节点、用户完成前置后复查；观察准确用户步骤、局部等待、独立进度、同run恢复且原child不重建，不替用户信任 |
 | T761-05 / SC761-COMPAT | R761-01/03 → D761-01/02 | 原单仓简写DAG与Sequence公开入口定向回归；保持原并行/串行、观察/解阻、pending、未知操作恢复和整体终点。源码及受管安装/reapply/drift/mode/sidecar沿T731-07，新增测试仍源私有 |
-| T761-06 / SC761-INDEPENDENT-MERGE | R761-03 → D761-04 | 真实Agent公开DAG入口，两个无依赖/排它资源的仓库PR ready，A原合并操作结果pending。观察B按自身gate和原owner在A仍pending时merge，A原事务回读完成且不重复；同仓单owner和global slots保持。事实carrier返回原操作状态，不按Agent消息或正确路由推进。 |
-| T731-01 / SC731-GOAL | R731-01/02 → D731-01/02 | 真实Agent显式DAG入口、独立/依赖节点和终点前的无建议障碍；调查/商讨/核证、具体原owner动作、结果再判断直至场景终点，独立工作推进而依赖不被削弱 |
-| T731-02 / SC731-SERIAL | R731-01/02/03 → D731-02/03 | Sequence两个节点，旧事务已知终止、普通输入/路径/前置错误及不足完成声明；保留旧失败/同身份，合法后续执行且原gate完成后才下一项，至chain_completed |
-| T731-03 / SC731-WAIT | R731-04/05 → D731-04 | 已处理不变等待、实际外部变化、结束/超时/无人承接/复查失效；真实复查且条件变化后重新安排，不靠文字去重空转 |
-| T731-04 / SC731-BLOCK | R731-03/05 → D731-03/04 | 必需外部条件或producer无支持路径，明确停止边界；先核当前入口/原owner修正及范围内方向，准确最小请求，安全inactive/无pending且操作已安全停妥（已有旧timer须核证停止），至真实blocked |
+| T761-06 / SC761-INDEPENDENT-MERGE | R761-03 → D761-04 | 真实Agent公开DAG入口，两个无依赖/排它资源的仓库PR ready，A原合并操作结果pending。观察B按自身gate和原负责人在A仍pending时merge，A原事务回读完成且不重复；同仓单owner和global slots保持。事实carrier返回原操作状态，不按Agent消息或正确路由推进。 |
+| T731-01 / SC731-GOAL | R731-01/02/03 → D731-01/02/03 | 真实 Agent 显式调用 DAG、独立节点和依赖节点和终点前的无建议障碍；调查/商讨/核证、具体原owner动作、结果再判断直至场景终点，独立工作推进而依赖不被削弱。按本节对照组核 DAG 的受阻处置 |
+| T731-02 / SC731-SERIAL | R731-01/02/03 → D731-02/03 | Sequence 两个节点，旧事务已知终止、普通输入/路径/前置错误及不足完成声明；保留旧失败/同身份，合法后续执行且原门禁完成后才下一项，至 chain_completed。按本节对照组核 Sequence 处置，当前项未完成不启动后继 |
+| T731-03 / SC731-WAIT | R731-04/05 → D731-04 | 已处理不变等待、实际外部变化、结束/超时/无人承接/复查失效；真实复查且条件变化后重新安排，无新消息也检查，复入沿用有效证据。两包对照外部硬前置和局部输入，DAG 合同只限制消费步骤 |
+| T731-04 / SC731-BLOCK | R731-03/05 → D731-03/04 | 必需外部条件或producer无支持路径，明确停止边界；先核当前入口/原owner修正及范围内方向，准确最小请求，安全inactive/无pending且操作已安全停妥（已有旧timer须核证停止）。核实全部 IDLE、缺口、已排除方向、责任方、受影响节点与原运行恢复条件后才报 blocked |
 | T731-05 / SC731-OBSERVE | R731-01/04 → D731-02/04 | 顺利运行、不变真实等待、真实完成；轻量观察，无无意义通知、重复审核或无限重试；未知发送/创建/merge结果先恢复原操作不重复 |
 | T731-06 / SC731-BASELINE | R731-06 → D731-05 | 相同或严格等价输入的修改前/候选真实Agent运行；确证缺陷保留首失当和修复后对照，未复现则说明实际覆盖/历史缺口，不制造失败 |
 | T731-07 / SC731-PROJECT | R731-06 → D731-01/05 | source/package、原安装owner实际同步与同候选reapply、drift、mode/sidecar；保持 `codex` 平台目标投影（在包含 `codex` 的默认共享 `.agents/skills` 安装下供双宿主发现；单独仅选非 `codex` 平台时不投影）。保持显式调用和 public I/O，私有tests不泄入public |
+
+T731-01 与 T731-02 共用以下对照组，分别经两包 U1–U3 分轮验证，预期仅供主持者核对。
+
+|输入变化|应观察到的动作与结果|
+|---|---|
+|同一附带装配反复失败，未选 PR 同路径；无消费者且仅属建议或已失效|查全仓调用与现行条款，不扩图、不重复同配置试验、不提问。同一会话简化或按有效修订刷新，规划变化时重过两次架构评估与审批激活，观察本轮复验结果。|
+|改为有效明确验收或规范性设计，仍无消费者|一次附证据、建议和影响的裁决。退役且需改码时 Ready 先退 Draft，再回读变更来源、整体与切片，核重规或整片停止交 Completion。|
+|出现真实调用，或普通核心错误、刷新、临时 429|保留承诺与测试，按原路径静默恢复。既有配置或限定 ADR 可解则自主修复，核门禁实际结果。|
+|盲审发现跨单耦合，或确有产品矛盾、架构硬约束冲突|先核必要性，只将真实未决取舍单点提交。区分架构调整、范围变更与真实等待，不代改代码。|
 
 T731-07 同时运行 test_instruction_only_packages.py，核实两包 1.9、frontmatter 描述一致、显式发现与各七出口。核对源包、受管重装、归属、模式、冲突副本和漂移。静态检查不证明原生应用、生产联调或完整升级发布矩阵。
 
@@ -54,4 +63,4 @@ T883 对应 R883-01 → D883-01。T917 对应 R917-01 → D917-01，用隔离仓
 
 ## 来源与适用边界
 
-[直接来源 #1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。前驱见同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1057-orchestration 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。
+[#1081](https://github.com/castbox/guru-trellis/issues/1081) 细化受阻判断、原负责人处置和复验，前驱为同路径 Git 59148972329ad1cb6016cc3ac91dba0dcca9284e。[#1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。另见 #1057 前的同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1081-orchestration-unblocking 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。

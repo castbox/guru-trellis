@@ -1,6 +1,6 @@
 # 编排职责、证据和恢复
 
-RDT-DES-ISSUE-ORCHESTRATION · D731、DAG/Sequence协调闭环 · issue-orchestration-1057 · current
+RDT-DES-ISSUE-ORCHESTRATION · D731、DAG/Sequence协调闭环 · issue-orchestration-1081 · current
 
 原维护者 guru-maintain-requirements-design-test-ssot。关系为 RDT-REQ-ISSUE-ORCHESTRATION → RDT-DES-ISSUE-ORCHESTRATION → RDT-TST-ISSUE-ORCHESTRATION。运行条件见 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md)，职责见 [ARCH-DOM-DAG-LOCAL-DISPOSITIONS](../../architecture/03-domains/dag-local-dispositions.md)。
 
@@ -34,7 +34,7 @@ auto_started 交付正式或待决绑定与即时观察条件。Sequence 每次�
 
 ## D932-01 / CON932-TASK-CREATION：单节点段内执行
 
-对应 R932-01。四段提示限定本单目标、执行段、约束和停机信号。原 Create Task 负责人核预检并完成覆盖范围内写入，协调者核对实际绑定。节点在普通文本中报告阶段、PR 和 head、检查与 CI 结果、待处理事项。首选方案按原门禁连续执行，未覆盖操作及直接人工要求仅暂停相应边界。
+对应 R932-01。四段提示限定本单目标、执行段、约束和停机信号。原 Create Task 负责人核预检并完成覆盖范围内写入，协调者核对实际绑定。节点在普通文本中报告阶段、PR 和 head、检查与 CI 结果、待处理事项。子提示要求顶层会话先核附带阻碍的调用方和范围，在本单简化派生方案或携证报告承诺冲突。首选方案按原门禁连续执行，未覆盖操作及直接人工要求仅暂停相应边界。
 
 ## D1057-01 / CON1057-REVIEW：固定范围的交叉盲审
 
@@ -56,19 +56,27 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## D731-02 / CON731-LOOP：目标与结果闭环
 
-每轮从当前终点和真实事实判断剩余义务。顺利路径轻量观察；障碍或不足声明触发具体缺口判断，再选择有依据调查、商讨、资源协调、原owner修正或适用独立审核。发出指令后仍接收结果，重新判断剩余目标。无现成建议时核当前可用能力、入口、前置和独立工作；不把调查动作本身当达成。
+按当前终点核对剩余义务。顺利时轻量观察。有缺口时按需调查、商讨、协调资源、要求原负责人修正或组织独立审核。缺少建议时主动查能力、入口、前置和独立工作。发出指令后再核结果。
 
-原正式gate仍由对应owner执行。协调者可以质疑、复核和组织review，不制造pass。普通技术选择在当前范围内处理，只有真实外部条件、未覆盖行动或用户决定才请求最小输入。
+命中 R731-02 时，协调者以仓库绑定的 gh 对照目标、现行 Issue 与修订，用 git 和 rg 追踪真实调用、注册和装配，核对失败结果与适用范围。明确省去步骤的影响，区分已接受硬前置、工作输入、派生耦合和失效引用。孤立的路径交集或空检索都不足以定性。
+
+在既有约束内将证据和可执行动作交回同一会话。范围与约束不变时，可简化仅由 advisory 或实现引出的无消费者机制，有调用的承诺保留测试并修根因。既有配置或限定 ADR 能解决时自主推进。常规报错、刷新及短时限流走原轻量路径。对无消费者但属明文验收或 design_constraint 的附带项，提出一次保留或退役请求。真实产品或硬约束冲突、硬前置取舍也只就未决事项提问。核原门禁结果和退出码，协调者不替原负责人写入或判通过。
 
 ## D731-03 / CON731-RECOVER：已知失败与不确定操作
 
-结果未知的发送/创建/merge先核原操作和真实记录，不能盲目重复。原事务已知终止且不可恢复时，保留旧失败，再由原owner核输入/路径/前置修正后的合法后续。保持同Issue/Task/Delivery、公开入口、停止条件和必要producer；不以恢复困难扩大到框架修复或直接证据替门禁。
+结果未知的发送/创建/merge先核原操作和真实记录，不能盲目重复。原事务已知终止且不可恢复时，保留首次失败和同一 Issue、Task、Delivery。原负责人核实修正输入、路径或前置后可用的公开入口。保留停止条件与必要 producer，不代修框架或替代门禁。
+
+开放的 Ready PR 需引入未经审核的改动时，原 Publication 先退 Draft 并回 implementing。按共享方法的 [Active Unblocking](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md#overall-responsibility-and-active-unblocking) 选择实际阶段入口。
+
+1. 规划未变时回实现，改装配后重验、提交和审核。实质机制改变时由原阶段返规划，经候选架构、方案、最终架构、审批和激活再验证。
+2. 双包在裁决改变来源时由原 Clarify 核原文、写回并回读。已有有效修订则直接按现行条款刷新。范围变化由 Clarify 确定处置，Author 更新根需求，Clarify 接受后原阶段负责人重绑 scope_ref 并重规，或整片停止后交 Completion。仅调整架构约束时走原 ADR 和规划，不误改来源。
+3. 复入时仅重核受影响结论和未决操作。D883-01 中验收不变的编辑例外仍只适用于 DAG。
 
 ## D731-04 / CON731-WAIT：等待和终局
 
-等待对象、责任方及复查条件在当前会话维护。实际外部条件和等待有效性优先于子会话文字是否变化；结束/超时/责任方退出/复查失效使旧等待不再足够，重新进入目标与缺口判断。通知去重不抑制事实复查。
+确认真实硬前置后，按决定有界等待、调整已获准的图或安全收口。当前会话记录等待条件、责任方及复查时点。实际外部条件和等待有效性优先于子会话文字是否变化；结束/超时/责任方退出/复查失效使旧等待不再足够，重新进入目标与缺口判断。通知去重不抑制事实复查。
 
-真无路径时只暂停实际受影响工作。DAG按原failure policy运行独立工作，Sequence保留当前位置。不存在可推进工作且解阻判断充分后，原settlement核证子会话和操作安全停妥；旧run已有timer须沿原生owner停止并回读；同run在具体条件补齐后恢复。保留当前用户停止条件和所有原权限边界。
+真无路径时只暂停实际受影响工作。DAG 按 failure_policy 处理独立工作，合同输入只限制消费步骤。Sequence 保留当前位置。不存在可推进工作且解阻判断充分后，按 Settlement And Resume 核证全部已准入会话安全 IDLE 和操作结清；旧计时器由原负责人停止并回读。条件补齐后恢复同次运行。保留当前用户停止条件和所有原权限边界。
 
 ## D883-01 / CON883-LOCAL-DISPOSITION：处置与观察的责任交接
 
@@ -85,4 +93,4 @@ R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## 来源与适用边界
 
-[直接来源 #1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。前驱见同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1057-orchestration 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。
+[#1081](https://github.com/castbox/guru-trellis/issues/1081) 细化受阻判断、原负责人处置和复验，前驱为同路径 Git 59148972329ad1cb6016cc3ac91dba0dcca9284e。[#1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。另见 #1057 前的同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1081-orchestration-unblocking 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。

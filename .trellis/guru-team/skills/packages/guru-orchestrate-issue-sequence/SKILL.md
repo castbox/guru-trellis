@@ -66,6 +66,8 @@ child on a stage result. Only full proof permits advancement.
 Use shared `issue-orchestration.md#quiet-notifications` behavior throughout.
 Observe every new formal child immediately. Keep bounded native observation
 active through waits. Recover unknown operations before any repeat.
+Use `issue-orchestration.md#overall-responsibility-and-active-unblocking`
+for disputed prerequisites, supported owner routes and block decisions.
 Recheck semantic sufficiency, obtain only necessary human decisions, validate
 objective results and return exactly one declared exit under the local
 [public conversation contract](references/chain-contract.md#public-conversation-contract).

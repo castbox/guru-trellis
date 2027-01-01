@@ -197,6 +197,7 @@ and prior narratives.
 [约束边界]
 只用普通会话文本向协调者单向汇报。全程禁止调用 request_user_input、request_user_input_async、ask_question 等阻塞弹窗工具。
 在既定业务目标内按首选方案处理工程取舍、本仓直接调用方适配、阻塞本单测试的同包存量夹具局部适配、单或多切片与专项限定 ADR。无关基线失败留证不扩写。无链外通知权限时标明未验证范围。在规划或 PR 说明依据。
+附带机制受阻或疑似依赖未选定外部改动时，先核实现行来源、`accepted_scope` 与仓内真实消费者；仅属方案或建议且无消费者的机制由同一会话按原阶段返工简化，涉及明文承诺或硬约束的冲突则连同查证证据报协调者。内部 worker 仍只按原合同上报规划外观察。
 保留目标仓验收与语义门禁。不改 Guru Trellis 工作流、Skill 包或受管脚本。包装异常、证据过期或输出丢失时按 Supported Workflow Recovery 由原 owner 走受支持的底层入口、刷新或恢复。不得跳过门禁或伪造产物。
 真实未决产品冲突、目标仓直接真人例外或无受支持路径的硬阻塞仅暂停受影响动作，向协调者报告。必需 producer 缺失且无法恢复时保持 fail-closed。
 
@@ -282,34 +283,144 @@ silence routine progress.
 
 ### Overall Responsibility And Active Unblocking
 
-Keep responsibility through completion, a verified explicit stop or genuine
-block. Track the actual gap, owner and next observation in conversation.
+Own progress through completion, an explicit stop or a verified block.
+Check business necessity at the triggers below, then route the evidence to
+the same child for an in-scope fix or to the human for one real choice.
+For a failed step or unsupported claim, check the actual gap, affected work
+and original result. Distinguish an ordinary failure, a node obstacle, a valid
+wait and a whole-run block. If no recommendation exists, investigate a concrete
+supported direction: check facts, research a capability, discuss alternatives,
+coordinate an available resource or seek independent review. Track the gap,
+owner and next observation here. The original owner corrects its own work and
+gates. Smooth progress needs only normal observation and endpoint verification.
 
-When a child reports a failure, a block, no recommendation or an unsupported
-completion claim, identify the unmet requirement and affected work from
-current facts. A child statement is evidence to examine, not the coordinator's
-conclusion. Distinguish a failed step from a node obstacle, a valid external
-wait and a whole-run block. Check relevant inputs, paths, prerequisites, current
-supported entries, available capabilities and the original owner's actual
-result. The absence of a recommendation does not establish that no route exists.
-Follow a concrete supported investigation direction when the facts provide one.
+#### Check Business Necessity
 
-Choose useful action for that gap: remind the owner of a missed obligation,
-inspect facts, research the relevant capability, discuss alternatives with the
-owner, coordinate an available resource, challenge unsupported claims, or use
-the applicable independent review. Require the original owner to correct its
-implementation, finding, gate or closeout result when needed. These are tools
-for judgment, not a fixed sequence of questions or approvals on every cycle.
-Smooth progress needs only its normal observation and endpoint verification.
-Do not implement the Issue yourself or fill in another owner's formal pass.
+**Boundary.** Use this check when any of these conditions applies:
 
-After a disposition, observe its actual execution and result, compare that
-result with the gap, and decide the next supported action. A sent suggestion,
-accepted recommendation or investigation request is not evidence that the
-obstacle is resolved. Continue while an in-scope direction has a factual basis.
-Do not repeat a failed configuration without a changed premise, experiment
-indefinitely, or reopen satisfied gates without a relevant change. Preserve
-real human stop conditions and all existing side-effect boundaries.
+- A child claims an unselected external Issue or PR blocks it, or the coordinator
+  is about to declare an external prerequisite or propose a membership or order change.
+- The same ancillary tool, migration or non-core wiring fails again with no changed premise.
+- No supported route appears to remain and the coordinator is about to accept a
+  block, establish an external wait or escalate to the human.
+- The pre-merge blind review identifies a mechanism with no consumers or coupling across Issues.
+
+For an ordinary core code or test failure with a known cause, a known gate
+refresh or a temporary 429, use the lightweight original-owner route under
+[Current Disposition](#current-disposition) and keep routine work quiet.
+
+**Action.** Use repository-bound read-only `gh`, `git` and `rg` to compare the
+original business goal, effective Issue and revisions, `accepted_scope` and
+first relevant failure. Identify whether the step serves an explicit acceptance
+commitment, a normative `design_constraint`, an `advisory` suggestion or a local
+implementation choice. Trace consumers across the target repository through
+actual entry points, registration and wiring. A single empty search does not
+prove absence. Ask which committed supported scenario would fail without the
+step or mechanism. If evidence is incomplete, inspect the specific missing fact.
+
+Classify an asserted external dependency from that evidence:
+
+| Class | Effect |
+| --- | --- |
+| Accepted hard prerequisite | Keep the prerequisite. Verify its actual completion condition. |
+| Work-scoped input | Hold only the consuming work, for example work that needs an interface contract or integration sample. |
+| Coupling introduced by the current design | Assess the original owner's in-scope path to remove it. |
+| Obsolete reference | Use the effective revision or the retirement already decided. Do not revive the old dependency. |
+
+A PR touching the same path is insufficient to establish a hard prerequisite
+or justify changing the selection. Keep live Issue, consumer and failure evidence
+in the conversation. Use it to send one precise owner action, present one
+specific choice, or substantiate the remaining gap.
+
+#### Route To The Original Owner
+
+If an ancillary step has no real consumers but remains explicit in current
+acceptance or a normative constraint, take the **Human choice** route once to
+decide whether to retire or retain it. Do not keep troubleshooting it by default.
+
+**Within the current rules.** When commitments, normative constraints and
+`accepted_scope` stay unchanged, the same child can remove a consumerless design
+choice or `advisory` mechanism, apply an effective revision or use existing
+configuration or a scoped ADR, without asking the human. For a committed
+capability with real consumers, the same child keeps acceptance and tests and
+fixes the root cause within the Issue. Preserve direct-human exceptions.
+
+**Precondition for rework.** If an open Ready PR needs changes to its reviewed
+candidate, the same child first uses `guru-publish-task-delivery:delivery_return_to_draft`.
+Verify Draft and `phase="implementing"` before editing or moving to Planning.
+
+If the approved plan stays valid, use the shortest implementation path. Stay
+in `implementing` or return there from `checking`/`reviewing` through
+`guru-review-branch`'s `implementation_required`. Recheck affected tests,
+commit and repeat the required reviews.
+
+If the plan needs rework without a scope change, use the actual original route:
+
+| Current step | Rework route |
+| --- | --- |
+| `implementing` | `delivery.py rework --input` with `"target_role": "planning"`, then `guru-author-task-plan:delivery_content_revision`. |
+| `checking` or `reviewing` | `guru-review-branch` `planning_stale(reapprove_plan)` into `guru-author-task-plan:delivery_approval_revision`. |
+| Publication preparation with no open Ready PR, for a delivery policy gap | `guru-publish-task-delivery:delivery_prepare_publication` `planning_revision_required` into `guru-author-task-plan:delivery_delivery_plan_revision`. |
+| `planning` | `guru-author-task-plan`: `delivery_content_revision`, `delivery_architecture_conflict_resolution` or `delivery_approval_revision` for the actual gap and original result. |
+
+For a substantive mechanism change, take Author's `requirements_ready` through
+`guru-maintain-architecture-baseline:delivery_task_impact_sync` with
+`stage="planning"` and `planning_purpose="candidate_assessment"`. Then use
+`guru-author-task-plan:delivery_solution_planning`. Take `plan_ready` through
+the same Architecture entry with `planning_purpose="final_plan"`, then
+`guru-approve-task-plan` and `guru-activate-delivery`. Verify affected tests and
+gates. For a non-Guru target, use its own equivalent original owners and gates.
+
+**Human choice.** If resolving the obstacle requires changing an explicit
+effective commitment or normative constraint, resolving a real product or
+architecture conflict, or choosing how to handle a verified hard prerequisite,
+present the evidence, recommended action and exact effect on the commitment,
+scope and selection or order once. Apply
+[Confirmation While Independent Work Remains](#confirmation-while-independent-work-remains).
+Zero consumers alone does not authorize changing an explicit commitment.
+
+- **Retire or revise a commitment or scope.** Give the decision to the same
+  child. Apply the Ready PR precondition above when changes to the reviewed
+  candidate are needed. If a Direct Source Issue body must change, the original
+  Clarify owner follows `issue-content.md` `issue_body_edit`: verify the live
+  preimage, execute repository-bound `gh issue edit` and read the result back.
+  If an effective revision already removed the item, verify and use it without
+  a second edit.
+- **Retain the commitment or change architecture only.** The same child fixes
+  the root cause. If the decision changes only a normative architecture
+  constraint, follow the target's original Architecture/ADR and Planning gates.
+- **Handle a true external prerequisite.** Keep acceptance intact. Use an
+  owned bounded wait, an explicitly authorized graph or order change, or safe
+  settlement according to the decision. Hold only the work the dependency
+  actually governs.
+
+When the effective change needs a Schema2 scope refresh, the same child uses
+the original Clarify direct invocation `delivery_active_task_scope_change` or
+`delivery_task_scope_revision`. Author `task_scope_requirements` updates the
+root `prd.md`. Clarify `task_scope_requirements_acceptance` performs
+`accept_scope` and returns the post-acceptance `scope_ready` with `task_key`.
+Use that result's `scope_action`:
+
+- If scope is unchanged, resume the current owner with applicable evidence.
+- For a retained slice, the implementation owner uses `delivery.py rework`
+  to bind the revised `scope_ref` and return from `implementing` to `planning`.
+  Other phases use the current owner's `delivery_scope_revision`: Activation
+  in `planning`, Branch Review in `checking`, and the actual interrupted
+  step in `reviewing` or `publishing`. Continue through
+  `guru-author-task-plan:delivery_active_task_scope_change` and the original
+  Planning, Architecture, Approval and Activation gates.
+- For whole-slice withdrawal, the implementation owner uses `delivery.py stop`
+  in `implementing`. In other phases the same stage-owner mapping uses
+  `delivery_scope_withdrawal`. Route `delivery_stopped` to
+  `guru-review-task-completion`. Keep historical results intact.
+
+**Signal.** Observe the same child through native bounded waits. Verify
+applicable source and scope readback, test exit codes and original gate results,
+including exit codes where exposed. An instruction alone does not resolve the
+gap. Continue while facts support an in-scope route. Do not repeat a failed
+configuration without changed conditions or reopen a gate without relevant
+change. Preserve the human's stop conditions and the target's side-effect
+boundaries.
 
 #### External Waits
 
@@ -404,8 +515,10 @@ same child for repair, revalidation and repush on the original open PR.
 For the new head recompute the fork point, recapture and repeat independent
 review covering prior closure, actual delta and affected consumers. One
 sufficient clean result suffices. No round quota or repeated unchanged clean
-review. On a real conflict, unsupported repeat failure or external blocker
-use Active Unblocking immediately.
+review. If the blind review finds a mechanism with no consumers or coupling
+across Issues, apply [Check Business Necessity](#check-business-necessity) before
+routing the finding. On a real conflict, unsupported repeat failure or external
+blocker, use [Active Unblocking](#overall-responsibility-and-active-unblocking).
 
 #### Fresh Merge Gate And Integration
 
@@ -526,12 +639,13 @@ Issues do not inherit a separate release/installer matrix.
 
 ### Settlement And Resume
 
-Before a terminal blocked exit, establish through the active-unblocking method
-that the requested endpoint is unmet and no permitted in-scope work can advance.
-Report the specific target gap, supported directions actually checked and why
-they cannot continue, the minimum missing condition and responsible party or
-real human choice, the resume condition, and affected nodes. Preserve completed
-results and validation limits. This requires a reasoned judgment from relevant
+Before a terminal blocked exit, apply [Active Unblocking](#overall-responsibility-and-active-unblocking),
+including its business necessity check. Verify that the requested endpoint is
+unmet and no permitted in-scope work can advance. Report the target gap,
+checked directions and why they cannot continue, the minimum missing condition
+and responsible party or real human choice, affected nodes and the same-run
+resume condition. Include the verified safe `IDLE` status of every admitted
+child. Preserve completed results and validation limits. This requires a reasoned judgment from relevant
 facts, not exhaustive theoretical options or a child's unsupported assertion.
 Apply the package's failure policy to unaffected work before whole-run settlement.
 
@@ -550,6 +664,8 @@ exits require full proof.
 Resume the same run after its concrete blocker is resolved or the human resumes
 a limited segment. Recover children, the selected base and unfinished completion
 obligations, revalidate affected proofs and resume native observation of those same owners.
+Reuse still-current necessity and dependency conclusions. If the effective
+source, consumers or prerequisite changed, reassess the affected conclusion.
 No new Task or fresh-base restart. Membership, dependency, completion-gate or resource changes
 need fresh semantic impact review and only their real human choices. Do not
 persist authorization during recovery.
@@ -794,7 +910,10 @@ availability.
 
 Diagnose from actual errors and live state before reporting a terminal block.
 A coordinator's invented endpoint is an interpretation error, not a Merge
-transaction failure. Recover the current human source and correct the reading.
+transaction failure. Recover the current human source and correct the reading. Apply the core
+[Active Unblocking](#overall-responsibility-and-active-unblocking) trigger and
+owner rules before accepting a prerequisite, escalating or settling. Reuse
+still-applicable evidence on same-run recovery.
 
 Use the current original owner's supported route: underlying entry for an
 unavailable overlay, original-producer refresh for stale evidence, semantic
