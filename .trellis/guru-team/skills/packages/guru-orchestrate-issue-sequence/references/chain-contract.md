@@ -44,8 +44,11 @@ Do not revive superseded references as gates.
 An included hard predecessor must occur earlier in the chain or already have
 fresh full completion proof. An external hard predecessor must independently
 pass the same current proof before launch and be rechecked before admission.
-If the supplied order contradicts a live prerequisite, report the exact conflict
-before creating a child. Do not reorder, add or skip Issues silently.
+Use `issue-orchestration.md#overall-responsibility-and-active-unblocking`
+before declaring an external prerequisite or proposing an order change.
+If a verified prerequisite contradicts the supplied order, report the exact
+conflict before creating a child. Do not reorder, add or skip Issues
+silently.
 
 Detect overlap by selected `repository + Issue`, including coordinators with
 different lists or ordering. Current context must prove ownership; a similar
@@ -57,10 +60,11 @@ Earlier Endpoint Compatibility and check the whole remaining order.
 
 ## Serial Advancement And Failure
 
-Use the shared method for child creation, async result recovery, active
-unblocking and wait validity. Follow dispositions through the current child's
-actual results; a failed step retains this position during supported recovery
-or a legal subsequent operation. Creation occupies the position before its
+Use the shared method for child creation, async result recovery, Active
+Unblocking and wait validity. Follow the chosen disposition through the current
+child's actual results. A work-scoped input holds only its consuming work within
+that Issue. Keep its position during that hold, supported recovery or a legal
+subsequent operation. Creation occupies the position before its
 tool call. An unresolved result never permits another creation. Bind the formal child and
 immediately snapshot it; later waits retain its native observation identity.
 

@@ -1,0 +1,11 @@
+{"file": ".trellis/spec/workflow/clear-technical-writing.md", "reason": "按完整写作规范保留行为和限制"}
+{"file": ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md", "reason": "完整核查责任与机制边界"}
+{"file": ".trellis/spec/workflow/quality-guidelines.md", "reason": "Test And Validation Value 第五项与编排验证范围"}
+{"file": ".trellis/guru-team/skills/packages/guru-review-change/references/review-method.md", "reason": "Validation and consumption 核实场景入口与观测"}
+{"file": ".trellis/guru-team/skills/packages/guru-maintain-architecture-baseline/references/adopted-mechanism-review.md", "reason": "第 2 节审查必要性和直接路径"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/references/planning-body.md", "reason": "整体与切片的规划依据"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/task-prd.md", "reason": "核对task-prd的承诺及责任"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-prd.md", "reason": "核对delivery-prd的承诺及责任"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-design.md", "reason": "核对delivery-design的承诺及责任"}
+{"file": ".trellis/guru-team/skills/packages/guru-author-task-plan/templates/delivery-implement.md", "reason": "核对delivery-implement的承诺及责任"}
+{"file": "docs/architecture/03-domains/dag-local-dispositions.md", "reason": "核对编排职责边界"}

@@ -39,8 +39,12 @@ actionable node can proceed, under `stop_dispatch`, or when a `dry-run`
 explicitly reports blocking preconditions. If an external prerequisite becomes
 unsatisfied after launch, apply the runtime failure policy.
 
-Conflicting product or architecture authority needs a human decision. A stale
-child summary is a discovery hint, not a change to accepted Issue scope.
+Use `issue-orchestration.md#overall-responsibility-and-active-unblocking`
+before declaring an external prerequisite or proposing a graph change.
+The shared method owns the evidence check and decision route. A stale child
+summary is a discovery hint and does not change accepted Issue scope. Only a
+verified hard prerequisite propagates as a completion constraint; a work-scoped
+input still holds only its consuming work.
 
 ## Membership And Repository Bindings
 
@@ -230,9 +234,10 @@ reuse complete current sections, and reload missing or uncertain text.
 
 Temporary model capacity, ordinary gate rework, and an owned bounded external
 wait retain their existing owner; they are not permanent node failure.
-Use the shared active-unblocking and wait-validity judgments before accepting
-a node's block. A failed step or missing recommendation does not by itself
-establish a node block or a terminal DAG result.
+Apply the shared Active Unblocking disposition and wait-validity judgment
+before propagating a node block. A failed step, missing recommendation or
+work-scoped hold does not by itself establish a node block or a terminal DAG
+result.
 
 For a genuine block, identify the node, failed requirement, and transitive
 completion descendants. Those descendants cannot start. Apply work-scoped
