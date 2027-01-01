@@ -5,9 +5,13 @@ description: Execute one bounded task-free change through AI-owned checkout suit
 
 # Guru Execute Task-Free Change
 
+- **Generate** — Identify the bounded edit, the affected contract and its actual callers.
+- **Boundary** — Keep writes in the selected checkout and stop if scope or risk changes.
+- **Verify** — Compare the actual diff and targeted caller results with the pre-write assessment.
+
 Before substantive output, read `.trellis/spec/workflow/clear-technical-writing.md`
 in full (using only brief progress or missing-path diagnostics until loaded) and
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md`. Read
+`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` in full. Read
 `.trellis/spec/workflow/workflow-contract.md#interaction-budget` before any
 confirmation, choice, or clarification, and load
 [references/contract.md](references/contract.md) before location selection or
@@ -25,14 +29,10 @@ suitability, perform only the bounded edit in a suitable linked non-base
 worktree, run risk-matched targeted checks, and complete post-write scope/risk
 review—while scripts only validate the AI-authored result and emit one typed exit.
 
-Because `task_free` skips Phase 1 formal planning, enforce
-`.trellis/spec/workflow/clean-design-and-anti-defensive-policy.md` symmetrically
-at **both pre-write suitability and post-write risk review**:
-
-Identify the affected contract, trace its real callers and verify their
-observable results with targeted checks. Apply every policy boundary to the
-edit and tests. Remove unsupported additions and coupling in this round,
-preserving required exceptions. Reassess any actual change in scope or risk.
+With no Phase 1 planning, apply all four policy boundaries at pre-write
+suitability and post-write risk review, including tests. Remove unsupported
+additions and coupling this round. Retain required exceptions and reassess
+any change in scope or risk.
 
 ## Qualification Applicability
 

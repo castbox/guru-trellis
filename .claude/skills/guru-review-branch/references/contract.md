@@ -2,6 +2,17 @@ Read and apply `.trellis/spec/workflow/workflow-contract.md#candidate-applicabil
 for shared candidate coverage, engineering facts and recovery. This package
 retains its own current judgment, formal result and action boundary.
 
+## Reading map
+
+Read each applicable section in full. Keep the [entry duties](../SKILL.md#provider-and-first-required-reads) and the selected profile's order.
+
+- `delivery_branch_review` → [execution preflight](#review-execution-conditions) before large reads, then [committed review](#single-post-commit-independent-review), [ordinary entry](#ordinary-entry), [fixed order](#fixed-baseline-reading-and-review-order), [both waves](#two-waves-and-three-perspectives) and [ordinary duties](../SKILL.md#ordinary-reviews).
+- `delivery_base_continuity` → [integration limits](#bounded-continuity) and [result](#continuity-result).
+- `delivery_promotion_reference_alignment` → [alignment](#promotion-reference-alignment) and [complete range](#fixed-complete-range-and-local-integration-coverage).
+- `delivery_archived_review` → [archive](#archived-review) and [read-only limits](../SKILL.md#archived-read-only-review).
+- `delivery_planning_stale_recovery` → [original rollback](#planning-rollback-and-recovery).
+- For scope changes and legacy maintenance read [role limits](#scope-and-legacy-boundaries), then [scope rules](#current-stage-scope-revision) or [legacy maintenance](legacy-maintenance.md) as applicable.
+
 ## Review execution conditions
 
 The actual reviewer checks its prelude, exact object locators and execution
@@ -148,6 +159,8 @@ engineering facts; adopt only applicable inputs/dependencies/tools/environment/
 parameters/definitions/expectations and state sources. Execute new, changed,
 missing or uncertain checks only. HEAD or reviewer changes alone require no rerun.
 
+## Planning rollback and recovery
+
 Planning omissions use planning_stale2.0. Current-scope repair uses
 planning_route=reapprove_plan with concrete revision_actions and no proposal_refs.
 Real scope change uses clarify_requirements and actual proposal_refs. Recorder
@@ -160,10 +173,16 @@ and reads this same retained checkpoint. Verify same key/B/H/candidate/scope/pla
 and cleared slots, then return the same handoff without rework/pass creation.
 Original #775 Check rollback recovery remains Check's explicit standalone entry.
 
+## Continuity result
+
 Continuity2.0 binds exact prior review, actual committed integration pair/tree
 and original resume target. It reviews bounded integration, never writes a new
 check or full_review and does not author full-review dimensions or two passing
-judgments. Its existing semantic result carries the bounded conclusion. Alignment2.0 requires real prior passed2.0, fixed base, current
+judgments. Its existing semantic result carries the bounded conclusion.
+
+## Promotion reference alignment
+
+Alignment2.0 requires real prior passed2.0, fixed base, current
 descendant commit and all actual Git delta. It is limited to verifiable promotion
 references/status, with no changed obligations or new claims. Original coverage
 plus delta and affected consumers must cover all B..H. For alignment use current nine-dimensional coverage
@@ -174,6 +193,8 @@ missing original coverage requires full review. Never reconstruct retired state.
 For `delivery_promotion_reference_alignment`, Publication consumes the
 new current full_review. Never relabel the old pass or a Phase 2 result.
 Keep check and full_review distinct and review all B..H coverage.
+
+## Scope and legacy boundaries
 
 Scope revision and withdrawal keep their independent semantic inputs and actual
 same-Delivery rework/stop duties. Both roles belong to this Skill. During checking
@@ -352,7 +373,7 @@ existing recorder, checker and public invocation for both results.
 
 ### Ordinary Entry
 
-Use delivery_branch_review2.0 with the exact committed candidate, fixed base and initial/fresh-final intent. TaskCommit supplies identity; live Git and public Candidate establish content applicability.
+Use delivery_branch_review2.0 with the exact committed candidate, fixed base and `review_intent=initial_review|fresh_final_review`. TaskCommit supplies identity; live Git and public Candidate establish content applicability.
 
 Workflow and standalone mode use the same eight preconditions: runtime,
 workspace, task identity, the committed DTO plus live Git, the current Issue

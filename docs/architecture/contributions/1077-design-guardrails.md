@@ -8,7 +8,7 @@
 
 ## 拟写范围
 
-docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-design-constitution-v2，第四项 non-speculative-low-coupling / 无投机机制与低耦合。保留其余四项、真实兼容、六个 C466 场景与原修订路由。同步 00-foundation/baseline.md、01-current/system.md 的首部和 ARCH-CUR-012/050、06-governance/change-contract.md 与 .trellis/spec/architecture/baseline-usage.md。保留原生审批、九项关注点和九维审查。跨栈清单由 preset 唯一规范维护。旧版只在历史说明定位，不追改历史记录。
+docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-design-constitution-v2，第四项 non-speculative-low-coupling / 无投机机制与低耦合。保留其余四项、真实兼容、六个 C466 场景与原修订路由。同步 00-foundation/baseline.md、01-current/system.md 的首部和 ARCH-CUR-012/050、06-governance/change-contract.md 与 .trellis/spec/architecture/baseline-usage.md。保留原生审批、九项关注点和九维审查。跨栈清单由 preset 唯一规范维护。保留 #986 当时的 9 类负向信号，#1077 在现行规范中补充第十类。按适用版本读取旧记录。
 
 ## 项目检查
 
@@ -23,3 +23,7 @@ docs/architecture/00-foundation/design-constitution.md 升为 guru-trellis-desig
 | parallel-scope | applicable，限本批独立候选和必要关系。不得并行改同一当前目标、既有 ADR 或历史贡献 |
 | evidence-and-freshness | applicable，按 guru-trellis-architecture-convergence:repository:1 核实各阶段实际对象、前驱与新旧输入、投影、链接和包测试。超出实测层的行为与发布不推断 |
 | review-and-promotion | applicable，按实际目标前像和完整拟写在工程验证后整合并读回。仅到 integrated_pending_review。独立提交后审查按 B..H 比较全部改动 |
+
+## 公开入口与历史资产
+
+本次修订以 `e6cfa1b56b98a25edbf54332a79fdf18da9b9f87` 为前像。当前架构入口校验 8 份输入、4 份结果。项目新示例使用 v2。按[历史迁移边界](../../../trellis/skills/guru-team/packages/guru-maintain-architecture-baseline/references/historical-migrations.md)保留退役历史资产的原字节，旧调用仍需原版本。普通项目检查和归档只读限制分别加载。异常路由按触发条件读取，所有调用仍执行原校验和唯一出口要求。预提交已验证同身份的新旧原则不一致会被实际入口拒绝。具体范围、行数和测试见 [T1077](../../requirements-design-test-contributions/1077-design-guardrails/test.md)。

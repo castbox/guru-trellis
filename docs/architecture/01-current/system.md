@@ -170,7 +170,9 @@ Clarify 的三个 [Schema2 范围入口](../../../trellis/skills/guru-team/packa
 
 ## #986 跨技术栈正负向工程规范与注意力收敛（关联 `ARCH-CUR-068` / `ARCH-CUR-072` / `ARCH-CUR-073`）
 
-- 新增跨技术栈工程设计与反防御受管工作流规范 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 与历史验证参考 [quality-guidelines-historical.md](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md)，在声明式清单模块 `preset_managed_inventory.py` 的 `MANAGED_SPEC_PATHS` 中注册并经安装器分发至目标仓库 `.trellis/spec/workflow/`，在不复制本仓 `design-constitution.md` 五原则正文的前提下为目标仓库单写六项正向设计要求、十类负向信号与四层适用边界。
+以下保留 #986 当时的观察。#1077 在此基础上增加第十类职责耦合限制，现行规则见本页首部与 ARCH-CUR-050。
+
+- 新增跨技术栈工程设计与反防御受管工作流规范 [clean-design-and-anti-defensive-policy.md](../../../trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md) 与历史验证参考 [quality-guidelines-historical.md](../../../trellis/presets/guru-team/spec/workflow/quality-guidelines-historical.md)，在声明式清单模块 `preset_managed_inventory.py` 的 `MANAGED_SPEC_PATHS` 中注册并经安装器分发至目标仓库 `.trellis/spec/workflow/`，在不复制本仓 `design-constitution.md` 五原则正文的前提下为目标仓库单写六项正向设计要求、9 类负向信号与四层适用边界。
 - `clear-technical-writing.md` 收敛为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界（100% 保留 `GTW-001`–`GTW-012` 语义、开放式脱敏占位示例及副作用/权限原 owner 边界）；`Adopted-mechanism review` 提取为独立短参考 `guru-maintain-architecture-baseline/references/adopted-mechanism-review.md`；`quality-guidelines.md#test-and-validation-value` 统一跨包有界读取至 `## Validation Scope Ownership` 前停止并保留 `#250`/`#577`/`#636 & #794` 现行验证规则；7 个需求/规划/架构/Task-free Skill 按“核心语义置顶、机械接口居中、按阶段/profile/出口限定的 `Pre-Invoke Semantic Self-Check` 置尾”收敛，合并三段重复 `Qualification Applicability` 为单段（严格保留各 caller 原 profile 与直接 prelude 检查边界）并将历史 `MIGRATION / Retired / pinned-old` 说明移入按需 `references/historical-migrations.md`。该批次的公共 Skill API、封闭 JSON Schema、typed exits 与路由图保持不变；实际验证与未验证边界由 [#986 Test（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/test.md) 与 [#986 Test（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/test.md) 拥有。
 
 ## 整合与审核

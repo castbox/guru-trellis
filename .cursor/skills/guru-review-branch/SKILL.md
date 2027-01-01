@@ -23,7 +23,7 @@ An external review does not require installing Trellis in the target.
    `.trellis/spec/workflow/clear-technical-writing.md` in full. Until available
    give only brief progress or a missing-path diagnostic. Resume after reading
    without another approval.
-2. For committed review, first apply [execution conditions](references/contract.md#review-execution-conditions)
+2. Use the [reading map](references/contract.md#reading-map). For committed review, first apply [execution conditions](references/contract.md#review-execution-conditions)
    to the exact object and actual prelude. Before review, read the full policy
    and `review-sufficiency.md`. Before searching, apply `semantic-retrieval.md`.
 3. Read the sections below in full when their condition holds. Keep the
@@ -93,16 +93,28 @@ identity before announcing success. Only matching current results and `passed` r
 Preserve failed checkpoints and recover the same operation. This package
 requires the complete matching installation.
 
+## Qualification target identity
+
+For a required `branch_review_candidate_set` invocation, use input 2.0 and
+load the original qualifier's
+[explicit-target contract](../guru-qualify-normal-scenario/references/contract.md#explicit-taskdelivery-target).
+Supply this invocation's actual complete DeliveryKey as `target.delivery_key`,
+after the original Identity/Ensure/Bind/selection checks. Retain this caller's
+TaskRef/key/profile and purpose in memory while consuming the original result;
+resume this same stage and its remaining obligations. Do not infer identity
+from inventory or create qualification state. A present official context must
+match; only a truly absent key uses explicit-task validation.
+
 ## Other profiles and recovery
 
 - Finding or plan gap → [rework and recovery](references/contract.md#single-post-commit-independent-review)
-  and [finding closure](references/contract.md#semantic-review). Keep
+  and [finding closure](references/contract.md#semantic-review) or [planning rollback](references/contract.md#planning-rollback-and-recovery). Keep
   `implementation_required`, `planning_stale`, `scope_confirmation_required`
   and `blocked` distinct. Use `delivery_planning_stale_recovery` only for
   the original rollback. After fixes use `fresh_final_review` only after closure.
 - `delivery_base_continuity` → [bounded integration](references/contract.md#bounded-continuity).
   `continuity_passed` never establishes full Review.
-- `delivery_promotion_reference_alignment` → [alignment limits](references/contract.md#single-post-commit-independent-review)
+- `delivery_promotion_reference_alignment` → [alignment limits](references/contract.md#promotion-reference-alignment)
   and [complete coverage](references/contract.md#fixed-complete-range-and-local-integration-coverage).
   For both profiles apply [ordinary duties](#ordinary-reviews) only within their stated boundaries.
 - Selected legacy control inspection or retirement → [legacy maintenance](references/legacy-maintenance.md)
@@ -118,7 +130,7 @@ and applicable ordinary duties within its read-only limits. Only
 ## Current-stage scope revision
 
 For `delivery_scope_revision` or `delivery_scope_withdrawal` read the
-[current role rules](references/contract.md#single-post-commit-independent-review)
+[current role rules](references/contract.md#scope-and-legacy-boundaries)
 and [scope procedure](references/contract.md#current-stage-scope-revision).
 Use the original public invocation, without the recorder. Only the actual
 phase role can emit `delivery_scope_revised` or `delivery_stopped`.
@@ -134,7 +146,7 @@ from current authority, actual candidates and material changes; it does not
 copy a qualifier's complete verdict. Adopt a still-applicable conclusion. Only
 when an owner's conditions require a current invocation, explicitly load that
 stable Skill and invoke it with its real applicable nonempty set and the
-profile below. If it does not trigger, load no qualifier body, assemble no
+[applicable profile](#qualification-target-identity). If it does not trigger, load no qualifier body, assemble no
 input and emit no empty, classified or skipped result for it. The complete
 current-stage judgment and all applicable non-passing routes remain required.
 
@@ -145,14 +157,12 @@ For no candidates use `candidate_classifications=[]` without a qualifier call.
 Otherwise apply [returns](references/contract.md#qualification-returns) and
 [explicit identity](#qualification-target-identity) for triggered invocations.
 
-## Qualification target identity
+## Pre-Invoke Semantic Self-Check
 
-For a required `branch_review_candidate_set` invocation, use input 2.0 and
-load the original qualifier's
-[explicit-target contract](../guru-qualify-normal-scenario/references/contract.md#explicit-taskdelivery-target).
-Supply this invocation's actual complete DeliveryKey as `target.delivery_key`,
-after the original Identity/Ensure/Bind/selection checks. Retain this caller's
-TaskRef/key/profile and purpose in memory while consuming the original result;
-resume this same stage and its remaining obligations. Do not infer identity
-from inventory or create qualification state. A present official context must
-match; only a truly absent key uses explicit-task validation.
+- For `delivery_branch_review`, verify Wave 1 isolated Architecture preceded Task narratives.
+  Confirm independent Wave 2 business and test coverage or the stated exception.
+  Apply all ten constraints and four policy boundaries. For `passed`, author both Check and full_review judgments for the same candidate.
+- Keep continuity bounded, alignment limited to reviewed references and archives read-only.
+  Stop on `archived_review_passed` or `blocked`. For stale-plan recovery, restore only the original handoff.
+  Keep scope and legacy actions on their own profiles.
+- Use one declared exit and its consumer. Preserve finding and recovery evidence. Never persist authorization.

@@ -92,12 +92,14 @@ Author 在所属 PRD 和设计正文区分实际存在的局部确认、后台�
 
 来源为 [Issue #986](https://github.com/castbox/guru-trellis/issues/986)（第 0 代前驱 `main@b87c24257461109d611225a2159049a0890bf759`；第 1 代后继纠错前驱 `main@4dcaa4503e0f5c84ff35509ba4c00185c56a34ed`，Delivery D2 `3db9a302-730f-43e3-b363-56817cd67b8b`），由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
 
-- 受管工作流规范 `clean-design-and-anti-defensive-policy.md` 单写跨技术栈六项正向设计要求、十类负向信号与四层适用边界（无依据防御当轮剔除；用户显式确认的核心业务交付目标按真实必要性设计且不泛化为技术理由豁免；真实认证、服务端权限/归属过滤、敏感信息脱敏与标准密码哈希保留；传输协议固有 `timeout/cancel` 与既有有界 LLM 调用重试按原合同保留），不耦合特定语言或技术栈。
+以下保留 #986 当时的观察。现行第十类约束见下文 R1077。
+
+- 受管工作流规范 `clean-design-and-anti-defensive-policy.md` 单写跨技术栈六项正向设计要求、9 类负向信号与四层适用边界（无依据防御当轮剔除；用户显式确认的核心业务交付目标按真实必要性设计且不泛化为技术理由豁免；真实认证、服务端权限/归属过滤、敏感信息脱敏与标准密码哈希保留；传输协议固有 `timeout/cancel` 与既有有界 LLM 调用重试按原合同保留），不耦合特定语言或技术栈。
 - `quality-guidelines.md#test-and-validation-value` 及全部跨包消费方统一明确有界读取边界（一律读至 `## Validation Scope Ownership` **前停止**，不将 Guru 仓库内部编排与矩阵检查规则混入普通业务规划），仅将已退役 `#454/#389` 历史夹具迁入独立 `quality-guidelines-historical.md`（完整保留 `#250`、`#577` 与 `#636/#794` 现行验证规则及实时注册表计数）；`clear-technical-writing.md` 压缩为中文主正文加必要的已核对 ASD-STE100 Issue 9 英文专有来源术语与采用边界，100% 保留 `GTW-001`–`GTW-012` 全部语义、义务强度、开放式脱敏占位示例及副作用/权限原 owner 边界。对应 [D986-02](../../design/current/behavior-validation-method.md)、[T986-02](../../test/current/behavior-validation-method.md)、[#986 追踪（第 0 代）](../../requirements-design-test-contributions/986-design-iron-laws/traceability.md) 与 [#986 追踪（第 1 代）](../../requirements-design-test-contributions/986-design-iron-laws-gen1/traceability.md)。
 
 ## R1077 / BEH1077 按独立演进边界交付
 
-Agent 按领域、消费者与契约确定可独立演进的场景，选择实现和验证。保留不可分的交付闭环。专业工具执行操作，完成结论取决于独立、可复现的结果。清退前用只读工具核实存量与消费者。未知时保留缺口。按 R986-02 同时排除投机机制和为减少文件、接口或 Issue 数而合并独立职责的方案。
+Agent 按领域、消费者与契约确定可独立演进的场景，选择实现和验证。保留不可分的交付闭环。专业工具执行操作，完成结论取决于独立、可复现的结果。清退前用只读工具核实存量与消费者。未知时保留缺口。在 R986-02 的九类限制与四层适用边界上增加第十类，禁止为减少文件、接口或 Issue 数而合并独立职责。
 
 R1077 → [D1077](../../design/current/behavior-validation-method.md) → [T1077](../../test/current/behavior-validation-method.md)。原 RDT owner 在 `final_integration` 整合，状态为 `integrated_pending_review`。见 [#1077 追踪](../../requirements-design-test-contributions/1077-design-guardrails/traceability.md)。
 

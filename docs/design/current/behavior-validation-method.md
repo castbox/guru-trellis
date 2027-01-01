@@ -76,12 +76,12 @@ Identity：RDT-DES-BEHAVIOR-VALIDATION；别名：D735/CON735。原语义 owner�
 
 承接 [R986-02](../../requirements/current/behavior-validation-method.md)（第 0 代前驱 `main@b87c24257461109d611225a2159049a0890bf759`；第 1 代后继纠错前驱 `main@4dcaa4503e0f5c84ff35509ba4c00185c56a34ed`），由原 RDT owner 于 `final_integration` 整合并回读（状态 `integrated_pending_review`）。
 
-- 新增 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`（单写四层适用边界、六项正向要求与十类负向信号）与 `quality-guidelines-historical.md`（82 行，仅保留已退役 `#454/#389` 历史夹具）；将纯声明式受管资产清单提取至 `trellis/presets/guru-team/scripts/python/preset_managed_inventory.py`（295 行），使 `apply_guru_team_trellis_preset.py` 由 3,032 行收敛至 2,777 行（满足 `<= 3000` 行上限，保留 `MANAGED_SPEC_PATHS[0] = clear-technical-writing.md` 与主文件 `MANAGED_ASSET_PATHS` AST 字面量）；`review-sufficiency.md` 在共同加载点引用该规范与有界 `Test And Validation Value` 小节。
+- 新增 `trellis/presets/guru-team/spec/workflow/clean-design-and-anti-defensive-policy.md`（#986 当时单写四层适用边界、六项正向要求与 9 类负向信号）与 `quality-guidelines-historical.md`（82 行，仅保留已退役 `#454/#389` 历史夹具）；将纯声明式受管资产清单提取至 `trellis/presets/guru-team/scripts/python/preset_managed_inventory.py`（295 行），使 `apply_guru_team_trellis_preset.py` 由 3,032 行收敛至 2,777 行（满足 `<= 3000` 行上限，保留 `MANAGED_SPEC_PATHS[0] = clear-technical-writing.md` 与主文件 `MANAGED_ASSET_PATHS` AST 字面量）；`review-sufficiency.md` 在共同加载点引用该规范与有界 `Test And Validation Value` 小节。
 - `quality-guidelines.md`（1,787 行）与全部跨包引用统一声明 `## Test And Validation Value` 有界读取在 `## Validation Scope Ownership` **前停止**，恢复 `#250`/`#577`/`#636 & #794` 三节现行验证规则，将 `quality-guidelines.md` 与 `workflow-contract.md` 对齐为实时注册表 `41 active Skills / 227 exits / 122 commands`（工作流路由 `33 invokes / 191 exits`），保留单处三文件内存 `compile(` 代码块与 Codex 执行根术语；`clear-technical-writing.md`（212 → 67 行）收敛为紧凑中文主正文 + ASD-STE100 Issue 9 来源表 + `GTW-001`–`GTW-012` 规则表（含 `GTW-008` `例如` 开放式脱敏示例与第 5 节副作用/权限原 owner 规则）。架构关联见 `docs/architecture/contributions/986-design-iron-laws.md` 与 `docs/architecture/contributions/986-design-iron-laws-gen1.md`，测试见 [T986-02](../../test/current/behavior-validation-method.md)。
 
 ## D1077 / CON1077 先定位，再读适用方法
 
-由 D986-02 的受管规范统一定义跨栈规则。澄清、建单、编写和审批计划、架构维护、分支审核六入口首部各给出生成动作、约束边界和可验证信号。按场景读取完整适用章节，保留原确认、时效、恢复和出口。架构输入与结果保持五项结构，第四项按适用版本接受完整新对或旧对。见[架构决定](../../architecture/adr/independent-evolution.md)。
+沿用 D986-02 的唯一受管规范，显式列出四层适用边界并增加第十类职责耦合限制。澄清、建单、编写和审批计划、架构维护、分支审核六入口首部各给出生成动作、约束边界和可验证信号。按场景读取完整适用章节，保留原确认、时效、恢复和出口。架构输入与结果保持五项结构，第四项按适用版本接受完整新对或旧对。见[架构决定](../../architecture/adr/independent-evolution.md)。
 
 [R1077](../../requirements/current/behavior-validation-method.md) → D1077 → [T1077](../../test/current/behavior-validation-method.md)。原 RDT owner 在 `final_integration` 整合，状态为 `integrated_pending_review`。见 [#1077 追踪](../../requirements-design-test-contributions/1077-design-guardrails/traceability.md)。
 

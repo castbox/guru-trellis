@@ -97,6 +97,8 @@ class IssueContentDistributionTest(unittest.TestCase):
             contract = Path(package) / "references/contract.md"
             required_links[Path(package) / "SKILL.md"] = [contract]
             required_links[contract] = []
+        branch = Path("guru-review-branch")
+        branch_contract = branch / "references/contract.md"
         for reader in content_readers:
             required_links.setdefault(reader, []).append(body)
 
@@ -138,6 +140,13 @@ class IssueContentDistributionTest(unittest.TestCase):
                             self.assertIn(target, targets, reader)
                         for target in targets:
                             self.assertEqual((root / target).read_bytes(), (source / target).read_bytes())
+                        if relative == branch / "SKILL.md":
+                            self.assertIn(((root / branch_contract).resolve(), "reading-map"), links)
+                        if relative == branch_contract:
+                            for anchor in ("review-execution-conditions", "bounded-continuity",
+                                           "promotion-reference-alignment", "archived-review",
+                                           "planning-rollback-and-recovery"):
+                                self.assertIn((reader.resolve(), anchor), links)
                         if relative == intake:
                             self.assertNotIn("contract.md", {target.name for target in targets}, reader)
                             self.assertIn((reader.resolve(), "ten-readiness-dimensions"), links)

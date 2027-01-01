@@ -5,6 +5,10 @@ description: Use for Issue readiness and independent delivery review, including 
 
 # Guru Review Change Request
 
+- **Generate** — Map each Issue commitment to an independently deliverable outcome and its consumers.
+- **Boundary** — Separate independent contracts while keeping each end-to-end obligation intact.
+- **Verify** — Check live sources, implementation gaps and acceptance evidence before choosing the readiness exit.
+
 Before reviewing this owner's object, read `review-sufficiency.md` and
 `clean-design-and-anti-defensive-policy.md` in full from the complete Guru
 provider (`trellis/presets/guru-team/spec/workflow` in source, or
@@ -135,9 +139,11 @@ Before calling `record` / `invoke.sh`, verify by selected profile and exit:
    - Retained full-chain profiles (`current_issue`, `proposed_draft`,
      `standalone_request`): verify all ten dimensions, `findings` (including `[]`),
      `scope_conclusion`, and `ai_review_gate` (`status`, `reviewer`, `summary`).
-2. **Semantic & boundary rules**: `ready` passes only when fragmented layer-only
-   slices and unrequested negative mechanisms are absent under all 4 boundary
-   distinctions of `clean-design-and-anti-defensive-policy.md`; evidence
+2. **Semantic & boundary rules**. Apply all four boundaries of
+   `clean-design-and-anti-defensive-policy.md`. For `ready`, exclude fragmented
+   layer-only slices, unsupported mechanisms and shortcuts that couple
+   independent scenarios. Before accepting retirement, verify actual inventory and
+   consumers with reproducible read-only evidence. Evidence
    deduplication follows `quality-guidelines.md#test-and-validation-value`
-   (stopping before `## Validation Scope Ownership`), no producer transition is
-   fabricated, and no authorization state is persisted.
+   (stopping before `## Validation Scope Ownership`). Never fabricate a producer
+   transition or persist authorization.

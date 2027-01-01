@@ -712,12 +712,24 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
             "duplicate": [*current["principles"][:4], current["principles"][0]],
             "missing": current["principles"][:4],
         }
-        for path in sorted((self.package / "schemas").glob("*.schema.json")):
-            defs = self.schema(path.name).get("$defs", {})
-            if "constitution" not in defs:
-                continue
-            schema = {"$defs": defs, "$ref": "#/$defs/constitution"}
-            with self.subTest(schema=path.name):
+        # The Delivery 4.0 impact schema also contains both delivery-1.0 Planning inputs.
+        active_schemas = (
+            "public-input-bootstrap.schema.json",
+            "public-input-impact-nonplanning-6.0.schema.json",
+            "public-input-promotion-6.0.schema.json",
+            "public-input-repair.schema.json",
+            "public-input-delivery-bootstrap-foundation-1.0.schema.json",
+            "public-input-delivery-task-impact-sync-4.0.schema.json",
+            "public-input-delivery-promotion-4.0.schema.json",
+            "public-input-delivery-repair-1.0.schema.json",
+            "semantic-result.schema.json",
+            "semantic-result-6.0.schema.json",
+            "semantic-result-delivery-1.0.schema.json",
+            "semantic-result-delivery-4.0.schema.json",
+        )
+        for name in active_schemas:
+            with self.subTest(schema=name):
+                schema = {"$defs": self.schema(name)["$defs"], "$ref": "#/$defs/constitution"}
                 for constitution in (current, reordered):
                     self.assert_schema_valid(schema, constitution)
                 for reason, principles in criteria.items():
@@ -759,6 +771,15 @@ class ArchitectureBaselineContractTest(unittest.TestCase):
                         diagnostic = json.loads(result.stdout)
                         self.assertEqual(diagnostic["code"], "schema_mismatch")
                         self.assertTrue(diagnostic["field_path"].startswith(origin + ".constitution.principles"))
+
+        with self.subTest(origin="owner_result", mismatch="same_identity_different_principles"):
+            stale = self.legacy_constitution(planning["constitution"])
+            stale["identity"] = planning["constitution"]["identity"]
+            result = self.invoke(planning, {**planning_selection, "constitution": stale})
+            self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+            diagnostic = json.loads(result.stdout)
+            self.assertEqual(diagnostic["code"], "stale_identity")
+            self.assertEqual(diagnostic["field_path"], "owner_result.constitution")
 
     def test_task_locator_is_bound_and_bootstrap_current_uses_active_successor(self):
         public_input = self.load("public-input-bootstrap.json")

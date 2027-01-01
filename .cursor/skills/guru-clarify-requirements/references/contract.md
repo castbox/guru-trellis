@@ -15,8 +15,8 @@ applicable row. Direct profiles use [their own methods](../SKILL.md#choose-the-i
 | Initial target or disposition, including blocked decisions | [Target and duplicate facts](#target-disposition) |
 | Proposal, authority action or answer | [Proposals](#scope-proposals) and [source actions](#source-actions-and-mutation-boundary) before proposing or writing |
 | Either qualifier returns a choice | [Confirmation and context repair](#qualification-confirmation-context-811) before assembling input |
-| Local Readiness supplement | [Local method and carriers](issue-readiness-supplement.md) govern the requested gap and override initial duplicate and transition duties |
-| Other three-step calls | [Recorder and exits](#recorder-checker-and-exits) including [authoring](#minimal-recorder-authoring), then [handoff and recovery](#interface-110-public-handoff) |
+| Every three-step call, including `issue_readiness_supplement` | [Recorder and exits](#recorder-checker-and-exits) including [authoring](#minimal-recorder-authoring), then [handoff and recovery](#interface-110-public-handoff) |
+| `issue_readiness_supplement` | Also read [the local method](issue-readiness-supplement.md) for the requested gap. Use its payload carriers in place of initial duplicate and transition data. Keep the common reads and gate above. |
 | Pinned active 4.0 only | [Historical scope](#historical-active-task-scope-change--private-40--scope_ready-10) |
 
 ## Ownership And Modes

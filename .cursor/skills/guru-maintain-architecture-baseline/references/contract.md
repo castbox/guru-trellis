@@ -10,17 +10,17 @@ Read the [authority model](#authority-model), [knowledge boundaries](#complete-c
 [constitution and mechanism review](#constitution-applicability-and-existing-revision-owners),
 [public boundary](#public-and-owner-boundary),
 [responsibility](#responsibility-and-change-causality), [change contract](#task-local-change-contract),
-[lifecycle](#stage-lifecycle), [project checks](#project-architecture-checks)
-and [routes](#stable-routes) for the current object. Apply
+[lifecycle](#stage-lifecycle) and [project checks](#project-architecture-checks) for the current object. Apply
 [stage applicability](#stage-applicable-architecture-authority) throughout.
-Read all applicable rows. For nonplanning impact and promotion, also read [shared bindings](#nonplanning-impact-and-promotion).
+Read all applicable rows in full before acting. For nonplanning impact and promotion, also read [shared bindings](#nonplanning-impact-and-promotion).
 
-- Planning → [independent assessment](#independent-assessment-entry), [Planning](#planning-30) and [Delivery projection](#delivery-architecture-projection).
+- Planning impact → [independent assessment](#independent-assessment-entry), [Planning](#planning-30) and [Delivery projection](#delivery-architecture-projection).
 - Other Delivery profiles → [Delivery projection](#delivery-architecture-projection).
   Implementation discovery and committed review also require [independent assessment](#independent-assessment-entry).
-- Promotion, phase2 bootstrap and repair → [final integration and recovery](#final-integration-promotion-60--delivery-40).
+- Promotion, bootstrap (planning/phase2) and repair → [final integration and recovery](#final-integration-promotion-60--delivery-40).
 - Publication or acceptance → [downstream eligibility](#downstream-eligibility-entry).
-  For archived sources also apply [read-only limits](#archived-read-only-sources).
+- [Archived read-only sources](#archived-read-only-sources) → apply to `review_refresh_required/branch_review`, `archived_review_passed/publication` and `archived_ready/acceptance_finish` before any action.
+- Missing facts, conflicts, regressions, stale inputs, uncertain exits or execution errors → read [stable routes](#stable-routes) before deciding or recovering. Keep the single-exit and validation rules in [the Skill](../SKILL.md#invocation-plumbing--error-boundary) for every call.
 
 ## Authority model
 
@@ -480,6 +480,27 @@ the existing owner's applicability judgment. Bootstrap, repair and promotion
 are not automatically extra independent assessments; new assessment conclusions
 still obey the entry above. No new Skill, profile, exit or private state is added.
 
+## Archived Read-Only Sources
+
+The existing `task_impact_sync` input binds three additional closed
+source/stage pairs: `review_refresh_required/branch_review`,
+`archived_review_passed/publication`, and `archived_ready/acceptance_finish`.
+Each is a fresh matching-stage semantic invocation. Downstream eligibility may
+consume a still-applicable independent conclusion as defined above; an earlier
+stage DTO never replaces this stage's actual output.
+The caller supplies the exact current range or A/B identity for that stage.
+
+For these sources the AI reviews only the existing current project authority
+and evidence. It selects `baseline_current` only with `no_change` or
+`reviewed_promoted` state. If a prerequisite is missing/stale or satisfying it
+needs a contribution, promotion, repair, implementation or other write, the
+AI selects the existing `blocked` exit and explains the actual limitation.
+It does not relabel that need as fulfilled. No writing recovery is executed
+inside this invocation. The validator checks source/stage and exit/state
+compatibility without choosing, converting or repairing an owner result.
+An invalid writable result fails before projection. Other source exits and
+profiles retain their current behavior and consumers.
+
 ## Task-local change contract
 
 Every standard task binds the Guru public contract identity and the project's
@@ -538,27 +559,6 @@ superseded predecessor. Repair accepts only an already active baseline; it
 cannot relabel a draft or superseded baseline as current.
 
 ## Project architecture checks
-
-### Archived Read-Only Sources
-
-The existing `task_impact_sync` input binds three additional closed
-source/stage pairs: `review_refresh_required/branch_review`,
-`archived_review_passed/publication`, and `archived_ready/acceptance_finish`.
-Each is a fresh matching-stage semantic invocation. Downstream eligibility may
-consume a still-applicable independent conclusion as defined above; an earlier
-stage DTO never replaces this stage's actual output.
-The caller supplies the exact current range or A/B identity for that stage.
-
-For these sources the AI reviews only the existing current project authority
-and evidence. It selects `baseline_current` only with `no_change` or
-`reviewed_promoted` state. If a prerequisite is missing/stale or satisfying it
-needs a contribution, promotion, repair, implementation or other write, the
-AI selects the existing `blocked` exit and explains the actual limitation.
-It does not relabel that need as fulfilled. No writing recovery is executed
-inside this invocation. The validator checks source/stage and exit/state
-compatibility without choosing, converting or repairing an owner result.
-An invalid writable result fails before projection. Other source exits and
-profiles retain their current behavior and consumers.
 
 Projects declare their own check descriptor, command, and semantics. The AI
 owner rereads current descriptor authority and records one `descriptor_identity`, check
