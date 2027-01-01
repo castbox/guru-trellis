@@ -44,7 +44,7 @@ uncertain or changed ranges from that provider before continuing.
 | Trigger | Section in shared appendix unless marked local |
 | --- | --- |
 | Missing checkout, project, trust or setup | `### Environment Readiness` |
-| Step anomaly, stale worktree registration, converged Issue body or minimal review comment sync, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
+| Step anomaly needing original-owner recovery, stale worktree registration, converged Issue body or minimal review comment sync, interruption, binding recovery, phase-specific rework or scope refresh | `### Supported Workflow Recovery And Interruption Resume` (read its `Original-Owner Rework And Scope Refresh` subsection for phase-specific rework or scope refresh) |
 | Resuming a legacy timer run | `### Migration From Timer-Based Supervision` |
 | `contract_dependencies` or equivalent live contract need | Local `### Contract Readiness And Mock Development` |
 | Real integration or acceptance preparation | Local `### Target Business Readiness` |
@@ -70,6 +70,8 @@ Only full proof releases `depends_on`. Refill eligible slots immediately.
 Use shared `issue-orchestration.md#quiet-notifications` behavior throughout.
 Observe every new formal child immediately. Keep bounded native observation
 active through waits. Recover unknown operations before any repeat.
+Use `issue-orchestration.md#overall-responsibility-and-active-unblocking`
+for disputed prerequisites, supported owner routes and block decisions.
 Recheck semantic sufficiency, obtain only necessary human decisions, validate
 objective results and return exactly one declared exit under the local
 [public conversation contract](references/dag-contract.md#public-conversation-contract).
