@@ -103,6 +103,20 @@ review. This owner judges exact payload/Issue semantics, selected candidate,
 publication action and live PR facts; it does not repeat unchanged business
 design. Preserve preview, expected HEAD, transaction recovery and readback.
 
+- **Action** — The Agent reviews the PR and pending effects. The executor
+  records the exact origin repository, ref and reviewed HEAD in the existing
+  local resource ledger after push convergence, before binding the PR.
+- **Boundary** — The executor requires a local Task, an unsealed generation
+  and a matching branch name and binding revision. It keeps the first
+  pre-push snapshot across re-preparation. Only a missing ref outside shared
+  recovery yields `guru_owned`. Other new records are `caller_owned`.
+  Existing ownership stays fixed and HEAD advances only to a descendant.
+  Preparation and preview leave ownership unchanged unless recovering a
+  completed Ready result at the same live remote HEAD.
+- **Verified signal** — The remote ref points to the reviewed HEAD. For an
+  eligible binding, the current delivery record identifies that ref and HEAD.
+  Finish seals this responsibility for Cleanup.
+
 The fresh public profiles are preparation and execution above.
 `delivery_same_plan_resume` and `delivery_reprepare_publication` preserve the
 selected public Delivery and original transaction reference. They recover
@@ -242,8 +256,9 @@ create.
 Metadata convergence is byte-exact. If an edit returns without usable stdout,
 the owner rereads the bound PR and accepts only the exact reviewed title/body
 postimage. Draft-to-Ready recovery follows the same rule. Once `ready` is
-persisted, every invocation is read-only and rematerializes the same
-`ready_for_merge` DTO after live revalidation.
+persisted, reread live facts without repeating remote mutations. Restore any
+applicable local projection and return the same `ready_for_merge` DTO while
+the original readiness still applies.
 
 ## Completed transaction before a successor action
 

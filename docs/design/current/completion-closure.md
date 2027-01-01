@@ -45,9 +45,15 @@ AI先review完整动作集及其真实副作用边界，executor再冻结最小�
 
 bookkeeping使用不带Issue closing关键字及business Delivery trailers的已审载荷，不产生Delivery fact，不递归Completion。local commit head与target merge commit分开：前者绑定资源seal的实际cleanup refs，后者证明archive已存在remote target且active copy已移除。普通后继target提交不使已证明可达的merge失效，也不要求Task追赶target或重跑business gates。正常原事务恢复不重复archive/PR/merge；缺terminal ownership发manual_cleanup_required，不虚构资源ledger。
 
+D454-D436-03 由 Publication 在推送收敛时登记 origin 远端责任，Ready 恢复只在远端仍等于审核提交时补齐。核实本地 Task、未封存账本、当前绑定修订和分支名。重准备保留最初远端快照，首次不存在且非共享恢复才记为 `guru_owned`。Finish 在记账推送收敛后、查 PR 前登记。无记录而推送前已有分支时，包括中断重试，记为 `caller_owned`。已有 `current_delivery` 只前推 `expected_cleanup_head`。重绑退休旧记录，封存重入不改责任。
+
 ## Cleanup 与 Reactivate owner
 
-Cleanup消费exact当前ResourceSealRef/common-dir ledger，fresh检查所有选中ref/path、未提交内容、commit reachability、ownership及consumer；保留未知/caller-owned/peer资源。它删除资源，不撤销Completion/Closure/Finish。执行checkout位于删除目标内时转保留checkout或manual selection，禁止把自己删掉后虚报清理成功。machine-handoff和显式manual selection有各自输入，不借其它receipt。
+D454-D436-04 由 Cleanup 独占删除。normal 核对当前 ResourceSealRef、common-dir 账本、精确路径与引用、未提交内容、可达性及使用者。只处理 cleanup_pending/retired_cleanup 的 Guru 资源，按封存 HEAD 对远端做条件删除。保留调用方、归属未知和其他 Task 的资源。若执行检出在删除集合内，须先切到保留检出。无保留检出时停止并交人工处理。machine_handoff 与显式选择各自核验输入，不能互用回执。失败保留 Completion、Closure 和 Finish。
+
+`select_explicit_cleanup_targets` 独立确认实际候选与实时 HEAD。有账本只接受 `caller_owned` 且 `retained/manual_only` 的对应项，退役锚点取该项预期 HEAD 或封存 HEAD。无账本用已核实终态的 `finish_head`。整批与逐项检查保留当前账本和绑定拦截。按提交批读 task.json，无异单直接结束历史检查。有异单时，从同代归档或任务记录定位基线，排除目标分支，要求候选首亲包含锚点。
+
+依次检查终态目标提交、远端跟踪分支、本地基线。取首亲链不含锚点的首个目标，与锚点首亲链求首个交点作为分叉。无独立目标时，从含本代记录的锚点回溯至首个不含该记录的祖先。第二父在基线首亲链上时，用该双亲合并切分历史。前段止于第一父，后段自合并起算。本分支自有区间不得改动异单目录，即使事后还原也须拦截。逐次合并与基线第二父、末端与最后同步点或分叉处的异单子树 OID 须一致。末态相同不能排除曾经使用，因此按区间查历史。按候选 HEAD、锚点和 ref 复用判断，避免逐目录查询。真实占用或继承无法证明时返回 resource_in_current_use，保留原漂移与不可读错误边界。
 
 Reactivate只接可唯一验证的共享Finish终态；先复用实际后继，无后继才严格递增generation保留TaskId/source，重建当前binding/session与唯一active副本。源Issue检索读committed源/Git archive事实，summary索引不足不排除真实命中；unstructured来源要原source correction。手工历史归档由legacy owner负责；未完Finish事务由Finish恢复，不伪造终态。原机manual Finish/Cleanup receipt只归对应本机资源owner，不作为共享终态准入。验证-only新generation直接走Completion，历史Finish/Cleanup/session都不是当前authority。
 

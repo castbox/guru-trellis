@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2027-01-01T15:14:15Z",
+  "installed_at": "2027-01-01T15:45:26Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "e15cf09fcd1e2cb52e5fe57a7f51927b6bec82a3",
-    "commit": "e15cf09fcd1e2cb52e5fe57a7f51927b6bec82a3",
+    "ref": "1e15fc395b7334585b9ab3919fc9beb28d5d4cea",
+    "commit": "1e15fc395b7334585b9ab3919fc9beb28d5d4cea",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1399,7 +1399,7 @@
       {
         "id": "guru-cleanup-task-resources",
         "interface_sha256": "6937edd4b8090a3b29f997b5c34990af84b851c3a8fb51d040e09afe47ab742e",
-        "tree_sha256": "2a96ab95b586c53f99e1287b0165d844b02c0a66002dbab7391ae5237840ff3e"
+        "tree_sha256": "5c10444bf020c0c4448ec65d2137a022cf89921df681db3aa6678724753c7bd8"
       },
       {
         "id": "guru-complete-task-closure",
@@ -1454,7 +1454,7 @@
       {
         "id": "guru-finish-task",
         "interface_sha256": "0393d37398d2ab45d46a64acf0b15e3479e864989626d427d87ce0c0c9f773e7",
-        "tree_sha256": "b40de977499c9bf3bfe63a30845630f8382ae9f7ae4e25d13623a75ad0f6ca59"
+        "tree_sha256": "f3269f4fea59feb12ca8ecd65355f274ad621344bdb6e265fd91a1878d028682"
       },
       {
         "id": "guru-maintain-architecture-baseline",
@@ -1489,7 +1489,7 @@
       {
         "id": "guru-publish-task-delivery",
         "interface_sha256": "cbd5a7dbc8f971341def5da34912ec2757afe657eac56728e4854b683de62ffd",
-        "tree_sha256": "be5bdb978a2157b92028258b7aa729481998a4ab79169a9423d140431966d601"
+        "tree_sha256": "85bced33abdae004be6ca05b37074ef4db377934b00ad4646577df8f63ed0969"
       },
       {
         "id": "guru-qualify-normal-scenario",
@@ -6338,7 +6338,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
-        "sha256": "3fc3b4e5bda503edf0d0024af64b13fd9f62dbc814e8b307a47dabb2d858fff4",
+        "sha256": "bcc0ff82916e7889f0fa7d2ef4f14ee5b6bb085c836bed8ce3c056973edc72da",
         "executable": false,
         "action": "installed"
       },
@@ -6492,7 +6492,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-cleanup-task-resources/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/runtime/invoke.py",
-        "sha256": "3c2fab2dbaf01f532f43c26f7c0d57e3c2eb9c830da05fc91261cd321152ad88",
+        "sha256": "417fe257f8874d72a3a9030a090db0e33fef86a654e0070c027787f30faad6cb",
         "executable": false,
         "action": "installed"
       },
@@ -9460,7 +9460,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "b0fde8dc18d89d53690ff5afae91b696e35c2339386f11f93b831fe952bfd4f2",
+        "sha256": "81672d5fe7d3845ad35ee3cc634d4fdc1b750efb72b7e180ae4951a4f2577365",
         "executable": false,
         "action": "installed"
       },
@@ -9614,7 +9614,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-finish-task/runtime/invoke.py",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/runtime/invoke.py",
-        "sha256": "4f5b04fb0163a2862db8cef2c784f207ee169460fc2ef5e1a2adf0cb30b2c1b5",
+        "sha256": "4d7b18cdbc2219bc7cd6eadfa4e226c75927923df13ffec083c0b3eeb3114ab5",
         "executable": false,
         "action": "installed"
       },
@@ -12498,7 +12498,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-publish-task-delivery/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/SKILL.md",
-        "sha256": "4db9dd77175dd8c636ba0841179e1d5c125f934dd94aec75f0694b23cf57313a",
+        "sha256": "e6e82bca96bf185a0c3ac10860fa026518c13115114fb396587a5a8c4f10b51d",
         "executable": false,
         "action": "installed"
       },
@@ -12967,7 +12967,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-publish-task-delivery/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/references/contract.md",
-        "sha256": "ceaf177b52f2463baa9c8af7defeaf32d610326c05d6ac7360bc875c494410a4",
+        "sha256": "7754b41b3ab4593ca30320b31fdba3baebdacdf76d25e61bdfb27506ebdc5487",
         "executable": false,
         "action": "installed"
       },
@@ -13037,7 +13037,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-publish-task-delivery/runtime/owner.py",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/runtime/owner.py",
-        "sha256": "7da758e72d0afc25b5ea873dd8aaabaa706265a1100618a709179a8c2f2a5050",
+        "sha256": "25678505d4fcde49da8e78de6e5f10a0b6baa605f56ce76e6b5785daa878ed7f",
         "executable": false,
         "action": "installed"
       },
@@ -21633,7 +21633,7 @@
       {
         "path": ".agents/skills/guru-cleanup-task-resources/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
-        "sha256": "3fc3b4e5bda503edf0d0024af64b13fd9f62dbc814e8b307a47dabb2d858fff4",
+        "sha256": "bcc0ff82916e7889f0fa7d2ef4f14ee5b6bb085c836bed8ce3c056973edc72da",
         "executable": false,
         "action": "installed"
       },
@@ -21647,7 +21647,7 @@
       {
         "path": ".claude/skills/guru-cleanup-task-resources/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
-        "sha256": "3fc3b4e5bda503edf0d0024af64b13fd9f62dbc814e8b307a47dabb2d858fff4",
+        "sha256": "bcc0ff82916e7889f0fa7d2ef4f14ee5b6bb085c836bed8ce3c056973edc72da",
         "executable": false,
         "action": "installed"
       },
@@ -21661,7 +21661,7 @@
       {
         "path": ".cursor/skills/guru-cleanup-task-resources/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-cleanup-task-resources/SKILL.md",
-        "sha256": "3fc3b4e5bda503edf0d0024af64b13fd9f62dbc814e8b307a47dabb2d858fff4",
+        "sha256": "bcc0ff82916e7889f0fa7d2ef4f14ee5b6bb085c836bed8ce3c056973edc72da",
         "executable": false,
         "action": "installed"
       },
@@ -22221,7 +22221,7 @@
       {
         "path": ".agents/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "b0fde8dc18d89d53690ff5afae91b696e35c2339386f11f93b831fe952bfd4f2",
+        "sha256": "81672d5fe7d3845ad35ee3cc634d4fdc1b750efb72b7e180ae4951a4f2577365",
         "executable": false,
         "action": "installed"
       },
@@ -22242,7 +22242,7 @@
       {
         "path": ".claude/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "b0fde8dc18d89d53690ff5afae91b696e35c2339386f11f93b831fe952bfd4f2",
+        "sha256": "81672d5fe7d3845ad35ee3cc634d4fdc1b750efb72b7e180ae4951a4f2577365",
         "executable": false,
         "action": "installed"
       },
@@ -22263,7 +22263,7 @@
       {
         "path": ".cursor/skills/guru-finish-task/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-finish-task/SKILL.md",
-        "sha256": "b0fde8dc18d89d53690ff5afae91b696e35c2339386f11f93b831fe952bfd4f2",
+        "sha256": "81672d5fe7d3845ad35ee3cc634d4fdc1b750efb72b7e180ae4951a4f2577365",
         "executable": false,
         "action": "installed"
       },
@@ -22795,14 +22795,14 @@
       {
         "path": ".agents/skills/guru-publish-task-delivery/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/SKILL.md",
-        "sha256": "4db9dd77175dd8c636ba0841179e1d5c125f934dd94aec75f0694b23cf57313a",
+        "sha256": "e6e82bca96bf185a0c3ac10860fa026518c13115114fb396587a5a8c4f10b51d",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".agents/skills/guru-publish-task-delivery/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/references/contract.md",
-        "sha256": "ceaf177b52f2463baa9c8af7defeaf32d610326c05d6ac7360bc875c494410a4",
+        "sha256": "7754b41b3ab4593ca30320b31fdba3baebdacdf76d25e61bdfb27506ebdc5487",
         "executable": false,
         "action": "installed"
       },
@@ -22823,14 +22823,14 @@
       {
         "path": ".claude/skills/guru-publish-task-delivery/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/SKILL.md",
-        "sha256": "4db9dd77175dd8c636ba0841179e1d5c125f934dd94aec75f0694b23cf57313a",
+        "sha256": "e6e82bca96bf185a0c3ac10860fa026518c13115114fb396587a5a8c4f10b51d",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".claude/skills/guru-publish-task-delivery/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/references/contract.md",
-        "sha256": "ceaf177b52f2463baa9c8af7defeaf32d610326c05d6ac7360bc875c494410a4",
+        "sha256": "7754b41b3ab4593ca30320b31fdba3baebdacdf76d25e61bdfb27506ebdc5487",
         "executable": false,
         "action": "installed"
       },
@@ -22851,14 +22851,14 @@
       {
         "path": ".cursor/skills/guru-publish-task-delivery/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/SKILL.md",
-        "sha256": "4db9dd77175dd8c636ba0841179e1d5c125f934dd94aec75f0694b23cf57313a",
+        "sha256": "e6e82bca96bf185a0c3ac10860fa026518c13115114fb396587a5a8c4f10b51d",
         "executable": false,
         "action": "installed"
       },
       {
         "path": ".cursor/skills/guru-publish-task-delivery/references/contract.md",
         "source": "trellis/skills/guru-team/packages/guru-publish-task-delivery/references/contract.md",
-        "sha256": "ceaf177b52f2463baa9c8af7defeaf32d610326c05d6ac7360bc875c494410a4",
+        "sha256": "7754b41b3ab4593ca30320b31fdba3baebdacdf76d25e61bdfb27506ebdc5487",
         "executable": false,
         "action": "installed"
       },

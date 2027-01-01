@@ -1,0 +1,16 @@
+task_ref: 1080-cleanup-ownership
+status: proposed
+applicable_git_revision: 59148972329ad1cb6016cc3ac91dba0dcca9284e
+authority_locator: docs
+authority_version: guru-trellis-rdt
+architecture_baseline:
+  locator: docs/architecture/README.md
+  version: guru-trellis-architecture
+  status: active
+proposed_targets:
+  requirements:
+    - docs/requirements/current/completion-closure.md
+  design:
+    - docs/design/current/completion-closure.md
+  test:
+    - docs/test/current/completion-closure.md

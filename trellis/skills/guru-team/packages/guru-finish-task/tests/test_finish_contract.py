@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -195,6 +196,14 @@ def current_task_metadata(root, task_id, generation, source):
 
 
 def write_fake_gh(path):
+    # Expose the configured GitHub identity before Git expands insteadOf for local transport.
+    adapter = path.with_name("git")
+    adapter.write_text(
+        '#!/bin/sh\n'
+        'if [ "$*" = "remote get-url origin" ]; then set -- config --get remote.origin.url; fi\n'
+        f'exec {shlex.quote(shutil.which("git"))} "$@"\n'
+    )
+    adapter.chmod(0o755)
     path.write_text(
         """#!/usr/bin/env python3
 import json, os, subprocess, sys
@@ -209,14 +218,20 @@ state = json.loads(state_path.read_text()) if state_path.exists() else {}
 with log_path.open('a') as stream:
     stream.write(json.dumps(args) + '\\n')
 
-if args[:2] == ['pr', 'list']:
+if args[:2] == ['repo', 'view']:
+    print(json.dumps({'nameWithOwner': 'example/repo'}))
+elif args[:2] == ['pr', 'list']:
     print(json.dumps([state['pr']] if state.get('pr') and state['pr']['state'] == 'OPEN' else []))
 elif args[:2] == ['pr', 'create']:
     def value(flag): return args[args.index(flag) + 1]
-    head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True, capture_output=True, check=True).stdout.strip()
-    state['pr'] = {'number': 7, 'url': 'https://github.com/example/repo/pull/7', 'state': 'OPEN', 'isDraft': False, 'title': value('--title'), 'body': value('--body'), 'headRefName': value('--head'), 'headRefOid': head, 'baseRefName': value('--base'), 'mergedAt': None, 'mergeCommit': None}
+    head = subprocess.run(['git', 'rev-parse', 'refs/heads/' + value('--head')], cwd=remote, text=True, capture_output=True, check=True).stdout.strip()
+    number = 42 if '--draft' in args else 7
+    state['pr'] = {'number': number, 'url': f'https://github.com/example/repo/pull/{number}', 'state': 'OPEN', 'isDraft': '--draft' in args, 'headRepositoryOwner': {'login': 'example'}, 'title': value('--title'), 'body': value('--body'), 'headRefName': value('--head'), 'headRefOid': head, 'baseRefName': value('--base'), 'mergedAt': None, 'mergeCommit': None}
     state_path.write_text(json.dumps(state))
     print(state['pr']['url'])
+elif args[:2] == ['pr', 'ready']:
+    state['pr']['isDraft'] = '--undo' in args
+    state_path.write_text(json.dumps(state))
 elif args[:2] == ['pr', 'view']:
     print(json.dumps(state['pr']))
 elif args[:2] == ['pr', 'merge']:
@@ -532,13 +547,15 @@ def test_merge_allows_unrelated_target_advance(tmp_path, monkeypatch):
 @pytest.mark.parametrize("retained_source", [False, True])
 def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, monkeypatch, missing_ownership, retained_source):
     repo = tmp_path / "repo"
-    remote = tmp_path / "remote.git"
+    remote = tmp_path / "github.com/example/repo.git"
     repo.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo, check=True)
     subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
     git(repo, "config", "user.email", "test@example.com")
     git(repo, "config", "user.name", "Test")
-    git(repo, "remote", "add", "origin", str(remote))
+    url = "https://github.com/example/repo.git"
+    git(repo, "remote", "add", "origin", url)
+    git(repo, "config", f"url.{remote}.insteadOf", url)
     (repo / ".gitignore").write_text(".trellis/.runtime/\n")
     old_archive_ref = ".trellis/tasks/archive/2026-08/demo"
     old_archive = repo / old_archive_ref
@@ -787,6 +804,54 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
             for name, data in saved.items():
                 assert not (archive / name).exists()
                 (archive / name).write_bytes(data)
+        # Neither an unrelated repository nor a URL suffix can start a bookkeeping transaction.
+        before = store.read(key)
+        transaction = FINISH.transaction_path(repo, {"task_id": key.task_id, **public}, 0)
+        for repo_ref in ("example/different", "example/repo.git", "example/repo.GIT"):
+            mismatched = {**review, "bookkeeping": {**review["bookkeeping"], "repo_ref": repo_ref}}
+            semantic_path.write_text(json.dumps(mismatched))
+            with pytest.raises(CommandError) as mismatch:
+                invoke("--confirmed-finish")
+            assert (mismatch.value.code, mismatch.value.field_path, mismatch.value.exit_status) == (
+                "stale_identity", "bookkeeping.repo_ref", 3)
+            assert not transaction.exists()
+            assert git(repo, "rev-parse", "HEAD") == head
+            assert git(remote, "show-ref") == remote_refs
+            assert store.read(key) == before
+        # Resume the same archive with the corrected reference.
+        semantic_path.write_text(json.dumps(review))
+
+        run_git = FINISH.git
+
+        def push_then_remove_branch(root, *args, **kwargs):
+            result = run_git(root, *args, **kwargs)
+            if args[0] == "push":
+                git(remote, "update-ref", "-d", "refs/heads/codex/demo")
+            return result
+
+        # A successful push alone does not prove the remote still contains the bookkeeping commit.
+        with monkeypatch.context() as patch:
+            patch.setattr(FINISH, "git", push_then_remove_branch)
+            with pytest.raises(CommandError) as stopped:
+                invoke("--confirmed-finish")
+        assert (stopped.value.code, stopped.value.field_path) == ("stale_identity", "bookkeeping.head_branch")
+        assert not git(repo, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
+        assert all(row.kind != "remote_branch" for row in store.read(key).resources)
+        assert not log.exists() or not any(json.loads(line)[:2] == ["pr", "list"] for line in log.read_text().splitlines())
+
+        # Lose the push response before registration. The retry sees an existing ref.
+        def lost_push_response(root, *args, **kwargs):
+            result = run_git(root, *args, **kwargs)
+            if args[0] == "push":
+                raise CommandError("stale_identity", "bookkeeping", "Push response unavailable.", 3)
+            return result
+
+        with monkeypatch.context() as patch:
+            patch.setattr(FINISH, "git", lost_push_response)
+            with pytest.raises(CommandError, match="Push response unavailable"):
+                invoke("--confirmed-finish")
+        assert git(remote, "rev-parse", "refs/heads/codex/demo") == git(repo, "rev-parse", "HEAD")
+        assert all(row.kind != "remote_branch" for row in store.read(key).resources)
         # The provider defers the merge. Keep the open PR for reentry.
         state_path = Path(env["FAKE_GH_STATE"])
         state_path.write_text(json.dumps({"merge_pending": True}))
@@ -866,6 +931,14 @@ def test_finish_publishes_and_merges_one_expected_head_bookkeeping_pr(tmp_path, 
     assert cleanup.run(cleanup_package, {}, ["--root", str(repo), "--input", str(cleanup_input),
                                              "--semantic-result", str(cleanup_semantic), "--confirmed-cleanup"])["exit_id"] == "cleaned"
     assert store.read(key).resources[0].state == "resolved"
+    remote_row, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+    assert remote_row.expected_cleanup_head == store.read(key).finish_head
+    if interrupted:
+        assert (remote_row.ownership, remote_row.state) == ("caller_owned", "retained")
+        assert git(repo, "ls-remote", "--heads", "origin", "refs/heads/codex/demo").split()[0] == store.read(key).finish_head
+    else:
+        assert (remote_row.ownership, remote_row.state) == ("guru_owned", "resolved")
+        assert not git(repo, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
     log = (tmp_path / "gh.log").read_text()
     assert log.count('"create"') == 1
     merges = [row for row in map(json.loads, log.splitlines()) if row[:2] == ["pr", "merge"]]
@@ -1039,3 +1112,193 @@ def test_original_private_transaction_projects_same_operation_without_base_field
     assert json.loads(path.read_text()) == transaction
     FINISH.write_transaction(path, projected, PACKAGE)
     assert FINISH.read_transaction(path, public, bookkeeping, PACKAGE, 0) == projected
+
+
+@pytest.mark.parametrize("local_owner, existing_remote", [
+    ("guru_owned", False), ("caller_owned", False), ("guru_owned", True),
+])
+def test_publication_to_cleanup(tmp_path, monkeypatch, capsys, local_owner, existing_remote):
+    from runtime.command import main
+    from runtime.delivery_projection.adapter import DeliveryProjection, authority_ref
+    from runtime.delivery_projection.gates import record_gate
+    from runtime.reviewed_content import reviewed_content_identity
+
+    retained = tmp_path / "main"
+    repo = tmp_path / "task"
+    bookkeeping_repo = "Example/Repo" if existing_remote else "example/repo"
+    remote = tmp_path / f"github.com/{bookkeeping_repo}.git"
+    retained.mkdir()
+    git(retained, "init", "-qb", "main")
+    git(retained, "init", "--bare", "-q", str(remote))
+    git(retained, "config", "user.name", "Fixture")
+    git(retained, "config", "user.email", "fixture@example.invalid")
+    url = f"https://github.com/{bookkeeping_repo}.git"
+    git(retained, "remote", "add", "origin", url)
+    git(retained, "config", f"url.{remote}.insteadOf", url)
+    (retained / ".gitignore").write_text(".trellis/.runtime/\n__pycache__/\n")
+    if existing_remote:
+        other = retained / ".trellis/tasks/other"
+        other.mkdir(parents=True)
+        (other / "task.json").write_text(json.dumps(current_task_metadata(retained, "other", 0, {"kind": "no_issue"})))
+    git(retained, "add", ".")
+    git(retained, "commit", "-qm", "base")
+    git(retained, "push", "origin", "main")
+    branch = "codex/demo"
+    ref = f"refs/heads/{branch}"
+    git(retained, "worktree", "add", "-qb", branch, str(repo))
+    source = {"kind": "no_issue"}
+    task_ref = ".trellis/tasks/demo"
+    task = repo / task_ref
+    task.mkdir(parents=True)
+    (task / "task.json").write_text(json.dumps(current_task_metadata(repo, "demo", 0, source)))
+    (task / "prd.md").write_text("R1 task")
+    projection = DeliveryProjection(repo, task_ref)
+    scope = authority_ref(task / "prd.md", repo)
+    projection.scope(scope)
+    owners = projection.declaration()["owners"]
+    lifecycle = {"task_id": "demo", "lifecycle_generation": 0}
+    delivery = {**lifecycle, "delivery_id": "43134b50-2c8b-4d70-b114-218a735a82e2"}
+    key = TaskLifecycleKey(**lifecycle)
+    store = ResourceLedgerStore(inspect_repository(repo))
+    binding = BranchBindingStore(store.repository).establish(key, branch)
+    store.establish_current(key, binding_revision=binding.binding_revision, branch_name=branch,
+                            branch_ownership=local_owner, worktree_ownership=local_owner)
+    if existing_remote:
+        git(repo, "push", "origin", f"main:{ref}")
+    scope_ref = {"authority": scope, "anchors": ["R1"]}
+    projection.apply({"api_version": "1.0", "operation": "create_delivery", "key": delivery,
+                      "owner_role": "creation", "owner_id": owners["creation"],
+                      "scope_ref": scope_ref, "profile": "pull_request"})
+    projection.select(delivery)
+    plan = projection.planning_directory(delivery)
+    for name in ("prd.md", "design.md", "implement.md"):
+        (plan / name).write_text("R1")
+    projection.apply({"api_version": "1.0", "operation": "record_gate", "key": delivery,
+                      "owner_role": "planning", "owner_id": owners["planning"], "expected_phase": "planning",
+                      "result": {"result_id": "plan:demo", "owner_role": "planning", "owner_id": owners["planning"],
+                                 "outcome": "accepted", "scope_ref": scope_ref, "candidate": None,
+                                 "plan_ref": authority_ref(plan / "design.md", repo),
+                                 "predecessor_result_id": None, "obligations": [], "evidence": [scope]}})
+    (repo / "app.txt").write_text("feature")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "feature")
+    head = git(repo, "rev-parse", "HEAD")
+    candidate = projection.candidate(["app.txt"], head_ref=head, base_ref=git(repo, "rev-parse", "main"))
+    projection.begin_check(delivery, candidate)
+    for role in ("check", "full_review"):
+        record_gate(projection, delivery, role, role + ":demo", "passed", [scope], [])
+
+    write_fake_gh(tmp_path / "gh")
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    for name, value in {"FAKE_GH_STATE": tmp_path / "gh.json", "FAKE_GH_LOG": tmp_path / "gh.log",
+                        "FAKE_REPO_PATH": repo, "FAKE_REMOTE_PATH": remote}.items():
+        monkeypatch.setenv(name, str(value))
+    publication = PACKAGE.parent / "guru-publish-task-delivery"
+    cleanup = PACKAGE.parent / "guru-cleanup-task-resources"
+
+    def publish(value, review, *flags):
+        args = ["invoke-guru-publish-task-delivery", "--root", str(repo), "--input", json.dumps(value),
+                "--review-input", str(publication / "examples" / review), *flags]
+        status = main(publication, args)
+        result = json.loads(capsys.readouterr().out)
+        assert not status, result
+        return result
+
+    def preview(root):
+        command = cleanup / "scripts/preview-task-cleanup-resources.sh"
+        result = subprocess.run([command, "--root", root, "--task-id", "demo", "--lifecycle-generation", "0", "--json"],
+                                capture_output=True, text=True, check=True)
+        return json.loads(result.stdout)["result"]["resources"]
+
+    prepared = publish({"profile": "delivery_prepare_publication", "mode": "workflow", "task_ref": task_ref,
+                        "delivery_key": delivery, "branch_review_commit": head, "full_review_result_id": "full_review:demo",
+                        "architecture_assessment": {"head": head, "promotion_state": "no_change",
+                            "content_identity": "sha256:" + reviewed_content_identity(repo)["sha256"]}},
+                       "semantic-publication-readiness-1.0.json")
+    assert prepared["exit_id"] == "publication_prepared", prepared
+    assert all(row.kind != "remote_branch" for row in store.read(key).resources)
+    ready = publish({"profile": "delivery_execute_publication", "prepared": prepared}, "semantic-review.json",
+                    "--confirmed-preview-sha256", prepared["preview_identity"])
+    assert ready["exit_id"] == "ready_for_merge", ready
+    assert git(repo, "ls-remote", "--heads", "origin", ref).split() == [head, ref]
+    active = preview(repo)
+    expected = {"local_branch", "linked_worktree"} if local_owner == "guru_owned" else set()
+    if not existing_remote:
+        expected.add("remote_branch")
+    assert {row["kind"] for row in active} == expected
+    published, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+    assert published.expected_cleanup_head == head
+    assert published.ownership == ("caller_owned" if existing_remote else "guru_owned")
+    assert all(row["live_head"] == head and row["state"] == "current" for row in active)
+
+    # Record the fixture merge using the public Delivery store.
+    subprocess.run([tmp_path / "gh", "pr", "merge", str(ready["pr_number"]), "--repo", "example/repo",
+                    "--match-head-commit", head], check=True)
+    merge = git(remote, "rev-parse", "main")
+    projection.apply({"api_version": "1.0", "operation": "record_delivery", "key": delivery,
+                      "owner_role": "delivery", "owner_id": owners["delivery"], "expected_phase": "publishing",
+                      "result": {"result_id": "delivery:demo", "owner_id": owners["delivery"], "evidence": [scope],
+                                 "profile": "pull_request", "candidate": candidate, "repo_ref": ready["repo_ref"],
+                                 "pr_number": ready["pr_number"], "reviewed_head": head,
+                                 "merge_commit": merge, "target_ref": "main"}})
+    projection.release(delivery)
+
+    def invoke(package, value, review, *flags):
+        root = retained if package == cleanup else repo
+        inp, sem = tmp_path / "input.json", tmp_path / "review.json"
+        inp.write_text(json.dumps(value))
+        sem.write_text(json.dumps(review))
+        result = subprocess.run([package / "scripts/invoke.sh", "--root", root, "--input", inp,
+                                 "--semantic-result", sem, *flags], text=True, capture_output=True)
+        assert result.returncode == 0, (result.stdout, result.stderr)
+        return json.loads(result.stdout)
+
+    completed = invoke(PACKAGE.parent / "guru-review-task-completion",
+                       {"profile": "delivery_completion", "mode": "workflow", "task_ref": task_ref, "task_key": lifecycle},
+                       {"profile": "delivery_completion", "mode": "workflow", "reviewed_task_key": lifecycle,
+                        "reviewed_scope": scope, "reviewed_delivery_result_ids": ["delivery:demo"],
+                        "evidence": [scope], "remaining_work_refs": [], "result_id": "completion:demo",
+                        "route": {"typed_exit": "completed"}})
+    closed = invoke(PACKAGE.parent / "guru-complete-task-closure",
+                    {"profile": "completion_approved", "source_exit": "completed", "mode": "workflow",
+                     "completion_result": completed["result_ref"], "source": source, "accepted_scope_identity": scope["revision"],
+                     "delivery_target": {"repo_ref": "example/repo", "branch_ref": "main"},
+                     "binding_ref": {**lifecycle, "binding_revision": binding.binding_revision}, "content_head": head,
+                     "evidence_slots": {"completion": completed["result_ref"]["result_id"]}, "action_set": []},
+                    {"profile": "completion_approved", "mode": "workflow", "reviewed_action_set": [], "route": {"typed_exit": "apply"}})
+    archive = ".trellis/tasks/archive/2026-09/demo"
+    finished = invoke(PACKAGE,
+                      {"profile": "closure_completed", "mode": "standalone", "closure_result": closed["result_ref"]},
+                      {"profile": "closure_completed", "mode": "standalone", "allowlist": [task_ref, archive],
+                       "bookkeeping": {"repo_ref": bookkeeping_repo, "base_branch": "main", "head_branch": branch,
+                           "archive_ref": archive, "commit_subject": "归档任务", "commit_body": "记录验收结果",
+                           "pr_title": "归档任务", "pr_body": "记录验收结果", "merge_subject": "合入归档", "merge_body": "合入收尾记录"},
+                       "route": {"typed_exit": "success"}}, "--confirmed-finish")
+    assert finished["exit_id"] == "success", finished
+    finish_head = git(repo, "rev-parse", "HEAD")
+    sealed = preview(retained)
+    assert {row["kind"] for row in sealed} == {row["kind"] for row in active}
+    assert all(row["live_head"] == row["expected_cleanup_head"] == finish_head for row in sealed)
+    remote_row, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+    assert remote_row.expected_cleanup_head == finish_head != head
+    assert remote_row.ownership == published.ownership
+    assert (remote_row.state, remote_row.responsibility_role) == (
+        ("retained", "manual_only") if existing_remote else ("cleanup_pending", "retired_cleanup"))
+    identity = {**lifecycle, "mode": "standalone", "finish_result_id": finished["finish_result_id"]}
+    cleaned = invoke(cleanup, {**identity, "profile": "normal", "inventory_id": finished["inventory_id"]},
+                     {"profile": "normal", "mode": "standalone", "route": {"typed_exit": "cleaned"}}, "--confirmed-cleanup")
+    assert cleaned["exit_id"] == "cleaned", cleaned
+    assert (str(repo) in git(retained, "worktree", "list", "--porcelain")) == (local_owner == "caller_owned")
+    assert (ref in git(retained, "show-ref")) == (local_owner == "caller_owned")
+    if existing_remote:
+        assert git(retained, "ls-remote", "--heads", "origin", ref).split() == [finish_head, ref]
+        manual = {**identity, "profile": "select_explicit_cleanup_targets", "selected_candidate_ids": []}
+        review = {"profile": manual["profile"], "mode": "standalone", "route": {"typed_exit": "cleaned"}}
+        listing = invoke(cleanup, manual, review)
+        item, = [row for row in listing["candidates"] if row["kind"] == "remote_branch" and row["branch_name"] == branch]
+        assert item["live_head"] == finish_head
+        manual["selected_candidate_ids"] = [item["candidate_id"]]
+        assert invoke(cleanup, manual, review, "--confirmed-cleanup")["exit_id"] == "cleaned"
+        resolved, = [row for row in store.read(key).resources if row.resource_id == published.resource_id]
+        assert resolved.state == "resolved"
+    assert not git(retained, "ls-remote", "--heads", "origin", ref)

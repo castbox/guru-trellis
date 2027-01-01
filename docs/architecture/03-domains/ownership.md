@@ -154,8 +154,11 @@ common-dir branch binding 与 registered checkout，不从退休的 task metadat
 
 `ARCH-DOM-052`（#589 D7）：上游公开内容 owner 独占不可变对象摘要与序列化；原 Merge manual/history owner 继续拥有历史准备、逐候选比对、事实归属与恢复。公开 context 只在同一操作/实际仓库内复用不可变计算事实，不接管业务或阶段判断。原 tools owner 负责从 clean source 正式采用及 receipt。无新 owner、ADR、GAP 或双写。
 
-`ARCH-DOM-028`（#454 D436）　Finish 封存本代资源，不删除资源。Cleanup 只删除 Guru-owned，保留 caller-owned。Reactivate 独占归档 TaskId 的下一 generation。C3/C4/C5 与 Fixed Fork 分别持有 checkout、binding、ledger 和 task/session persistence；五个 package
-只消费这些单写事实。共享 Finish 的 archive/bookkeeping 结果与本机 seal、binding 退役分别核验；本机未完责任不撤销已成立的共享结果。旧代资源结果只归原 common-dir/generation，Reactivate 核准确共享历史并优先复用实际后继，Cleanup 继续核当前资源责任。
+`ARCH-DOM-028`（#454 D436）　C3、C4、C5 和 Fixed Fork 分别独占检出、分支绑定、资源账本和 Task／会话持久化。Publication 和 Finish 将匹配绑定且推送已收敛的 origin 分支交给 C5。新建归 Guru，预有归调用方，已有归属不变。共享 PR 恢复不授予自动清理权。
+
+Finish 封存本代资源并退休绑定。Cleanup 独占删除，普通清理只处理清单一致的 Guru 资源。调用方保留项或缺账本的已核实终态资源须另行核实归属、选择并确认。活动绑定或实际占用阻止删除。有异单时，仅当候选不是目标分支、可证异单目录从基线原样继承且本单自有历史未触碰这些目录时才放行。
+
+本机未完责任不撤销已核实的共享归档与记账结果。旧代资源责任留在原 common-dir 和代次。Reactivate 核实共享历史，优先复用实际后继，独占归档 TaskId 的下一代。
 
 `ARCH-DOM-044`（#547）：Completion 审完整当前 scope，Closure 审源剩余责任并冻结完整动作集，以最小共享载体关联原公共结果；Finish 读取精确动作集并核 live 状态后归档/bookkeeping，Cleanup 独占删除；公共 Task2 仍由上游拥有。retain_open 不授予第二处置 owner，aggregate closed 不成为 exact source authority；实现落点与旧 consumer 退出见[贡献](../contributions/547-retain-source-open.md)及 ADR-025。
 

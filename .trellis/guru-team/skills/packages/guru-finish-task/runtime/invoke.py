@@ -16,9 +16,9 @@ from runtime.schema import validate_json
 from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycleKey
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import inspect_repository
-from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, resolve_task_id
+from runtime.task_lifecycle.identity import ARCHIVE_TASK_REF, origin_matches, resolve_task_id
 from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
-from runtime.task_lifecycle.source import task_source, task_source_with_review
+from runtime.task_lifecycle.source import normalize_repo_ref, task_source, task_source_with_review
 
 
 def find_json_file(root: Path, package_root: Path, value: str) -> Path | None:
@@ -352,7 +352,45 @@ def exact_pr(repo_ref: str, number: int, bookkeeping: dict, expected_head: str) 
     return pr
 
 
+def record_bookkeeping_remote(root: Path, transaction: dict, *, created: bool) -> None:
+    try:
+        store = ResourceLedgerStore(inspect_repository(root))
+        key = TaskLifecycleKey(transaction["task_id"], transaction["lifecycle_generation"])
+        ledger = store.read(key)
+        if ledger is None or ledger.finish_result_id is not None:
+            return
+        binding = BranchBindingStore(store.repository).read(key)
+        current = store.read_current(key)
+        branch = transaction["head_branch"]
+        if (not binding or not current or binding.branch_name != branch or current.branch_name != branch
+                or binding.binding_revision != current.binding_revision):
+            return
+        existing = next((row for row in ledger.resources if row.responsibility_role == "current_delivery"), None)
+        # Without an earlier registration, even a recovered push is preexisting.
+        ownership = existing.ownership if existing else ("guru_owned" if created else "caller_owned")
+        repo_ref = transaction["repo_ref"]
+        if existing and existing.portable_ref["repository_ref"].casefold() == repo_ref.casefold():
+            repo_ref = existing.portable_ref["repository_ref"]
+        store.record_remote_delivery(
+            key, expected_revision=binding.binding_revision, ownership=ownership,
+            remote_name="origin", repository_ref=repo_ref,
+            branch_ref=binding.branch_ref, expected_cleanup_head=transaction["commit"],
+        )
+    except LifecycleContractError as exc:
+        raise CommandError(exc.code, exc.field_path, exc.remediation, 3) from exc
+
+
 def publish(root: Path, public: dict, bookkeeping: dict, allowlist: tuple[str, ...], transaction_file: Path, transaction: dict | None, package_root: Path, generation: int) -> dict:
+    # The URL may end in .git, but the ledger accepts only owner/repository.
+    try:
+        normalize_repo_ref(bookkeeping["repo_ref"].casefold())
+    except LifecycleContractError:
+        matches = False
+    else:
+        matches = origin_matches(root, bookkeeping["repo_ref"])
+    if not matches:
+        raise CommandError("stale_identity", "bookkeeping.repo_ref",
+                           "Match bookkeeping.repo_ref to the configured GitHub origin remote.", 3)
     verify_payload(bookkeeping)
     if git(root, "branch", "--show-current").stdout.strip() != bookkeeping["head_branch"]:
         raise CommandError("stale_identity", "bookkeeping.head_branch", "Run Finish only in the reviewed task worktree and branch.", 3)
@@ -384,11 +422,15 @@ def publish(root: Path, public: dict, bookkeeping: dict, allowlist: tuple[str, .
     commit = transaction["commit"]
     if git(root, "rev-parse", "HEAD").stdout.strip() != commit or changed_paths(root):
         raise CommandError("stale_identity", "finish_transaction", "The committed bookkeeping candidate is no longer exact and clean.", 3)
-    remote = git(root, "ls-remote", "--heads", "origin", f"refs/heads/{bookkeeping['head_branch']}").stdout.strip().split()
-    if remote and remote[0] not in {parent_head, commit}:
+    ref = f"refs/heads/{bookkeeping['head_branch']}"
+    pre_push_remote = git(root, "ls-remote", "--heads", "origin", ref).stdout.strip().split()
+    if pre_push_remote and pre_push_remote[0] not in {parent_head, commit}:
         raise CommandError("stale_identity", "bookkeeping.head_branch", "The remote bookkeeping branch moved outside this Finish transaction.", 3)
-    if not remote or remote[0] != commit:
-        git(root, "push", "origin", f"HEAD:refs/heads/{bookkeeping['head_branch']}")
+    if not pre_push_remote or pre_push_remote[0] != commit:
+        git(root, "push", "origin", f"HEAD:{ref}")
+        if git(root, "ls-remote", "--heads", "origin", ref).stdout.split() != [commit, ref]:
+            raise CommandError("stale_identity", "bookkeeping.head_branch", "The remote branch did not reach the bookkeeping commit.", 3)
+    record_bookkeeping_remote(root, transaction, created=not pre_push_remote)
     rows = gh_json(bookkeeping["repo_ref"], "pr", "list", "--state", "open", "--head", bookkeeping["head_branch"], "--base", bookkeeping["base_branch"], "--json", "number,url,state,isDraft,title,body,headRefName,headRefOid,baseRefName")
     if not isinstance(rows, list) or len(rows) > 1:
         raise CommandError("stale_identity", "bookkeeping.pr", "Bookkeeping PR discovery is ambiguous.", 3)
