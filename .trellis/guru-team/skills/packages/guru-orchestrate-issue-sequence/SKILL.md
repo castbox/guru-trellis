@@ -44,7 +44,7 @@ uncertain or changed ranges from that provider before continuing.
 | Trigger | Section in shared appendix unless marked local |
 | --- | --- |
 | Missing checkout, project, trust or setup | `### Environment Readiness` |
-| Step anomaly, interruption or binding recovery | `### Supported Workflow Recovery And Interruption Resume` |
+| Step anomaly needing original-owner recovery, interruption, binding recovery, phase-specific rework or scope refresh | `### Supported Workflow Recovery And Interruption Resume` (read its `Original-Owner Rework And Scope Refresh` subsection for phase-specific rework or scope refresh) |
 | Resuming a legacy timer run | `### Migration From Timer-Based Supervision` |
 | Explicit earlier endpoint | Local `### Earlier Endpoint Compatibility` |
 

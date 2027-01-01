@@ -1192,11 +1192,11 @@
     },
     "release_notes": "README.md#guru-team-extension-version"
   },
-  "installed_at": "2027-01-01T14:12:08Z",
+  "installed_at": "2027-01-01T14:47:42Z",
   "source": {
     "repo": "https://github.com/castbox/guru-trellis.git",
-    "ref": "efdaecc9886ba35f71efae5b4fd3ca8c9783f158",
-    "commit": "efdaecc9886ba35f71efae5b4fd3ca8c9783f158",
+    "ref": "19bec6e314ce3ca4949357b92498c16bd7c3551f",
+    "commit": "19bec6e314ce3ca4949357b92498c16bd7c3551f",
     "tree_state": "dirty",
     "is_mutable_ref": false
   },
@@ -1280,7 +1280,7 @@
       ".trellis/spec/workflow/clear-technical-writing.md": "4ae36dc55db0e7df41f982df061a480234f21b80e46de3fdf15b43124f3293f8",
       ".trellis/spec/workflow/clean-design-and-anti-defensive-policy.md": "90a1140b27ad6d51c06fa4e6c3930fa261b62bdbff6ffe25e8aa78ca149109ed",
       ".trellis/spec/workflow/review-sufficiency.md": "52581d40f12c6b171bcfdaead3683f2f3b88958d3bc1929b93132a8e54e37e7b",
-      ".trellis/spec/workflow/issue-orchestration.md": "5e19e5afc518f25979613874f79f93bdd97a22304f43cf14d4eeadc49b02d84e",
+      ".trellis/spec/workflow/issue-orchestration.md": "12e411613a24d19b50a4d08cac334ddcdcdd5b0c111aa13da4dbfc9cfc042f39",
       ".trellis/spec/workflow/bootstrap-repository-ssot.md": "1986906accbd3fb6bee7a025d4ae5e7a875d97c7d0f1be24b1493d94d1391653",
       ".trellis/spec/workflow/task-delivery-migration.md": "aa63f94fee3e6b67ef3dce7859b3e6b00ab448c783f7badcbf02e72388a118f9",
       ".trellis/spec/workflow/task-delivery-early-draft-migration.md": "fdad191ca9e429836b03e2900924cb56c84c5f5e8caa4cb73822d8ee8277c03f",
@@ -1479,12 +1479,12 @@
       {
         "id": "guru-orchestrate-issue-dag",
         "interface_sha256": "5365eb55258410809fde5e4787d942ef47c7a998729c6c586868d0b56c558da2",
-        "tree_sha256": "0e553cd8bfc50fbd1f997d2e6ce0f46b333d5de69860bb09a3ab7d6d9d55ace0"
+        "tree_sha256": "8ac4f6f57b9664bae3038bc80b8a51f554fd6db3fba91856366e870de54c8f24"
       },
       {
         "id": "guru-orchestrate-issue-sequence",
         "interface_sha256": "c78762d82fbde141e38a4b329762167ae198d97e235fc4560e4dbc0b089597f6",
-        "tree_sha256": "cf0922685c9791657a9322ce4d11df46ecdde25c57f89265ca263fd5275e3dc0"
+        "tree_sha256": "fea1f2d6d1a6f94089d274587488e3ecdf3d8ac85544da08f25f91d849bdf923"
       },
       {
         "id": "guru-publish-task-delivery",
@@ -12435,7 +12435,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "478f34613a3840465f978c7f11c1a46414b23c1eee3d09443152b74e1416e2b9",
+        "sha256": "7da2e3dc639ab626542110187f8da722aa52a6e964f910c749fd8f2d57b0f87a",
         "executable": false,
         "action": "installed"
       },
@@ -12470,7 +12470,7 @@
       {
         "path": ".trellis/guru-team/skills/packages/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "c59886bd6b579474b125e1c9c04c78a428d6c584e32319159f8adaa3945a2abd",
+        "sha256": "28260aba0244baf3e5a987fcaea1c94a54eacec6d5c1f377cdb529a14c319f5d",
         "executable": false,
         "action": "installed"
       },
@@ -22746,7 +22746,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-dag/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-dag/SKILL.md",
-        "sha256": "478f34613a3840465f978c7f11c1a46414b23c1eee3d09443152b74e1416e2b9",
+        "sha256": "7da2e3dc639ab626542110187f8da722aa52a6e964f910c749fd8f2d57b0f87a",
         "executable": false,
         "action": "installed"
       },
@@ -22774,7 +22774,7 @@
       {
         "path": ".agents/skills/guru-orchestrate-issue-sequence/SKILL.md",
         "source": "trellis/skills/guru-team/packages/guru-orchestrate-issue-sequence/SKILL.md",
-        "sha256": "c59886bd6b579474b125e1c9c04c78a428d6c584e32319159f8adaa3945a2abd",
+        "sha256": "28260aba0244baf3e5a987fcaea1c94a54eacec6d5c1f377cdb529a14c319f5d",
         "executable": false,
         "action": "installed"
       },

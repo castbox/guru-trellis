@@ -1,3 +1,5 @@
 # 主动解阻的适用边界
 
 以 manifest.yaml 所列同路径前驱为基础，三个拟写单元的链接和状态按目标位置解释。保留 RDT-REQ-ISSUE-ORCHESTRATION → RDT-DES-ISSUE-ORCHESTRATION → RDT-TST-ISSUE-ORCHESTRATION。R932-01 经 D932-01 由 T932 核子会话边界。R731-02..05 经 D731-02..04 由 T731-01..04 核查必要性、分流、观察和终局。其余场景与原语义保留。ARCH-DOM-DAG-LOCAL-DISPOSITIONS 约束决策与写入分工。
+
+整合 main@df695f1874dfa8253f83e2fd8044734942d2eafc 后，D1057-01 继续引用 D1077。T1057-01 与 T731 联合核对盲审发现的处置顺序。

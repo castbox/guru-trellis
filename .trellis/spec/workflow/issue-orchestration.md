@@ -283,16 +283,29 @@ silence routine progress.
 
 ### Overall Responsibility And Active Unblocking
 
-Own progress through completion, an explicit stop or a verified block.
-Check business necessity at the triggers below, then route the evidence to
-the same child for an in-scope fix or to the human for one real choice.
-For a failed step or unsupported claim, check the actual gap, affected work
-and original result. Distinguish an ordinary failure, a node obstacle, a valid
-wait and a whole-run block. If no recommendation exists, investigate a concrete
-supported direction: check facts, research a capability, discuss alternatives,
-coordinate an available resource or seek independent review. Track the gap,
-owner and next observation here. The original owner corrects its own work and
-gates. Smooth progress needs only normal observation and endpoint verification.
+**Boundary.** The coordinator owns progress through completion, an explicit
+stop or a verified block. The coordinator never writes a node's business code,
+runs its target-worktree stage commands or fabricates formal gate passes.
+The same child runs the original stage owner's actions and gates within the
+target repository's rules, including direct-human exceptions.
+
+**Action.** The coordinator checks the actual gap, affected work and original
+result. Distinguish ordinary failure, a node obstacle, a valid wait and a
+whole-run block. If the child has no recommendation, investigate a concrete
+supported direction: check facts, research a capability, compare alternatives,
+coordinate an available resource or seek independent review. Keep the gap,
+owner and next observation in the conversation. Send the evidence and one
+precise next action to the same child, or request one real human choice as
+described below. Smooth progress needs only normal observation and endpoint
+verification.
+
+**Signal.** The coordinator uses native bounded waits to follow the same child
+and verify applicable source and scope readback, test exit codes and original
+gate results, including exit codes where exposed. An instruction alone does
+not resolve the gap. Continue while facts support an in-scope route. Do not
+repeat a failed configuration without changed conditions or reopen a gate
+without relevant change. Preserve the human's stop conditions and the target's
+side-effect boundaries.
 
 #### Check Business Necessity
 
@@ -309,118 +322,58 @@ For an ordinary core code or test failure with a known cause, a known gate
 refresh or a temporary 429, use the lightweight original-owner route under
 [Current Disposition](#current-disposition) and keep routine work quiet.
 
-**Action.** Use repository-bound read-only `gh`, `git` and `rg` to compare the
-original business goal, effective Issue and revisions, `accepted_scope` and
-first relevant failure. Identify whether the step serves an explicit acceptance
-commitment, a normative `design_constraint`, an `advisory` suggestion or a local
-implementation choice. Trace consumers across the target repository through
-actual entry points, registration and wiring. A single empty search does not
-prove absence. Ask which committed supported scenario would fail without the
-step or mechanism. If evidence is incomplete, inspect the specific missing fact.
+**Action.** The coordinator uses repository-bound read-only `gh`, `git` and
+`rg` to compare the original business goal, effective Issue and revisions,
+`accepted_scope` and first relevant failure. Distinguish an explicit acceptance
+commitment, a normative `design_constraint`, an `advisory` suggestion and a
+local implementation choice. Trace consumers across the target repository
+through actual entry points, registration and wiring. Establish whether any
+supported consumer needs the step before choosing repair or removal. If
+evidence is incomplete, check the missing fact first.
 
-Classify an asserted external dependency from that evidence:
-
-| Class | Effect |
+| External dependency class | Effect |
 | --- | --- |
 | Accepted hard prerequisite | Keep the prerequisite. Verify its actual completion condition. |
 | Work-scoped input | Hold only the consuming work, for example work that needs an interface contract or integration sample. |
 | Coupling introduced by the current design | Assess the original owner's in-scope path to remove it. |
 | Obsolete reference | Use the effective revision or the retirement already decided. Do not revive the old dependency. |
 
-A PR touching the same path is insufficient to establish a hard prerequisite
-or justify changing the selection. Keep live Issue, consumer and failure evidence
-in the conversation. Use it to send one precise owner action, present one
-specific choice, or substantiate the remaining gap.
+**Signal.** Identify the committed supported scenario that would fail without
+the step, or give the consumer evidence that no such scenario needs it. A
+single empty search does not prove absence; a PR touching the same path does
+not prove a hard prerequisite or justify changing the selection. Keep live
+Issue, consumer and failure evidence in the conversation. Use it to route the
+same child's next action, support one specific choice or substantiate the
+remaining gap.
 
 #### Route To The Original Owner
 
-If an ancillary step has no real consumers but remains explicit in current
-acceptance or a normative constraint, take the **Human choice** route once to
-decide whether to retire or retain it. Do not keep troubleshooting it by default.
+**Within the current rules.** If commitments, normative constraints and
+`accepted_scope` stay unchanged, the same child can remove a consumerless
+design choice or `advisory` mechanism, or use existing configuration or a scoped
+ADR, without asking the human. For a committed capability with real consumers,
+the same child keeps acceptance and tests and fixes the root cause within the
+Issue.
 
-**Within the current rules.** When commitments, normative constraints and
-`accepted_scope` stay unchanged, the same child can remove a consumerless design
-choice or `advisory` mechanism, apply an effective revision or use existing
-configuration or a scoped ADR, without asking the human. For a committed
-capability with real consumers, the same child keeps acceptance and tests and
-fixes the root cause within the Issue. Preserve direct-human exceptions.
+If the effective Issue revision already removed the item, the coordinator
+verifies that revision. No new human question or second `issue_body_edit` is
+needed. If the root `prd.md` behind `accepted_scope` and the slice's `scope_ref`
+still reflect the removed item, the same child applies the open PR precondition
+when needed, then enters the Schema2 scope refresh directly. If scope is
+already current, the same child resumes the original step with applicable evidence.
 
-**Precondition for rework.** If an open Ready PR needs changes to its reviewed
-candidate, the same child first uses `guru-publish-task-delivery:delivery_return_to_draft`.
-Verify Draft and `phase="implementing"` before editing or moving to Planning.
-
-If the approved plan stays valid, use the shortest implementation path. Stay
-in `implementing` or return there from `checking`/`reviewing` through
-`guru-review-branch`'s `implementation_required`. Recheck affected tests,
-commit and repeat the required reviews.
-
-If the plan needs rework without a scope change, use the actual original route:
-
-| Current step | Rework route |
-| --- | --- |
-| `implementing` | `delivery.py rework --input` with `"target_role": "planning"`, then `guru-author-task-plan:delivery_content_revision`. |
-| `checking` or `reviewing` | `guru-review-branch` `planning_stale(reapprove_plan)` into `guru-author-task-plan:delivery_approval_revision`. |
-| Publication preparation with no open Ready PR, for a delivery policy gap | `guru-publish-task-delivery:delivery_prepare_publication` `planning_revision_required` into `guru-author-task-plan:delivery_delivery_plan_revision`. |
-| `planning` | `guru-author-task-plan`: `delivery_content_revision`, `delivery_architecture_conflict_resolution` or `delivery_approval_revision` for the actual gap and original result. |
-
-For a substantive mechanism change, take Author's `requirements_ready` through
-`guru-maintain-architecture-baseline:delivery_task_impact_sync` with
-`stage="planning"` and `planning_purpose="candidate_assessment"`. Then use
-`guru-author-task-plan:delivery_solution_planning`. Take `plan_ready` through
-the same Architecture entry with `planning_purpose="final_plan"`, then
-`guru-approve-task-plan` and `guru-activate-delivery`. Verify affected tests and
-gates. For a non-Guru target, use its own equivalent original owners and gates.
-
-**Human choice.** If resolving the obstacle requires changing an explicit
-effective commitment or normative constraint, resolving a real product or
-architecture conflict, or choosing how to handle a verified hard prerequisite,
-present the evidence, recommended action and exact effect on the commitment,
-scope and selection or order once. Apply
+**Human choice.** If an ancillary step has no consumers but remains explicit
+in acceptance or a normative constraint, ask once whether to retire or retain
+it before further repair. Use the same route for other proposed commitment
+or constraint changes, real product or architecture conflicts and unresolved
+choices about verified hard prerequisites. The coordinator presents the
+evidence, recommended action and exact effect on the commitment, scope and
+selection or order. Apply
 [Confirmation While Independent Work Remains](#confirmation-while-independent-work-remains).
-Zero consumers alone does not authorize changing an explicit commitment.
 
-- **Retire or revise a commitment or scope.** Give the decision to the same
-  child. Apply the Ready PR precondition above when changes to the reviewed
-  candidate are needed. If a Direct Source Issue body must change, the original
-  Clarify owner follows `issue-content.md` `issue_body_edit`: verify the live
-  preimage, execute repository-bound `gh issue edit` and read the result back.
-  If an effective revision already removed the item, verify and use it without
-  a second edit.
-- **Retain the commitment or change architecture only.** The same child fixes
-  the root cause. If the decision changes only a normative architecture
-  constraint, follow the target's original Architecture/ADR and Planning gates.
-- **Handle a true external prerequisite.** Keep acceptance intact. Use an
-  owned bounded wait, an explicitly authorized graph or order change, or safe
-  settlement according to the decision. Hold only the work the dependency
-  actually governs.
-
-When the effective change needs a Schema2 scope refresh, the same child uses
-the original Clarify direct invocation `delivery_active_task_scope_change` or
-`delivery_task_scope_revision`. Author `task_scope_requirements` updates the
-root `prd.md`. Clarify `task_scope_requirements_acceptance` performs
-`accept_scope` and returns the post-acceptance `scope_ready` with `task_key`.
-Use that result's `scope_action`:
-
-- If scope is unchanged, resume the current owner with applicable evidence.
-- For a retained slice, the implementation owner uses `delivery.py rework`
-  to bind the revised `scope_ref` and return from `implementing` to `planning`.
-  Other phases use the current owner's `delivery_scope_revision`: Activation
-  in `planning`, Branch Review in `checking`, and the actual interrupted
-  step in `reviewing` or `publishing`. Continue through
-  `guru-author-task-plan:delivery_active_task_scope_change` and the original
-  Planning, Architecture, Approval and Activation gates.
-- For whole-slice withdrawal, the implementation owner uses `delivery.py stop`
-  in `implementing`. In other phases the same stage-owner mapping uses
-  `delivery_scope_withdrawal`. Route `delivery_stopped` to
-  `guru-review-task-completion`. Keep historical results intact.
-
-**Signal.** Observe the same child through native bounded waits. Verify
-applicable source and scope readback, test exit codes and original gate results,
-including exit codes where exposed. An instruction alone does not resolve the
-gap. Continue while facts support an in-scope route. Do not repeat a failed
-configuration without changed conditions or reopen a gate without relevant
-change. Preserve the human's stop conditions and the target's side-effect
-boundaries.
+Before routing phase-specific rework or scope refresh, load
+[Original-Owner Rework And Scope Refresh](#original-owner-rework-and-scope-refresh)
+in Supported Workflow Recovery And Interruption Resume.
 
 #### External Waits
 
@@ -437,8 +390,9 @@ when no permitted work remains; they do not justify an ownerless endless wait.
 
 #### Current Disposition
 
-For a step anomaly, interruption or binding recovery, or for a DAG node's
-stale worktree registration or converged Issue body revision, read
+For a step anomaly that needs original-owner recovery, interruption or binding
+recovery, or for a DAG node's stale worktree registration or converged Issue
+body revision, read
 `### Supported Workflow Recovery And Interruption Resume` before acting.
 
 Use the latest actual turn, last instruction, live gates and current scope.
@@ -511,15 +465,16 @@ regardless of self-review or green CI.
 
 **Signal.** Require specific evidence from all three for the current range,
 exit code 0 with `exit_id: "reviewed"`, sufficient coverage and coordinator
-judgment `actionable_findings == 0`. Send actionable findings together to the
-same child for repair, revalidation and repush on the original open PR.
-For the new head recompute the fork point, recapture and repeat independent
-review covering prior closure, actual delta and affected consumers. One
-sufficient clean result suffices. No round quota or repeated unchanged clean
-review. If the blind review finds a mechanism with no consumers or coupling
-across Issues, apply [Check Business Necessity](#check-business-necessity) before
-routing the finding. On a real conflict, unsupported repeat failure or external
-blocker, use [Active Unblocking](#overall-responsibility-and-active-unblocking).
+judgment `actionable_findings == 0`. If the blind review finds a mechanism
+with no consumers or coupling across Issues, apply
+[Check Business Necessity](#check-business-necessity) before routing the finding.
+Send actionable findings together to the same child for repair, revalidation
+and repush on the original open PR. For the new head recompute the fork point,
+recapture and repeat independent review covering prior closure, actual delta
+and affected consumers. One sufficient clean result suffices. No round quota
+or repeated unchanged clean review. On a real conflict, unsupported repeat
+failure or external blocker, use
+[Active Unblocking](#overall-responsibility-and-active-unblocking).
 
 #### Fresh Merge Gate And Integration
 
@@ -642,10 +597,10 @@ Issues do not inherit a separate release/installer matrix.
 
 Before a terminal blocked exit, apply [Active Unblocking](#overall-responsibility-and-active-unblocking),
 including its business necessity check. Verify that the requested endpoint is
-unmet and no permitted in-scope work can advance. Report the target gap,
-checked directions and why they cannot continue, the minimum missing condition
-and responsible party or real human choice, affected nodes and the same-run
-resume condition. Include the verified safe `IDLE` status of every admitted
+unmet, no permitted in-scope work can advance and no valid wait remains.
+Report the target gap, checked directions and why they cannot continue, the
+minimum missing condition and responsible party or real human choice, affected
+nodes and the same-run resume condition. Include the verified safe `IDLE` status of every admitted
 child. Preserve completed results and validation limits. This requires a reasoned judgment from relevant
 facts, not exhaustive theoretical options or a child's unsupported assertion.
 Apply the package's failure policy to unaffected work before whole-run settlement.
@@ -953,6 +908,93 @@ capacity errors use same-child retry instead.
 Handle normal async creation, base movement, stale/mismatch and expressly
 supported transaction recovery. Do not add adversarial artifact cases, stress
 locks, crash protocols or fault-injection mechanisms.
+
+#### Original-Owner Rework And Scope Refresh
+
+The coordinator sends the decision, relevant evidence and next action to the
+same child. The child invokes the target repository's original stage owner.
+For a non-Guru target, use its equivalent original owners and gates.
+
+**Open PR precondition.** If the reviewed candidate of an open Ready PR or
+an open Draft PR at the published head needs changes, the child first invokes
+`guru-publish-task-delivery:delivery_return_to_draft` on that PR. Verify Draft
+and `phase="implementing"` before editing or moving to Planning. An already
+Draft PR still needs the original owner's return to implementation.
+
+**Implementation and planning rework.** If the approved plan stays valid, the
+child stays in `implementing` or returns there from `checking` or `reviewing`
+through `guru-review-branch`'s `implementation_required`. If
+`publication_prepared` has put the Delivery in `phase="publishing"` with no
+open PR, and the child needs to change code or simplify the plan for a reason
+other than a `delivery_policy_gap`, the child invokes
+`guru-publish-task-delivery:delivery_prepare_publication` and uses its
+`implementation_required` exit to return to `implementing`. If the plan stays
+valid, the child repairs the implementation and reruns affected tests.
+After any repair, the child completes engineering checks and knowledge
+integration, then TaskCommit and candidate binding. Independent Branch
+Review performs the formal Check and full review on that committed candidate.
+
+If the plan needs rework without a scope change, the same child uses the route
+for its actual step after applying the open PR or publication precondition:
+
+| Current step | Rework route |
+| --- | --- |
+| `implementing` | `delivery.py rework --input` with `"target_role": "planning"`, then `guru-author-task-plan:delivery_content_revision`. |
+| `checking` or `reviewing` | `guru-review-branch` `planning_stale(reapprove_plan)` into `guru-author-task-plan:delivery_approval_revision`. |
+| Publication preparation with no open Ready PR, for a `delivery_policy_gap` | `guru-publish-task-delivery:delivery_prepare_publication` `planning_revision_required` into `guru-author-task-plan:delivery_delivery_plan_revision`. |
+| `planning` | `guru-author-task-plan`: `delivery_content_revision`, `delivery_architecture_conflict_resolution` or `delivery_approval_revision` for the actual gap and original result. |
+
+For a substantive mechanism change, the child takes Author's
+`requirements_ready` through `guru-maintain-architecture-baseline:delivery_task_impact_sync`
+with `stage="planning"` and `planning_purpose="candidate_assessment"`. The
+child then uses `guru-author-task-plan:delivery_solution_planning` and takes its
+`plan_ready` through the same Architecture entry with
+`planning_purpose="final_plan"`, then `guru-approve-task-plan` and
+`guru-activate-delivery`. Verify affected tests and original gates.
+
+**Apply the choice or effective revision.** If the human chooses to retire or
+revise a commitment or scope, or an effective revision already removed the
+item, the child applies the open PR precondition above when the reviewed
+candidate needs changes. If a Direct Source Issue body must change, the
+child's original `guru-clarify-requirements` owner follows `issue-content.md`:
+verify the live preimage for `issue_body_edit`, execute repository-bound
+`gh issue edit`, and read back the live result. Clarify returns the public
+`refresh_context` exit. The child follows its declared context-refresh route.
+If an effective revision already removed the item, verify and use it without
+another question or a second Issue edit. If local scope remains stale, proceed
+to the scope refresh below.
+
+If the human retains the commitment, the same child fixes the root cause. If
+the decision changes only a normative architecture constraint, the child uses
+the target's original Architecture/ADR and Planning gates. For a true
+external prerequisite, keep acceptance intact. The coordinator follows the
+decision with an owned bounded wait, an explicitly authorized graph or order
+change, or safe settlement. Hold only the work the prerequisite governs.
+
+**Schema2 scope refresh.** When the effective change needs a local scope
+refresh, the child invokes Clarify's `delivery_active_task_scope_change` with
+the current DeliveryKey for an affected slice, or `delivery_task_scope_revision`
+with the TaskKey when no current slice is needed. The
+Author `task_scope_requirements` owner updates the root `prd.md`. The Clarify
+`task_scope_requirements_acceptance` owner performs `accept_scope` and returns
+the post-acceptance `scope_ready` with `task_key`. Use that result's
+`scope_action`:
+
+- For `no_change`, resume the current owner with applicable evidence.
+- For `revised` on a retained slice, the implementation owner uses
+  `delivery.py rework` to bind the revised `scope_ref` and return from
+  `implementing` to `planning`. In other phases the current owner uses
+  `delivery_scope_revision`: Activation in `planning`, Branch Review in
+  `checking`, and the actual interrupted step in `reviewing` or `publishing`.
+  The child continues through `guru-author-task-plan:delivery_active_task_scope_change`
+  and the original Planning, Architecture, Approval and Activation gates.
+- For `withdrawal_required` on a whole slice in `implementing`, the
+  implementation owner uses `delivery.py stop`. The child passes the existing
+  `task_ref` and the `task_key` projected from the stop result to
+  `guru-review-task-completion:delivery_completion`. In other phases the same
+  stage-owner mapping uses `delivery_scope_withdrawal`. The child routes its
+  `delivery_stopped` to `guru-review-task-completion:delivery_completion`.
+  Preserve historical results; stopping a slice does not decide Task Completion.
 
 #### Stale worktree registrations
 
