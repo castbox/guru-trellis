@@ -321,10 +321,11 @@ under the shared adapter, host mode hints such as `turbo`,
 continue_independent), and explicit same-run resume selection. Equivalent graph
 notation may be normalized in conversation. Carry each resolved repository/base
 into child creation, PRs and completion proof under the shared method.
-Full Issue completion is the goal. Resolve execution limits and authority only
-from the human conversation under the shared method; they are not public data
-fields or persistent state. A missing action permission does not select an
-earlier-stage goal or block launching permitted local work.
+Apply the shared two-segment rule to explicit processing requests and additions.
+Check new nodes and edges against live dependencies, cycles, slots and exclusions.
+Fill available slots immediately. On resume preserve existing reservations.
+Execution limits stay in the human conversation. A reserved later decision
+does not select an earlier endpoint or block launching permitted local work.
 
 Return exactly one primary exit. Outputs stay in the current conversation;
 they are concise action/results for their named consumer, not audit artifacts.

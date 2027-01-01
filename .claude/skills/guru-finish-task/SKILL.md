@@ -91,7 +91,8 @@ bash .trellis/guru-team/skills/packages/guru-cleanup-task-resources/scripts/prev
   --root "$checkout" --task-id "$task_id" --lifecycle-generation "$generation" --json
 ```
 
-Obtain one confirmation covering those effects. Run with `--confirmed-finish`
+Confirm those effects once under Interaction Budget, including any matching
+second segment. Run with `--confirmed-finish`
 to project, publish, merge, verify the target, seal and retire the binding
 in one invocation. Without the flag, pending projection, publication or merge
 returns `resume_finish` (confirmation_required). On interruption continue

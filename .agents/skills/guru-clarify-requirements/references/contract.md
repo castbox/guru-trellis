@@ -132,8 +132,10 @@ Execute in this order:
 6. propose exact scope decisions and source-of-truth actions;
 7. execute the AI Review Gate;
 8. when required, show the exact target, target disposition, payload, scope
-   delta, affected contracts and executor action, then obtain dedicated human
-   confirmation in the current dialogue;
+   delta, affected contracts and executor action. Apply
+   `.trellis/spec/workflow/workflow-contract.md#interaction-budget` to this
+   preview. Obtain dedicated human confirmation unless an explicit first
+   segment covers this converged sync.
 9. after confirmation only, the AI may execute a GitHub write, reread live
    facts, and provide objective mutation evidence without serializing the
    authorization;
@@ -348,10 +350,13 @@ in this package. Current active 4.0 excludes active_task_scope_update;
 its independent scope_ready boundary is defined below.
 
 For `issue_comment` or `issue_body_edit`, the AI must reread the live preimage,
-match repo/issue/action/payload facts, execute the exact existing
-shared repo-bound `gh` action, reread live facts, then pass only
-normalized mutation facts to recorder/checker. Success returns
-`refresh_context`, never `clear`. Checker requires exact equality among the
+match repo/issue/action/payload facts and confirm the exact preview under
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget`. Execute the
+shared repo-bound `gh` action, reread live facts, then pass only normalized
+mutation facts to recorder/checker. Success returns `refresh_context`, never
+`clear`, in the private result. For the public exit follow the selected profile,
+including the [local supplement](issue-readiness-supplement.md).
+Checker requires exact equality among the
 action payload body, canonical payload digest, mutation result
 content digest, and reread live body/comment bytes. `new_issue_draft` performs no issue creation
 and returns `new_task`; #112 owns the complete intake mutation route.

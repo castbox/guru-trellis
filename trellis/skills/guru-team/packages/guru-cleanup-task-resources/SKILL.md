@@ -78,8 +78,8 @@ expected HEAD. The Agent judges the match and reports discrepancies.
 
 Before Finish, the Agent previews the archive and bookkeeping PR together
 with the Guru-owned linked worktree paths, local branches and remote refs
-from the read-only query. One confirmation in the current
-dialogue covers Finish and the listed normal deletions after `success`.
+from the read-only query. One confirmation under Interaction Budget covers
+Finish and the listed normal deletions after `success`.
 
 After success switch to a retained checkout in the same Git common-dir outside
 the deletion set. Normal Cleanup consumes only ResourceSealRefDTO and resolves
@@ -135,7 +135,8 @@ path where applicable, and live HEAD. The AI reviews the selected IDs and
 rediscovers every resource, requiring the same repository, identity, HEAD,
 registered worktree state, clean worktree and current non-use. It then shows
 an exact deletion plan naming each selected branch, worktree path or remote ref,
-and gets a fresh confirmation in the current dialogue before invoking deletion.
+and confirms that preview afresh under Interaction Budget, including any
+matching second segment for dedicated `caller_owned` targets, before deletion.
 Unselected candidates remain untouched. A stale candidate, dirty worktree or
 current resource returns `blocked`. A retained caller-owned resource can be
 selected explicitly, but normal Cleanup never deletes it. Selection does not

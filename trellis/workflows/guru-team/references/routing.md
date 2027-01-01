@@ -588,7 +588,9 @@ Enter the Scope Change Gate through guru-clarify-requirements.
 
 <!-- guru-workflow-target: {"id":"phase-1-delivery-activation"} -->
 
-Present the current Delivery approved plan, then invoke `guru-activate-delivery` after its dialogue boundary.
+Present the current approved Delivery plan. Apply
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` to plan
+acceptance, including a matching first segment, then invoke `guru-activate-delivery`.
 
 ### guru-base-reconciliation-router
 
@@ -688,10 +690,11 @@ The current Architecture router consumes the actual result.
 Present the exact candidate and PR payload, delivery summary, remaining work,
 unverified boundaries, and concrete remote actions from `publication_prepared`.
 Invoke Publication `delivery_execute_publication` with the unchanged output as
-`prepared`. If remote actions remain, obtain confirmation in the current
-dialogue before this call and pass `--confirmed-preview-sha256` with the
-prepared output's `preview_identity`. For a changed preview with remote actions,
-present the refreshed plan and obtain confirmation again before execution.
+`prepared`. If remote actions remain, confirm the displayed preview under
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` before this
+call, including for a matching first segment. Pass `--confirmed-preview-sha256`
+with that output's `preview_identity`. If the preview changes, present the
+refreshed plan and apply the same rule anew before executing remaining writes.
 
 ### guru-publication-review-router
 

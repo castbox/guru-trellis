@@ -93,8 +93,9 @@ Apply `issue-content.md` §§2–4 to each Issue independently. In revisions,
 remove out-of-scope and defensive additions and restore missing precise code
 evidence and boundary branches without losing established details. Re-review
 may pass with no changes. Never expand scope to produce a finding. For explicit
-review-and-edit requests, use the original source-action contract
-(`issue_body_edit` for body edits) with its confirmation and readback.
+review-and-edit requests or converged first-segment sync, use the original
+source-action contract (`issue_body_edit` for body edits) with Interaction
+Budget confirmation and readback.
 In read-only reviews, report gaps without editing.
 
 - For general Issue review read the live Issue and discussion first. Return
@@ -135,8 +136,9 @@ Complete `target_disposition` whenever target facts suffice, including on blocke
 Pre-task and standalone results are stdout-only. Use the complete matching Guru
 preset and the same freshness requirements in both modes. This package
 has no mutation executor, writes no tracked clarification artifact, and
-is not self-contained or portable. AI-owned GitHub writes require exact current payload confirmation and
-live readback (`refresh_context`), never persisted authorization. Read
+is not self-contained or portable. AI-owned GitHub writes require exact current
+payload confirmation under `.trellis/spec/workflow/workflow-contract.md#interaction-budget`
+and live readback. Use the selected profile's public exit. Never persist authorization. Read
 `.trellis/spec/workflow/companion-scripts.md#intermediate-command-stdout-10` for
 receipts. Only `invoke.sh` emits a formal public DTO. Never hand-write a blocked DTO.
 

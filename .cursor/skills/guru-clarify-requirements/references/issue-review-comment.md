@@ -9,8 +9,9 @@
 局部需求或措辞审核须写明局部范围，不能声称已完成完整开工审核。
 
 Create 在完整草稿审核及正式内容读回之后发布；只有评论发布并读回才完成创建。
-Clarify 在用户主动复审且当前动作范围包含发布或修订时发布或更新。只读审核只返回
-结论。准备完整准确的正文和精确 repo/Issue/comment 后沿原副作用边界执行。
+Clarify 在用户主动复审且当前动作包含发布或修订，或第一段覆盖本单已收敛的最小审核评论同步时发布或更新。
+只读审核只返回结论。准备完整准确的正文和精确 repo/Issue/comment 后，按
+`.trellis/spec/workflow/workflow-contract.md#interaction-budget` 核对确认边界。
 
 Clarify 复用原 source_actions：新增评论 POST
 `repos/{owner}/{repo}/issues/{number}/comments`；更新明确的评论 PATCH

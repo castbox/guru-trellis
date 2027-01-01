@@ -6,7 +6,7 @@ RDT-DES-ISSUE-ORCHESTRATION · D731、DAG/Sequence协调闭环 · issue-orchestr
 
 ## D731-01 / CON731-OWNER：单一执行定义
 
-按 ARCH-DOM-DAG-LOCAL-DISPOSITIONS 与 ADR-DAG-LOCAL-DISPOSITIONS，入口给出执行顺序与检查清单，图和链合同各自定义调度与七个出口。[共享方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md) 独占节点行为和核证规则。先在 Conditional Reference Appendix 和包级 Conditional DAG Capabilities 或 Conditional Chain Rules 停读，追加当前 Host Adapter。按实际条件补读环境、恢复、迁移、接口、联调、动议或早停段。正文完整且适用时复用。
+按 ARCH-DOM-DAG-LOCAL-DISPOSITIONS 与 ADR-DAG-LOCAL-DISPOSITIONS，入口给出执行顺序与检查清单，图和链合同各自定义调度与七个出口。[共享方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md) 定义本轮处理意图、两段派发和核证规则。目标仓 [Interaction Budget](../../../trellis/presets/guru-team/spec/workflow/workflow-contract.md#interaction-budget) 统一规定各原步骤如何比对显式段指令和实时预览。先在 Conditional Reference Appendix 和包级 Conditional DAG Capabilities 或 Conditional Chain Rules 停读，追加当前 Host Adapter。按实际条件补读环境、恢复、迁移、接口、联调、动议或早停段。正文完整且适用时复用。
 
 协调者判断范围、调度和证据，工具执行精确操作。原生观察沿用同一合同，不另设后台调度、授权记录和进度存储。新增成本限于入口维护、独立审核与事实读取。接口、执行者或宿主能力变化时复评。
 
@@ -34,11 +34,13 @@ auto_started 交付正式或待决绑定与即时观察条件。Sequence 每次�
 
 ## D932-01 / CON932-TASK-CREATION：单节点段内执行
 
-对应 R932-01。四段提示限定本单目标、执行段、约束和停机信号。原 Create Task 负责人核预检并完成覆盖范围内写入，协调者核对实际绑定。节点在普通文本中报告阶段、PR 和 head、检查与 CI 结果、待处理事项。子提示要求顶层会话先核附带阻碍的调用方和范围，在本单简化派生方案或携证报告承诺冲突。首选方案按原门禁连续执行，未覆盖操作及直接人工要求仅暂停相应边界。
+对应 R932-01。四段提示给出本单目标、执行段、约束和停机信号。原步骤核对仓、Issue、基线、实际隔离工作树及分支。通过语义门禁和写前校验后，以普通文本展示精确动作。匹配当前段时，原 Create Task 负责人预检、创建或恢复同一结果，再接续规划激活、实施、提交和审核。协调者核对实际绑定。子提示要求顶层会话先核附带阻碍的调用方和范围，在本单简化派生方案或携证报告承诺冲突。真实整合按 D917-01 触发。由 guru-reconcile-task-base 按当前阶段的公开 profile 验证候选、整合提交并衔接受影响门禁复验。每次确认仅覆盖展示的调用，执行器只接收既有参数并校验适用的前像或预期 head。越界或例外只暂停受影响动作。
+
+发布负责人独占分支推送与 Ready PR 创建或更新。准备后将 preview_identity 传给执行入口的 --confirmed-preview-sha256，保持 remote_head 前像。盲审返工先以退稿预览的 confirmation_identity 传同名参数，在原 PR 恢复 implementing 后修复、提交、复审和重新发布。节点用普通文本报告阶段、PR、head、检查与 CI、待处理事项。
 
 ## D1057-01 / CON1057-REVIEW：固定范围的交叉盲审
 
-协调者在目标仓求 selected_base 与 headRefOid 的 merge-base。在同一提供方用 guru-review-change 的 standalone / committed_range 指定目标绝对路径、分叉点和该 head。capture.sh 捕获后派发三个独立空历史只读代理，先按目标架构权威审变更与适用跨栈规范的全部约束（见 [D1077](behavior-validation-method.md)），再独立核需求分支、测试真实入口及跨层证据。协调者整合后由 invoke.sh 验证连续性。若盲审发现无消费者机制或跨单耦合，协调者先按 D731-02 核查必要性，再将可执行发现一次性交回原会话。退出码 0 且 reviewed 证明完成审核，放行另需充分覆盖、零待处理问题、当前 PR 身份、合并资格及必需检查通过。原节点修复后复核变化，避免相同 head 无依据重审。
+协调者在目标仓求 selected_base 与 headRefOid 的 merge-base。在同一提供方用 guru-review-change 的 standalone / committed_range 指定目标绝对路径、分叉点和该 head。capture.sh 捕获后派发三个独立空历史只读代理，先按目标架构权威审变更与适用跨栈规范的全部约束（见 [D1077](behavior-validation-method.md)），再独立核需求分支、测试真实入口及跨层证据。协调者整合后由 invoke.sh 验证连续性。若盲审发现无消费者机制或跨单耦合，协调者先按 D731-02 核查必要性，再将可执行发现一次性交回原会话。退出码 0 且 reviewed 证明完成审核，放行另需充分覆盖、零待处理问题、当前 PR 身份、合并资格及整组 statusCheckRollup 按 Merge 规则通过。原节点修复后复核变化，避免相同 head 无依据重审。
 
 ## D917-01 / CON917-MERGE-NOTICE：派发与原阶段判断
 
@@ -52,7 +54,7 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## D1057-02 / CON1057-CLOSE：原事务与独立回读
 
-原节点按 expected-head 执行 Merge，Completion 尚有后继则回到首段。整体完成才进入 Closure → Finish → Cleanup。清理从同一 common-dir 外部保留工作区执行，normal 只处理封存的 Guru 资源。caller_owned 另需明确选中、委托覆盖、专属干净且无占用。保留脏、共享和兄弟资源。协调者从 Git、GitHub、原门禁和宿主核查 R1057-02，Squash/Rebase 关联实际落地提交，Release 追加标签、发布和资产证据，合法保留须有具体依据。
+第二段绑定 PR 和已审 head。原节点按 expected-head 执行 Merge。若 Completion 返回 additional_delivery_required，按原任务范围创建下一 Delivery。同一节点、selected_base 与专属工作树和分支上重新按第一段匹配预览，完成规划、激活和新 Ready PR 发布。新 PR 在合并前停下，另经盲审和 Fresh Merge Gate，第二段重新绑定 PR 与 head。整体完成才由 Closure 关闭 exact_source 或按已审决定保留。通过 acceptance_finish 后，Finish 归档、提交并推送记账 PR，核对预期 head 后合并并封存资源。清理从同一 common-dir 外部保留工作区执行，normal 只处理封存的 Guru 资源。caller_owned 另需明确选中、委托覆盖、专属干净且无占用。保留脏、共享和兄弟资源。协调者从 Git、GitHub、原门禁和宿主核查 R1057-02，Squash/Rebase 关联实际落地提交，Release 追加标签、发布和资产证据，合法保留须有具体依据。
 
 ## D731-02 / CON731-LOOP：目标与结果闭环
 
@@ -70,15 +72,17 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 |发布状态与缺口|原负责人动作与下一步|
 |---|---|
-|要改已审候选，开放 PR 为 Ready 或已在原发布 head 处于 Draft|Publication 调 `delivery_return_to_draft`，核实同一 PR 为 Draft 且阶段回到 `implementing`，再改候选或返规划。|
-|`publishing` 只有 `publication_prepared`，无开放 PR，须改实现或做与 `delivery_policy_gap` 无关的规划减法|Publication 重入 `delivery_prepare_publication`，经 `implementation_required` 回到 `implementing`。若需改规划，实施负责人用 `delivery.py rework --input` 指定 `"target_role": "planning"`，交 Author `delivery_content_revision`。|
+|要改已发布候选，原开放 PR 为 Ready 或 Draft，远端头与当前候选相同|Publication 调 `delivery_return_to_draft`，核实同一 PR 为 Draft 且阶段回到 `implementing`，再改候选或返规划。|
+|`publishing` 已有 `publication_prepared`，无开放 PR 或原 Draft 仍在后继候选的前驱提交，须改实现或做与 `delivery_policy_gap` 无关的规划减法|Publication 重入 `delivery_prepare_publication`，经 `implementation_required` 回到 `implementing`。若需改规划，实施负责人用 `delivery.py rework --input` 指定 `"target_role": "planning"`，交 Author `delivery_content_revision`。|
 |发布准备发现 `delivery_policy_gap`|由同一准备入口经 `planning_revision_required` 交 Author `delivery_delivery_plan_revision`。|
+
+后继候选 H2 尚未推送时，核实同一 Draft 和远端仍为 H1、H1 是 H2 祖先且预览属于 H2。保持 H1 不变，不重复退稿。若需刷新范围，直接进入下述流程，由实际中断的发布负责人接续。
 
 1. 规划有效则修复实现并复验。实质机制改变时，原阶段返规划，依次走候选架构评估、方案、最终架构评估、审批和激活。仅改变架构约束时走原 ADR 与规划。工程自检和知识整合后提交，绑定候选再由独立 Branch Review 产生 Check 和完整审核结果。
 2. 若裁决要求修改 Direct Source，子会话的 Clarify 经 `issue_body_edit` 核实实时原文、在指定仓执行 `gh issue edit` 并回读。其 `refresh_context` 交原 Sync Base 只读刷新，沿 Discovery 返回原调用方。若有效修订已生效，跳过提问和写回，直接核对本地范围。
 3. 范围滞后时，Clarify 对受影响的当前切片用原 DeliveryKey 调 `delivery_active_task_scope_change`。无需当前切片时才用 TaskKey 调 `delivery_task_scope_revision`。Author 更新根 PRD，Clarify 审核并执行 `accept_scope`。原阶段负责人消费带 `task_key` 的后置 `scope_ready`，对保留切片重绑 `scope_ref` 并重规。
 4. 整片撤回时，`implementing` 的实施负责人执行 `delivery.py stop`，核实停止后将原 `task_ref` 和从返回身份投影的 `task_key` 交 `guru-review-task-completion:delivery_completion`。其他阶段由原负责人走 `delivery_scope_withdrawal`，将 `delivery_stopped` 交同一入口。保留历史结果，整片停止不代表整体完成。
-5. 复入时仅重核受影响结论和未决操作。D883-01 中验收不变的编辑例外仍只适用于 DAG。
+5. 复入时仅重核受影响结论和未决操作。两包均按 D883-01 同步已收敛的正文和最小审核评论，仅失效注册清理限于 DAG。
 
 ## D731-04 / CON731-WAIT：等待和终局
 
@@ -88,9 +92,9 @@ R917-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## D883-01 / CON883-LOCAL-DISPOSITION：处置与观察的责任交接
 
-R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md) 定义运行条件和顺序。DAG 入口引用它，由现有协调者作出语义判断并复用原生消息、观察和回读。消息需要确认且独立工作尚未收妥时，协调者使用宿主已有的非终结消息，然后回到同一轮观察。DAG 的依赖、槽位和失败传播仍由本地合同拥有，Sequence 保持串行。
+R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflow/issue-orchestration.md) 定义运行条件和顺序。两个入口按条件加载恢复附录，由协调者判断并复用原生消息、观察和回读。消息需要确认且独立工作尚未收妥时，协调者使用宿主已有的非终结消息，然后回到同一轮观察。DAG 的依赖、槽位和失败传播仍由本地合同拥有，Sequence 保持串行。
 
-原节点执行者拥有 Git 预览、限定清理与恢复；原 Issue 审核与写入 owner 拥有正文读写及 Intake 刷新。工具提供事实或执行，不赋予业务权限。保留既有目标仓规则；新增边界不引入公共字段、持久授权或调度器。关联架构：ARCH-DOM-DAG-LOCAL-DISPOSITIONS、ADR-DAG-LOCAL-DISPOSITIONS。实际验收由 T883-01..04 承担。
+仅 DAG 的原节点执行者预览并清理失效 Git 注册。两包的 Clarify 均核对原单实时前像和已审载荷，通过指定仓 gh 执行 issue_body_edit 及最小评论同步。逐项核对回读字节，按实际 profile 消费公开出口。issue_readiness_supplement 将 supplemented 交回 Readiness 的 issue_review_return。全链 Intake 按 refresh_context 刷新。建 Task 后沿当前任务范围续接，仅刷新受影响结论。外部变化写前停报并重新核对。工具提供事实或执行，不赋予业务权限。保留既有目标仓规则；新增边界不引入公共字段、持久授权或调度器。关联架构：ARCH-DOM-DAG-LOCAL-DISPOSITIONS、ADR-DAG-LOCAL-DISPOSITIONS。实际验收由 T883-01..04 承担。
 
 ## D731-05 / CON731-VERIFY：事实工具与行为验证
 
@@ -101,4 +105,4 @@ R883-01 由 [共享编排方法](../../../trellis/presets/guru-team/spec/workflo
 
 ## 来源与适用边界
 
-[#1081](https://github.com/castbox/guru-trellis/issues/1081) 细化受阻判断、原负责人处置和复验，前驱为同路径 Git 59148972329ad1cb6016cc3ac91dba0dcca9284e。[#1057](https://github.com/castbox/guru-trellis/issues/1057) 将 #932 的常规预览再派发改为段内预检，将 #965 的双宿主扩至串行。保留 #883 的 DAG 局部处置、[#917 讨论](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709) 的同步条件、#731 整体责任及 #761 跨仓语义。编号均指 castbox/guru-trellis。另见 #1057 前的同路径 Git f52e54e75f1e20b60f1b83ef8832f69b4ed112d3，含 #731/#761 整合与 2026-11-15 原生监督修订，后者不证明 #847/#848 交付。本文由 1081-orchestration-unblocking 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。
+[#1081](https://github.com/castbox/guru-trellis/issues/1081) 细化受阻判断、原负责人处置和复验。[#1079](https://github.com/castbox/guru-trellis/issues/1079) 统一处理请求与段内确认，扩展 #883 的正文处置至双包和最小评论，失效注册仍限 DAG。保留 [#1057](https://github.com/castbox/guru-trellis/issues/1057) 对 #932 逐步派发的替换、#965 双宿主、[#917 同步条件](https://github.com/castbox/guru-trellis/issues/917#issuecomment-7100737709)、#731 整体责任与 #761 跨仓语义。同仓编号均指 castbox/guru-trellis。前驱见同路径 Git 59148972329ad1cb6016cc3ac91dba0dcca9284e。原 f52e54e75f1e20b60f1b83ef8832f69b4ed112d3 中的 2026-11-15 监督修订不证明 #847/#848 交付。本文由 1081-orchestration-unblocking 隔离贡献经 final_integration 整合，提交后独立审查及实际运行结果另核。
