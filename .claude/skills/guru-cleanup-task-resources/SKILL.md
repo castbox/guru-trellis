@@ -95,8 +95,9 @@ Obtain separate confirmation for the exact eligible targets after resolving
 the discrepancy. No confirmation overrides live checks. Partial or failed
 Cleanup leaves the verified Finish archive intact.
 
-Normal Cleanup resolves Guru-owned resources only. It preserves caller-owned and unknown
-resources. Missing terminal ownership returns `manual_cleanup_required` with
+Normal Cleanup preserves caller-owned and unknown resources. Delete managed
+remote refs with a lease on the exact sealed HEAD. Verify the result with
+`git ls-remote`, `git worktree list` and `git show-ref`. Missing terminal ownership returns `manual_cleanup_required` with
 call-local live candidates; it does not reconstruct or persist ownership.
 For that route, the exact common-dir Finish result identifies the archived
 task and summary in its target commit; the retained invocation checkout may
@@ -130,18 +131,23 @@ inventory still blocks.
 
 ## Explicit candidate selection and machine handoff
 
-Only `select_explicit_cleanup_targets` uses candidate IDs. They bind repository common-dir, resource kind/ref, registered checkout
-path where applicable, and live HEAD. The AI reviews the selected IDs and
-rediscovers every resource, requiring the same repository, identity, HEAD,
-registered worktree state, clean worktree and current non-use. It then shows
-an exact deletion plan naming each selected branch, worktree path or remote ref,
-and gets a fresh confirmation in the current dialogue before invoking deletion.
-Unselected candidates remain untouched. A stale candidate, dirty worktree or
-current resource returns `blocked`. A retained caller-owned resource can be
-selected explicitly, but normal Cleanup never deletes it. Selection does not
-assign Guru ownership or create historical ownership. Current branch bindings
-in the Git common-dir block deletion even if the invoking checkout contains
-only an older archived task generation. Machine handoff reads a released source inventory and resolves only
+Only `select_explicit_cleanup_targets` uses candidate IDs. Rediscover each
+selected resource and verify the same common-dir, kind, ref, live HEAD and
+registered clean checkout path where applicable. Check current non-use. With a ledger select only `caller_owned` resources marked
+`retained/manual_only`. Without one, verify the terminal Finish result and
+each resource's attribution. Selection creates no ownership. Show the exact
+selected paths and refs and obtain fresh confirmation before deletion.
+
+The executor checks the set and each deletion. Active ledger entries and
+branch bindings block even from an older checkout. For other Task records,
+exclude the target branch and require the retirement anchor on the first-parent
+chain. The task's own commits must leave those directories untouched. Compare
+their subtree IDs with the baseline at each sync and at the tip. If unchanged
+inheritance cannot be proved, the executor returns `blocked`
+(`resource_in_current_use`). Stale or dirty candidates also block.
+Verify `cleaned` against live Git facts and preserve unselected resources.
+
+Machine handoff reads a released source inventory and resolves only
 its Guru-owned pending local resources. Explicit selection and machine handoff require independent deletion
 confirmation and can reread a recorded result after output loss. The active
 #434 workflow invokes normal Cleanup after Finish; this package does not

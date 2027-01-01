@@ -23,8 +23,10 @@
 | T547-01/02 / R547-01..05 | exact_source Task整体scope完成，但source仍有显式责任 | 原source不变；retain_open provider OPEN、零close、public no_mutation/source_result=null；Finish合法接续。 |
 | T547-03/04 | no_issue、reference_only及exact_source close/already_closed、混合source retain+另一Issue close | 空集/no authority零mutation；already_closed不重复close；aggregate closed不等source_closed；动作逐Issue资格正确。 |
 | T547-04/05 / R547-06/07 | semantic blocked、输出丢失、requiredOPEN被关闭/requiredCLOSED被reopen/source改变 | blocked无新transaction/provider；恢复同结果无重复close；drift回Closure fresh review，Finish不擅自close/reopen。 |
-| T454-D436-03 / T547-02 | Closure当前且状态一致；archive/bookkeeping事务输出丢失 | exactscope/history/限制进入唯一archive；schema2 retired字段不写；无closing keywords/Deliverytrailers；remote验证后success，无重复archive/PR/merge。 |
-| T454-D436-04 | 当前seal的owned资源，caller/unknown/peer资源、仍有consumer、执行checkout在删除目标内 | 仅fresh reviewed精确owned资源可删；保留其它资源；换保留checkout或manual route；失败不撤回先前三项完成。 |
+| T454-D436-03 / T547-02 | Closure 当前且状态一致，归档或记账输出丢失 | 保留完整范围、历史与限制，唯一归档，不写 schema2 退役字段、关闭关键字或 Delivery trailers。远端核实后成功，恢复不重复归档、建 PR 或合并。 |
+| T454-D436-03 / D454-D436-03 | 以本地 bare origin 走实际发布和记账，覆盖新建、预有、混合归属、更新、重准备、Ready 恢复及仅记账重试 | 比较预览、实际远端与封存 HEAD，保留初始归属。共享异名不登记。预览仅列受管项，封存重入结果一致。 |
+| T454-D436-04 / D454-D436-04 | 从保留检出进行普通清理和显式选择，覆盖缺终态账本、未知或其他 Task 的资源、仍有消费者与检出冲突 | 普通清理只删已核实的托管资源。调用方保留项另行选择确认。用 worktree list、show-ref 和 ls-remote 复核删除及保留，未选和归属不明的资源不动。无法安全执行时停止，失败不撤销前三项结果。 |
+| T454-D436-04 / D454-D436-04 | 基线多异单、同步新增和目标推进。另测误选目标或合并后分支、活动绑定、自有区间修改还原及 HEAD 漂移 | 原样继承时 cleaned，读取按提交批量执行。占用或来源不明、过期、脏目录均按原错误阻塞并保留现场。 |
 | T454-D436-05 / T531-06 | 可验证shared archiveReactivate（含seal pending）、人工历史archive/未完Finish控制、新gen仅验证 | 同TaskId/source递增generation/重建binding，唯一active；旧receipts/session不授权；三种恢复分路，validation不造businessDelivery。 |
 
 ## T635：共享终态与 Closure 恢复

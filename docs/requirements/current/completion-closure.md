@@ -51,7 +51,13 @@ Finish 独占 archive projection、bookkeeping commit/push/PR 和 expected-head 
 
 bookkeeping 不是业务 Delivery，无 Issue-closing keyword，无新旧 Delivery trailers，不递归触发 Completion。Finish 不要求 Task 分支包含最新 target，也不重审已交付开发 gates；实际 archive merge 可达当前 target、唯一 archive 和 active copy 移除，才证明 terminal persistence。输出丢失复用原事务；无关后续 target 推进不使其失效。最终 seal 绑定 exact generation、Finish 结果和实际 bookkeeping head，target merge 另证明持久化。Finish 退休 binding，不删除资源。
 
-正常 Cleanup 仅消费当前 ResourceSealRef 与 common-dir ledger，fresh 审查 exact owned refs/worktree/paths、内容、可达性和仍有 consumer 的状态，只处理已选 Guru-owned 资源。caller-owned/未知/别的 Task 资源保留。原 linked checkout 将被删除时，必须从保留 checkout 执行或进入明确 manual route。缺 terminal ownership 走 explicit manual selection；machine handoff 有独立入口。失败不撤回 Completion/Closure/Finish，不用旧 generation receipt 删除当前资源。Cleanup 实际结果与归档成功分开。
+Publication 和 Finish 核实推送收敛后，登记同代、同修订、同名绑定的 origin 分支。首次新建归 Guru，预有归调用方，与本地资源归属分别判断。已有记录保留归属并向后代推进。共享 PR 恢复不授予自动删除权。预览只展示 Guru 资源，首次记账新增资源也须按 R1053-02 处理清单变化。
+
+普通 Cleanup 只消费当前 ResourceSealRef 和 common-dir 账本。执行前重新核对引用、路径、内容、可达性和占用，只删除已选的 Guru 资源。保留调用方、未知和其他 Task 的资源。
+
+显式选择须核实本代调用方保留项，缺终态账本时须核实实际 Finish 结果与候选归属。活动绑定和实际占用阻止删除。对有其他非归档 Task 的候选，只有能证明属于本单退役首亲链、非目标基线且其他 Task 目录原样继承时才放行。
+
+从删除集合外的保留检出执行，无可用检出则转人工处置。machine_handoff 有独立入口。旧代结果不能用于当前资源。清理结果与归档成功分开，失败不撤销 Completion、Closure 或 Finish。
 
 ## Reactivate 和旧状态边界
 

@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "id": "1080-cleanup-ownership",
+  "name": "1080-cleanup-ownership",
+  "lifecycle_generation": 0,
+  "source": {
+    "kind": "issue",
+    "repo_ref": "castbox/guru-trellis",
+    "number": 1080,
+    "disposition": "exact_source"
+  },
+  "title": "修复交付远端分支未登记和继承 Task 记录导致专属资源清理误阻塞",
+  "description": "修复发布及记账推送的远端责任传递和显式清理的基线继承误判。",
+  "dev_type": null,
+  "scope": "在本仓按 #1080 交付远端登记、封存与显式清理占用判定，补齐真实 Git 回归、Skill、架构与需求设计测试基线及受管投影。",
+  "package": null,
+  "priority": "P2",
+  "createdAt": "2027-01-01",
+  "base_branch": "main",
+  "worktree_path": null,
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {},
+  "accepted_scope": {
+    "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/prd.md",
+    "revision": "sha256:a0e25fd1ba13b915fe42633fa831673f30ccf437d47e5693892722cfc8c48913"
+  },
+  "deliveries": [
+    {
+      "id": "e42649d9-087b-4757-ac0c-de6f874eca94",
+      "lifecycle_generation": 0,
+      "scope_ref": {
+        "authority": {
+          "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/prd.md",
+          "revision": "sha256:a0e25fd1ba13b915fe42633fa831673f30ccf437d47e5693892722cfc8c48913"
+        },
+        "anchors": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "AC1",
+          "AC2",
+          "AC3"
+        ]
+      },
+      "planning_root": "deliveries/e42649d9-087b-4757-ac0c-de6f874eca94",
+      "profile": "pull_request",
+      "phase": "implementing",
+      "plan_ref": {
+        "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/deliveries/e42649d9-087b-4757-ac0c-de6f874eca94/design.md",
+        "revision": "sha256:0b0a409f4a74c606f7c87905bec7cd5211d1529b02260cefa0258a3a7a27e08f"
+      },
+      "candidate": null,
+      "results": {
+        "planning": {
+          "result_id": "planning-accepted:d3d1e53a-312c-48ca-ab71-7f4f93cfe5a3",
+          "owner_role": "planning",
+          "owner_id": "guru-activate-delivery",
+          "outcome": "accepted",
+          "scope_ref": {
+            "authority": {
+              "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/prd.md",
+              "revision": "sha256:a0e25fd1ba13b915fe42633fa831673f30ccf437d47e5693892722cfc8c48913"
+            },
+            "anchors": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "AC1",
+              "AC2",
+              "AC3"
+            ]
+          },
+          "plan_ref": {
+            "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/deliveries/e42649d9-087b-4757-ac0c-de6f874eca94/design.md",
+            "revision": "sha256:0b0a409f4a74c606f7c87905bec7cd5211d1529b02260cefa0258a3a7a27e08f"
+          },
+          "candidate": null,
+          "predecessor_result_id": null,
+          "obligations": [],
+          "evidence": [
+            {
+              "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/deliveries/e42649d9-087b-4757-ac0c-de6f874eca94/prd.md",
+              "revision": "sha256:96e734e46f7b374517dd24f72a35b13d0009c440626c5ae92be6e8cf2b40ef61"
+            },
+            {
+              "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/deliveries/e42649d9-087b-4757-ac0c-de6f874eca94/design.md",
+              "revision": "sha256:0b0a409f4a74c606f7c87905bec7cd5211d1529b02260cefa0258a3a7a27e08f"
+            },
+            {
+              "locator": ".trellis/tasks/01-01-1080-cleanup-ownership/deliveries/e42649d9-087b-4757-ac0c-de6f874eca94/implement.md",
+              "revision": "sha256:3f72695f9da2ae5f36f38cc2eede058a5442162c844c5d9f2cb35e78bcd0d80a"
+            }
+          ]
+        },
+        "check": null,
+        "full_review": null,
+        "readiness": null
+      },
+      "publication_result": null,
+      "delivery_result": null,
+      "stop_result": null
+    }
+  ],
+  "completion_results": [],
+  "closure_results": []
+}

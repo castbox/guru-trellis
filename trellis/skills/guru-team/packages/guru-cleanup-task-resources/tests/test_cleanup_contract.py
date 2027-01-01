@@ -996,3 +996,158 @@ def test_schema2_missing_ledger_cleanup_recovers_actual_closure_without_task_sta
         assert store.read(TaskLifecycleKey("demo",0)) is None
     finally:
         flow.doCleanups()
+
+
+def inherited_tasks(tmp_path, *, missing=False, count=2, change=None, fast_forward=False):
+    root = tmp_path / "retained"
+    checkout = tmp_path / "feature"
+    remote = tmp_path / "github.com/example/repo.git"
+    root.mkdir()
+    git(root, "init", "-qb", "integration")
+    git(root, "init", "-q", "--bare", str(remote))
+    git(root, "config", "user.name", "Fixture")
+    git(root, "config", "user.email", "test@example.invalid")
+    git(root, "remote", "add", "origin", str(remote))
+
+    def commit(where, message):
+        git(where, "add", ".")
+        git(where, "commit", "-qm", message)
+
+    def add_other(index):
+        path = root / f".trellis/tasks/other-{index}"
+        path.mkdir(parents=True)
+        (path / "task.json").write_text(json.dumps({"id": f"other-{index}"}))
+        (path / "prd.md").write_text("original")
+
+    def edit_and_restore():
+        path = checkout / ".trellis/tasks/other-0/prd.md"
+        path.write_text("task-specific changes")
+        commit(checkout, "edit another task")
+        git(checkout, "revert", "--no-edit", "HEAD")
+
+    for index in range(count):
+        add_other(index)
+    if change == "invalid":
+        (root / ".trellis/tasks/other-0/task.json").write_text("unreadable")
+    commit(root, "baseline tasks")
+    branch = "codex/demo"
+    git(root, "worktree", "add", "-qb", branch, str(checkout))
+    task = checkout / ".trellis/tasks/demo"
+    task.mkdir()
+    metadata = {"id": "demo", "lifecycle_generation": 0, "base_branch": "integration"}
+    (task / "task.json").write_text(json.dumps(metadata))
+    commit(checkout, "first delivery")
+    if change == "early":
+        edit_and_restore()
+
+    if not fast_forward:
+        git(root, "merge", "--no-ff", "-qm", "accept first delivery", branch)
+        add_other(count)
+        commit(root, "new baseline task")
+        git(checkout, "merge", "--no-ff", "--no-commit", "integration")
+        if change == "sync":
+            (checkout / ".trellis/tasks/other-0/prd.md").write_text("different resolution")
+        commit(checkout, "sync target into task")
+
+    archive_ref = ".trellis/tasks/archive/2026-09/demo"
+    archive = checkout / archive_ref
+    archive.parent.mkdir(parents=True)
+    task.rename(archive)
+    (archive / "task.json").write_text(json.dumps({**metadata, "status": "completed"}))
+    (archive / "finish-summary.json").write_text(json.dumps({"git": {"base_branch": "integration"}}))
+    commit(checkout, "finish")
+    finish = git(checkout, "rev-parse", "HEAD")
+    git(root, "merge", "--ff-only" if fast_forward else "--no-ff", "-qm", "archive on target", branch)
+    target = git(root, "rev-parse", "HEAD")
+    git(root, "branch", "another-task", target)
+    (root / ".trellis/tasks/other-0/prd.md").write_text("baseline advanced")
+    commit(root, "advance target after finish")
+    if change == "late":
+        edit_and_restore()
+    git(root, "push", "-q", "origin", "integration", branch)
+    result_id = "finish:v1:0123456789abcdef"
+    store = ResourceLedgerStore(inspect_repository(root))
+    key = TaskLifecycleKey("demo", 0)
+    if missing:
+        receipt = store.repository.common_dir / "guru-team/finish-results/demo/0-manual.json"
+        receipt.parent.mkdir(parents=True)
+        receipt.write_text(json.dumps({"schema_version": "1.0", "task_id": "demo", "lifecycle_generation": 0,
+                                       "finish_result_id": result_id, "finish_head": finish,
+                                       "target_head": target, "archive_ref": archive_ref}))
+    else:
+        # This selection test starts at a sealed inventory. Publication is exercised by the Finish journey.
+        store.establish_current(key, binding_revision=0, branch_name=branch, branch_ownership="caller_owned",
+                                worktree_ownership="caller_owned")
+        store.record_remote_delivery(key, expected_revision=0, remote_name="origin", repository_ref="example/repo",
+                                     branch_ref=f"refs/heads/{branch}", ownership="caller_owned", expected_cleanup_head=finish)
+        store.seal_for_finish(key, finish_result_id=result_id, finish_head=finish)
+    selected = selection(root, finish_result_id=result_id, kinds=("linked_worktree", "local_branch", "remote_branch"))
+    return root, selected, checkout
+
+
+@pytest.mark.parametrize("missing, fast_forward", [(True, False), (False, False), (False, True)])
+def test_manual_cleanup_keeps_baseline_tasks_and_other_refs(tmp_path, missing, fast_forward):
+    root, selected, checkout = inherited_tasks(tmp_path, missing=missing, fast_forward=fast_forward)
+    before = git(root, "show-ref", "integration", "another-task")
+    target = git(root, "ls-remote", "--heads", "origin", "refs/heads/integration")
+    assert invoke(tmp_path, root, selected, confirmed=True)["exit_id"] == "cleaned"
+    assert not checkout.exists() and str(checkout) not in git(root, "worktree", "list", "--porcelain")
+    assert not git(root, "branch", "--list", "codex/demo")
+    assert not git(root, "ls-remote", "--heads", "origin", "refs/heads/codex/demo")
+    assert git(root, "show-ref", "integration", "another-task") == before
+    assert git(root, "ls-remote", "--heads", "origin", "refs/heads/integration") == target
+
+
+@pytest.mark.parametrize("change", ["early", "late", "sync", "invalid"])
+def test_manual_cleanup_blocks_foreign_task_use_and_unreadable_data(tmp_path, change):
+    root, selected, checkout = inherited_tasks(tmp_path, missing=True, change=change)
+    refs = git(root, "show-ref")
+    remote = git(root, "ls-remote", "--heads", "origin")
+    assert invoke(tmp_path, root, selected, confirmed=True)["reason_code"] == "resource_in_current_use"
+    assert checkout.exists() and git(root, "show-ref") == refs
+    assert git(root, "ls-remote", "--heads", "origin") == remote
+
+
+def test_missing_ledger_rejects_target_and_branch_from_archive_merge(tmp_path):
+    root, selected, checkout = inherited_tasks(tmp_path, missing=True)
+    for branch, kind in (("integration", "remote_branch"), ("another-task", "local_branch")):
+        wrong = selection(root, finish_result_id=selected["finish_result_id"], branch_name=branch, kinds=(kind,))
+        combined = {**wrong, "selected_candidate_ids": selected["selected_candidate_ids"] + wrong["selected_candidate_ids"]}
+        assert invoke(tmp_path, root, combined, confirmed=True)["reason_code"] == "resource_in_current_use"
+        assert checkout.exists() and git(root, "show-ref", "--verify", f"refs/heads/{branch}")
+    assert git(root, "ls-remote", "--heads", "origin", "refs/heads/integration")
+
+
+def test_inheritance_batches_task_objects_and_history(tmp_path, monkeypatch):
+    counts = []
+    for count in (2, 225):
+        directory = tmp_path / str(count)
+        directory.mkdir()
+        root, selected, _ = inherited_tasks(directory, count=count)
+        trace = directory / "git.trace.jsonl"
+        with monkeypatch.context() as env:
+            env.setenv("GIT_TRACE2_EVENT", str(trace))
+            assert invoke(directory, root, selected, confirmed=True)["exit_id"] == "cleaned"
+        commands = [event["argv"] for line in trace.read_text().splitlines()
+                    if (event := json.loads(line)).get("event") == "start"]
+        counts.append({name: sum(name in command for command in commands)
+                       for name in ("show", "cat-file", "ls-tree", "rev-list", "log")})
+    assert counts[0] == counts[1]
+
+
+def test_explicit_selection_preserves_unknown_resources_and_unavailable_remote(tmp_path):
+    root, selected, checkout = inherited_tasks(tmp_path)
+    wrong = selection(root, finish_result_id=selected["finish_result_id"], branch_name="another-task")
+    assert invoke(tmp_path, root, wrong, confirmed=True)["reason_code"] == "resource_ownership_conflict"
+    assert git(root, "show-ref", "--verify", "refs/heads/another-task")
+
+    # A different clone advances only the remote. Discovery sees the new OID, but it is absent locally.
+    other = tmp_path / "other"
+    git(root, "clone", "-q", "-b", "codex/demo", git(root, "remote", "get-url", "origin"), str(other))
+    git(other, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+        "commit", "--allow-empty", "-qm", "remote advance")
+    git(other, "push", "origin", "codex/demo")
+    current = selection(root, finish_result_id=selected["finish_result_id"], kinds=("remote_branch",))
+    assert invoke(tmp_path, root, current, confirmed=True)["reason_code"] == "resource_head_unavailable"
+    assert checkout.exists()
+    assert git(root, "ls-remote", "--heads", "origin", "refs/heads/codex/demo").split()[0] == git(other, "rev-parse", "HEAD")

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +17,7 @@ PACKAGE = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("publication_fixture", PACKAGE / "tests/test_early_draft.py")
 fixture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixture)
+git_remote_head = fixture.owner.remote_head
 
 
 class PublicationEntryTests(unittest.TestCase):
@@ -23,6 +25,33 @@ class PublicationEntryTests(unittest.TestCase):
     github = fixture.EarlyDraftPublication.github
     mutate = fixture.EarlyDraftPublication.mutate
     provider_reads = fixture.EarlyDraftPublication.provider_reads
+
+    def bare_origin(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        remote = Path(directory.name) / "github.com/example/repo.git"
+        self.f.git("init", "--bare", "-q", str(remote))
+        self.f.git("remote", "add", "origin", str(remote))
+
+        def run(root, argv, **kwargs):
+            if argv[:2] == ["git", "push"]:
+                # Publish to Git first, then notify the GitHub substitute (or lose the response).
+                subprocess.run(argv, cwd=root, capture_output=True, check=True)
+            return self.mutate(root, argv, **kwargs)
+
+        fixture.owner.remote_head.side_effect = git_remote_head
+        fixture.owner._run.side_effect = run
+        return remote
+
+    def register_local_branch(self):
+        from runtime.task_lifecycle import BranchBindingStore, ResourceLedgerStore, TaskLifecycleKey, inspect_repository
+
+        store = ResourceLedgerStore(inspect_repository(self.f.repo))
+        key = TaskLifecycleKey(self.f.key["task_id"], self.f.key["lifecycle_generation"])
+        binding = BranchBindingStore(store.repository).read(key)
+        store.establish_current(key, binding_revision=binding.binding_revision, branch_name=binding.branch_name,
+                                branch_ownership="guru_owned", worktree_ownership="not_applicable")
+        return store, key
 
     def ready_to_prepare(self):
         from runtime.reviewed_content import reviewed_content_identity
@@ -86,7 +115,23 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual(["push", "create", "ready"], self.effects)
         self.assertEqual(42, result["pr_number"])
 
+    def test_reprepare_after_lost_push_preserves_first_remote_snapshot(self):
+        self.bare_origin()
+        store, key = self.register_local_branch()
+        self.ready_to_prepare()
+        self.drop = "push"
+        self.assertEqual("resume_publication", self.execute(self.prepare())["exit_id"])
+        refreshed = self.prepare()
+        self.assertNotIn("push_content", refreshed["target"]["actions"])
+        self.assertFalse(any(row.kind == "remote_branch" for row in store.read(key).resources))
+        with self.provider_reads():
+            self.assertEqual("ready_for_merge", self.execute(refreshed)["exit_id"])
+        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+        self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
+        self.assertEqual(["push", "create", "ready"], self.effects)
+
     def test_existing_pr_changes_the_waiting_preview(self):
+        store, key = self.register_local_branch()
         self.ready_to_prepare()
         preview = self.prepare()
         self.remote = self.f.head
@@ -102,16 +147,52 @@ class PublicationEntryTests(unittest.TestCase):
             result = self.execute(updated)
         self.assertEqual(42, result["pr_number"])
         self.assertEqual(["edit", "ready"], self.effects)
+        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+        self.assertEqual(("caller_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
+
+    def test_ready_sync_skips_ineligible_and_already_recorded_resources_without_git(self):
+        transaction = {
+            "input": {"task_ref": self.f.task_ref, "delivery_key": self.f.key, "profile": "delivery_review_ready"},
+            "head_branch": "feat/flow", "reviewed_head": self.f.head, "repo_ref": "example/repo",
+            "initial_remote_head": None,
+        }
+
+        def skip():
+            with patch("subprocess.Popen", side_effect=AssertionError("unexpected Git call")), \
+                    patch.object(fixture.owner, "remote_head", side_effect=AssertionError("unexpected remote lookup")):
+                fixture.owner.sync_remote_delivery(self.f.repo, transaction, ready=True)
+
+        skip()  # No ledger.
+        store, key = self.register_local_branch()
+        local = store.read(key)
+        transaction["head_branch"] = "shared"
+        skip()
+        transaction["head_branch"] = "feat/flow"
+        # The PR still refers to the reviewed head, but the remote no longer does.
+        self.remote = self.base
+        fixture.owner.sync_remote_delivery(self.f.repo, transaction, ready=True)
+        self.assertEqual(local, store.read(key))
+        self.remote = self.f.head
+        fixture.owner.sync_remote_delivery(self.f.repo, transaction, ready=True)
+        skip()
+        store.seal_for_finish(key, finish_result_id="finish:flow", finish_head=self.f.head)
+        sealed = store.read(key)
+        skip()
+        self.assertEqual(sealed, store.read(key))
 
     def test_recovers_lost_preview_and_a_lost_create_response(self):
+        self.bare_origin()
         self.ready_to_prepare()
         self.prepare()
         self.assertEqual("publishing", self.f.projection.resolve(self.f.key)["phase"])
         restarted = self.prepare()
         self.assertEqual("publication_prepared", restarted["exit_id"])
         self.assertEqual([], self.effects)
+        store, key = self.register_local_branch()
         self.drop = "create"
         paused = self.execute(restarted)
+        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+        self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
         self.assertEqual("resume_publication", paused["exit_id"])
         self.semantic["pr_payload"]["body"] = "本次验证结果覆盖当前切片。环境观察仍待补充。"
         resumed = self.prepare()
@@ -134,6 +215,7 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual(["push", "create", "ready"], self.effects)
 
     def test_recovers_terminal_transaction_when_public_projection_was_interrupted(self):
+        self.bare_origin()
         self.ready_to_prepare()
         preview = self.prepare()
         with patch.object(fixture.owner, "ready_output",
@@ -141,8 +223,12 @@ class PublicationEntryTests(unittest.TestCase):
             self.assertEqual("resume_publication", self.execute(preview)["exit_id"])
         selected = self.f.projection.resolve(self.f.key)
         self.assertIsNone(selected["publication_result"])
+        # A completed historical transaction can predate local resource registration.
+        store, key = self.register_local_branch()
         with self.provider_reads():
             output = self.prepare()
+        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+        self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
         self.assertEqual("ready_for_merge", output["exit_id"])
         self.assertEqual(["push", "create", "ready"], self.effects)
         self.assertEqual(42, self.f.projection.resolve(self.f.key)["publication_result"]["pr_number"])
@@ -168,6 +254,8 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual(["push", "create", "ready"], self.effects)
 
     def test_same_plan_recovers_draft_response_and_public_rework(self):
+        self.bare_origin()
+        store, key = self.register_local_branch()
         self.ready_to_prepare()
         with self.provider_reads():
             self.execute(self.prepare())
@@ -189,6 +277,20 @@ class PublicationEntryTests(unittest.TestCase):
         self.assertEqual("implementing", self.f.projection.resolve(self.f.key)["phase"])
         self.assertEqual(output, self.resume(interrupted))
         self.assertEqual(["push", "create", "ready", "draft"], self.effects)
+
+        (self.f.repo / "app.txt").write_text("revised candidate")
+        self.f.git("add", "app.txt")
+        self.f.git("commit", "-qm", "reviewed successor")
+        self.f.head = self.f.git("rev-parse", "HEAD").strip()
+        self.ready_to_prepare()
+        with self.provider_reads():
+            successor = self.execute(self.prepare())
+        self.assertEqual("ready_for_merge", successor["exit_id"])
+        self.assertEqual(output["pr_number"], successor["pr_number"])
+        remote, = [row for row in store.read(key).resources if row.kind == "remote_branch"]
+        self.assertEqual(("guru_owned", self.f.head), (remote.ownership, remote.expected_cleanup_head))
+        self.assertEqual([self.f.head, remote.branch_ref],
+                         self.f.git("ls-remote", "--heads", "origin", remote.branch_ref).split())
 
     def test_routes_already_merged_transaction_without_publication_fact(self):
         self.ready_to_prepare()
@@ -299,15 +401,19 @@ class PublicationEntryTests(unittest.TestCase):
         remote_spec = importlib.util.spec_from_file_location("shared_pr_fixture", PACKAGE / "tests/test_remote_recovery.py")
         remote_fixture = importlib.util.module_from_spec(remote_spec)
         remote_spec.loader.exec_module(remote_fixture)
+        bare = self.bare_origin()
         self.ready_to_prepare()
         with self.provider_reads():
             original = self.execute(self.prepare())
         published = self.f.projection.resolve(self.f.key)["publication_result"]
         original_branch = self.pr["headRefName"]
         remote_fixture.RemoteRecovery.independent_clone(self)
+        self.f.git("remote", "set-url", "origin", str(bare))
         if self.f.projection.has_context():
             self.f.projection.select(self.f.key)
         self.assertNotEqual(original_branch, self.f.git("branch", "--show-current").strip())
+        store, key = self.register_local_branch()
+        local_only = store.read(key)
         shared = {
             "profile": "delivery_remote_ready_recovery", "mode": self.mode,
             "task_ref": self.f.task_ref, "delivery_key": self.f.key,
@@ -320,6 +426,7 @@ class PublicationEntryTests(unittest.TestCase):
         with self.provider_reads():
             recovered = self.run_profile(shared, self.release)
         self.assertEqual(original["pr_number"], recovered["pr_number"])
+        self.assertEqual(local_only, store.read(key))
         returning = {
             "profile": "delivery_return_to_draft", "mode": self.mode,
             "task_ref": self.f.task_ref, "delivery_key": self.f.key,
@@ -357,6 +464,7 @@ class PublicationEntryTests(unittest.TestCase):
             return mutate(root, argv, **kwargs)
         with patch.object(fixture.owner, "_run", side_effect=observe), self.provider_reads():
             final = self.execute(preview)
+        self.assertEqual(local_only, store.read(key))
         self.assertEqual([self.f.head + ":refs/heads/" + original_branch], writes)
         self.assertEqual(original["pr_number"], final["pr_number"])
         self.assertFalse(self.pr["isDraft"])

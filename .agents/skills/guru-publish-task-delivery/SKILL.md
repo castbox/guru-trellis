@@ -48,7 +48,8 @@ Read the current Delivery integration contract in [references/contract.md](refer
 4. Invoke `delivery_prepare_publication` through `scripts/invoke.sh --input ...
    --review-input ...`. The runtime checks the supplied judgment and current
    facts, records readiness and returns `publication_prepared` with the exact
-   actions. Preparation performs no push or PR mutation.
+   actions. Preparation performs no push or PR mutation. Only recovery of a
+   verified Ready result can restore missing local resource facts here.
 5. If shared Draft recovery returned the existing PR and the Delivery still
    lacks a PublicationFact or original transaction for it, reuse the new
    readiness result through `delivery_remote_ready_recovery`. Supply the same
@@ -68,7 +69,12 @@ Read the current Delivery integration contract in [references/contract.md](refer
    The executor rereads the current facts. When the preview or pending action
    set has materially changed, prepare and present it again before execution.
    Never put confirmation wording or authorization into any carrier.
-6. Consume `ready_for_merge` only when the current Publication matches its
+6. Check the remote HEAD after push or Ready recovery. For a newly created
+   ref on a matching local binding, verify it in
+   [Cleanup's preview](../guru-cleanup-task-resources/SKILL.md#read-only-resource-preview).
+   Pre-existing refs and shared recovery grant no automatic deletion right.
+   See [transaction ownership](references/contract.md#private-publication-transaction-and-public-fact).
+   Consume `ready_for_merge` only when the current Publication matches its
    prescribed Merge input. Merge confirms its own action. Use the original
    Closure for the source Issue after Task Completion.
 

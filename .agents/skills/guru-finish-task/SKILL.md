@@ -101,12 +101,19 @@ Otherwise preview and confirm the remaining effects anew. A completed
 transaction needs no flag to verify and recover its result. Never record
 authorization or infer it from the transaction or seal.
 
+After the bookkeeping push converges, the executor records the origin HEAD
+before PR discovery. Require an unsealed ledger and matching generation,
+binding revision and branch. Keep existing ownership. For an unregistered
+ref, a new branch belongs to Guru. Retain a pre-existing branch for the
+caller, including a retry that first sees it after a push.
+
 After `success`, switch to a retained checkout outside the deletion set in
 the same Git common-dir. From that checkout, Cleanup reruns the query for
 the same generation and independently compares the sealed set and live facts
 with the preview. For a match invoke `normal` with `--confirmed-cleanup`
 directly. A dirty worktree, HEAD drift from the sealed bookkeeping commit,
-changed set, missing retained checkout or `manual_cleanup_required` invalidates
+changed set (including a remote first created during Finish), missing
+retained checkout or `manual_cleanup_required` invalidates
 the joint deletion confirmation. Stop, report and obtain fresh confirmation
 before eligible deletion. Partial or failed Cleanup preserves Finish.
 

@@ -6,8 +6,9 @@ import json
 import re
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from runtime.io import CommandError
@@ -16,8 +17,8 @@ from runtime.task_lifecycle.branch_store import BranchBindingStore, TaskLifecycl
 from runtime.task_lifecycle.errors import LifecycleContractError
 from runtime.task_lifecycle.git_facts import TaskObjectReader, commit_path_bytes, inspect_repository
 from runtime.task_lifecycle.handoff_cleanup import read_handoff_cleanup_inventory
-from runtime.task_lifecycle.identity import normalize_task_ref
-from runtime.task_lifecycle.resource_ledger import ResourceLedgerStore
+from runtime.task_lifecycle.identity import ACTIVE_TASK_REF, ARCHIVE_TASK_REF, normalize_task_ref
+from runtime.task_lifecycle.resource_ledger import ResourceLedger, ResourceLedgerStore
 
 
 ORDER = {"linked_worktree": 0, "local_branch": 1, "remote_branch": 2}
@@ -198,8 +199,174 @@ def normal_receipt(store: ResourceLedgerStore, public: dict[str, Any]) -> tuple[
     return path, identity
 
 
-def manual_targets_current(store: ResourceLedgerStore, resources: list[dict[str, Any]], finishing_key: TaskLifecycleKey,
-                           objects: TaskObjectReader, task_paths: dict[str, list[str]]) -> bool:
+def manual_result_path(store: ResourceLedgerStore, key: TaskLifecycleKey) -> Path:
+    return (store.repository.common_dir / "guru-team" / "finish-results" /
+            key.task_id / f"{key.lifecycle_generation}-manual.json")
+
+
+def manual_anchors(resources: list[dict], ledger: ResourceLedger | None, terminal: dict | None) -> dict[str, str]:
+    if ledger is None:
+        return {item["resource_id"]: terminal["finish_head"] for item in resources}
+    eligible = {(row.kind, json.dumps(row.portable_ref, sort_keys=True)): row
+                for row in ledger.resources if row.ownership == "caller_owned"
+                and row.state == "retained" and row.responsibility_role == "manual_only"}
+    anchors = {}
+    for item in resources:
+        row = eligible.get((item["kind"], json.dumps(item["portable_ref"], sort_keys=True)))
+        if row is None:
+            raise LifecycleContractError("resource_ownership_conflict", "selected_candidate_ids",
+                                         "Select only exact caller-owned retired resources.")
+        anchors[item["resource_id"]] = row.expected_cleanup_head or ledger.finish_head
+    return anchors
+
+
+def manual_history(store: ResourceLedgerStore, objects: TaskObjectReader, key: TaskLifecycleKey,
+                   package_root: Path, ledger: ResourceLedger | None, terminal: dict | None,
+                   candidates: dict) -> Callable[[dict, str], bool]:
+    """Share immutable commit evidence between selection and deletion in this invocation."""
+    root = store.repository.context_path
+
+    local = {item["portable_ref"]["ref"]: item["expected_cleanup_head"]
+             for _, item in candidates.values() if item["kind"] == "local_branch"}
+
+    @cache
+    def paths(commit):
+        listing = git(root, "ls-tree", "-rz", "--name-only", commit, "--", ".trellis/tasks")
+        return [path for path in listing.stdout.split("\0") if path.endswith("/task.json")]
+
+    @cache
+    def tasks(commit, archived=False):
+        pattern = ARCHIVE_TASK_REF if archived else ACTIVE_TASK_REF
+        selected = [path for path in paths(commit) if pattern.fullmatch(path.rsplit("/", 1)[0])]
+        objects.prepare(commit, selected)
+        foreign = set()
+        own = None
+        for path in selected:
+            data = objects.read_path(commit, path)
+            task = json.loads(data or b"")
+            if not isinstance(task, dict):
+                raise ValueError("Invalid task record")
+            identity = TaskLifecycleKey(task.get("id"), task.get("lifecycle_generation", 0))
+            if identity == key:
+                own = task
+            else:
+                foreign.add(path.rsplit("/", 1)[0])
+        return own, foreign
+
+    def own_task(commit):
+        active, _ = tasks(commit)
+        return active if active is not None else tasks(commit, True)[0]
+
+    @cache
+    def finish_receipt():
+        if terminal is not None:
+            return terminal
+        if manual_result_path(store, key).is_file():
+            return require_missing_terminal(store, package_root, key, ledger.finish_result_id, root)
+        return None
+
+    @cache
+    def baseline(anchor):
+        receipt = finish_receipt()
+        if receipt:
+            base = receipt["base_branch"]
+        else:
+            base = (own_task(anchor) or {}).get("base_branch")
+            if not base and ledger.finish_head != anchor:
+                base = (own_task(ledger.finish_head) or {}).get("base_branch")
+        if not base:
+            default = git(root, "symbolic-ref", "-q", "refs/remotes/origin/HEAD", check=False)
+            base = default.stdout.strip().removeprefix("refs/remotes/origin/") or "main"
+        if not isinstance(base, str):
+            raise ValueError("Invalid task base branch")
+        return base, receipt["target_head"] if receipt else None
+
+    @cache
+    def first_parents(ref):
+        history = git(root, "rev-list", "--first-parent", "--parents", ref, check=False)
+        if history.returncode:
+            return {}
+        return {commit: parents for commit, *parents in map(str.split, history.stdout.splitlines())}
+
+    @cache
+    def subtrees(commit):
+        result = git(root, "ls-tree", "-z", commit, "--", ".trellis/tasks/")
+        trees = {}
+        for record in result.stdout.split("\0"):
+            if record:
+                meta, path = record.split("\t", 1)
+                trees[path] = meta.split()[2]
+        return trees
+
+    def matches(left, right, foreign):
+        actual, expected = subtrees(left), subtrees(right)
+        return all(actual.get(path) == expected.get(path) for path in foreign)
+
+    @cache
+    def changed(start, end):
+        if start == end:
+            return set()
+        result = git(root, "log", "-c", "--format=", "--name-only", "-z", "--no-renames", "--full-history",
+                     f"{start}..{end}", "--", ".trellis/tasks")
+        return {"/".join(path.split("/", 3)[:3]) for path in result.stdout.split("\0") if path}
+
+    @cache
+    def inherited(head, anchor, branch_ref):
+        _, foreign = tasks(head)
+        if not foreign:
+            return True
+        base, target = baseline(anchor)
+        if branch_ref == f"refs/heads/{base}":
+            return False
+        parents = first_parents(head)
+        if anchor not in parents:
+            return False
+        chain = list(parents)
+        ancestors = chain[chain.index(anchor):]
+        for ref in (target, f"refs/remotes/origin/{base}", f"refs/heads/{base}"):
+            if ref and (upstream := first_parents(ref)) and anchor not in upstream:
+                fork = next((oid for oid in ancestors if oid in upstream), None)
+                break
+        else:
+            # Fast-forwarded target: trace the original Task generation back to its first appearance.
+            if own_task(anchor) is None:
+                return False
+            upstream = {}
+            fork = next((oid for oid in ancestors[1:] if own_task(oid) is None), None)
+        if not fork:
+            return False
+
+        start = snapshot = fork
+        for commit in reversed(chain[:chain.index(fork)]):
+            pair = parents[commit]
+            if len(pair) == 2 and pair[1] in upstream:
+                # Stop before the sync merge to keep baseline-only commits out of the owned interval.
+                if changed(start, pair[0]) & foreign or not matches(commit, pair[1], foreign):
+                    return False
+                start, snapshot = commit, pair[1]
+        return not (changed(start, head) & foreign) and matches(head, snapshot, foreign)
+
+    @cache
+    def available(head):
+        return git(root, "cat-file", "-e", f"{head}^{{commit}}", check=False).returncode == 0
+
+    def in_use(row, anchor):
+        ref = row["portable_ref"]
+        branch = ref.get("ref", ref.get("branch_ref"))
+        head = row["expected_cleanup_head"]
+        if row["kind"] == "remote_branch" and not available(head):
+            raise LifecycleContractError("resource_head_unavailable", branch, "Fetch the selected remote head before manual cleanup.")
+        try:
+            # A selected remote can have a same-name local branch at another commit.
+            return any(not inherited(oid, anchor, branch) for oid in {head, local.get(branch, head)})
+        except (ValueError, LifecycleContractError, CommandError):
+            return True
+
+    return in_use
+
+
+def manual_targets_current(store: ResourceLedgerStore, resources: list[dict], anchors: dict[str, str],
+                           in_use: Callable[[dict, str], bool]) -> bool:
     selected = {(row["kind"], json.dumps(row["portable_ref"], sort_keys=True)) for row in resources}
     for ledger in store.iter_ledgers():
         for row in ledger.resources:
@@ -208,46 +375,12 @@ def manual_targets_current(store: ResourceLedgerStore, resources: list[dict[str,
     for binding in BranchBindingStore(store.repository).iter_bindings():
         if any(row["portable_ref"].get("ref", row["portable_ref"].get("branch_ref")) == binding.branch_ref for row in resources):
             return True
-    selected_branches = {row["portable_ref"].get("ref", row["portable_ref"].get("branch_ref"))
-                         for row in resources}
-    local_branches = dict(line.split(" ", 1) for line in git(
-        store.repository.context_path, "for-each-ref", "--format=%(refname) %(objectname)", "refs/heads").stdout.splitlines())
-    selected_heads = [(branch, local_branches[branch]) for branch in selected_branches if branch in local_branches]
-    for row in resources:
-        if row["kind"] == "remote_branch":
-            branch = row["portable_ref"]["ref"]
-            head = row["expected_cleanup_head"]
-            if git(store.repository.context_path, "cat-file", "-e", f"{head}^{{commit}}", check=False).returncode:
-                raise LifecycleContractError("resource_head_unavailable", branch, "Fetch the selected remote head before manual cleanup.")
-            selected_heads.append((branch, head))
-    for _branch, head in selected_heads:
-        if head not in task_paths:
-            # Keep the original Git path formatting and selection rules.
-            task_paths[head] = [path for path in git(store.repository.context_path, "ls-tree", "-r", "--name-only",
-                                                    head, "--", ".trellis/tasks").stdout.splitlines()
-                                if re.fullmatch(r"\.trellis/tasks/[^/]+/task\.json", path)]
-        active_artifacts = task_paths[head]
-        try:
-            objects.prepare(head, active_artifacts)
-        except LifecycleContractError:
-            return True
-        for path in active_artifacts:
-            try:
-                payload = objects.read_path(head, path)
-                task = json.loads(payload) if payload is not None else None
-            except (UnicodeDecodeError, json.JSONDecodeError, LifecycleContractError):
-                return True
-            if (not isinstance(task, dict) or task.get("id") != finishing_key.task_id
-                    or type(task.get("lifecycle_generation", 0)) is not int
-                    or task.get("lifecycle_generation", 0) != finishing_key.lifecycle_generation):
-                return True
-    return False
+    return any(in_use(row, anchors[row["resource_id"]]) for row in resources)
 
 
 def require_missing_terminal(store: ResourceLedgerStore, package_root: Path,
                              key: TaskLifecycleKey, finish_result_id: str, root: Path) -> dict[str, Any]:
-    path = (store.repository.common_dir / "guru-team" / "finish-results" /
-            key.task_id / f"{key.lifecycle_generation}-manual.json")
+    path = manual_result_path(store, key)
     if not path.is_file() or path.is_symlink():
         raise LifecycleContractError("manual_finish_result_missing", "finish_result_id", "Recover the exact terminal Finish result before selecting resources.")
     try:
@@ -271,6 +404,13 @@ def require_missing_terminal(store: ResourceLedgerStore, package_root: Path,
                 or (task.get("schema_version") != "2.0" and task.get("status") != "completed")
                 or (task.get("schema_version") == "2.0" and not any(r["lifecycle_generation"] == key.lifecycle_generation for r in task.get("closure_results", [])))):
             raise ValueError("target archive is absent or mismatched")
+        base = task.get("base_branch")
+        if not base:
+            summary = json.loads(summary_bytes)
+            if not isinstance(summary, dict) or not isinstance(summary.get("git", {}), dict):
+                raise ValueError("Invalid Finish summary")
+            base = summary.get("git", {}).get("base_branch")
+        result["base_branch"] = base
     except (OSError, json.JSONDecodeError, CommandError, LifecycleContractError, ValueError) as exc:
         raise LifecycleContractError("manual_finish_result_stale", "finish_result_id", "Recover a valid terminal Finish result.") from exc
     return result
@@ -363,7 +503,6 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
     else:
         store = ResourceLedgerStore(inspect_repository(root))
         with TaskObjectReader(store.repository) as objects:
-            task_paths: dict[str, list[str]] = {}
             key = TaskLifecycleKey(public["task_id"], public["lifecycle_generation"])
             try:
                 if public["profile"] == "normal":
@@ -391,6 +530,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                     if ledger is not None and ledger.finish_result_id != public["finish_result_id"]:
                         raise LifecycleContractError("resource_ledger_conflict", "finish_result_id", "Select the current Finish result.")
                     out = {}
+                    terminal = None
                     receipt_path, receipt_identity = manual_receipt(store, public)
                     if receipt_path.is_file():
                         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -404,7 +544,6 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                         selected = public["selected_candidate_ids"]
                         resources = [candidates[candidate_id][1] for candidate_id in selected if candidate_id in candidates]
                         if not selected:
-                            terminal = None
                             if ledger is None:
                                 terminal = require_missing_terminal(store, package_root, key, public["finish_result_id"], root)
                             head_branch = terminal.get("head_branch") if terminal else None
@@ -414,16 +553,12 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                         elif len(resources) != len(selected):
                             out = blocked("cleanup_candidate_stale", "selected_candidate_ids")
                         elif ledger is None:
-                            require_missing_terminal(store, package_root, key, public["finish_result_id"], root)
-                    if ledger is not None:
-                        eligible = {(row.kind, json.dumps(row.portable_ref, sort_keys=True)): row for row in ledger.resources if row.ownership == "caller_owned" and row.state == "retained" and row.responsibility_role == "manual_only"}
-                        if not out and any(
-                            (item["kind"], json.dumps(item["portable_ref"], sort_keys=True)) not in eligible
-                            for item in resources
-                        ):
-                            raise LifecycleContractError("resource_ownership_conflict", "selected_candidate_ids", "Select only exact caller-owned retired resources.")
-                    if not out and manual_targets_current(store, resources, key, objects, task_paths):
-                        raise LifecycleContractError("resource_in_current_use", "selected_candidate_ids", "Do not delete any active task's current resource.")
+                            terminal = require_missing_terminal(store, package_root, key, public["finish_result_id"], root)
+                    if not out:
+                        anchors = manual_anchors(resources, ledger, terminal)
+                        in_use = manual_history(store, objects, key, package_root, ledger, terminal, candidates)
+                        if manual_targets_current(store, resources, anchors, in_use):
+                            raise LifecycleContractError("resource_in_current_use", "selected_candidate_ids", "Do not delete any active task's current resource.")
             except LifecycleContractError as exc:
                 out = blocked(exc.code, exc.field_path)
                 resources = []
@@ -443,7 +578,7 @@ def run(package_root: Path, command: dict, argv: list[str]) -> dict[str, Any]:
                         if conflict:
                             out = blocked(conflict, item["resource_id"])
                             break
-                        if public["profile"] == "select_explicit_cleanup_targets" and manual_targets_current(store, [item], key, objects, task_paths):
+                        if public["profile"] == "select_explicit_cleanup_targets" and manual_targets_current(store, [item], anchors, in_use):
                             out = blocked("resource_in_current_use", item["resource_id"])
                             break
                         if present and not remove_resource(root, item):

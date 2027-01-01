@@ -10,7 +10,11 @@ from functools import wraps
 from pathlib import Path
 from typing import Any
 
-from runtime.task_lifecycle import LifecycleContractError, resolve_active_task_checkout
+from runtime.bootstrap import repository_git_dirs
+from runtime.task_lifecycle import (
+    BranchBindingStore, LifecycleContractError, RepositoryFacts, ResourceLedgerStore,
+    TaskLifecycleKey, inspect_repository, resolve_active_task_checkout,
+)
 from runtime.delivery_projection.adapter import DeliveryProjection
 from runtime.schema import validate_json
 from runtime.io import CommandError
@@ -604,20 +608,65 @@ def find_bindable_pr(root: Path, transaction: dict[str, Any]) -> dict[str, Any] 
     return same_repo[0] if same_repo else None
 
 
+def sync_remote_delivery(root: Path, transaction: dict[str, Any], *, ready: bool = False) -> None:
+    source = transaction["input"]
+    identity = source.get("delivery_key")
+    if not identity or not (root / source["task_ref"] / "task.json").is_file():
+        return
+
+    # Read local prerequisites before starting Git, including on Ready replay.
+    git_dir, common_dir = repository_git_dirs(root)
+    if not git_dir or not common_dir:
+        return
+    repository = RepositoryFacts(root.resolve(), common_dir, git_dir)
+    store = ResourceLedgerStore(repository)
+    key = TaskLifecycleKey(identity["task_id"], identity["lifecycle_generation"])
+    ledger = store.read(key)
+    if ledger is None or ledger.finish_result_id is not None:
+        return
+    binding = BranchBindingStore(repository).read(key)
+    current = store.read_current(key)
+    branch = transaction["head_branch"]
+    if (not binding or not current or binding.branch_name != branch or current.branch_name != branch
+            or binding.binding_revision != current.binding_revision):
+        return
+    existing = next((row for row in ledger.resources if row.responsibility_role == "current_delivery"), None)
+    head = transaction["reviewed_head"]
+    if ready and existing and existing.expected_cleanup_head == head:
+        return
+    try:
+        if inspect_repository(root) != repository:
+            return
+    except LifecycleContractError:
+        return
+    if ready and remote_head(root, branch) != head:
+        return
+
+    # A refreshed preview may observe the branch created by the first push.
+    initial = (transaction.get("original_action") or {}).get(
+        "initial_remote_head", transaction.get("initial_remote_head")
+    )
+    created = initial is None and source["profile"] != "delivery_remote_ready_recovery"
+    ownership = existing.ownership if existing else ("guru_owned" if created else "caller_owned")
+    store.record_remote_delivery(
+        key, expected_revision=binding.binding_revision, ownership=ownership,
+        remote_name="origin", repository_ref=transaction["repo_ref"],
+        branch_ref=binding.branch_ref, expected_cleanup_head=head,
+    )
+
+
 def push_content(root: Path, transaction: dict[str, Any]) -> None:
     remote = remote_head(root, transaction["head_branch"])
     head = transaction["reviewed_head"]
-    if remote == head:
-        transaction["stage"] = "bind_pr"
-        save_transaction(root, transaction)
-        return
-    if remote != transaction["initial_remote_head"]:
-        raise WorkflowError("Remote HEAD differs from this action's original preimage/postimage.", code="publication_stale")
-    if remote and not is_ancestor(root, remote, head):
-        raise WorkflowError("Remote branch is not a reviewed ancestor.", code="publication_stale")
-    _run(root, ["git", "push", "origin", f"{head}:refs/heads/{transaction['head_branch']}"])
-    if remote_head(root, transaction["head_branch"]) != head:
-        raise WorkflowError("Publication push did not converge to the reviewed head.", code="external_command_failed")
+    if remote != head:
+        if remote != transaction["initial_remote_head"]:
+            raise WorkflowError("Remote HEAD differs from this action's original preimage/postimage.", code="publication_stale")
+        if remote and not is_ancestor(root, remote, head):
+            raise WorkflowError("Remote branch is not a reviewed ancestor.", code="publication_stale")
+        _run(root, ["git", "push", "origin", f"{head}:refs/heads/{transaction['head_branch']}"])
+        if remote_head(root, transaction["head_branch"]) != head:
+            raise WorkflowError("Publication push did not converge to the reviewed head.", code="external_command_failed")
+    sync_remote_delivery(root, transaction)
     transaction["stage"] = "bind_pr"
     save_transaction(root, transaction)
 
@@ -708,6 +757,7 @@ def ready_output(root: Path, transaction: dict[str, Any]) -> dict[str, Any]:
     ):
         raise WorkflowError("Ready publication terminal facts drifted.", code="publication_stale")
     if "delivery_key" in source:
+        sync_remote_delivery(root, transaction, ready=True)
         projection = DeliveryProjection(root, source["task_ref"])
         selected = projection.resolve(source["delivery_key"])
         candidate = transaction["public_candidate"]
